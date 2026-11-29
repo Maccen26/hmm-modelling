@@ -11,12 +11,19 @@ Our models are strcutred such that they can learn online and because it is impor
 to predict future occupancy, it has been choosen to split the data up into a training (65\%), validation (15\%) and test set. 
 The split is visualised in Figure~\ref{fig:room_015_split}, 
 \input{Plots/data/room_015_split.tex}
-Here we see that the chrstmas holidays is contained within the training data set. 
+
 \subsection{Seeding of models}
-The likelihood of an HMM is multimodal, so a single fit from one starting point
-may end in a poor local optimum or in a degenerate solution. Each model is
-therefore fitted from several starting points, and one of the resulting fits is
-selected. The models are fitted as a chain in the order
+It is well known that the optimization problem of a HMM is non-linear with multiple local maximas.\\
+This means that the inital starting values matter a lot, as depending on the optimizer, is random
+what local minimum the optimizer ends up in. Therefore, it is important that we try different inital starting points. 
+
+Firstly, the models are fitted in a chain in the order
+HMM $\rightarrow$ HMM($\beta, 1$) $\rightarrow$ AR(1)-HMM $\rightarrow$
+AR(1)-HMM($\beta, 1$). For each fitted model, the previous optimized model 
+for a warm start of the parameters. Therefore, the models 
+\bigskip
+
+The models are fitted as a chain in the order
 HMM $\rightarrow$ HMM($\beta, 1$) $\rightarrow$ AR(1)-HMM $\rightarrow$
 AR(1)-HMM($\beta, 1$), and for every number of states $n$, each model gets
 11 starts: 10 random starts and one seeded start. The seeded start is built

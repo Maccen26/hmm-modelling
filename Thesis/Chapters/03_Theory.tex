@@ -368,8 +368,8 @@ The log-likelihood is obtained by summing the log of the step likelihoods:
 \end{equation}
 Each likelihood step $f_t$ is the sum of the predicted state distribution $u_t$ multiplied by the emission densities $g_t$ for all states, 
 which gives the marginal likelihood of observing $y_t$ given the previous observations $y_{1:t-1}$.
-\bigskip
 
+\section{Learning parameters}
 In litterature, the Baum-Welch algorithm is commonly used to learn parameters of a Hidden Markov Model.\\
 Unfortunately, this require motifying the algorithm for each new class of HMM.
 In this thesis, we will rely on the maximum likelihood estimate instead for learning the parameters of our mode. \\
@@ -380,7 +380,15 @@ $$
 $$
 %\subsection{Forward Backward Filtering} 
 %% I am unsure if this section is needed. Depends on if I write it into the model diagnostics
-
+Because the working parameters lies in the range of $(-\infty;\infty)$ wich is mapped into 
+a natural parameter range of $(0;1)$, the parameters can keep pushing to $-\infty$ if that transtiion is 0. \\
+However, we can stop this by making the optimization convex in the transition matrix by adding a ridge penality. Adding
+a ridge penality is the same as adding Gaussian priors on the transtion logits. optimization is defined as 
+$$
+\hat{\theta} = \arg\min_{\theta}(-\ell(\theta) - \lambda || \theta||^2)
+$$
+where the prior variance is defined as $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$ 
+and the mean is $\mu_{\text{prior}} = 0$
 \subsection{Posterior Sampling of State Paths}
 Because the underlying paths of the emission sequence cannot be observed, a method for sampling paths 
 from the posterior distribution will be introduced to enable analysis of the underlying path. 
