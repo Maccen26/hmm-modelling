@@ -119,7 +119,8 @@ rejected. A fitted start is rejected if any of the following holds:
 \section{State Characterisation with FFBS Setup}\label{sec:ffbs-setup}
 The hidden states of a fitted model are not observed, so they are characterised
 by sampling state paths from their posterior distribution with FFBS, as
-described in the section \ref{sec:theory-ffbs}. The analysis is done for the fitted
+described in the section \ref{sec:theory-ffbs}. This lets us analyze how our values behave based on the uncertani
+assicuated with the underlying state. The analysis is done for the fitted
 AR(1)-HMM($\beta$) with 3 and 4 states and uses the parameters from the training fit without
 refitting. The forward algorithm is run over the whole observed series $\mathcal{Y}$.
 %The setup simulated a $100{,}000$ state paths
@@ -147,8 +148,23 @@ in which $y_t - y_{t-1}$ occurs once for every path that is in state $i$ at
 time $t$, and the 25\% and 75\% quantiles of this pooled series are reported.
 \bigskip
 
-To show how the states follow the covariates, the smoothed state probabilities $P(S_t = i \mid y_{1:T}, \theta)$
-(\cref{sec:theory-smoothing}) are averaged by time of day over the time steps where the off-day covariate is active (weekends and Danish public holidays) and where it is not (working days).
+To show how the states follow the covariates, a daily state profile is computed
+from the paths, separately for the working days and for the off days, where the
+off-day covariate is active (weekends and Danish public holidays). Let
+$\mathcal{T}_h$ be the time steps of the day type at time of day $h$ and
+$D_h = |\mathcal{T}_h|$ the number of such days. The profile is first computed
+within each path, by averaging over the days, and then summarised across the
+paths,
+\begin{align}
+    p^{(p)}_h(i) &= \frac{1}{D_h} \sum_{t \in \mathcal{T}_h} \mathds{1}^{(p)}_t(i),
+    &
+    \bar{p}_h(i) &= \frac{1}{P} \sum_{p=1}^{P} p^{(p)}_h(i),
+\end{align}
+where $p^{(p)}_h(i)$ is the share of the days on which path $p$ is in state $i$
+at time of day $h$, and $\bar{p}_h(i)$ is its mean over the $P$ paths. The
+profile is reported as $\bar{p}_h(i)$ together with the 2.5\% and 97.5\%
+quantiles of $\{p^{(p)}_h(i)\}_{p=1}^{P}$ across the paths, such that the band
+shows how much the daily profile varies between the sampled paths.
 
 Finally, the paths are used to estimate how often feedback is given in each
 state. The occupant feedback is binned onto the 30 minute time steps of the
