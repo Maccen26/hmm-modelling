@@ -11,14 +11,17 @@ drift quantiles are instead taken over all drifts pooled into one series: every 
 is in s contributes its y_t - y_{t-1}. The thesis table (`Thesis/Tables/state_summary_<room>_<tag>_<model>_K<K>.tex`)
 gives the mean CO2, the mean drift (the mean over paths of each path's mean drift), the 25 % and 75 % quantiles
 of the pooled drifts and the time share.
-The daily profiles plot P(z_t = s | y_1:T) (the share of paths in s at t) averaged over the days by
-time of day, once for working days (working hours 08-17 shaded) and once for off days (weekends and
-Danish holidays, the model's off_day covariate).
+The daily profiles plot the smoothed P(z_t = s | y_1:T) (from ForwardBackwardAlgorithm on the saved fit)
+averaged over the days by time of day, once for working days (working hours 08-17 shaded) and once for
+off days (weekends and Danish holidays, the model's off_day covariate).
 
 CSV in results/{room}/{tag}/states_{K}/simulation/, plots in plots/{room}/{tag}/states_{K}/simulation/.
 
     uv run python -m drivers.simulation.state_analysis ar1_hmm_beta_1 --room 15 -K 4
 """
+import jax
+jax.config.update("jax_enable_x64", True)
+
 import argparse
 import os
 
@@ -28,10 +31,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from drivers.models.evaluate import _covariates
 from drivers.models.random_search import CHAIN
-from drivers.models.utils import PLOTS_DIR, TAG, room_name
-from drivers.simulation.sample_paths import paths_file
-from drivers.utils import save_thesis_table
+from drivers.models.utils import PLOTS_DIR, TAG, fit_path, room_name
+from drivers.simulation.sample_paths import paths_file, whole_series
+from drivers.utils import load_model, save_thesis_table
+from src.api.v5.inference.forward_backward import ForwardBackwardAlgorithm
 
 WORK_START, WORK_END = 8, 17
 CHUNK = 5_000  # paths per chunk, so the (paths, T) boolean masks stay small
@@ -102,10 +107,19 @@ def model_label(slug: str) -> str:
     return name.replace("(b,", "($\\beta$,")
 
 
-def daily_profile(occupancy: np.ndarray, dt: pd.DatetimeIndex, days: np.ndarray) -> pd.DataFrame:
-    """Mean P(z_t = s) by time of day over the selected steps; index is hours since midnight."""
+def smoothed_probs(room: str, states: int, model: str, tag: str) -> np.ndarray:
+    """(T, K) smoothed P(z_t = s | y_1:T) of the saved fit over the whole series."""
+    saved = load_model(fit_path(room, states, model, tag))
+    params = saved["result"].params
+    data, _ = whole_series(saved["config"])
+    xs = _covariates(params, data)
+    return np.asarray(ForwardBackwardAlgorithm.run(params=params, initial_dist=data.init_dist, ys=data.ys, xs=xs))
+
+
+def daily_profile(probs: np.ndarray, dt: pd.DatetimeIndex, days: np.ndarray) -> pd.DataFrame:
+    """Mean P(z_t = s | y_1:T) by time of day over the selected steps; index is hours since midnight."""
     hour = dt.hour + dt.minute / 60
-    return pd.DataFrame(occupancy[days]).groupby(np.asarray(hour[days])).mean()
+    return pd.DataFrame(probs[days]).groupby(np.asarray(hour[days])).mean()
 
 
 def plot_daily(profile: pd.DataFrame, n_days: int, title: str, path: str, working_hours: bool):
@@ -158,10 +172,11 @@ if __name__ == "__main__":
                 f"are taken over the drifts of all paths pooled into one series.",
         max_width=True))
 
+    probs = smoothed_probs(room, args.states, args.model, args.tag)
     plot_dir = os.path.join(PLOTS_DIR, room, args.tag, f"states_{args.states}", "simulation")
     title = f"{room_title}, {model_label(args.model)}, $K={args.states}$"
     for name, days, label in (("working_days", ~off_day, "working days"), ("off_days", off_day, "off days")):
         path = os.path.join(plot_dir, f"{args.model}_daily_states_{name}.png")
-        plot_daily(daily_profile(occupancy, dt, days), dt[days].normalize().nunique(),
-                   f"{title}: mean state probability over the day, {label}", path, working_hours=name == "working_days")
+        plot_daily(daily_profile(probs, dt, days), dt[days].normalize().nunique(),
+                   f"{title}: mean smoothed state probability over the day, {label}", path, working_hours=name == "working_days")
         print(f"Saved {path}")

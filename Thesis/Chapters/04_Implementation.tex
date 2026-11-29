@@ -147,15 +147,8 @@ in which $y_t - y_{t-1}$ occurs once for every path that is in state $i$ at
 time $t$, and the 25\% and 75\% quantiles of this pooled series are reported.
 \bigskip
 
-The posterior state probabilities for each time step $t$ are estimated by the share of the paths that
-are in each state,
-\begin{equation}
-    \hat{P}(S_t = i \mid y_{1:T}) = \frac{1}{P} \sum_{p=1}^{P} \mathds{1}^{(p)}_t(i).
-\end{equation}
-To show how the states follow the use of the room, these probabilities are
-averaged over the days by time of day, separately for working days and for off
-days, i.e.\ weekends and Danish public holidays as given by the off-day
-covariate.
+To show how the states follow the covariates, the smoothed state probabilities $P(S_t = i \mid y_{1:T}, \theta)$
+(\cref{sec:theory-smoothing}) are averaged by time of day over the time steps where the off-day covariate is active (weekends and Danish public holidays) and where it is not (working days).
 
 Finally, the paths are used to estimate how often feedback is given in each
 state. The occupant feedback is binned onto the 30 minute time steps of the
@@ -262,45 +255,45 @@ data up to $t_N$, as an experiment stopped at that point would have to:
     that does not converge or has a singular Hessian counts as failed.
 \end{itemize}
 
-\paragraph{Test and power.}
-The comfort curve can be used when its categories can be told apart, i.e.\
-when each of the inner bands opt1, opt2 and opt3 has a width that is
-significantly larger than zero. The width of band $k$ is
-$w_k = c_{k+1} - c_k$, $k = 1, 2, 3$. \texttt{statsmodels} parameterises the
-cut-offs by $\tau_1$ and the log-differences $\log(\tau_{k+1} - \tau_k)$, so
-$\log \hat{w}_k = \log(\hat{\tau}_{k+1} - \hat{\tau}_k) - \log \hat{\beta}$, and
-its standard error $\operatorname{se}(\log \hat{w}_k)$ follows from the
-covariance matrix of the parameter estimates by the delta method. Since
-$\operatorname{se}(\hat{w}_k) \approx \hat{w}_k \operatorname{se}(\log \hat{w}_k)$,
-the Wald statistic is
-\begin{equation}
-    z_k = \frac{\hat{w}_k}{\operatorname{se}(\hat{w}_k)} = \frac{1}{\operatorname{se}(\log \hat{w}_k)},
-\end{equation}
-and the one-sided test of $w_k > 0$ rejects at the 5\% level when
-$z_k > 1.645$. As $\hat{w}_k$ is positive by construction, the test is in
-practice a requirement on the precision of the band widths: a band is
-distinguished when its width has a relative standard error below
-$1/1.645 \approx 0.61$. The bands are all distinguishable when the tests of
-all three bands reject. A failed fit counts as not rejecting.
-
-The power at $N$ is the share of the $R$ datasets in which the test rejects.
-The number of votes needed is the smallest $N$ from which the power stays at
-or above 80\% for all larger $N$ on the grid. It is converted to a monitoring
-time by the mean over the datasets of the time to the $N$'th vote,
-$(t_N + 1)/336$ weeks, as one week holds 336 time steps of 30 minutes. The
-power at the number of feedbacks actually observed in the room is also
-reported.
-
-The vote temperatures do not depend on the state, so the comfort curve
-estimates and the power depend only on the number of votes $N$. The HMM enters
-through the time it takes to collect $N$ votes, which is set by how much time
-the room spends in each state and by the feedback probabilities $p_i$, and
-through the estimation of $\hat{p}_i$, which depends on how well the states can
-be recovered from the $\text{CO}_2$ level.
-
-The simulation is implemented in \texttt{drivers/simulation/sample\_size.py},
-and the plots are made by \texttt{drivers/simulation/plot\_sample\_size.py}.
-
+%\paragraph{Test and power.}
+%The comfort curve can be used when its categories can be told apart, i.e.\
+%when each of the inner bands opt1, opt2 and opt3 has a width that is
+%significantly larger than zero. The width of band $k$ is
+%$w_k = c_{k+1} - c_k$, $k = 1, 2, 3$. \texttt{statsmodels} parameterises the
+%cut-offs by $\tau_1$ and the log-differences $\log(\tau_{k+1} - \tau_k)$, so
+%$\log \hat{w}_k = \log(\hat{\tau}_{k+1} - \hat{\tau}_k) - \log \hat{\beta}$, and
+%its standard error $\operatorname{se}(\log \hat{w}_k)$ follows from the
+%covariance matrix of the parameter estimates by the delta method. Since
+%$\operatorname{se}(\hat{w}_k) \approx \hat{w}_k \operatorname{se}(\log \hat{w}_k)$,
+%the Wald statistic is
+%\begin{equation}
+%    z_k = \frac{\hat{w}_k}{\operatorname{se}(\hat{w}_k)} = \frac{1}{\operatorname{se}(\log \hat{w}_k)},
+%\end{equation}
+%and the one-sided test of $w_k > 0$ rejects at the 5\% level when
+%$z_k > 1.645$. As $\hat{w}_k$ is positive by construction, the test is in
+%practice a requirement on the precision of the band widths: a band is
+%distinguished when its width has a relative standard error below
+%$1/1.645 \approx 0.61$. The bands are all distinguishable when the tests of
+%all three bands reject. A failed fit counts as not rejecting.
+%
+%The power at $N$ is the share of the $R$ datasets in which the test rejects.
+%The number of votes needed is the smallest $N$ from which the power stays at
+%or above 80\% for all larger $N$ on the grid. It is converted to a monitoring
+%time by the mean over the datasets of the time to the $N$'th vote,
+%$(t_N + 1)/336$ weeks, as one week holds 336 time steps of 30 minutes. The
+%power at the number of feedbacks actually observed in the room is also
+%reported.
+%
+%The vote temperatures do not depend on the state, so the comfort curve
+%estimates and the power depend only on the number of votes $N$. The HMM enters
+%through the time it takes to collect $N$ votes, which is set by how much time
+%the room spends in each state and by the feedback probabilities $p_i$, and
+%through the estimation of $\hat{p}_i$, which depends on how well the states can
+%be recovered from the $\text{CO}_2$ level.
+%
+%The simulation is implemented in \texttt{drivers/simulation/sample\_size.py},
+%and the plots are made by \texttt{drivers/simulation/plot\_sample\_size.py}.
+%
 \section{Coding environment}
 The implementation of the HMM models is in Python 3.11 and is split into two
 parts: a model library, which contains the HMMs themselves, and a set of

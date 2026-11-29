@@ -369,7 +369,6 @@ The log-likelihood is obtained by summing the log of the step likelihoods:
 Each likelihood step $f_t$ is the sum of the predicted state distribution $u_t$ multiplied by the emission densities $g_t$ for all states, 
 which gives the marginal likelihood of observing $y_t$ given the previous observations $y_{1:t-1}$.
 
-\section{Learning parameters}
 In litterature, the Baum-Welch algorithm is commonly used to learn parameters of a Hidden Markov Model.\\
 Unfortunately, this require motifying the algorithm for each new class of HMM.
 In this thesis, we will rely on the maximum likelihood estimate instead for learning the parameters of our mode. \\
@@ -389,6 +388,32 @@ $$
 $$
 where the prior variance is defined as $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$ 
 and the mean is $\mu_{\text{prior}} = 0$
+\subsection{Smoothed state probabilities} \label{sec:theory-smoothing}
+The smoothed state probability is the probability of being in state $i$ at time $t$ given the
+whole emission sequence, $P(S_t = i \mid y_{1:T}, \theta)$. It is computed by the forward-backward
+algorithm \parencite{zucchini2016}, which combines the filtered distribution
+$u_{t|t}(i) = P(S_t = i \mid y_{1:t}, \theta)$ from \cref{alg:forward} with the backward probabilities
+\begin{equation*}
+    b_t(i) = P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta), \qquad b_T(i) = 1.
+\end{equation*}
+These are computed backwards in time, for $t = T-1, \dots, 1$, by
+\begin{equation}
+    b_t(i) = \sum_{j=1}^{k} \Gamma_{t+1}(i, j)\, p_j(y_{t+1})\, b_{t+1}(j),
+    \label{eq:backward}
+\end{equation}
+where $p_j(y_{t+1})$ is the emission density of state $j$, which for the AR(1) emissions is
+conditional on $y_t$ (\cref{eq:ar-emission}). By Bayes' theorem, the smoothed probability is then
+\begin{equation}
+    P(S_t = i \mid y_{1:T}, \theta)
+    = \frac{P(S_t = i \mid y_{1:t}, \theta)\, P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta)}
+           {P(y_{t+1:T} \mid y_{1:t}, \theta)}
+    = \frac{u_{t|t}(i)\, b_t(i)}{\sum_{j=1}^{k} u_{t|t}(j)\, b_t(j)}.
+    \label{eq:smoothed}
+\end{equation}
+To avoid numerical underflow, $b_t$ is normalised to sum to one after each step of
+\cref{eq:backward}. The normalising constant cancels in \cref{eq:smoothed}, so the smoothed
+probabilities are unchanged.
+
 \subsection{Posterior Sampling of State Paths} \label{sec:theory-ffbs}
 Because the underlying paths of the emission sequence cannot be observed, a method for sampling paths 
 from the posterior distribution will be introduced to enable analysis of the underlying path. 
