@@ -44,9 +44,10 @@
 \contentsline {section}{\numberline {4.1}Model Fitting}{18}{section.0.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Train-Validation-Test split}{18}{subsection.0.4.1.1}%
 \contentsline {subsection}{\numberline {4.1.2}Seeding of models}{18}{subsection.0.4.1.2}%
-\contentsline {paragraph}{Seeded starts.}{19}{paragraph*.16}%
+\contentsline {paragraph}{Seeded starts.}{18}{paragraph*.16}%
 \contentsline {paragraph}{Random starts.}{19}{paragraph*.17}%
-\contentsline {paragraph}{Selection rules.}{19}{paragraph*.18}%
+\contentsline {subsection}{\numberline {4.1.3}Finding optimal model}{19}{subsection.0.4.1.3}%
+\contentsline {paragraph}{Selection rules.}{20}{paragraph*.18}%
 \contentsline {section}{\numberline {4.2}State Characterisation with FFBS Setup}{20}{section.0.4.2}%
 \contentsline {section}{\numberline {4.3}Thermal Comfort Curve Sample Estimation Setup}{21}{section.0.4.3}%
 \contentsline {paragraph}{Simulation of a dataset.}{21}{paragraph*.19}%

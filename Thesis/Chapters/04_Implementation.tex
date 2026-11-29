@@ -13,39 +13,23 @@ The split is visualised in Figure~\ref{fig:room_015_split},
 \input{Plots/data/room_015_split.tex}
 
 \subsection{Seeding of models}
-It is well known that the optimization problem of a HMM is non-linear with multiple local maximas.\\
+It is known that the optimization problem of a HMM is typically
+a non-linear with multiple local maximas. [REFERENCE TO ZUCCHINE]
+\\
 This means that the inital starting values matter a lot, as depending on the optimizer, is random
-what local minimum the optimizer ends up in. Therefore, it is important that we try different inital starting points. 
-
-Firstly, the models are fitted in a chain in the order
-HMM $\rightarrow$ HMM($\beta, 1$) $\rightarrow$ AR(1)-HMM $\rightarrow$
-AR(1)-HMM($\beta, 1$). For each fitted model, the previous optimized model 
-for a warm start of the parameters. Therefore, the models 
-\bigskip
-
-The models are fitted as a chain in the order
-HMM $\rightarrow$ HMM($\beta, 1$) $\rightarrow$ AR(1)-HMM $\rightarrow$
-AR(1)-HMM($\beta, 1$), and for every number of states $n$, each model gets
-11 starts: 10 random starts and one seeded start. The seeded start is built
-from the models already selected earlier in the chain. The HMM is first in the
-chain, so its seeded start is instead a fixed start computed from the data.
-Every start is fitted on the training set with L-BFGS for at most 10{,}000
-iterations. The HMM($\beta, 1$) and AR(1)-HMM($\beta, 1$) minimise the negative
-log-likelihood plus a ridge penalty $\lambda \sum \beta^2$ with
-$\lambda = 10^{-2}$, while the other two models minimise the negative
-log-likelihood alone. The search is implemented in
-\texttt{drivers/models/random\_search.py}.
-
+what local minimum the optimizer ends up in. Therefore, it is important that we try different inital starting points.
+To find different local maximias, we use a warm start from the previous model and 10 random inits from the data. 
+The warm starts are always based on the base model, where the new introduced parameters are set determinitic or from the data.
+We will now introduce the methods for initiliazing the models. 
 \paragraph{Seeded starts.}
-Let $y_1, \dots, y_T$ be the training observations, $s_y$ their sample standard
-deviation and $\hat{Q}_y(p)$ their empirical $p$-quantile. The seeded starts
-are
+Let $\mathcal{Y}_{\text{train}}$ be the training observations, $s_y$ their sample standard
+deviation, $N_{\text{states}} = |\mathcal{S}|$ be the number of states and $\hat{Q}_y(p)$ their empirical $p$-quantile. The seeded starts for the models are
 \begin{itemize}
     \item \textbf{HMM:} the means are placed at evenly spaced quantiles,
-    $\mu_i = \hat{Q}_y(p_i)$ with $p_i$ running from $0.05$ to $0.95$ in $n$
+    $\mu_i = \hat{Q}_y(p_i)$ with $p_i$ running from $0.05$ to $0.95$ in $N_{\text{states}}$
     equal steps, every state gets the standard deviation $\sigma_i = s_y$, and
-    the transition matrix is $\Gamma = 0.7\, I + \frac{0.3}{n} \mathbf{1}\mathbf{1}^{T}$.
-    \item \textbf{HMM($\beta, 1$):} the emission and the transition matrix of the
+    the transition matrix is $\Gamma = 0.7\, I + \frac{0.3}{N_{\text{states}}} \mathbf{1}\mathbf{1}^{T}$.
+    \item \textbf{HMM($\beta$):} the emission and the transition matrix of the
     selected HMM, with the transition matrix used as the intercepts
     $\tilde{\xi}_{ij}$ and every covariate effect set to $\beta_{ij} = 0.05$.
     Before the transition matrix is converted to logits, its entries are
@@ -57,6 +41,7 @@ are
     combined with the transition (intercepts and $\beta$) of the selected
     HMM($\beta, 1$).
 \end{itemize}
+
 
 \paragraph{Random starts.}
 The random starts draw every parameter independently:
@@ -79,9 +64,34 @@ The random starts draw every parameter independently:
     \item \textbf{Covariate effects} ($\beta$ models only): every entry of
     $\beta_{ij}$ is drawn from $\mathcal{N}(0, 0.5^2)$.
 \end{itemize}
-The random number generator for start $s \in \{0, \dots, 9\}$ of the $m$'th
-model in the chain is seeded with $(n, m, s)$. The random starts are therefore
+The models are fitted in a chain of 
+$$
+\text{HMM} \rightarrow \text{HMM}(\beta) \rightarrow \text{AR(1)-HMM} \rightarrow \text{AR(1)-HMM}(\beta) 
+$$
+Given the $k$'th time fitting the chain and the model is the $m$'th model in the chain with $N_{\text{states}}$, the 
+random number generator is seeded with $(N_{\text{states}}, m, k)$. 
+The random starts are therefore
 reproducible and differ between models and between numbers of states.
+
+\subsection{Finding optimal model}
+When fitting the models, some selection rules have been appllied to rule out models that read a degenratiuve
+parameter fit. The models are then selected on a scoring rule, that focus on the average RMSE preformance aross
+8 steps on the validation set. For each horizon
+$h \in H=\{1, 2, 4, 6, 8\}$ (from 30 minutes to 4 hours
+ahead), the fitted model makes the rolling $h$-step-ahead forecasts over the
+validation set as desribed in \ref{sec:emission-forecasting}. 
+The score of a start is the mean
+RMSE over the horizons,
+\begin{equation}
+    \text{score} = \frac{1}{|H|} \sum_{h \in H} \mathrm{RMSE}_h,
+\end{equation}
+and the start with the lowest score is selected. If every start is rejected, the
+search stops with an error.
+
+
+The models were fitted with a L-BFGS algorithm using optax. This algorithm was selected due to the problem
+being a uncontrained one. The optimizer was run with 10,000 steps and a stopping rule of $\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\geq\; \varepsilon$
+where $ \varepsilon = 10^{-6}$ and $g(\theta)$ is the objective function handed to the optimizer.
 
 \paragraph{Selection rules.}
 Before scoring, starts whose fit has collapsed onto a degenerate solution are
@@ -101,20 +111,7 @@ rejected. A fitted start is rejected if any of the following holds:
     $\max(\sigma_i, \sigma_j) / \min(\sigma_i, \sigma_j) < 1.5$,
     \item the forecasts on the validation set are not finite.
 \end{enumerate}
-The remaining starts are scored on the validation set. For each horizon
-$h \in \mathcal{H} = \{1, 2, 4, 6, 8\}$, i.e.\ from 30 minutes to 4 hours
-ahead, the fitted model makes rolling $h$-step-ahead forecasts over the
-validation set: it filters all observations up to time $t$ and predicts
-$y_{t+h}$, without refitting the parameters. The score of a start is the mean
-RMSE over the horizons,
-\begin{equation}
-    \text{score} = \frac{1}{|\mathcal{H}|} \sum_{h \in \mathcal{H}} \mathrm{RMSE}_h,
-\end{equation}
-and the start with the lowest score is selected. If every start is rejected, the
-search stops with an error. Whether the optimiser reported convergence is not
-used in the selection. The selected fit is saved and used as the seed for the
-following models in the chain, and the test set is only used to evaluate the
-selected fits.
+
 
 \section{State Characterisation with FFBS Setup}\label{sec:ffbs-setup}
 The hidden states of a fitted model are not observed, so they are characterised
