@@ -181,10 +181,40 @@ paths. The mean of $p^{(p)}_i$ over the paths is used as the true feedback
 probability of each state in the sample size simulation in
 \cref{sec:sample-size-setup}.
 
+\paragraph{Feedback rates from the smoothed probabilities.}
+The feedback rates can also be estimated without sampling paths, by weighting
+each step's feedback with the smoothed state probability
+$\gamma_t(i) = P(S_t = i \mid y_{1:T}, \theta)$ from \cref{eq:smoothed},
+computed over the whole observed series. The expected number of feedbacks given
+in state $i$, the expected number of steps spent in state $i$ and the
+probability of feedback given the state are then
+\begin{equation}
+    F_i = \sum_{t=1}^{T} f_t\, \gamma_t(i),
+    \qquad
+    W_i = \sum_{t=1}^{T} \gamma_t(i),
+    \qquad
+    \hat{p}_i = \frac{F_i}{W_i}.
+\end{equation}
+Since $\mathds{1}^{(p)}_t(i)$ averaged over the paths converges to
+$\gamma_t(i)$, $\hat{p}_i$ is the point estimate that the path-based estimate
+approximates. As a step with an uncertain state counts as less than one
+observation, the standard error uses the effective sample size
+$n_{\text{eff},i} = W_i^2 / \sum_{t=1}^{T} \gamma_t(i)^2$, which equals the
+number of steps in state $i$ if every state is known with certainty,
+\begin{equation}
+    \operatorname{se}(\hat{p}_i) = \sqrt{\frac{\hat{p}_i (1 - \hat{p}_i)}{n_{\text{eff},i}}},
+\end{equation}
+and the 95\% confidence interval is
+$\hat{p}_i \pm 1.96 \operatorname{se}(\hat{p}_i)$, with the lower bound clipped
+at zero. The standard error treats the steps as independent and the model
+parameters as known, so it does not account for autocorrelation in the
+feedback or the uncertainty of the fit.
+
 The paths are sampled by \texttt{drivers/simulation/sample\_paths.py}, the
 state statistics and daily profiles are computed by
 \texttt{drivers/simulation/state\_analysis.py}, and the feedback probabilities
-by \texttt{drivers/simulation/feedback\_states.py}.
+by \texttt{drivers/simulation/feedback\_states.py} and, from the smoothed
+probabilities, by \texttt{drivers/simulation/feedback\_rates.py}.
 
 \section{Thermal Comfort Curve Sample Estimation Setup}\label{sec:sample-size-setup}
 The aim of the simulation study is to determine how many occupant votes are
@@ -244,33 +274,33 @@ the decision to give feedback does not depend on the temperature.
 Dataset $r = 0, \dots, R-1$ is simulated with the random seed $r$, so the study
 is reproducible.
 
-\paragraph{Estimation.}
-Each dataset is cut at its $N$'th vote, at time step $t_N$, for
-$N = 5, 10, \dots, 300$, and the following quantities are estimated from the
-data up to $t_N$, as an experiment stopped at that point would have to:
-\begin{itemize}
-    \item \textbf{Feedback probabilities.} The states are not observed, so each
-    step's feedback is weighted by the smoothed state probability
-    $\gamma_t(i) = P(S_t = i \mid y_{1:t_N}, \theta)$, computed under the true
-    model from the $\text{CO}_2$ observed up to $t_N$,
-    \begin{equation}
-        \hat{p}_i = \frac{\sum_{t \leq t_N} f_t\, \gamma_t(i)}{\sum_{t \leq t_N} \gamma_t(i)}.
-    \end{equation}
-    The same estimator with $\gamma_t(i)$ replaced by the indicator of the true
-    state, $\mathds{1}[S_t = i]$, is computed as a best case in which the states
-    are known.
-    \item \textbf{Comfort curve.} An ordinal logistic regression is fitted to the
-    (temperature, vote) pairs of the first $N$ votes by maximum likelihood with
-    \texttt{OrderedModel} from \texttt{statsmodels}, with the temperatures
-    centred at 20\,°C. The fitted slope $\hat{\beta}$ and cut-offs
-    $\hat{\tau}_k$ are converted back to temperatures, giving the cut-points
-    $\hat{c}_k = 20 + \hat{\tau}_k / \hat{\beta}$ and the scale
-    $\hat{\kappa} = 1/\hat{\beta}$. The comfort band is the category opt2, with
-    centre $(\hat{c}_2 + \hat{c}_3)/2$ and width $\hat{c}_3 - \hat{c}_2$. The fit
-    is only used once every category has received at least one vote, and a fit
-    that does not converge or has a singular Hessian counts as failed.
-\end{itemize}
-
+%\paragraph{Estimation.}
+%Each dataset is cut at its $N$'th vote, at time step $t_N$, for
+%$N = 5, 10, \dots, 300$, and the following quantities are estimated from the
+%data up to $t_N$, as an experiment stopped at that point would have to:
+%\begin{itemize}
+%    \item \textbf{Feedback probabilities.} The states are not observed, so each
+%    step's feedback is weighted by the smoothed state probability
+%    $\gamma_t(i) = P(S_t = i \mid y_{1:t_N}, \theta)$, computed under the true
+%    model from the $\text{CO}_2$ observed up to $t_N$,
+%    \begin{equation}
+%        \hat{p}_i = \frac{\sum_{t \leq t_N} f_t\, \gamma_t(i)}{\sum_{t \leq t_N} \gamma_t(i)}.
+%    \end{equation}
+%    The same estimator with $\gamma_t(i)$ replaced by the indicator of the true
+%    state, $\mathds{1}[S_t = i]$, is computed as a best case in which the states
+%    are known.
+%    \item \textbf{Comfort curve.} An ordinal logistic regression is fitted to the
+%    (temperature, vote) pairs of the first $N$ votes by maximum likelihood with
+%    \texttt{OrderedModel} from \texttt{statsmodels}, with the temperatures
+%    centred at 20\,°C. The fitted slope $\hat{\beta}$ and cut-offs
+%    $\hat{\tau}_k$ are converted back to temperatures, giving the cut-points
+%    $\hat{c}_k = 20 + \hat{\tau}_k / \hat{\beta}$ and the scale
+%    $\hat{\kappa} = 1/\hat{\beta}$. The comfort band is the category opt2, with
+%    centre $(\hat{c}_2 + \hat{c}_3)/2$ and width $\hat{c}_3 - \hat{c}_2$. The fit
+%    is only used once every category has received at least one vote, and a fit
+%    that does not converge or has a singular Hessian counts as failed.
+%\end{itemize}
+%
 %\paragraph{Test and power.}
 %The comfort curve can be used when its categories can be told apart, i.e.\
 %when each of the inner bands opt1, opt2 and opt3 has a width that is

@@ -2,8 +2,8 @@
 are estimated precisely, and the comfort-vote bands can be told apart.
 
 R datasets are simulated from a saved AR(1)-HMM, each until N_MAX votes. Every step gets a temperature
-T_t ~ U(15, 25), feedback f_t ~ Bernoulli(p[z_t]) and, if feedback is given, the vote is the bin of the perceived
-temperature T_t + s·Logistic(0, 1) on the cut-points 17 | 19 | 21 | 23:
+T_t ~ U(15, 25), feedback f_t ~ Bernoulli(p[z_t]) and, if feedback is given, the vote is drawn from the ordered logit
+P(vote <= k | T_t) = σ((c_{k+1} - T_t) / s) with the true cut-points 17 | 19 | 21 | 23:
 
     opt0 (< 17) | opt1 (17-19) | opt2 (19-21, fine) | opt3 (21-23) | opt4 (> 23)
 
@@ -41,6 +41,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy import stats
+from scipy.special import expit
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 
 from drivers.analysis.state_confusion import load_saved
@@ -119,7 +120,7 @@ def true_feedback(args) -> tuple[np.ndarray, int | None]:
 # --- Simulation ---------------------------------------------------------------------
 
 class FeedbackSimulator:
-    """States and CO2 from a saved AR(1)-HMM, a uniform temperature per step and noisy categorical feedback.
+    """States and CO2 from a saved AR(1)-HMM, a uniform temperature per step and ordered-logit categorical feedback.
 
     Follows the forward algorithm's convention: z_0 ~ u00 · Γ_0 and z_t ~ Γ_t[z_{t-1}]. The covariates repeat
     weekly, so one week of transition matrices is computed and reused.
@@ -177,10 +178,14 @@ class FeedbackSimulator:
         return s, mean + self.std[s] * z
 
     def _votes(self, rng, feedback: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Temperatures T_t ~ U(15, 25) and, where f_t = 1, the bin of T_t + s·Logistic(0, 1); -1 elsewhere."""
+        """Temperatures T_t ~ U(15, 25) and, where f_t = 1, a vote drawn from the ordered logit with the true
+        cut-points, P(vote <= k | T) = σ((c_{k+1} - T) / s); -1 elsewhere."""
         temps = rng.uniform(*TEMP_RANGE, size=len(feedback))
-        perceived = temps + self.scale * rng.logistic(size=len(feedback))
-        return temps, np.where(feedback, np.searchsorted(CUTPOINTS, perceived, side="right"), -1)
+        cum = expit((CUTPOINTS[None, :] - temps[:, None]) / self.scale)  # (T, 4) P(vote <= k | T)
+        probs = np.diff(cum, prepend=0.0, append=1.0, axis=1)            # (T, 5) P(vote = k | T)
+        u = rng.random(len(feedback))
+        votes = (u[:, None] > probs.cumsum(axis=1)[:, :-1]).sum(axis=1)  # categorical draw by inverse CDF
+        return temps, np.where(feedback, votes, -1)
 
 
 class DatasetDrawer:
@@ -640,7 +645,7 @@ def add_run_args(parser: argparse.ArgumentParser):
     parser.add_argument("--p", type=float, nargs="+", default=None,
                         help="true P(feedback | state), one value per state; defaults to the feedback_states estimate")
     parser.add_argument("--scale", type=float, default=0.55,
-                        help="logistic scale s [°C] of the perceived-temperature noise (std = s·π/√3)")
+                        help="scale s [°C] of the ordered logit the votes are drawn from (slope β = 1/s)")
     parser.add_argument("--R", type=int, default=200, help="number of simulated datasets")
     parser.add_argument("--seed", type=int, default=0, help="dataset k uses seed + k")
 
