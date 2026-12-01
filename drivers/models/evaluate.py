@@ -81,20 +81,36 @@ def plot_diagnostics(name: str, y: np.ndarray, preds: dict[int, np.ndarray], res
     _save(fig, f"{name}: {split} set", path)
 
 
-def plot_residual_diagnostics(name: str, res: np.ndarray, split: str, path: str):
-    """QQ/ACF of the forecast pseudo-residuals alone, e.g. for the training set."""
-    fig, (ax_qq, ax_acf) = plt.subplots(1, 2, figsize=(12, 4.5))
-    _plot_qq_acf(res, ax_qq, ax_acf)
-    _save(fig, f"{name}: {split} set", path)
+def plot_residual_qq(name: str, res_train: np.ndarray, res_val: np.ndarray, path: str):
+    """QQ plots of the forecast pseudo-residuals on the training (left) and validation (right) set."""
+    fig, (ax_train, ax_val) = plt.subplots(1, 2, figsize=(12, 4.5), sharex=True, sharey=True)
+    _plot_qq(res_train, ax_train, "Training set")
+    _plot_qq(res_val, ax_val, "Validation set")
+    _save(fig, f"{name}: QQ plot of forecast pseudo-residuals", path)
+
+
+def plot_residual_acf(name: str, res_train: np.ndarray, res_val: np.ndarray, path: str):
+    """ACF of the forecast pseudo-residuals on the training (left) and validation (right) set."""
+    fig, (ax_train, ax_val) = plt.subplots(1, 2, figsize=(12, 4.5), sharey=True)
+    _plot_acf(res_train, ax_train, "Training set")
+    _plot_acf(res_val, ax_val, "Validation set")
+    _save(fig, f"{name}: ACF of forecast pseudo-residuals", path)
 
 
 def _plot_qq_acf(res: np.ndarray, ax_qq, ax_acf):
-    res = res[~np.isnan(res)]
-    sm.qqplot(res, line="45", ax=ax_qq)
-    ax_qq.set_title("QQ plot of forecast pseudo-residuals")
-    plot_acf(res, ax=ax_acf, lags=48, zero=False, markersize=3)
-    ax_acf.set_ylim(-0.3, 0.3)
-    ax_acf.set_title("ACF of forecast pseudo-residuals")
+    _plot_qq(res, ax_qq, "QQ plot of forecast pseudo-residuals")
+    _plot_acf(res, ax_acf, "ACF of forecast pseudo-residuals")
+
+
+def _plot_qq(res: np.ndarray, ax, title: str):
+    sm.qqplot(res[~np.isnan(res)], line="45", ax=ax)
+    ax.set_title(title)
+
+
+def _plot_acf(res: np.ndarray, ax, title: str):
+    plot_acf(res[~np.isnan(res)], ax=ax, lags=48, zero=False, markersize=3)
+    ax.set_ylim(-0.3, 0.3)
+    ax.set_title(title)
 
 
 def _save(fig, title: str, path: str):

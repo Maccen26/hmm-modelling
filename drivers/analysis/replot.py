@@ -1,4 +1,4 @@
-"""Diagnostic plots (validation forecasts, first week, training residuals) of the saved random_search fits.
+"""Diagnostic plots (validation forecasts, first week, train/validation residual QQ and ACF) of the saved random_search fits.
 
 Written to plots/{room}/{tag}/states_{K}/. Metrics are not re-saved (random_search already wrote
 val_metrics.csv).
@@ -14,7 +14,7 @@ import os
 import numpy as np
 
 from drivers.models.evaluate import (_columns, metrics_table, plot_diagnostics, plot_first_week,
-                                     plot_residual_diagnostics, pseudo_residuals, rolling_predictions, run_label)
+                                     plot_residual_acf, plot_residual_qq, pseudo_residuals, rolling_predictions, run_label)
 from drivers.models.random_search import CHAIN, run_dir
 from drivers.models.utils import PLOT_HORIZONS, PLOTS_DIR, TAG, Config, load_data, room_name
 from drivers.utils import load_model
@@ -38,8 +38,8 @@ def replot(slug: str, name: str, room: str, states: int, tag: str):
     for d, col in enumerate(cfg.obs_cols):
         file = os.path.join(plot_dir, f"{slug}.png")
         plot_diagnostics(f"{label} [{col}]", y_val[:, d], {k: p[:, d] for k, p in shown.items()}, res[:, d], file)
-        plot_residual_diagnostics(f"{label} [{col}]", res_train[:, d], "training",
-                                  file.replace(".png", "_train_residuals.png"))
+        plot_residual_qq(f"{label} [{col}]", res_train[:, d], res[:, d], file.replace(".png", "_residuals_qq.png"))
+        plot_residual_acf(f"{label} [{col}]", res_train[:, d], res[:, d], file.replace(".png", "_residuals_acf.png"))
         plot_first_week(label, col, val.datetime, y_val[:, d], {k: p[:, d] for k, p in shown.items()},
                         table, file.replace(".png", "_first_week.png"))
     print(f"Saved plots to {plot_dir}")

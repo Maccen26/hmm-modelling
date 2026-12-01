@@ -52,32 +52,45 @@ as the 5 states, but preformed the same as the 4 states on predictive metrics.
 \bigskip
 We now want to look at the residuals of our models on the training data and our validation data. 
 
-\input{Plots/results/room_015_ar1_hmm_beta_residuals.tex}
-Figure~\ref{fig:room_015_ar1_hmm_beta_residuals} shows the QQ plot and the ACF of the one-step forecast
-pseudo-residuals on the training set for $K=3$ (\ref{fig:room_015_ar1_hmm_beta_residuals_k3}) and
-$K=4$ (\ref{fig:room_015_ar1_hmm_beta_residuals_k4}). The ACF is shown for 48 lags, i.e.\ one day at
-30-minute resolution, so any unmodelled daily periodicity would show up as a spike near lag 48. \\
-For $K=3$ the QQ plot follows the line well in the centre, but the lower tail lies below it from
-roughly $-2.5$, so the model underestimates large negative forecast errors (sudden drops in $\text{CO}_2$).
-For $K=4$ the points follow the line closely across the whole range, with only a single outlier in each tail. \\
+\input{Plots/results/room_015_ar1_hmm_beta_residuals_qq.tex}
+Figure ~\ref{fig:room_015_ar1_hmm_beta_residuals_qq} shows the forecast pseudo residuals on
+both the training and validation data, to see how well our model explain an insample data set and a out of sample dataset. 
+We can see that the 4 state model explain the dataset best in sample and out of sample. The 3 state model seems to miss capturing the more 
+extrame values compared to the 4 states, only seem to miss capturing the higher extreme values. This tells us that model 4 
+explains both in sample and out of sample data best. 
+
+\input{Plots/results/room_015_ar1_hmm_beta_residuals_acf.tex}
+Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows the autocorrelation in the forecast pseudo residuals for both the traning and validation dataset. 
 In both ACFs the most noticeable feature is a negative autocorrelation at lag 1, about $-0.12$ for $K=3$ and
 $-0.19$ for $K=4$. For $K=3$, lags 2--5 also lie slightly above the band, while for $K=4$ nearly all lags
 beyond lag 1 are inside or at the edge of the band. With a pointwise 95\% band over 48 lags, 2--3 lags
-outside the band are expected by chance, so apart from lag 1 the residuals are close to uncorrelated,
-and there is no remaining daily pattern at lag 48 in either model.\\
-\\
-Because both models perform about the same on predictive metrics and both models capture the temporal structure
-in the training data, we will weight the statistical test of BIC, which shows a sweet spot of 4 states. This is backed up by the
-QQ-plot in Fig.~\ref{fig:room_015_ar1_hmm_beta_residuals_k4}, which shows that the 4 states capture sudden drops for the model.
+outside the band are expected by chance, so apart from lag 1 the residuals are close to uncorrelated, but there seem 
+to be some cycle left in the residuals, as for all 4 subplots, the 47 acf lag is outside it confidence band. We see that 
+the autocorrelation in the training data is the same as in the validation data. \\
+\bigskip
+
+Both models preforms the same on the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} for the
+AR(1)-HMM($\beta$) models for states 3 and 4. In Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, its seen that the 
+test-statistics almost always favor the more complex model, and that within the AR(1)-HMM($\beta$) models, the 4 states is the best in the BIC statistics, 
+which also penalizy the number of parameters. The 3 state model is second closes to the best explainng model. In the QQ-plots of the forecast 
+pseud residuals in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_qq}, it's seen that state 4 explains the traning data very well, and that the 3 states miss 
+some lower outliers, whcih can be due to sudden drops in the co2 levels. In the validation QQ-plot, it's shown that the 4 states again capure the data 
+a bit better compared to the 3 states, but both seems to miss sudden rises in the co2 levels. The autorccorelation plot in 
+Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} tells us that the models capture the same temporal dynamics in the data, but seems 
+to not capture all, as there is more than the expected number of algs outside the confidence band, and there seems to be a patteren for every around 24 hours, 
+where the lag becomes significant again. \\
+Due to model 3 and 4 preforming the same on the predictive metrics and they both capture the same amount 
+of temporal dynamics in the data, we will move on with both models and inspect the working and natural parameters of both. \\
 \bigskip
 
 To make a final comparison of the models, we will look at the test predictive metrics to check that the
 models can indeed be compared. \\
 \input{Tables/test_metrics_room_015_calibrated_anchor.tex}
-In \cref{tab:test_metrics_room_015_calibrated_anchor}, we see that the models still have the same behaviour. \\
-Adding autoregressive structure improves predictive metrics a lot on short forecasts, but adding covariates improves forecasts on longer forecasts. \\
-The AR(1)-HMM($\beta$) is still the best for the 4 states, and it is slightly worse than the $K=3$ states. We can therefore see in the predictive metrics
-that the models follow the same structure.
+In Table~\ref{tab:test_metrics_room_015_calibrated_anchor} the horizon predictions are shown on the test set for the model 
+AR(1)-HMM($\beta$) for state 3 and 4. It can be seen, that the 3 states mainly preform better on the 
+predictive metrics. They are tied in MAPE at $h=8$, and the 3 model is slightly better in the $h=6$ horizon.
+Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, the models 
+seems to preform worse in the MAPE metrics, but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
 
 \section{Working \& natural parameters}
 \subsection{Working parameters}
