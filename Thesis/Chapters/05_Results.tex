@@ -92,24 +92,46 @@ predictive metrics. They are tied in MAPE at $h=8$, and the 3 model is slightly 
 Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, the models 
 seems to preform worse in the MAPE metrics, but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
 
-\section{Working \& natural parameters}
-\subsection{Working parameters}
-\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-\subsection{Natural Parameters}
-\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-We transform from working to natural parameters with the methods defined in [\textcolor{red}{MISSING REFERENCE TO THEORY}],
-and we use the method of finding the standard errors as described in [\textcolor{red}{MISSING REFERENCE}]. \\
-From the table, we note from the Wald CI that each state has some unique parameters compared to the rest of the states. \\
-State 1 has a significantly lower mean and state 4 has a significantly higher mean. States 2 and 3 have the exact same
-mean, but a significantly different standard deviation and AR coefficient. This tells us that state 3 has a much more
-dense distribution around its mean, and that state 2 has a much more fat distribution.
+\section{Natural \& working parameters}
+This section present the natural parameters of the choosen models and their 
+interpretability. 
+\subsection{Emission parameters}
+Due to the constraints on our proberbility tranisition matrix and label swiching in the optimizer, we have transformed our working 
+parameters such that we have avoided label witching and removed the constrants.\\
+\bigskip
 
+In Tabel~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the emission working parameters 
+are presented for 3 states. 
+\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, we see that none of log difference in the my values 
+is negative, meaning that there is difference in the mean of the states. Its also clear that there is a difference in the distance between the means, as the distnace between 
+means from state 2 to 3 is larger. We see that state 1 mean sits close to the outside co2 with around 100pm difference. It's seen that none of the working paramers sit close to a boundary. \\
+In Figure~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters are presented with CI and the 
+marginal standard deviation of the state dependent emission distributions.  
+\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+When looking at the natural parameters, state 1 is intepreted as a steady state. The wald CI around the mean 
+is narrow, and the estimated standard devation and 
+%\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+
+\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+%\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+
+\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+%\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+
+\subsection{Transition Parameters}
+\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+\input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 From the transition matrix in Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4},
 we see that some of the coefficients do not make any difference. For the base transition probabilities, where
 $x_t = 0$, we see that for the probability of transition from $S_1 \rightarrow S_1$, the Wald CI is only higher on the off day.
 Working day covariates do not have a significant difference.
+
+
+
 \section{State Characterization}
 In this section we will look at the states and their parameters and give our interpretation of the states. Hereafter, we will
 show some state dynamics by Monte Carlo simulation of the observed emission sequence.

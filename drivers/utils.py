@@ -159,8 +159,10 @@ def _fmt_cell(value, col, float_cols_4dp):
     return str(value)
 
 
-def write_latex_table(df, path: str, caption: str, label: str, float_cols_4dp=None, max_width=False):
-    """`max_width` shrinks the tabular to `\\textwidth` when wider (needs `adjustbox` in the preamble)."""
+def write_latex_table(df, path: str, caption: str, label: str, float_cols_4dp=None, max_width=False,
+                      placement: str = "ht"):
+    """`max_width` shrinks the tabular to `\\textwidth` when wider (needs `adjustbox` in the preamble);
+    `placement` is the float specifier, e.g. `H` (needs `float`)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     float_cols_4dp = set(float_cols_4dp or [])
     col_spec = "l" + "c" * (len(df.columns) - 1)
@@ -170,7 +172,7 @@ def write_latex_table(df, path: str, caption: str, label: str, float_cols_4dp=No
         cells = [_fmt_cell(row[col], col, float_cols_4dp) for col in df.columns]
         body_rows.append(" & ".join(cells) + " \\\\")
     tex = (
-        "\\begin{table}[ht]\n"
+        f"\\begin{{table}}[{placement}]\n"
         "\\centering\n"
         + ("\\begin{adjustbox}{max width=\\textwidth}\n" if max_width else "")
         + f"\\begin{{tabular}}{{{col_spec}}}\n"
@@ -194,9 +196,11 @@ THESIS_TABLES_DIR = Path(__file__).resolve().parent.parent / "Thesis" / "Tables"
 
 def save_thesis_table(
     df: pd.DataFrame, name: str, caption: str, label: str, float_cols_4dp=None, max_width=False,
+    placement: str = "ht",
 ) -> str:
     """Write `df` as a LaTeX table to `Thesis/Tables/<name>.tex`; include it with `\\input{Tables/<name>}`."""
     path = str(THESIS_TABLES_DIR / f"{name}.tex")
-    write_latex_table(df, path, caption=caption, label=label, float_cols_4dp=float_cols_4dp, max_width=max_width)
+    write_latex_table(df, path, caption=caption, label=label, float_cols_4dp=float_cols_4dp, max_width=max_width,
+                      placement=placement)
     return path
 

@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc|ccc|ccc}
+\hline
+ & \multicolumn{3}{c}{$\Gamma$ ($x_t = 0$)} & \multicolumn{3}{c}{$\Gamma$: Off day} & \multicolumn{3}{c}{$\Gamma$: Working hours} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+From $\backslash$ To & 1 & 2 & 3 & 1 & 2 & 3 & 1 & 2 & 3 \\
+\hline
+1 & 0.9966 & 0.0015 & 0.0019 & 0.9942 & 0.0058 & 0.0000 & 0.8729 & 0.0001 & 0.1270 \\
+ & {\footnotesize [0.9926, 1.0000]} & {\footnotesize [0.0000, 0.0044]} & {\footnotesize [0.0000, 0.0049]} & {\footnotesize [0.9891, 0.9993]} & {\footnotesize [0.0007, 0.0109]} & {\footnotesize [0.0000, 0.0001]} & {\footnotesize [0.8327, 0.9131]} & {\footnotesize [0.0000, 0.0009]} & {\footnotesize [0.0867, 0.1672]} \\
+2 & 0.2993 & 0.7007 & 0.0000 & 0.1597 & 0.8403 & 0.0000 & 0.0319 & 0.9681 & 0.0000 \\
+ & {\footnotesize [0.1905, 0.4081]} & {\footnotesize [0.5919, 0.8095]} & {\footnotesize [0.0000, 0.0000]} & {\footnotesize [0.0273, 0.2921]} & {\footnotesize [0.7079, 0.9727]} & {\footnotesize [0.0000, 0.0000]} & {\footnotesize [0.0017, 0.0620]} & {\footnotesize [0.9380, 0.9983]} & {\footnotesize [0.0000, 0.0000]} \\
+3 & 0.0000 & 0.2143 & 0.7857 & 0.0000 & 0.3021 & 0.6979 & 0.0000 & 0.1492 & 0.8508 \\
+ & {\footnotesize [0.0000, 0.0000]} & {\footnotesize [0.0328, 0.3958]} & {\footnotesize [0.6042, 0.9672]} & {\footnotesize [0.0000, 0.0000]} & {\footnotesize [0.0000, 1.0000]} & {\footnotesize [0.0000, 1.0000]} & {\footnotesize [0.0000, 0.0000]} & {\footnotesize [0.0956, 0.2028]} & {\footnotesize [0.7972, 0.9044]} \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Room 015: estimated transition matrix $\Gamma$ of the AR(1)-HMM($\beta$,1) with $K=3$ states, at the base ($x_t = 0$) and with each covariate set to 1 while the others are 0. Rows are the current state $i$, columns the next state $j$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE). Intervals are clipped to $[0, 1]$.}
+\label{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}
+\end{table}
