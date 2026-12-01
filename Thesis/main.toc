@@ -49,13 +49,10 @@
 \contentsline {subsection}{\numberline {4.1.3}Finding optimal model}{20}{subsection.0.4.1.3}%
 \contentsline {paragraph}{Selection rules.}{21}{paragraph*.18}%
 \contentsline {section}{\numberline {4.2}State Characterisation with FFBS Setup}{21}{section.0.4.2}%
-\contentsline {paragraph}{Feedback rates from the smoothed probabilities.}{22}{paragraph*.19}%
 \contentsline {section}{\numberline {4.3}Thermal Comfort Curve Sample Estimation Setup}{22}{section.0.4.3}%
-\contentsline {paragraph}{Simulation of a dataset.}{23}{paragraph*.20}%
 \contentsline {section}{\numberline {4.4}Coding environment}{23}{section.0.4.4}%
-\contentsline {section}{\numberline {4.5}Class Design}{24}{section.0.4.5}%
-\contentsline {chapter}{\numberline {5}Model Results}{26}{chapter.0.5}%
-\contentsline {section}{\numberline {5.1}Model Selection \& Comparison}{26}{section.0.5.1}%
+\contentsline {chapter}{\numberline {5}Model Results}{25}{chapter.0.5}%
+\contentsline {section}{\numberline {5.1}Model Selection \& Comparison}{25}{section.0.5.1}%
 \contentsline {section}{\numberline {5.2}Working \& natural parameters}{28}{section.0.5.2}%
 \contentsline {subsection}{\numberline {5.2.1}Working parameters}{28}{subsection.0.5.2.1}%
 \contentsline {subsection}{\numberline {5.2.2}Natural Parameters}{29}{subsection.0.5.2.2}%
@@ -69,5 +66,5 @@
 \contentsline {chapter}{\numberline {7}Discussion}{37}{chapter.0.7}%
 \contentsline {chapter}{\numberline {8}Conclusion}{38}{chapter.0.8}%
 \contentsline {chapter}{\numberline {9}Future Work}{39}{chapter.0.9}%
-\contentsline {chapter}{Bibliography}{41}{chapter*.40}%
+\contentsline {chapter}{Bibliography}{41}{chapter*.38}%
 \contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{43}{appendix.A}%

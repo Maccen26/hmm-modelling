@@ -621,7 +621,7 @@ Since $\alpha$ and the cut-offs are not separately identifiable, $\alpha$ is abs
 cut-offs ($\alpha = 0$). The category probabilities are
 \begin{equation}
     P(V = j \mid x) = s(\tau_j - \beta x) - s(\tau_{j-1} - \beta x),
-\end{equation}
+\end{equation} \label{eq:ordinal-categori-prob}
 where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}. The slope and cut-offs
 are estimated by maximum likelihood using the \texttt{OrderedModel} class from
 \texttt{statsmodels} \parencite{statsmodels_ordered}.

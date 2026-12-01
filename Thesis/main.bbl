@@ -478,6 +478,39 @@
       \verb https://www.statsmodels.org/devel/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
       \endverb
     \endentry
+    \entry{uv}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=82d37d790055d7f66f39aee86d2b8749}{%
+           family={{Astral}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{fullhash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{fullhashraw}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{bibnamehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authorbibnamehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authornamehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authorfullhash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authorfullhashraw}{82d37d790055d7f66f39aee86d2b8749}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{uv: An extremely fast Python package and project manager}
+      \field{urlday}{4}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.astral.sh/uv/
+      \endverb
+      \verb{url}
+      \verb https://docs.astral.sh/uv/
+      \endverb
+    \endentry
     \entry{jax2018}{online}{}{}
       \name{author}{11}{}{%
         {{un=0,uniquepart=base,hash=b75383e6b48c8360c7a60031424c85cf}{%
@@ -693,39 +726,6 @@
       \range{pages}{6}
       \verb{doi}
       \verb 10.1038/s41586-020-2649-2
-      \endverb
-    \endentry
-    \entry{uv}{online}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=82d37d790055d7f66f39aee86d2b8749}{%
-           family={{Astral}},
-           familyi={A\bibinitperiod}}}%
-      }
-      \strng{namehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{fullhash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{fullhashraw}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{bibnamehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authorbibnamehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authornamehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authorfullhash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authorfullhashraw}{82d37d790055d7f66f39aee86d2b8749}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{uv: An extremely fast Python package and project manager}
-      \field{urlday}{4}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{year}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://docs.astral.sh/uv/
-      \endverb
-      \verb{url}
-      \verb https://docs.astral.sh/uv/
       \endverb
     \endentry
   \enddatalist

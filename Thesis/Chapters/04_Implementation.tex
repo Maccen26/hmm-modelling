@@ -176,40 +176,39 @@ and the probability of feedback given the state are
     \qquad
     p^{(p)}_i = \frac{n^{(p)}_i}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)},
 \end{equation}
-and they are again summarised by the mean and the 2.5\%--97.5\% range across the
-paths. The mean of $p^{(p)}_i$ over the paths is used as the true feedback
+The mean of $p^{(p)}_i$ over the paths is used as the true feedback
 probability of each state in the sample size simulation in
 \cref{sec:sample-size-setup}.
 
-\paragraph{Feedback rates from the smoothed probabilities.}
-The feedback rates can also be estimated without sampling paths, by weighting
-each step's feedback with the smoothed state probability
-$\gamma_t(i) = P(S_t = i \mid y_{1:T}, \theta)$ from \cref{eq:smoothed},
-computed over the whole observed series. The expected number of feedbacks given
-in state $i$, the expected number of steps spent in state $i$ and the
-probability of feedback given the state are then
-\begin{equation}
-    F_i = \sum_{t=1}^{T} f_t\, \gamma_t(i),
-    \qquad
-    W_i = \sum_{t=1}^{T} \gamma_t(i),
-    \qquad
-    \hat{p}_i = \frac{F_i}{W_i}.
-\end{equation}
-Since $\mathds{1}^{(p)}_t(i)$ averaged over the paths converges to
-$\gamma_t(i)$, $\hat{p}_i$ is the point estimate that the path-based estimate
-approximates. As a step with an uncertain state counts as less than one
-observation, the standard error uses the effective sample size
-$n_{\text{eff},i} = W_i^2 / \sum_{t=1}^{T} \gamma_t(i)^2$, which equals the
-number of steps in state $i$ if every state is known with certainty,
-\begin{equation}
-    \operatorname{se}(\hat{p}_i) = \sqrt{\frac{\hat{p}_i (1 - \hat{p}_i)}{n_{\text{eff},i}}},
-\end{equation}
-and the 95\% confidence interval is
-$\hat{p}_i \pm 1.96 \operatorname{se}(\hat{p}_i)$, with the lower bound clipped
-at zero. The standard error treats the steps as independent and the model
-parameters as known, so it does not account for autocorrelation in the
-feedback or the uncertainty of the fit.
-
+%\paragraph{Feedback rates from the smoothed probabilities.}
+%The feedback rates can also be estimated without sampling paths, by weighting
+%each step's feedback with the smoothed state probability
+%$\gamma_t(i) = P(S_t = i \mid y_{1:T}, \theta)$ from \cref{eq:smoothed},
+%computed over the whole observed series. The expected number of feedbacks given
+%in state $i$, the expected number of steps spent in state $i$ and the
+%probability of feedback given the state are then
+%\begin{equation}
+%    F_i = \sum_{t=1}^{T} f_t\, \gamma_t(i),
+%    \qquad
+%    W_i = \sum_{t=1}^{T} \gamma_t(i),
+%    \qquad
+%    \hat{p}_i = \frac{F_i}{W_i}.
+%\end{equation}
+%Since $\mathds{1}^{(p)}_t(i)$ averaged over the paths converges to
+%$\gamma_t(i)$, $\hat{p}_i$ is the point estimate that the path-based estimate
+%approximates. As a step with an uncertain state counts as less than one
+%observation, the standard error uses the effective sample size
+%$n_{\text{eff},i} = W_i^2 / \sum_{t=1}^{T} \gamma_t(i)^2$, which equals the
+%number of steps in state $i$ if every state is known with certainty,
+%\begin{equation}
+%    \operatorname{se}(\hat{p}_i) = \sqrt{\frac{\hat{p}_i (1 - \hat{p}_i)}{n_{\text{eff},i}}},
+%\end{equation}
+%and the 95\% confidence interval is
+%$\hat{p}_i \pm 1.96 \operatorname{se}(\hat{p}_i)$, with the lower bound clipped
+%at zero. The standard error treats the steps as independent and the model
+%parameters as known, so it does not account for autocorrelation in the
+%feedback or the uncertainty of the fit.
+%
 The paths are sampled by \texttt{drivers/simulation/sample\_paths.py}, the
 state statistics and daily profiles are computed by
 \texttt{drivers/simulation/state\_analysis.py}, and the feedback probabilities
@@ -217,17 +216,15 @@ by \texttt{drivers/simulation/feedback\_states.py} and, from the smoothed
 probabilities, by \texttt{drivers/simulation/feedback\_rates.py}.
 
 \section{Thermal Comfort Curve Sample Estimation Setup}\label{sec:sample-size-setup}
-The aim of the simulation study is to determine how many occupant votes are
+The aim of the simulation study is to determine how many feedback samples are
 needed before the thermal comfort curve of a room can be estimated, and how long
-the room has to be monitored to collect them. Since the true comfort curve of a
-real room is unknown, the question is answered by simulation: $R = 200$
-datasets are simulated from a model with a known comfort curve, the curve is
-estimated from the first $N$ votes of each dataset for a growing $N$, and the
-estimates are compared with the truth.
+the room has to be monitored to collect them. \\
 
-\paragraph{Simulation of a dataset.}
-Each dataset is simulated one 30 minute time step at a time from the fitted
-AR(1)-HMM($\beta, 1$), until it holds $N_{\max} = 300$ votes:
+It is done by simulating $R = 200$ datasets, where each one sample in the dataset
+is simulated one 30 minute time step at a time from the fitted
+AR(1)-HMM($\beta$) until it holds $N_{\max} = 300$ feedbacks. For each dataset, the 
+following has been done: 
+
 \begin{enumerate}
     \item \textbf{State and $\text{CO}_2$.} The state follows the fitted Markov
     chain. The first state is drawn from $u_0 \Gamma^{(0)}$ with the uniform
@@ -241,17 +238,17 @@ AR(1)-HMM($\beta, 1$), until it holds $N_{\max} = 300$ votes:
         y_t = \mu_{S_t} + \phi_{S_t} (y_{t-1} - \mu_{S_t}) + \sigma_{S_t} \varepsilon_t,
         \qquad \varepsilon_t \sim \mathcal{N}(0, 1).
     \end{equation}
-    \item \textbf{Feedback.} Whether feedback is given depends only on the
+    \item \textbf{Feedback} Whether feedback is given depends only on the
     state, $f_t \mid S_t = i \sim \operatorname{Bernoulli}(p_i)$, where $p_i$ is
     the probability of feedback given state $i$ estimated from the room's
     sampled state paths in \cref{sec:ffbs-setup}.
-    \item \textbf{Temperature.} The indoor temperature is drawn as
+    \item \textbf{Temperature} The indoor temperature is drawn as
     $T_t \sim \mathcal{U}(15, 25)$\,°C, independently of the state, the
     $\text{CO}_2$ level and the feedback.
-    \item \textbf{Vote.} When $f_t = 1$, the occupant perceives the temperature
-    $T_t + \kappa\, \epsilon_t$ with $\epsilon_t \sim \operatorname{Logistic}(0, 1)$
-    and votes the category that the perceived temperature falls in, on the
-    cut-points $c = (17, 19, 21, 23)$\,°C:
+    \item \textbf{Temperautre Vote} Given a feedback and a temperaure of a room,
+    a ordinal logistic model is used to sample a category of the feedback for our occupant. This lets
+    us then determine the amount of category votes needed to estimate the true underlying comfort curve. 
+    The true comfort curves are assumed to be 
     \begin{equation*}
         \underbrace{(-\infty, 17)}_{\text{opt0}} \;
         \underbrace{[17, 19)}_{\text{opt1}} \;
@@ -259,20 +256,15 @@ AR(1)-HMM($\beta, 1$), until it holds $N_{\max} = 300$ votes:
         \underbrace{[21, 23)}_{\text{opt3}} \;
         \underbrace{[23, \infty)}_{\text{opt4}}.
     \end{equation*}
-    The scale is $\kappa = 0.55$\,°C, which gives a standard deviation of the
-    perception noise of $\kappa \pi / \sqrt{3} \approx 1$\,°C. This is exactly
-    the ordinal logistic regression model from the theory chapter, with
-    \begin{equation}
-        P(\text{vote} \leq k \mid T_t) = s\!\left( \frac{c_{k+1} - T_t}{\kappa} \right),
-        \qquad k = 0, \dots, 3,
-    \end{equation}
-    i.e.\ slope $\beta = 1/\kappa$ and cut-offs $\tau_k = c_k / \kappa$.
+    with the cutoff temperature points $c = (17, 19, 21, 23)$\,°C. \\
+    The simulatioin is run for with two beta coefficent, namely $\beta = (1, 2)$ to see
+    how the paramitzation affects the uncertainty. 
+    The proberbility of drawing a categori $j$ is then defined as in \ref{eq:ordinal-categori-prob}
 \end{enumerate}
-The design makes three simplifying assumptions: the temperature is uniform over
-the range of the cut-points, it does not depend on the state of the room, and
-the decision to give feedback does not depend on the temperature.
-Dataset $r = 0, \dots, R-1$ is simulated with the random seed $r$, so the study
-is reproducible.
+This simulation design makes three simplifying assumptions wich are \\
+1) the temperature is uniform over the range of the cut-points and it does not depend on the state of the room,\\
+2) the decision to give feedback does not depend on the temperature but only on the state in the markov chain \\
+3) Feedback on temperature only depends on the temperature of the room. 
 
 %\paragraph{Estimation.}
 %Each dataset is cut at its $N$'th vote, at time step $t_N$, for
@@ -341,22 +333,24 @@ is reproducible.
 %and the plots are made by \texttt{drivers/simulation/plot\_sample\_size.py}.
 %
 \section{Coding environment}
-The implementation of the HMM models is in Python 3.11 and is split into two
-parts: a model library, which contains the HMMs themselves, and a set of
-scripts that clean the data, fit the models and evaluate them. The model
-library only depends on a small numerical stack:
+This section provides a overview of the coding envoriment and the libraries used and why they
+were choosen. \\
+\bigskip
+
+The implementation of the HMM models is in Python 3.11 uv \parencite{uv} is used as a package manager.
+The exact versions of every library are recorded in a lock file, so the environment can be reproduced with
+a single \texttt{uv sync} command in the terminal, and uv also installs the pinned Python
+version. \\
+The codebase is split into a model library, 
+which contains the HMMs themselves in the directory \texttt{/src}, and a set of
+scripts that clean the data, fit the models and evaluate them in the directory \texttt{/drivers}. The model
+library only depends on a small set of libraries. 
 \begin{itemize}
     \item \textbf{JAX} (0.9.0) \parencite{jax2018}. All model computations,
-    i.e.\ the emission densities, the transition matrices and the forward
-    algorithm, are written in JAX. JAX provides automatic differentiation, so
+    (the emission densities, the transition matrices and the forward
+    algorithm), are written in JAX. JAX provides automatic differentiation, so
     the gradient of the log-likelihood with respect to every model parameter is
-    obtained without deriving it by hand. This is what allows the models to be
-    fitted by direct numerical optimisation of the likelihood instead of the
-    classical Baum-Welch (EM) algorithm, and it makes it cheap to add new
-    emission or transition types, since no new update equations have to be
-    derived. JAX also just-in-time compiles the code, and the recursion over
-    time in the forward algorithm is written with \texttt{jax.lax.scan}, which
-    keeps the fitting fast. Since the likelihood is numerically sensitive, all
+    obtained without deriving it by hand. Since the likelihood is numerically sensitive, all
     computations are done in 64-bit floating point.
     \item \textbf{Equinox} (0.13.7) \parencite{kidger2021equinox}. Equinox lets
     the model classes be written as ordinary Python classes that are at the same
@@ -365,8 +359,7 @@ library only depends on a small numerical stack:
     are used to freeze selected parameters during a fit.
     \item \textbf{Optax} (0.2.8) \parencite{deepmind2020jax}. Optax provides the
     optimisers that minimise the negative log-likelihood. The default is the
-    quasi-Newton method L-BFGS, while first-order gradient methods such as Adam
-    are available as an alternative.
+    quasi-Newton method L-BFGS. 
     \item \textbf{NumPy} (2.2) \parencite{harris2020numpy} for array handling
     outside of the JAX code.
 \end{itemize}
@@ -394,31 +387,31 @@ a single \texttt{uv sync} command, and uv also installs the pinned Python
 version. This ensures that the results in this report can be reproduced with
 the same versions of the libraries that produced them.
 
-\section{Class Design}
-The class design of the model library is shown in \cref{fig:class_design}.
-An HMM is described by an \texttt{HMMParams} object, which is composed of a
-transition model and an emission model. Both are given as abstract base classes,
-\texttt{BaseTransition} and \texttt{BaseEmission}, with the concrete models
-from the theory chapter implemented as subclasses. Because the HMM is
-assembled from these two parts, a new model is obtained by combining an existing
-transition with an existing emission, e.g.\ a covariate-driven transition with
-an autoregressive emission, without writing any new code for the combination.
-
-The remaining classes act on such a parameter object. The inference package
-contains the forward algorithm, which is used both by the negative
-log-likelihood that the solvers minimise, and by the diagnostics and the
-predictions on a fitted model. The solvers, the inference algorithm and the
-prediction are each given by an abstract base class, so an alternative
-optimiser or inference algorithm can be substituted without changing the model
-classes.
-
-\begin{figure}[H]
-    \centering
-    \input{Pictures/class_design.tex}
-    \caption{Class diagram of the model library, grouped into packages.
-    Arrows with an open triangle denote inheritance (dashed: implementation of
-    an interface), filled diamonds composition, open diamonds aggregation, and
-    dashed arrows a call. Abstract classes are written in italics.}
-    \label{fig:class_design}
-\end{figure}
+%\section{Class Design}
+%The class design of the model library is shown in \cref{fig:class_design}.
+%An HMM is described by an \texttt{HMMParams} object, which is composed of a
+%transition model and an emission model. Both are given as abstract base classes,
+%\texttt{BaseTransition} and \texttt{BaseEmission}, with the concrete models
+%from the theory chapter implemented as subclasses. Because the HMM is
+%assembled from these two parts, a new model is obtained by combining an existing
+%transition with an existing emission, e.g.\ a covariate-driven transition with
+%an autoregressive emission, without writing any new code for the combination.
+%
+%The remaining classes act on such a parameter object. The inference package
+%contains the forward algorithm, which is used both by the negative
+%log-likelihood that the solvers minimise, and by the diagnostics and the
+%predictions on a fitted model. The solvers, the inference algorithm and the
+%prediction are each given by an abstract base class, so an alternative
+%optimiser or inference algorithm can be substituted without changing the model
+%classes.
+%
+%\begin{figure}[H]
+%    \centering
+%    \input{Pictures/class_design.tex}
+%    \caption{Class diagram of the model library, grouped into packages.
+%    Arrows with an open triangle denote inheritance (dashed: implementation of
+%    an interface), filled diamonds composition, open diamonds aggregation, and
+%    dashed arrows a call. Abstract classes are written in italics.}
+%    \label{fig:class_design}
+%\end{figure}
 
