@@ -133,7 +133,7 @@ def forecast_latex(metrics: pd.DataFrame, states: list[int], horizons: list[int]
     """Same model / K rows as the in-sample table; one RMSE / MAPE column pair per horizon."""
     m = metrics.set_index(["slug", "K", "horizon"])
     cell = lambda key, col, d: num(m.loc[key, col], d) if key in m.index else "--"
-    header = (" & & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{$h = {h}$}}" for h in horizons) + " \\\\\n"
+    header = (" & & " + " & ".join(f"\\multicolumn{{2}}{{|c}}{{$h = {h}$}}" for h in horizons) + " \\\\\n"
               + "".join(f"\\cline{{{3 + 2 * i}-{4 + 2 * i}}}" for i in range(len(horizons))) + "\n"
               "Model Specification & States ($K$) & " + " & ".join("RMSE & MAPE (\\%)" for _ in horizons) + " \\\\")
     blocks = []
@@ -148,7 +148,7 @@ def forecast_latex(metrics: pd.DataFrame, states: list[int], horizons: list[int]
 
     caption = (f"Out-of-sample forecast comparison for $K = {min(states)}, \\dots, {max(states)}$ states. "
                f"RMSE (ppm) and MAPE of the $h$-steps-ahead forecasts on the {SPLIT_NAMES[split]} set.")
-    return table_env("ll" + "rr" * len(horizons), header, blocks, caption, name)
+    return table_env("ll" + "|rr" * len(horizons), header, blocks, caption, name)
 
 
 def folder_parts(results_dir: str) -> list[str]:

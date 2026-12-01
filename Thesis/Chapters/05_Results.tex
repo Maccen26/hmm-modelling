@@ -1,28 +1,56 @@
 \chapter{Model Results}
-% OUTLINE ONLY -- replace the comments with text.
-This chapter will present what type of model best predicts the data, and what number of states
-best describes the data. We will then do an analysis of the behaviour of our chosen model.
-%Maybe just say that we will chose AR(1)-HMM(B,1) for 3 or 4 states
+This chapter will present what type of model best predicts the data and describes the training data, 
+and what number of states best describes the data. Then the working and natural parameters of the choosen model(s) will be presented
+along a analysis of the dynamics in the states from from the FFBS described in \ref{sec:theory-ffbs}. 
+
+
 
 \section{Model Selection \& Comparison}
 As described in the experimental setup, we fit 4 models with an increasing order of complexity.
 Each increase adds a new layer to the structure of the models and capture a new dynamic of the room. \\
-
+The following tables pressent in sample fits of our fitted models for state $2$ to $6$. 
 \input{Tables/model_comparison_room_015_calibrated_anchor.tex}
-\input{Tables/forecast_comparison_room_015_calibrated_anchor_val.tex}
-This table presents the overall dynamics between the model complexities across all states. \\
-We see that across all states, the test statistics always favour the more complex models for states 3 and 4.
+In Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, it is shown that across all states, 
+the test statistics always favour the more complex models for states 3 and 4.
 For state 6, there is no statistically significant evidence that HMM($\beta$) is better than the HMM model. We see that for states 5 and 6,
 the AIC and BIC do not always improve as well when we increase the model complexity, which is an indication that there are too many states
-in the models. If we look at the predictive metrics for the model AR(1)-HMM($\beta$), the predictive metrics are always better in the RMSE
-and MAPE metrics (except state 5 for MAPE). For this model, we see that almost all of them perform the same in predictive metrics. \\
-But because we also weight the interpretability of the parameters in our model, we will not choose states 5 and 6, as the BIC increases from the 4 states,
-the predictive metrics are just as good and there is some evidence against the chosen model complexity. For 3 and 4 states, the
-predictive metrics are slightly better for the 3 states, but the AIC and BIC are better for the 4 state model. As there is almost a difference of
-$\Delta \text{BIC} \approx 100$, there is evidence that this model explains the training data better. \\
+in the models. Given our likelihood ratio test, it is conclueded that the complexity of the model shold be the 
+AR(1)-HMM($\beta$) model, as this is true across all states in the in sample. \\ 
+Within this model hiearchy, it can be seen that that from the BIC, that the 4 states model are the best. 
+The AIC, as described in \ref{sec:aic}, does not account for the incresement of parameters in our model, which can lead to 
+overfitting. We see that the 6 state model has a worse AIC than the 5 states, whcih also leads to conclude that 6 states is just worse. \\
+It' seen that from the BIC, that the two closes model in the incresement and decreasement of the states are state 3 and 5. 
 \bigskip
-Across all models, we will therefore go with the 4 state AR(1)-HMM($\beta$), as this model
-performs almost the same on predictive metrics in the validation set.
+
+Because in sample fits also denote how well our model explains the data, we also need an out of sample fit, 
+to make sure our model havent just "remembered" outliers with it states. \\
+This can very well be done by assigning a state that captures these outliers. 
+\input{Tables/forecast_comparison_room_015_calibrated_anchor_val.tex}
+Figure ~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} present the forecast metrics for the
+horizons $h=1,2,4,6,8$ steps, which corresponds to a range of $30$min to $4$ hours. This range is presented
+as it shows what complexities of the models capture what horizons and that the model should be able to predict around $3-4$
+hours ahead if it should be used to predict occupancy. \\
+In genereal across the horizons, when increasing the model complexity, the predictive metrics alsways becomes better. 
+We can see, that adding the autoregressive term drasitccally improve the preditvie metrics across all horizons compared to 
+the HMM($\beta$) and HMM models. This is a indications that the model is indeed modelled by a AR(1) process. \\
+Comparing AR(1)-HMM and AR(1)-HMM($\beta$) across the horizons, hte predictive metrics are almost the same up to horizon
+2. This tells us that so far, the change in co2 is only modelled by the AR(1) process, wich makes sense because as this captures the current dynamics and
+occupant behavour and this weights more than the covariates. However, from $h=4$ to $h=8$, we see that the AR(1)-HMM($\beta$) starts 
+outpreforming the AR(1)-HMM model. This tells us that on a longer forecast horizon, the covariates models the room dynamics. This also makes sense, 
+as on generel in a longer forecast horizons, the ocupant behvaour of the room has shifted. The predictive metrics therefore 
+indicate that the best model is again AR(1)-HMM($\beta$), as it prefroms the same on shorted horizons than HMM($\beta$), but better
+than all the other models on the longer horizons. \\
+\\
+Within the model AR(1)-HMM($\beta$), the $2,3$ and $4$ states preform the best on predictive metrics. We see for the $s=5$
+states, that on $h=8$, it acually has the worst MAPE score $4\%$ points. Looking the theRMSE, the 2 states preform almost the same on the predictive metrics
+as the 3 and 4 states. It is a bit worse on the RMSE score, but relatively, it is very little. We see that the 3 states preform the best on $h=6$ compared to the 4 state, 
+but the 4 states preform better on $h=8$. \\
+\\
+Because the 4 states best explain the traning data and is one of the best preforming models on the horizons, we will chose 
+this model as a candidate for explaing the rooms dynamics. The second model we will choose as a candita is the 3 states, as it exlained the training data almost as well 
+as the 5 states, but preformed the same as the 4 states on predictive metrics. 
+\bigskip
+We now want to look at the residuals of our models on the training data and our validation data. 
 
 \input{Plots/results/room_015_ar1_hmm_beta_residuals.tex}
 Figure~\ref{fig:room_015_ar1_hmm_beta_residuals} shows the QQ plot and the ACF of the one-step forecast
