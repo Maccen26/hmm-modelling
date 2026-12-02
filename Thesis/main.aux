@@ -310,7 +310,7 @@
 \@writefile{toc}{\contentsline {section}{\numberline {5.3}AR(1)-HMM($\beta $) with 4 states}{33}{section.0.5.3}\protected@file@percent }
 \newlabel{sec:results-K4}{{5.3}{33}{AR(1)-HMM($\beta $) with 4 states}{section.0.5.3}{}}
 \newlabel{sec:results-K4@cref}{{[section][3][0,5]5.3}{[1][33][]33}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Emission parameters}{34}{subsection.0.5.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Emission parameters}{33}{subsection.0.5.3.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {5.9}{\ignorespaces Room 015: estimated working emission parameters of the AR(1)-HMM($\beta $,1) with $K=4$ states. The state means are $\mu _1 = \mu _0$ and $\mu _k = \mu _{k-1} + \exp (\log (\mu _k - \mu _{k-1}))$, $\sigma = \exp (\log \sigma )$ and $\phi = 2\,\mathrm  {sigmoid}(\tilde  {\phi }) - 1$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE).}}{34}{table.caption.30}\protected@file@percent }
 \newlabel{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}{{5.9}{34}{Room 015: estimated working emission parameters of the AR(1)-HMM($\beta $,1) with $K=4$ states. The state means are $\mu _1 = \mu _0$ and $\mu _k = \mu _{k-1} + \exp (\log (\mu _k - \mu _{k-1}))$, $\sigma = \exp (\log \sigma )$ and $\phi = 2\,\mathrm {sigmoid}(\tilde {\phi }) - 1$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE)}{table.caption.30}{}}
 \newlabel{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4@cref}{{[table][9][0,5]5.9}{[1][33][]34}{}{}{}}
@@ -318,143 +318,146 @@
 \newlabel{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}{{5.10}{34}{Room 015: estimated state means $\mu $, standard deviations $\sigma $, AR(1) coefficients $\phi $ and marginal standard deviations $\sigma / \sqrt {1 - \phi ^2}$ of the AR(1)-HMM($\beta $,1) with $K=4$ states. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE). Intervals for $\sigma $, $\phi $ and the marginal standard deviation are clipped to their ranges}{table.caption.31}{}}
 \newlabel{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4@cref}{{[table][10][0,5]5.10}{[1][34][]34}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}Transition parameters}{34}{subsection.0.5.3.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5.11}{\ignorespaces Room 015: estimated transition matrix $\Gamma $ of the AR(1)-HMM($\beta $,1) with $K=4$ states, at the base ($x_t = 0$) and with each covariate set to 1 while the others are 0. Rows are the current state $i$, columns the next state $j$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE). Intervals are clipped to $[0, 1]$.}}{34}{table.caption.32}\protected@file@percent }
-\newlabel{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}{{5.11}{34}{Room 015: estimated transition matrix $\Gamma $ of the AR(1)-HMM($\beta $,1) with $K=4$ states, at the base ($x_t = 0$) and with each covariate set to 1 while the others are 0. Rows are the current state $i$, columns the next state $j$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE). Intervals are clipped to $[0, 1]$}{table.caption.32}{}}
-\newlabel{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4@cref}{{[table][11][0,5]5.11}{[1][34][]34}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5.12}{\ignorespaces Room 015: mean observed CO$_2$, drift $y_t - y_{t-1}$ and share of time spent in each state of the AR(1)-HMM($\beta $,1) with $K=4$ states, from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The mean CO$_2$, mean drift and time share are the mean over paths of each path's value. The quantiles $Q_{0.25}$ and $Q_{0.75}$ are taken over the drifts of all paths pooled into one series.}}{35}{table.caption.33}\protected@file@percent }
-\newlabel{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}{{5.12}{35}{Room 015: mean observed CO$_2$, drift $y_t - y_{t-1}$ and share of time spent in each state of the AR(1)-HMM($\beta $,1) with $K=4$ states, from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The mean CO$_2$, mean drift and time share are the mean over paths of each path's value. The quantiles $Q_{0.25}$ and $Q_{0.75}$ are taken over the drifts of all paths pooled into one series}{table.caption.33}{}}
-\newlabel{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4@cref}{{[table][12][0,5]5.12}{[1][34][]35}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.11}{\ignorespaces Room 015: estimated base logits $\log (\gamma _{ij}/\gamma _{ii})$ and the covariate effects $\beta $ added to them of the AR(1)-HMM($\beta $,1) with $K=4$ states. Rows are the current state $i$, columns the next state $j$; the diagonal is the reference category. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE).}}{34}{table.caption.32}\protected@file@percent }
+\newlabel{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}{{5.11}{34}{Room 015: estimated base logits $\log (\gamma _{ij}/\gamma _{ii})$ and the covariate effects $\beta $ added to them of the AR(1)-HMM($\beta $,1) with $K=4$ states. Rows are the current state $i$, columns the next state $j$; the diagonal is the reference category. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE)}{table.caption.32}{}}
+\newlabel{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4@cref}{{[table][11][0,5]5.11}{[1][34][]34}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.12}{\ignorespaces Room 015: estimated transition matrix $\Gamma $ of the AR(1)-HMM($\beta $,1) with $K=4$ states, at the base ($x_t = 0$) and with each covariate set to 1 while the others are 0. Rows are the current state $i$, columns the next state $j$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE). Intervals are clipped to $[0, 1]$.}}{35}{table.caption.33}\protected@file@percent }
+\newlabel{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}{{5.12}{35}{Room 015: estimated transition matrix $\Gamma $ of the AR(1)-HMM($\beta $,1) with $K=4$ states, at the base ($x_t = 0$) and with each covariate set to 1 while the others are 0. Rows are the current state $i$, columns the next state $j$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE). Intervals are clipped to $[0, 1]$}{table.caption.33}{}}
+\newlabel{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4@cref}{{[table][12][0,5]5.12}{[1][34][]35}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3.3}State dynamics}{35}{subsection.0.5.3.3}\protected@file@percent }
-\newlabel{fig:room_015_ar1_hmm_beta_daily_states_working}{{5.4a}{35}{Working days, working hours (08--17) shaded}{figure.caption.34}{}}
-\newlabel{fig:room_015_ar1_hmm_beta_daily_states_working@cref}{{[subfigure][1][0,5,4]5.4a}{[1][34][]35}{}{}{}}
-\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_working}{{a}{35}{Working days, working hours (08--17) shaded}{figure.caption.34}{}}
-\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_working@cref}{{[subfigure][1][0,5,4]5.4a}{[1][34][]35}{}{}{}}
-\newlabel{fig:room_015_ar1_hmm_beta_daily_states_off}{{5.4b}{35}{Off days (weekends and Danish public holidays)}{figure.caption.34}{}}
-\newlabel{fig:room_015_ar1_hmm_beta_daily_states_off@cref}{{[subfigure][2][0,5,4]5.4b}{[1][34][]35}{}{}{}}
-\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_off}{{b}{35}{Off days (weekends and Danish public holidays)}{figure.caption.34}{}}
-\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_off@cref}{{[subfigure][2][0,5,4]5.4b}{[1][34][]35}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Room 015: mean probability of each state over the day for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The shaded bands are the 2.5--97.5\,\% quantiles of the daily profiles over the paths.}}{35}{figure.caption.34}\protected@file@percent }
-\newlabel{fig:room_015_ar1_hmm_beta_daily_states}{{5.4}{35}{Room 015: mean probability of each state over the day for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The shaded bands are the 2.5--97.5\,\% quantiles of the daily profiles over the paths}{figure.caption.34}{}}
-\newlabel{fig:room_015_ar1_hmm_beta_daily_states@cref}{{[figure][4][0,5]5.4}{[1][34][]35}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.4}Feedback by state}{36}{section.0.5.4}\protected@file@percent }
-\newlabel{sec:results-feedback}{{5.4}{36}{Feedback by state}{section.0.5.4}{}}
-\newlabel{sec:results-feedback@cref}{{[section][4][0,5]5.4}{[1][35][]36}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text  {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=3$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text  {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate.}}{36}{figure.caption.35}\protected@file@percent }
-\newlabel{fig:room_015_ar1_hmm_beta_feedback_states_K3}{{5.5}{36}{Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=3$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate}{figure.caption.35}{}}
-\newlabel{fig:room_015_ar1_hmm_beta_feedback_states_K3@cref}{{[figure][5][0,5]5.5}{[1][35][]36}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.6}{\ignorespaces Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text  {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text  {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate.}}{36}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:room_015_ar1_hmm_beta_feedback_states}{{5.6}{36}{Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate}{figure.caption.36}{}}
-\newlabel{fig:room_015_ar1_hmm_beta_feedback_states@cref}{{[figure][6][0,5]5.6}{[1][35][]36}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.5}Summary}{36}{section.0.5.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}Thermal Comfort Curve Analysis}{37}{chapter.0.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.13}{\ignorespaces Room 015: mean observed CO$_2$, drift $y_t - y_{t-1}$ and share of time spent in each state of the AR(1)-HMM($\beta $,1) with $K=4$ states, from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The mean CO$_2$, mean drift and time share are the mean over paths of each path's value. The quantiles $Q_{0.25}$ and $Q_{0.75}$ are taken over the drifts of all paths pooled into one series.}}{35}{table.caption.34}\protected@file@percent }
+\newlabel{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}{{5.13}{35}{Room 015: mean observed CO$_2$, drift $y_t - y_{t-1}$ and share of time spent in each state of the AR(1)-HMM($\beta $,1) with $K=4$ states, from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The mean CO$_2$, mean drift and time share are the mean over paths of each path's value. The quantiles $Q_{0.25}$ and $Q_{0.75}$ are taken over the drifts of all paths pooled into one series}{table.caption.34}{}}
+\newlabel{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4@cref}{{[table][13][0,5]5.13}{[1][35][]35}{}{}{}}
+\newlabel{fig:room_015_ar1_hmm_beta_daily_states_working}{{5.4a}{36}{Working days, working hours (08--17) shaded}{figure.caption.35}{}}
+\newlabel{fig:room_015_ar1_hmm_beta_daily_states_working@cref}{{[subfigure][1][0,5,4]5.4a}{[1][35][]36}{}{}{}}
+\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_working}{{a}{36}{Working days, working hours (08--17) shaded}{figure.caption.35}{}}
+\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_working@cref}{{[subfigure][1][0,5,4]5.4a}{[1][35][]36}{}{}{}}
+\newlabel{fig:room_015_ar1_hmm_beta_daily_states_off}{{5.4b}{36}{Off days (weekends and Danish public holidays)}{figure.caption.35}{}}
+\newlabel{fig:room_015_ar1_hmm_beta_daily_states_off@cref}{{[subfigure][2][0,5,4]5.4b}{[1][35][]36}{}{}{}}
+\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_off}{{b}{36}{Off days (weekends and Danish public holidays)}{figure.caption.35}{}}
+\newlabel{sub@fig:room_015_ar1_hmm_beta_daily_states_off@cref}{{[subfigure][2][0,5,4]5.4b}{[1][35][]36}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Room 015: mean probability of each state over the day for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The shaded bands are the 2.5--97.5\,\% quantiles of the daily profiles over the paths.}}{36}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:room_015_ar1_hmm_beta_daily_states}{{5.4}{36}{Room 015: mean probability of each state over the day for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The shaded bands are the 2.5--97.5\,\% quantiles of the daily profiles over the paths}{figure.caption.35}{}}
+\newlabel{fig:room_015_ar1_hmm_beta_daily_states@cref}{{[figure][4][0,5]5.4}{[1][35][]36}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Feedback by state}{37}{section.0.5.4}\protected@file@percent }
+\newlabel{sec:results-feedback}{{5.4}{37}{Feedback by state}{section.0.5.4}{}}
+\newlabel{sec:results-feedback@cref}{{[section][4][0,5]5.4}{[1][36][]37}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text  {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=3$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text  {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate.}}{37}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:room_015_ar1_hmm_beta_feedback_states_K3}{{5.5}{37}{Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=3$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate}{figure.caption.36}{}}
+\newlabel{fig:room_015_ar1_hmm_beta_feedback_states_K3@cref}{{[figure][5][0,5]5.5}{[1][36][]37}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.6}{\ignorespaces Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text  {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text  {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate.}}{37}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:room_015_ar1_hmm_beta_feedback_states}{{5.6}{37}{Room 015: probability of receiving occupant feedback in a 30-minute bin given the state, $P(\text {feedback} \mid z_t = s)$, for the AR(1)-HMM($\beta $) with $K=4$ states, estimated from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. Bars are the mean over paths and error bars the 2.5--97.5\,\% range across paths. The labels give the mean $P(\text {feedback} \mid z_t = s)$ and the mean number of the 38 feedbacks that fall in each state, with the 2.5--97.5\,\% range in brackets. The dashed line is the overall feedback rate}{figure.caption.37}{}}
+\newlabel{fig:room_015_ar1_hmm_beta_feedback_states@cref}{{[figure][6][0,5]5.6}{[1][36][]37}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Summary}{37}{section.0.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Thermal Comfort Curve Analysis}{38}{chapter.0.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}Sample size determination}{38}{section.0.6.1}\protected@file@percent }
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s05}{{6.1a}{38}{$s=0.5$\,°C}{figure.caption.37}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s05@cref}{{[subfigure][1][0,6,1]6.1a}{[1][37][]38}{}{}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s05}{{a}{38}{$s=0.5$\,°C}{figure.caption.37}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s05@cref}{{[subfigure][1][0,6,1]6.1a}{[1][37][]38}{}{}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s1}{{6.1b}{38}{$s=1$\,°C}{figure.caption.37}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s1@cref}{{[subfigure][2][0,6,1]6.1b}{[1][37][]38}{}{}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s1}{{b}{38}{$s=1$\,°C}{figure.caption.37}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s1@cref}{{[subfigure][2][0,6,1]6.1b}{[1][37][]38}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{38}{figure.caption.37}\protected@file@percent }
-\newlabel{fig:room_015_cutpoints_vs_N_K3}{{6.1}{38}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.37}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K3@cref}{{[figure][1][0,6]6.1}{[1][37][]38}{}{}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K4_s05}{{6.2a}{39}{$s=0.5$\,°C}{figure.caption.38}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K4_s05@cref}{{[subfigure][1][0,6,2]6.2a}{[1][37][]39}{}{}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s05}{{a}{39}{$s=0.5$\,°C}{figure.caption.38}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s05@cref}{{[subfigure][1][0,6,2]6.2a}{[1][37][]39}{}{}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K4_s1}{{6.2b}{39}{$s=1$\,°C}{figure.caption.38}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K4_s1@cref}{{[subfigure][2][0,6,2]6.2b}{[1][37][]39}{}{}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s1}{{b}{39}{$s=1$\,°C}{figure.caption.38}{}}
-\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s1@cref}{{[subfigure][2][0,6,2]6.2b}{[1][37][]39}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{39}{figure.caption.38}\protected@file@percent }
-\newlabel{fig:room_015_cutpoints_vs_N_K4}{{6.2}{39}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.38}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K4@cref}{{[figure][2][0,6]6.2}{[1][37][]39}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses.}}{40}{table.caption.39}\protected@file@percent }
-\newlabel{tab:room_015_cutpoints_quantiles}{{6.1}{40}{Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses}{table.caption.39}{}}
-\newlabel{tab:room_015_cutpoints_quantiles@cref}{{[table][1][0,6]6.1}{[1][39][]40}{}{}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K3_s05}{{6.3a}{41}{$s=0.5$\,°C}{figure.caption.40}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K3_s05@cref}{{[subfigure][1][0,6,3]6.3a}{[1][40][]41}{}{}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s05}{{a}{41}{$s=0.5$\,°C}{figure.caption.40}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s05@cref}{{[subfigure][1][0,6,3]6.3a}{[1][40][]41}{}{}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K3_s1}{{6.3b}{41}{$s=1$\,°C}{figure.caption.40}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K3_s1@cref}{{[subfigure][2][0,6,3]6.3b}{[1][40][]41}{}{}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s1}{{b}{41}{$s=1$\,°C}{figure.caption.40}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s1@cref}{{[subfigure][2][0,6,3]6.3b}{[1][40][]41}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Room 015: estimated feedback rate $P(\text  {feedback} \mid \text  {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{41}{figure.caption.40}\protected@file@percent }
-\newlabel{fig:room_015_p_feedback_vs_N_K3}{{6.3}{41}{Room 015: estimated feedback rate $P(\text {feedback} \mid \text {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.40}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K3@cref}{{[figure][3][0,6]6.3}{[1][40][]41}{}{}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K4_s05}{{6.4a}{42}{$s=0.5$\,°C}{figure.caption.41}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K4_s05@cref}{{[subfigure][1][0,6,4]6.4a}{[1][40][]42}{}{}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s05}{{a}{42}{$s=0.5$\,°C}{figure.caption.41}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s05@cref}{{[subfigure][1][0,6,4]6.4a}{[1][40][]42}{}{}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K4_s1}{{6.4b}{42}{$s=1$\,°C}{figure.caption.41}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K4_s1@cref}{{[subfigure][2][0,6,4]6.4b}{[1][40][]42}{}{}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s1}{{b}{42}{$s=1$\,°C}{figure.caption.41}{}}
-\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s1@cref}{{[subfigure][2][0,6,4]6.4b}{[1][40][]42}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces Room 015: estimated feedback rate $P(\text  {feedback} \mid \text  {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{42}{figure.caption.41}\protected@file@percent }
-\newlabel{fig:room_015_p_feedback_vs_N_K4}{{6.4}{42}{Room 015: estimated feedback rate $P(\text {feedback} \mid \text {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.41}{}}
-\newlabel{fig:room_015_p_feedback_vs_N_K4@cref}{{[figure][4][0,6]6.4}{[1][40][]42}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{43}{section.0.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Discussion}{44}{chapter.0.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Sample size determination}{39}{section.0.6.1}\protected@file@percent }
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s05}{{6.1a}{39}{$s=0.5$\,°C}{figure.caption.38}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s05@cref}{{[subfigure][1][0,6,1]6.1a}{[1][38][]39}{}{}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s05}{{a}{39}{$s=0.5$\,°C}{figure.caption.38}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s05@cref}{{[subfigure][1][0,6,1]6.1a}{[1][38][]39}{}{}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s1}{{6.1b}{39}{$s=1$\,°C}{figure.caption.38}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s1@cref}{{[subfigure][2][0,6,1]6.1b}{[1][38][]39}{}{}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s1}{{b}{39}{$s=1$\,°C}{figure.caption.38}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K3_s1@cref}{{[subfigure][2][0,6,1]6.1b}{[1][38][]39}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{39}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:room_015_cutpoints_vs_N_K3}{{6.1}{39}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.38}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K3@cref}{{[figure][1][0,6]6.1}{[1][38][]39}{}{}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K4_s05}{{6.2a}{40}{$s=0.5$\,°C}{figure.caption.39}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K4_s05@cref}{{[subfigure][1][0,6,2]6.2a}{[1][38][]40}{}{}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s05}{{a}{40}{$s=0.5$\,°C}{figure.caption.39}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s05@cref}{{[subfigure][1][0,6,2]6.2a}{[1][38][]40}{}{}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K4_s1}{{6.2b}{40}{$s=1$\,°C}{figure.caption.39}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K4_s1@cref}{{[subfigure][2][0,6,2]6.2b}{[1][38][]40}{}{}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s1}{{b}{40}{$s=1$\,°C}{figure.caption.39}{}}
+\newlabel{sub@fig:room_015_cutpoints_vs_N_K4_s1@cref}{{[subfigure][2][0,6,2]6.2b}{[1][38][]40}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{40}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:room_015_cutpoints_vs_N_K4}{{6.2}{40}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.39}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K4@cref}{{[figure][2][0,6]6.2}{[1][38][]40}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses.}}{41}{table.caption.40}\protected@file@percent }
+\newlabel{tab:room_015_cutpoints_quantiles}{{6.1}{41}{Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses}{table.caption.40}{}}
+\newlabel{tab:room_015_cutpoints_quantiles@cref}{{[table][1][0,6]6.1}{[1][40][]41}{}{}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K3_s05}{{6.3a}{42}{$s=0.5$\,°C}{figure.caption.41}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K3_s05@cref}{{[subfigure][1][0,6,3]6.3a}{[1][41][]42}{}{}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s05}{{a}{42}{$s=0.5$\,°C}{figure.caption.41}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s05@cref}{{[subfigure][1][0,6,3]6.3a}{[1][41][]42}{}{}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K3_s1}{{6.3b}{42}{$s=1$\,°C}{figure.caption.41}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K3_s1@cref}{{[subfigure][2][0,6,3]6.3b}{[1][41][]42}{}{}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s1}{{b}{42}{$s=1$\,°C}{figure.caption.41}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K3_s1@cref}{{[subfigure][2][0,6,3]6.3b}{[1][41][]42}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Room 015: estimated feedback rate $P(\text  {feedback} \mid \text  {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{42}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:room_015_p_feedback_vs_N_K3}{{6.3}{42}{Room 015: estimated feedback rate $P(\text {feedback} \mid \text {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.41}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K3@cref}{{[figure][3][0,6]6.3}{[1][41][]42}{}{}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K4_s05}{{6.4a}{43}{$s=0.5$\,°C}{figure.caption.42}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K4_s05@cref}{{[subfigure][1][0,6,4]6.4a}{[1][41][]43}{}{}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s05}{{a}{43}{$s=0.5$\,°C}{figure.caption.42}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s05@cref}{{[subfigure][1][0,6,4]6.4a}{[1][41][]43}{}{}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K4_s1}{{6.4b}{43}{$s=1$\,°C}{figure.caption.42}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K4_s1@cref}{{[subfigure][2][0,6,4]6.4b}{[1][41][]43}{}{}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s1}{{b}{43}{$s=1$\,°C}{figure.caption.42}{}}
+\newlabel{sub@fig:room_015_p_feedback_vs_N_K4_s1@cref}{{[subfigure][2][0,6,4]6.4b}{[1][41][]43}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces Room 015: estimated feedback rate $P(\text  {feedback} \mid \text  {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value.}}{43}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:room_015_p_feedback_vs_N_K4}{{6.4}{43}{Room 015: estimated feedback rate $P(\text {feedback} \mid \text {state})$ against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=4$ states, with vote scale $s=0.5$\,°C (top) and $s=1$\,°C (bottom). Grey lines are the individual datasets and the red line the true value}{figure.caption.42}{}}
+\newlabel{fig:room_015_p_feedback_vs_N_K4@cref}{{[figure][4][0,6]6.4}{[1][41][]43}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{44}{section.0.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Discussion}{45}{chapter.0.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Conclusion}{45}{chapter.0.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Conclusion}{46}{chapter.0.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{\numberline {9}Future Work}{46}{chapter.0.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {9}Future Work}{47}{chapter.0.9}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{Bibliography}{47}{chapter*.42}\protected@file@percent }
-\abx@aux@page{27}{47}
-\abx@aux@page{28}{47}
-\abx@aux@page{29}{47}
-\abx@aux@page{30}{47}
-\abx@aux@page{31}{47}
-\abx@aux@page{32}{47}
-\abx@aux@page{33}{47}
-\abx@aux@page{34}{47}
-\abx@aux@page{35}{47}
-\abx@aux@page{36}{47}
-\abx@aux@page{37}{47}
-\abx@aux@page{38}{47}
-\abx@aux@page{39}{47}
-\abx@aux@page{40}{47}
-\abx@aux@page{41}{47}
-\abx@aux@page{42}{47}
-\abx@aux@page{43}{47}
+\@writefile{toc}{\contentsline {chapter}{Bibliography}{49}{chapter*.43}\protected@file@percent }
+\abx@aux@page{27}{49}
+\abx@aux@page{28}{49}
+\abx@aux@page{29}{49}
+\abx@aux@page{30}{49}
+\abx@aux@page{31}{49}
+\abx@aux@page{32}{49}
+\abx@aux@page{33}{49}
+\abx@aux@page{34}{49}
+\abx@aux@page{35}{49}
+\abx@aux@page{36}{49}
+\abx@aux@page{37}{49}
+\abx@aux@page{38}{49}
+\abx@aux@page{39}{49}
+\abx@aux@page{40}{49}
+\abx@aux@page{41}{49}
+\abx@aux@page{42}{49}
+\abx@aux@page{43}{49}
 \abx@aux@cite{0}{iacus2008}
 \abx@aux@segm{0}{0}{iacus2008}
-\@writefile{toc}{\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{49}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{51}{appendix.A}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{app:ar1-proof}{{A}{49}{Proof of the AR(1) representation}{appendix.A}{}}
-\newlabel{app:ar1-proof@cref}{{[chapter][1][0]A}{[1][49][]49}{}{}{}}
-\abx@aux@page{44}{49}
-\newlabel{eq:ou-solution}{{A.1}{49}{Proof of the AR(1) representation}{equation.A.1}{}}
-\newlabel{eq:ou-solution@cref}{{[subequation][0][0,1,1]A.1}{[1][49][]49}{}{}{}}
-\newlabel{eq:ou-param1}{{A.1a}{49}{Proof of the AR(1) representation}{equation.A.1a}{}}
-\newlabel{eq:ou-param1@cref}{{[subequation][1][0,1,1]A.1a}{[1][49][]49}{}{}{}}
-\newlabel{eq:ou-param2}{{A.1b}{49}{Proof of the AR(1) representation}{equation.A.1b}{}}
-\newlabel{eq:ou-param2@cref}{{[subequation][2][0,1,1]A.1b}{[1][49][]49}{}{}{}}
-\newlabel{eq:ar1-proof}{{A.2}{49}{Proof of the AR(1) representation}{equation.A.2}{}}
-\newlabel{eq:ar1-proof@cref}{{[subequation][0][0,1,2]A.2}{[1][49][]49}{}{}{}}
-\newlabel{eq:ar1-full}{{A.2a}{49}{Proof of the AR(1) representation}{equation.A.2a}{}}
-\newlabel{eq:ar1-full@cref}{{[subequation][1][0,1,2]A.2a}{[1][49][]49}{}{}{}}
-\newlabel{eq:ar1-split}{{A.2b}{49}{Proof of the AR(1) representation}{equation.A.2b}{}}
-\newlabel{eq:ar1-split@cref}{{[subequation][2][0,1,2]A.2b}{[1][49][]49}{}{}{}}
-\newlabel{eq:ar1-expanded}{{A.2c}{49}{Proof of the AR(1) representation}{equation.A.2c}{}}
-\newlabel{eq:ar1-expanded@cref}{{[subequation][3][0,1,2]A.2c}{[1][49][]49}{}{}{}}
-\newlabel{eq:ar1-recursion}{{A.2d}{49}{Proof of the AR(1) representation}{equation.A.2d}{}}
-\newlabel{eq:ar1-recursion@cref}{{[subequation][4][0,1,2]A.2d}{[1][49][]49}{}{}{}}
+\newlabel{app:ar1-proof}{{A}{51}{Proof of the AR(1) representation}{appendix.A}{}}
+\newlabel{app:ar1-proof@cref}{{[chapter][1][0]A}{[1][51][]51}{}{}{}}
+\abx@aux@page{44}{51}
+\newlabel{eq:ou-solution}{{A.1}{51}{Proof of the AR(1) representation}{equation.A.1}{}}
+\newlabel{eq:ou-solution@cref}{{[subequation][0][0,1,1]A.1}{[1][51][]51}{}{}{}}
+\newlabel{eq:ou-param1}{{A.1a}{51}{Proof of the AR(1) representation}{equation.A.1a}{}}
+\newlabel{eq:ou-param1@cref}{{[subequation][1][0,1,1]A.1a}{[1][51][]51}{}{}{}}
+\newlabel{eq:ou-param2}{{A.1b}{51}{Proof of the AR(1) representation}{equation.A.1b}{}}
+\newlabel{eq:ou-param2@cref}{{[subequation][2][0,1,1]A.1b}{[1][51][]51}{}{}{}}
+\newlabel{eq:ar1-proof}{{A.2}{51}{Proof of the AR(1) representation}{equation.A.2}{}}
+\newlabel{eq:ar1-proof@cref}{{[subequation][0][0,1,2]A.2}{[1][51][]51}{}{}{}}
+\newlabel{eq:ar1-full}{{A.2a}{51}{Proof of the AR(1) representation}{equation.A.2a}{}}
+\newlabel{eq:ar1-full@cref}{{[subequation][1][0,1,2]A.2a}{[1][51][]51}{}{}{}}
+\newlabel{eq:ar1-split}{{A.2b}{51}{Proof of the AR(1) representation}{equation.A.2b}{}}
+\newlabel{eq:ar1-split@cref}{{[subequation][2][0,1,2]A.2b}{[1][51][]51}{}{}{}}
+\newlabel{eq:ar1-expanded}{{A.2c}{51}{Proof of the AR(1) representation}{equation.A.2c}{}}
+\newlabel{eq:ar1-expanded@cref}{{[subequation][3][0,1,2]A.2c}{[1][51][]51}{}{}{}}
+\newlabel{eq:ar1-recursion}{{A.2d}{51}{Proof of the AR(1) representation}{equation.A.2d}{}}
+\newlabel{eq:ar1-recursion@cref}{{[subequation][4][0,1,2]A.2d}{[1][51][]51}{}{}{}}
 \abx@aux@cite{0}{iacus2008}
 \abx@aux@segm{0}{0}{iacus2008}
 \abx@aux@cite{0}{iacus2008}
 \abx@aux@segm{0}{0}{iacus2008}
-\abx@aux@page{45}{50}
-\abx@aux@page{46}{51}
+\abx@aux@page{45}{52}
+\abx@aux@page{46}{53}
 \abx@aux@read@bbl@mdfivesum{317259E4C46B92A6858B12C4D39B7253}
 \abx@aux@defaultrefcontext{0}{climify}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{pulse2025co2calibration}{none/global//global/global/global}
@@ -473,4 +476,4 @@
 \abx@aux@defaultrefcontext{0}{kidger2021equinox}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{deepmind2020jax}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{harris2020numpy}{none/global//global/global/global}
-\gdef \@abspage@last{60}
+\gdef \@abspage@last{62}

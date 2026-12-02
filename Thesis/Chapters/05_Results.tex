@@ -200,20 +200,35 @@ and this could be explained by that someone has actually worked in the weekend o
 
 \section{AR(1)-HMM($\beta$) with 4 states}
 
-This section present the parameters and state dynamics of the same model, but with 4 states
+This section present the parameters and state dynamics of the same model, but with 4 states. 
 \label{sec:results-K4}
 \subsection{Emission parameters}
+Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, the working parameters is presetned. We see here, that 
+one fo the parameters, the mean value in state 3, sits a the bounday and therefore the wald CI cannot be used. We see that the parameters of the mean
+is increasing again, besides in state 3, and that the working phi values is again different, besides 
+for state 3 and 4. \\
 \input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-
+Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} is the working parameters of the room. 
+We quickly notice the weird states 2 and 3. Bioth have the exact same mean values, but state 2 have a very large marginal 
+standard devation with a compared to its mean. We see that with 2 sd range, most of the proberbility mass lies in the 
+range of $(-369;1567)$, which seems to be a all observing state. State 3 has the same mean, buyt a mch smaller margianl standard devation, 
+so we would expect the emission distribution to have a more dense mass around the mean here. If look at state 4, 
+the mean is very high, much higher than we would expect the room to be in, and most of its mass lies in the range of $(3716;5520)$, 
+which is ofcourse also very high. It seens that state 2, which is the volatile state, has a lower phi value and a Wald CI
+outside the range of the others. This indicates that the volatile state again captures open windows or open doors to the room, as there is
+a higher air change. 
 \input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-
 \subsection{Transition parameters}
-%\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+In Table~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, it is seen that most of the Wald CI's 
+, as for the tranistion parameters in K=3, they contain 0 in the $95\% CI's$. For the off days, 
+only transition $s_3 \rightarrow s_1, s_3 \rightarrow s_4$ is posistive and without 0 in the CI's. \\
+For working hours, only $s_1 \rightarrow s_4, s_4 \rightarrow s_1$ has not 0 in their wald ci. The transition
+from $s_3$ to $s_4$ is postive and $s_4 \rightarrow s_1$ is negative. 
+\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the transition parameters of the room in natural
+parameters. 
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-From the transition matrix in Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4},
-we see that some of the coefficients do not make any difference. For the base transition probabilities, where
-$x_t = 0$, we see that for the probability of transition from $S_1 \rightarrow S_1$, the Wald CI is only higher on the off day.
-Working day covariates do not have a significant difference.
+
 
 \subsection{State dynamics}
 \input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
