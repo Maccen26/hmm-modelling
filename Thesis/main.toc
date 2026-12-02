@@ -66,10 +66,10 @@
 \contentsline {subsection}{\numberline {5.3.3}State dynamics}{35}{subsection.0.5.3.3}%
 \contentsline {section}{\numberline {5.4}Chapter Summary}{37}{section.0.5.4}%
 \contentsline {chapter}{\numberline {6}Thermal Comfort Curve Analysis}{38}{chapter.0.6}%
-\contentsline {section}{\numberline {6.1}Sample size determination}{40}{section.0.6.1}%
-\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{45}{section.0.6.2}%
-\contentsline {chapter}{\numberline {7}Discussion}{46}{chapter.0.7}%
-\contentsline {chapter}{\numberline {8}Conclusion}{47}{chapter.0.8}%
-\contentsline {chapter}{\numberline {9}Future Work}{48}{chapter.0.9}%
-\contentsline {chapter}{Bibliography}{49}{chapter*.41}%
-\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{51}{appendix.A}%
+\contentsline {section}{\numberline {6.1}Sample size determination}{38}{section.0.6.1}%
+\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{40}{section.0.6.2}%
+\contentsline {chapter}{\numberline {7}Discussion}{41}{chapter.0.7}%
+\contentsline {chapter}{\numberline {8}Conclusion}{42}{chapter.0.8}%
+\contentsline {chapter}{\numberline {9}Future Work}{43}{chapter.0.9}%
+\contentsline {chapter}{Bibliography}{45}{chapter*.40}%
+\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{47}{appendix.A}%

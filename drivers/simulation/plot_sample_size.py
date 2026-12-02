@@ -3,6 +3,8 @@
     p_feedback_vs_N.png     p_hat_s against N per state: per-dataset lines, mean, 95 % CI of the mean, the 2.5-97.5 %
                             quantiles over the datasets and the truth
     cutpoints_vs_N.png      the same for each cut-point c_k of the ordered-logit comfort curve
+    weeks_vs_N.png          weeks of monitoring until the N-th vote: per-dataset lines, mean, 95 % CI of the mean and
+                            the 2.5-97.5 % quantiles over the datasets
 
     uv run python -m drivers.simulation.plot_sample_size --room 15 -K 4
 """
@@ -16,7 +18,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from drivers.simulation.sample_size import CAT_LABELS, CUT_NAMES, add_run_args, run_dirs
+from scipy import stats
+
+from drivers.simulation.sample_size import CAT_LABELS, CUT_NAMES, WEEK, add_run_args, run_dirs
 
 BANDS = ["mean", "ci_lo", "ci_hi", "q_lo", "q_hi"]
 
@@ -82,6 +86,49 @@ def plot_cutpoints(estimates: pd.DataFrame, summary: pd.DataFrame, run: dict, pa
     finish(fig, axes, run, path)
 
 
+def mark(ax, n: float, w: float, color: str):
+    """Dashed lines from the y-axis at w weeks to the mean curve at N = n and down to the x-axis, both values written."""
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    ax.plot([x0, n, n], [w, w, y0], color=color, lw=1, ls="--", label=f"N = {n:.0f}: {w:.1f} weeks")
+    ax.annotate(f"N = {n:.0f}", (n, y0), xytext=(4, 4), textcoords="offset points", color=color, fontsize=8)
+    ax.annotate(f"{w:.1f} weeks", (x0, w), xytext=(4, 4), textcoords="offset points", color=color, fontsize=8)
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+
+
+def mark_weeks(ax, mean: pd.Series, w: float, color: str = "tab:red"):
+    """Mark where the mean curve reaches w weeks."""
+    mark(ax, np.interp(w, mean.to_numpy(), mean.index.to_numpy()), w, color)
+
+
+def mark_votes(ax, mean: pd.Series, n: int, color: str = "tab:green"):
+    """Mark the mean weeks to the n-th vote."""
+    mark(ax, n, np.interp(n, mean.index.to_numpy(), mean.to_numpy()), color)
+
+
+def plot_weeks(estimates: pd.DataFrame, run: dict, path: str):
+    """Weeks of monitoring until the N-th vote, (t_N + 1) / WEEK, per dataset and over the datasets."""
+    weeks = estimates.drop_duplicates(["dataset", "n_votes"]) \
+        .pivot(index="n_votes", columns="dataset", values="t_N").add(1).div(WEEK)
+    mean, se = weeks.mean(axis=1), weeks.std(axis=1, ddof=1) / np.sqrt(weeks.shape[1])
+    t = stats.t.ppf(0.975, df=weeks.shape[1] - 1)
+    fig, ax = plt.subplots(figsize=(10, 4))
+    ax.plot(weeks.index, weeks.to_numpy(), color="0.85", lw=0.5, zorder=1)
+    ax.fill_between(weeks.index, weeks.quantile(0.025, axis=1), weeks.quantile(0.975, axis=1), color="tab:blue",
+                    alpha=0.15, label="95% quantiles")
+    ax.fill_between(weeks.index, mean - t * se, mean + t * se, color="tab:blue", alpha=0.4, label="95% CI of mean")
+    ax.plot(weeks.index, mean, color="tab:blue", lw=1.5, label="mean")
+    mark_votes(ax, mean, 100)
+    mark_weeks(ax, mean, 46)
+    ax.set_xlabel("N, number of votes")
+    ax.set_ylabel("weeks")
+    ax.legend(frameon=False, fontsize=7, loc="upper left")
+    fig.suptitle(run["title"], fontsize=10)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     add_run_args(parser)
@@ -95,4 +142,5 @@ if __name__ == "__main__":
 
     plot_p(estimates, summary, run, os.path.join(plot_dir, "p_feedback_vs_N.png"))
     plot_cutpoints(estimates, summary, run, os.path.join(plot_dir, "cutpoints_vs_N.png"))
+    plot_weeks(estimates, run, os.path.join(plot_dir, "weeks_vs_N.png"))
     print(f"Saved plots to {plot_dir}")
