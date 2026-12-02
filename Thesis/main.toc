@@ -53,18 +53,24 @@
 \contentsline {section}{\numberline {4.5}Coding environment}{23}{section.0.4.5}%
 \contentsline {chapter}{\numberline {5}Model Results}{25}{chapter.0.5}%
 \contentsline {section}{\numberline {5.1}Model Selection \& Comparison}{25}{section.0.5.1}%
-\contentsline {section}{\numberline {5.2}Natural \& working parameters}{29}{section.0.5.2}%
+\contentsline {subsection}{\numberline {5.1.1}In-sample comparison}{25}{subsection.0.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Out-of-sample comparison}{26}{subsection.0.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Comparing 3 and 4 states for the AR(1)-HMM($\beta $)}{27}{subsection.0.5.1.3}%
+\contentsline {section}{\numberline {5.2}AR(1)-HMM($\beta $) with 3 states}{29}{section.0.5.2}%
 \contentsline {subsection}{\numberline {5.2.1}Emission parameters}{29}{subsection.0.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Transition Parameters}{31}{subsection.0.5.2.2}%
-\contentsline {section}{\numberline {5.3}State Characterization}{32}{section.0.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}State dynamics}{32}{subsection.0.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Feedback by state}{35}{subsection.0.5.3.2}%
-\contentsline {section}{\numberline {5.4}Summary}{35}{section.0.5.4}%
-\contentsline {chapter}{\numberline {6}Thermal Comfort Curve Analysis}{36}{chapter.0.6}%
-\contentsline {section}{\numberline {6.1}Sample size determination}{37}{section.0.6.1}%
-\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{42}{section.0.6.2}%
-\contentsline {chapter}{\numberline {7}Discussion}{43}{chapter.0.7}%
-\contentsline {chapter}{\numberline {8}Conclusion}{44}{chapter.0.8}%
-\contentsline {chapter}{\numberline {9}Future Work}{45}{chapter.0.9}%
-\contentsline {chapter}{Bibliography}{47}{chapter*.44}%
+\contentsline {subsection}{\numberline {5.2.2}Transition parameters}{30}{subsection.0.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}State dynamics}{31}{subsection.0.5.2.3}%
+\contentsline {section}{\numberline {5.3}AR(1)-HMM($\beta $) with 4 states}{33}{section.0.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Emission parameters}{34}{subsection.0.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Transition parameters}{34}{subsection.0.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}State dynamics}{35}{subsection.0.5.3.3}%
+\contentsline {section}{\numberline {5.4}Feedback by state}{36}{section.0.5.4}%
+\contentsline {section}{\numberline {5.5}Summary}{36}{section.0.5.5}%
+\contentsline {chapter}{\numberline {6}Thermal Comfort Curve Analysis}{37}{chapter.0.6}%
+\contentsline {section}{\numberline {6.1}Sample size determination}{38}{section.0.6.1}%
+\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{43}{section.0.6.2}%
+\contentsline {chapter}{\numberline {7}Discussion}{44}{chapter.0.7}%
+\contentsline {chapter}{\numberline {8}Conclusion}{45}{chapter.0.8}%
+\contentsline {chapter}{\numberline {9}Future Work}{46}{chapter.0.9}%
+\contentsline {chapter}{Bibliography}{47}{chapter*.42}%
 \contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{49}{appendix.A}%

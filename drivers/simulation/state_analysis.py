@@ -7,10 +7,10 @@ For each state s, over the sampled paths:
     time share  share of all time steps the path spends in s
 
 Each is computed per path; the CSV gives the mean over paths and the 2.5-97.5 % range across paths. The
-drift quantiles are instead taken over all drifts pooled into one series: every step t >= 2 of every path that
-is in s contributes its y_t - y_{t-1}. The thesis table (`Thesis/Tables/state_summary_<room>_<tag>_<model>_K<K>.tex`)
-gives the mean CO2, the mean drift (the mean over paths of each path's mean drift), the 25 % and 75 % quantiles
-of the pooled drifts and the time share.
+CO2 and drift quantiles are instead taken over all values pooled into one series: every step t of every path
+that is in s contributes its y_t (and, for t >= 2, its y_t - y_{t-1}). The thesis table
+(`Thesis/Tables/state_summary_<room>_<tag>_<model>_K<K>.tex`) gives the mean CO2 and mean drift (the mean over
+paths of each path's mean), the 25 % and 75 % quantiles of the pooled CO2 and drifts and the time share.
 The daily profiles plot the smoothed P(z_t = s | y_1:T) (from ForwardBackwardAlgorithm on the saved fit)
 averaged over the days by time of day, once for working days (working hours 08-17 shaded) and once for
 off days (weekends and Danish holidays, the model's off_day covariate).
@@ -40,7 +40,7 @@ from src.api.v5.inference.forward_backward import ForwardBackwardAlgorithm
 
 WORK_START, WORK_END = 8, 17
 CHUNK = 5_000  # paths per chunk, so the (paths, T) boolean masks stay small
-DRIFT_QUANTILES = (0.25, 0.75)
+QUANTILES = (0.25, 0.75)
 
 
 def per_path_stats(paths: np.ndarray, ys: np.ndarray, num_states: int) -> tuple[np.ndarray, ...]:
@@ -73,31 +73,33 @@ def summary_table(stats: dict[str, np.ndarray]) -> pd.DataFrame:
     return pd.DataFrame(cols, index=pd.Index(np.arange(1, k + 1), name="state"))
 
 
-def pooled_drift_quantiles(ys: np.ndarray, occupancy: np.ndarray, n_paths: int) -> pd.DataFrame:
-    """(K, Q) quantiles of all drifts y_t - y_{t-1} (t >= 2) pooled over the paths, one row per state.
+def pooled_quantiles(values: np.ndarray, occupancy: np.ndarray, n_paths: int, name: str) -> pd.DataFrame:
+    """(K, Q) quantiles of `values` pooled over the paths, one row per state.
 
-    The pooled series for s holds y_t - y_{t-1} once for every path in s at t, so it is the drifts weighted by
-    the path counts; the quantile is the smallest drift whose cumulative count reaches q of the total
-    (np.quantile's "inverted_cdf" on the expanded series).
+    `values[t]` is paired with `occupancy[t]`, the share of paths in each state at step t. The pooled series for
+    s holds values[t] once for every path in s at t, so it is the values weighted by the path counts; the
+    quantile is the smallest value whose cumulative count reaches q of the total (np.quantile's
+    "inverted_cdf" on the expanded series).
     """
-    dy = np.diff(ys)
-    order = np.argsort(dy)
-    counts = np.rint(occupancy[1:] * n_paths)[order]  # (T-1, K) paths in s at each step, in drift order
+    order = np.argsort(values)
+    counts = np.rint(occupancy * n_paths)[order]  # (T, K) paths in s at each step, in value order
     cum = np.cumsum(counts, axis=0)
-    rows = [dy[order][np.searchsorted(cum[:, s], np.asarray(DRIFT_QUANTILES) * cum[-1, s])]
+    rows = [values[order][np.searchsorted(cum[:, s], np.asarray(QUANTILES) * cum[-1, s])]
             for s in range(occupancy.shape[1])]
-    return pd.DataFrame(rows, columns=[f"drift_q{round(100 * q)}" for q in DRIFT_QUANTILES],
+    return pd.DataFrame(rows, columns=[f"{name}_q{round(100 * q)}" for q in QUANTILES],
                         index=pd.Index(np.arange(1, len(rows) + 1), name="state"))
 
 
 def thesis_table(summary: pd.DataFrame) -> pd.DataFrame:
-    """Path means and pooled drift quantiles, for the thesis; drifts as math strings to get a proper minus."""
+    """Path means and pooled CO2 and drift quantiles, for the thesis; drifts as math strings to get a proper minus."""
     drift = lambda col: [f"${d:.2f}$" for d in summary[col]]
     return pd.DataFrame({"State": summary.index.astype(str),
                          "Mean CO$_2$ (ppm)": summary["co2_mean"].to_numpy(),
+                         **{f"CO$_2$ $Q_{{{q:g}}}$ (ppm)": summary[f"co2_q{round(100 * q)}"].to_numpy()
+                            for q in QUANTILES},
                          "Mean drift (ppm / 30 min)": drift("drift_mean"),
                          **{f"Drift $Q_{{{q:g}}}$ (ppm / 30 min)": drift(f"drift_q{round(100 * q)}")
-                            for q in DRIFT_QUANTILES},
+                            for q in QUANTILES},
                          "Time in state (%)": 100 * summary["time_share_mean"].to_numpy()})
 
 
@@ -154,7 +156,8 @@ if __name__ == "__main__":
 
     co2, drift, share, occupancy = per_path_stats(paths, ys, args.states)
     summary = summary_table({"co2": co2, "drift": drift, "time_share": share}) \
-        .join(pooled_drift_quantiles(ys, occupancy, len(paths)))
+        .join(pooled_quantiles(ys, occupancy, len(paths), "co2")) \
+        .join(pooled_quantiles(np.diff(ys), occupancy[1:], len(paths), "drift"))
     print(summary.round(3).to_string())
     out = os.path.join(os.path.dirname(src), f"{args.model}_state_summary.csv")
     summary.to_csv(out)
@@ -169,7 +172,7 @@ if __name__ == "__main__":
                 f"of the {model_label(args.model)} with $K={args.states}$ states, from {n_paths} state paths sampled "
                 f"from $P(z_{{1:T}} \\mid y_{{1:T}})$ over the whole series. The mean CO$_2$, mean drift and time "
                 f"share are the mean over paths of each path's value. The quantiles $Q_{{0.25}}$ and $Q_{{0.75}}$ "
-                f"are taken over the drifts of all paths pooled into one series.",
+                f"of CO$_2$ and drift are taken over the values of all paths pooled into one series.",
         max_width=True))
 
     probs = smoothed_probs(room, args.states, args.model, args.tag)
