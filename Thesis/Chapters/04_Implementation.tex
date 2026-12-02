@@ -5,7 +5,7 @@ amount of feedback needed to estimate thermal comfort curves.\\
 It also goes into detail about the coding envoriment, what libraries were used and why, 
 how the code was designed. For each section, a path to the file will also be mentioned such that 
 the reader can run the files themselves. 
-\section{Model Fitting}
+\section{Evaluation of Fit}
 \subsection{Train-Validation-Test split} 
 Our models are strcutred such that they can learn online and because it is important for the models to be able 
 to predict future occupancy, it has been choosen to split the data up into a training (65\%), validation (15\%) and test set. 
@@ -15,6 +15,111 @@ In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $
 $\mathcal{Y}_{\text{test}}$, where $\mathcal{Y} = (\mathcal{Y}_{\text{train}},\mathcal{Y}_{\text{val}}, \mathcal{Y}_{\text{test}}$), 
 where $\mathcal{Y}$ denotes the whole observed sequence. 
 
+\subsection{Out-of-sample}
+To evaluate the predictive performance of the models, the forecasts $\hat{y}_t$ are compared
+with the observations $y_t$ over $N$ forecasted time points.
+
+\subsubsection{Root mean square error}
+The root mean square error (RMSE) is defined as
+\begin{equation}
+    \mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{t=1}^{N} \left( y_t - \hat{y}_t \right)^2 },
+\end{equation}
+and measures the typical size of the forecast error in the unit of the data (ppm). Because the
+errors are squared, large errors are penalised more heavily than small ones.
+
+\subsubsection{Mean absolute percentage error}
+The mean absolute percentage error (MAPE) is defined as
+\begin{equation}
+    \mathrm{MAPE} = \frac{100}{N} \sum_{t=1}^{N} \left| \frac{y_t - \hat{y}_t}{y_t} \right|,
+\end{equation}
+and measures the average forecast error relative to the observed level in percent.
+For both metrics, a lower value indicates a better forecast.
+
+\subsection{Emission forecasting} \label{sec:emission-forecasting}
+Given the filtered state distribution $\mathbf{u}_{T|T}$ at the last observed time $T$ and a
+forecast horizon $H$ corresponding to $h$ time steps, the state distribution is propagated
+$h$ steps forward through the transition matrices,
+\begin{equation}
+    \mathbf{u}_{T+h|T} = \mathbf{u}_{T|T}\, \Gamma_{T+1} \Gamma_{T+2} \cdots \Gamma_{T+h}.
+\end{equation}
+The forecast is then the mean of the state-dependent emission means, weighted by the
+predicted state probabilities,
+\begin{equation}
+    \hat{y}_{T+h} = \sum_{i=1}^{k} u_{T+h|T}(i)\, \mu_i.
+\end{equation}
+For the autoregressive models, the state-dependent means depend on the previous emission,
+so instead of predicting $h$ steps ahead directly, the forecast is computed one step at a time.
+The first step is forecast from the last observed emission $y_T$; this forecast is then used to
+predict the second step, and so on up to step $h$. Each forecast is thus computed recursively
+from the previous forecast or observed emission,
+\begin{equation}
+    \mu_i(T+s) = \mu_i + \phi_i \left( \hat{y}_{T+s-1} - \mu_i \right), \qquad s = 1, \dots, h, \qquad \hat{y}_T = y_T,
+\end{equation}
+where $\mu_i(T+s)$ replaces $\mu_i$ in the weighted mean at step $s$.
+
+\subsection{In-sample}
+\subsubsection{Forecast Pseudo-residuals}
+To assess the goodness-of-fit, the pseudo-residuals
+defined in \textcite[Sec.~7.3]{zucchini2016} are used. The pseudo-residuals are defined as
+\begin{equation}
+    r_t = \Phi^{-1}\left(F_{t|t-1}(y_t \mid y_{1:t-1})\right),
+\end{equation}
+where $\Phi^{-1}$ is the inverse of the standard normal cumulative distribution function (CDF)
+and $F_{t|t-1}(y_t \mid y_{1:t-1})$ is the one-step-ahead predictive CDF of the observation $y_t$ given
+the previous observations $y_{1:t-1}$. Conditioning on the state, it is the mixture of the
+state-dependent CDFs $F_i$, weighted by the one-step-ahead predictive state distribution,
+\begin{equation}
+    F_{t|t-1}(y_t \mid y_{1:t-1}) = \sum_{i=1}^{k} u_{t|t-1}(i)\, F_i(y_t),
+    \qquad \mathbf{u}_{t|t-1} = \mathbf{u}_{t-1|t-1}\, \Gamma_t,
+\end{equation}
+where $F_i$ is the cumulative distribution function of the emission density $p_i$ associated
+with state $i$. The pseudo-residuals are expected to be
+independently and identically distributed (i.i.d.) standard normal if the model is correctly specified. 
+Therefore, the pseudo-residuals can be used to assess 
+the goodness-of-fit of the model by checking 
+whether they are normally distributed and uncorrelated. 
+
+\subsubsection{Information criteria}
+To compare the goodness-of-fit of different models,
+the Akaike information criterion (AIC), 
+the Bayesian information criterion (BIC) and the likelihood ratio test (LRT) are used.
+Let $\hat{L}$ denote the maximised likelihood of a model, $k$ the number of
+estimated parameters and $T$ the number of observations.
+
+The AIC \parencite[Sec.~6.1]{zucchini2016} is defined as
+\begin{equation}
+    \mathrm{AIC} = 2k - 2\ln \hat{L},
+\end{equation}
+and the BIC \parencite[Sec.~6.1]{zucchini2016} as
+\begin{equation}
+    \mathrm{BIC} = k \ln T - 2\ln \hat{L}.
+\end{equation}
+Both criteria reward a high likelihood and penalise the number of parameters,
+and the model with the lowest value is preferred. Since $\ln T > 2$ for $T > 7$,
+the BIC penalises additional parameters more heavily than the AIC and therefore
+tends to favour simpler models.
+
+\subsubsection{Likelihood ratio test}
+The LRT \parencite[Sec.~9.5]{pawitan2001} compares two nested models, where the base model
+with parameter space $\Theta_0$ is a restricted version of the complex model with
+parameter space $\Theta$. The test statistic is
+\begin{equation}
+    W = 2\left[\ell(\hat{\theta}) - \ell(\hat{\theta}_0)\right] \sim \chi^2_p,
+\end{equation}
+where $\ell(\hat{\theta})$ and $\ell(\hat{\theta}_0)$ are the maximised
+log-likelihoods of the complex and the base model, respectively, and
+$p = \dim\Theta - \dim\Theta_0$ is the difference in the number of parameters between
+the two models. The p-value is the probability, under the base model, of observing a test statistic at
+least as extreme as the observed $W$, i.e.\ $P(\chi^2_p \geq W)$, and the base model
+is rejected at the 5\% level when $W$ exceeds the 95\% quantile $\chi^2_{p,0.95}$ of the
+$\chi^2_p$ distribution. The $\chi^2_p$ distribution holds asymptotically, provided the
+null hypothesis lies in the interior of the parameter space. Note that this condition does not hold when
+comparing HMMs with different numbers of states, as the smaller model corresponds
+to parameters on the boundary of the larger model's parameter space
+(e.g.\ a transition probability equal to zero). The LRT is therefore only used
+for comparing nested models with the same number of states.
+
+\section{Model Fitting}
 \subsection{Seeding of models}
 It is known that the optimization problem of a HMM is typically
 a non-linear with multiple local maximas. [REFERENCE TO ZUCCHINE]
@@ -76,7 +181,7 @@ random number generator is seeded with $(N_{\text{states}}, m, k)$.
 The random starts are therefore
 reproducible and differ between models and between numbers of states.
 
-\subsection{Finding optimal model}
+\subsection{Decision rules for choosing fitted models on training data}
 When fitting the models, some selection rules have been appllied to rule out models that read a degenratiuve
 parameter fit. The models are then selected on a scoring rule, that focus on the average RMSE preformance aross
 8 steps on the validation set. For each horizon

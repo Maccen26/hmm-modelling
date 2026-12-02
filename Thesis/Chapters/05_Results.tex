@@ -106,11 +106,26 @@ are presented for 3 states.
 In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, we see that none of log difference in the my values 
 is negative, meaning that there is difference in the mean of the states. Its also clear that there is a difference in the distance between the means, as the distnace between 
 means from state 2 to 3 is larger. We see that state 1 mean sits close to the outside co2 with around 100pm difference. It's seen that none of the working paramers sit close to a boundary. \\
+\\
 In Figure~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters are presented with CI and the 
-marginal standard deviation of the state dependent emission distributions.  
-\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+marginal standard deviation of the state dependent emission distributions.  \\
 When looking at the natural parameters, state 1 is intepreted as a steady state. The wald CI around the mean 
-is narrow, and the estimated standard devation and 
+is narrow, and the estimated standard devation is also very small. The marginal standard devation is also small compared to the mean, and we
+see that with 2 standard deviations, most of the proberbility mass lies in the range of $(376\text{;}652)$. we see 
+that the state is concetrated on the lower co2 levels capture when the rooms more steady. This also shows in the high phi value, meaning
+this can be interpretened as a closed door state. For state 2 we see a mugh higher mean. but also a much higher marginal standard devation. Most of its proberbility
+mass lies in the range of $(819;2919)$ wich is a very volatile state. The lower phi value is 0.86 and its wald CI is not overlapping with any of the other states, 
+which means that this is a indications of increse in air change for this room. This state will can then be interpretated as a state
+which contains a open door or window for some period of time. The last state, state 3, containt a very high 
+co2 level, whcih is a bit odd. Looking at the marginal standard devation also, most of the proberbility mass would lay in the range 
+of $(4994;6646)$, which again is very high. We notice the standard devation is much lower in the last state even tough we would expect more erradic readings
+in state with higher co2, and espcially in a state with so high co2 mean, as this indicates that there is severel people present in the rooom
+and that the productin rate is high. 
+\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+In Figure~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the working parameters of the 
+\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+
+
 %\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 \input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 
@@ -121,7 +136,6 @@ is narrow, and the estimated standard devation and
 %\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
 \subsection{Transition Parameters}
-\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 \input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}

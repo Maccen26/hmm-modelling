@@ -381,39 +381,6 @@
       \field{title}{Statistical Modelling of Occupant Behaviour}
       \field{year}{2024}
     \endentry
-    \entry{pawitan2001}{book}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=2f754b8386eaccd215c5ae87adce5fa1}{%
-           family={Pawitan},
-           familyi={P\bibinitperiod},
-           given={Yudi},
-           giveni={Y\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {Oxford}%
-      }
-      \list{publisher}{1}{%
-        {Oxford University Press}%
-      }
-      \strng{namehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{fullhash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{fullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{bibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authorbibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authornamehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authorfullhash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authorfullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{978-0-19-850765-9}
-      \field{title}{In All Likelihood: Statistical Modelling and Inference Using Likelihood}
-      \field{year}{2001}
-    \endentry
     \entry{ucla_ologit}{online}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=d5d5d2e41282c7e8d39e8c65728e5736}{%
@@ -477,6 +444,39 @@
       \verb{url}
       \verb https://www.statsmodels.org/devel/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
       \endverb
+    \endentry
+    \entry{pawitan2001}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2f754b8386eaccd215c5ae87adce5fa1}{%
+           family={Pawitan},
+           familyi={P\bibinitperiod},
+           given={Yudi},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Oxford}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{fullhash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{fullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{bibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authorbibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authornamehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authorfullhash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authorfullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-19-850765-9}
+      \field{title}{In All Likelihood: Statistical Modelling and Inference Using Likelihood}
+      \field{year}{2001}
     \endentry
     \entry{uv}{online}{}{}
       \name{author}{1}{}{%

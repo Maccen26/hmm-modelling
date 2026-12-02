@@ -30,27 +30,27 @@
 \contentsline {subsection}{\numberline {3.3.2}Smoothed state probabilities}{14}{subsection.0.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}Posterior Sampling of State Paths}{14}{subsection.0.3.3.3}%
 \contentsline {subsection}{\numberline {3.3.4}Generating emission sequences from an HMM}{15}{subsection.0.3.3.4}%
-\contentsline {section}{\numberline {3.4}Model checking and comparison}{16}{section.0.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}In-sample}{16}{subsection.0.3.4.1}%
-\contentsline {subsubsection}{Forecast Pseudo-residuals}{16}{subsubsection*.10}%
-\contentsline {subsubsection}{Information criteria}{16}{subsubsection*.11}%
-\contentsline {subsubsection}{Likelihood ratio test}{16}{subsubsection*.12}%
-\contentsline {subsection}{\numberline {3.4.2}Out-of-sample}{17}{subsection.0.3.4.2}%
-\contentsline {subsubsection}{Root mean square error}{17}{subsubsection*.13}%
-\contentsline {subsubsection}{Mean absolute percentage error}{17}{subsubsection*.14}%
-\contentsline {subsection}{\numberline {3.4.3}Emission forecasting}{17}{subsection.0.3.4.3}%
-\contentsline {section}{\numberline {3.5}Ordinal logistic regression}{18}{section.0.3.5}%
-\contentsline {chapter}{\numberline {4}Methodology}{19}{chapter.0.4}%
-\contentsline {section}{\numberline {4.1}Model Fitting}{19}{section.0.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Train-Validation-Test split}{19}{subsection.0.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Seeding of models}{19}{subsection.0.4.1.2}%
+\contentsline {section}{\numberline {3.4}Ordinal logistic regression}{16}{section.0.3.4}%
+\contentsline {chapter}{\numberline {4}Methodology}{17}{chapter.0.4}%
+\contentsline {section}{\numberline {4.1}Evaluation of Fit}{17}{section.0.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Train-Validation-Test split}{17}{subsection.0.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Out-of-sample}{17}{subsection.0.4.1.2}%
+\contentsline {subsubsection}{Root mean square error}{17}{subsubsection*.11}%
+\contentsline {subsubsection}{Mean absolute percentage error}{17}{subsubsection*.12}%
+\contentsline {subsection}{\numberline {4.1.3}Emission forecasting}{18}{subsection.0.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}In-sample}{18}{subsection.0.4.1.4}%
+\contentsline {subsubsection}{Forecast Pseudo-residuals}{18}{subsubsection*.13}%
+\contentsline {subsubsection}{Information criteria}{18}{subsubsection*.14}%
+\contentsline {subsubsection}{Likelihood ratio test}{19}{subsubsection*.15}%
+\contentsline {section}{\numberline {4.2}Model Fitting}{19}{section.0.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Seeding of models}{19}{subsection.0.4.2.1}%
 \contentsline {paragraph}{Seeded starts.}{19}{paragraph*.16}%
 \contentsline {paragraph}{Random starts.}{20}{paragraph*.17}%
-\contentsline {subsection}{\numberline {4.1.3}Finding optimal model}{20}{subsection.0.4.1.3}%
+\contentsline {subsection}{\numberline {4.2.2}Decision rules for choosing fitted models on training data}{20}{subsection.0.4.2.2}%
 \contentsline {paragraph}{Selection rules.}{21}{paragraph*.18}%
-\contentsline {section}{\numberline {4.2}State Characterisation with FFBS Setup}{21}{section.0.4.2}%
-\contentsline {section}{\numberline {4.3}Thermal Comfort Curve Sample Estimation Setup}{22}{section.0.4.3}%
-\contentsline {section}{\numberline {4.4}Coding environment}{23}{section.0.4.4}%
+\contentsline {section}{\numberline {4.3}State Characterisation with FFBS Setup}{21}{section.0.4.3}%
+\contentsline {section}{\numberline {4.4}Thermal Comfort Curve Sample Estimation Setup}{22}{section.0.4.4}%
+\contentsline {section}{\numberline {4.5}Coding environment}{23}{section.0.4.5}%
 \contentsline {chapter}{\numberline {5}Model Results}{25}{chapter.0.5}%
 \contentsline {section}{\numberline {5.1}Model Selection \& Comparison}{25}{section.0.5.1}%
 \contentsline {section}{\numberline {5.2}Natural \& working parameters}{29}{section.0.5.2}%
@@ -58,13 +58,13 @@
 \contentsline {subsection}{\numberline {5.2.2}Transition Parameters}{31}{subsection.0.5.2.2}%
 \contentsline {section}{\numberline {5.3}State Characterization}{32}{section.0.5.3}%
 \contentsline {subsection}{\numberline {5.3.1}State dynamics}{32}{subsection.0.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Feedback by state}{34}{subsection.0.5.3.2}%
-\contentsline {section}{\numberline {5.4}Summary}{34}{section.0.5.4}%
-\contentsline {chapter}{\numberline {6}Thermal Comfort Curve Analysis}{35}{chapter.0.6}%
-\contentsline {section}{\numberline {6.1}Sample size determination}{36}{section.0.6.1}%
-\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{41}{section.0.6.2}%
-\contentsline {chapter}{\numberline {7}Discussion}{42}{chapter.0.7}%
-\contentsline {chapter}{\numberline {8}Conclusion}{43}{chapter.0.8}%
-\contentsline {chapter}{\numberline {9}Future Work}{44}{chapter.0.9}%
-\contentsline {chapter}{Bibliography}{45}{chapter*.44}%
-\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{47}{appendix.A}%
+\contentsline {subsection}{\numberline {5.3.2}Feedback by state}{35}{subsection.0.5.3.2}%
+\contentsline {section}{\numberline {5.4}Summary}{35}{section.0.5.4}%
+\contentsline {chapter}{\numberline {6}Thermal Comfort Curve Analysis}{36}{chapter.0.6}%
+\contentsline {section}{\numberline {6.1}Sample size determination}{37}{section.0.6.1}%
+\contentsline {section}{\numberline {6.2}Estimation of Thermal Comfort Curve for Room 15}{42}{section.0.6.2}%
+\contentsline {chapter}{\numberline {7}Discussion}{43}{chapter.0.7}%
+\contentsline {chapter}{\numberline {8}Conclusion}{44}{chapter.0.8}%
+\contentsline {chapter}{\numberline {9}Future Work}{45}{chapter.0.9}%
+\contentsline {chapter}{Bibliography}{47}{chapter*.44}%
+\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{49}{appendix.A}%
