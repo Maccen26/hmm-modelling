@@ -1,12 +1,48 @@
 \chapter{Thermal Comfort Curve Sample Size Estimation}
-This chapter will present the feedback estimated per state for the model AR(1)-HMM($\beta$) and use this as the initial parameters for the sample size determination. Given an optimistic underlying model, it will be determined how much data is needed before being able to make an estimate of the thermal comfort curve. 
+\section{Thermal Comfort Curve of Room 15}
+\input{Tables/room_015_comfort_cutpoints.tex}
 
-Figure~\ref{fig:room_015_cutpoints_vs_N_K3_s1} shows 
+\input{Tables/room_015_comfort_coefficients.tex}
+
+\section{Sample Size Determination of Comfort Curve}
+This chapter will present the feedback estimated per state for the model AR(1)-HMM($\beta$) 
+and use this as the initial parameters for the sample size determination. 
+Given an optimistic underlying model, it will be determined how much 
+data is needed before being able to make an estimate of the thermal comfort curve. 
+
+Figure~\ref{fig:room_015_cutpoints_vs_N_K3_s1} and Figure~\ref{fig:room_015_cutpoints_vs_N_K3_s1} shows the estimated cutoff points given 
+the number of votes as desribed in section~[INSERT REFERNCE TO SIMULATION SETUP]. As
+different beta values is related to the variance of the cutoff points, we are using beta values of 
+1 and 2 in the plots. Comparing (Insert refrences to figures), we see that the figure with beta=1 has a much higher 
+variance in the cutoff points comapred to figure with beta=2. Witht the figure with beta=2, we see that 
+it looks like the simulation converge to some variance on the cutoff points, whcih we would expect to be 
+the raltive varianc eon the logitsitc distribution. Given $\sigma=\frac{\pi^2}{3}$, then 
+we would expect $\text{VAR}(c_j) = \frac{\sigma}{\beta}$, as its defined as 
+$$
+y^* = \beta T + e \Rightarrow j| \pi_j > \beta T + e 
+$$
+where we can then define the cutoff point in temperatre with the variance as
+$$
+\pi_j = \beta c_j + e \Leftrightarrow c_j = \frac{\pi_j - e}{\beta}
+$$
+we would therefore expect the variance of the cut off points to be 
+$$
+\text{VAR}(c_j) = \text{VAR}(\frac{\pi_j - e}{\beta})=\text{VAR}(\frac{e}{\beta}) = \frac{1}{\beta^2} \frac{\pi^2}{3}
+$$
+This mean that beta can also been seen as the scale parameter in our Ordinal logistic regression as 
+$$
+s = \frac{1}{\beta}
+$$
+We see that for for beta = 1, thre is a huge stadard deviation when there is too few observations (most of the rooms actally have way fewer votes). \\
+Looking a the figure with beta=2, we see that around 100 votes is needed before the 
+variance around the cutoff points shrinks a lot more slowely. Looking at figure with beta=1, its more in the inverbval
+of 100-150 vots before we the variance becomes more stabile. 
 \input{Plots/simulation/room_015_cutpoints_vs_N_K3_s05.tex}
 
 \input{Plots/simulation/room_015_cutpoints_vs_N_K3_s1.tex}
 
-
+Table~\ref{tab:room_015_cutpoints_quantiles} shows the mean and CI of for the Figures~\ref{fig:room_015_cutpoints_vs_N_K3_s05} \& 
+\ref{fig:room_015_cutpoints_vs_N_K3_s1}. 
 \input{Tables/room_015_cutpoints_quantiles.tex}
 
 \input{Plots/simulation/room_015_weeks_vs_N_K3.tex}

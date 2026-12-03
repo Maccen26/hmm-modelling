@@ -11,6 +11,7 @@ uv run python -m drivers.analysis.test_metrics_table results/room_015/calibrated
 uv run python -m drivers.analysis.standard_errors results/room_015/calibrated_anchor -K 4   # writes {model}_standard_errors.csv
 uv run python -m drivers.analysis.params_table results/room_015/calibrated_anchor -K 4      # reads the standard errors
 uv run python -m drivers.analysis.replot --room 15 --states 3 4 5 6 7                       # validation / first-week / training-residual plots
+uv run python -m drivers.analysis.comfort_curve --room 15                                   # ordinal logit comfort curve on the valid votes
 ```
 
 The tables are written to `Thesis/Tables/<name>.tex`, named after the results folder. `predictive_metrics_across_states_table` writes the RMSE/MAPE-per-K table and holds the metrics loaders the two table scripts above share.

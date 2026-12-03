@@ -345,28 +345,36 @@
 \@writefile{toc}{\contentsline {chapter}{\numberline {6}Thermal Comfort Curve Sample Size Estimation}{38}{chapter.0.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=0.5$\,°C. Grey lines are the individual datasets and the red line the true value.}}{38}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s05}{{6.1}{38}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=0.5$\,°C. Grey lines are the individual datasets and the red line the true value}{figure.caption.36}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s05@cref}{{[figure][1][0,6]6.1}{[1][38][]38}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=1$\,°C. Grey lines are the individual datasets and the red line the true value.}}{39}{figure.caption.37}\protected@file@percent }
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s1}{{6.2}{39}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=1$\,°C. Grey lines are the individual datasets and the red line the true value}{figure.caption.37}{}}
-\newlabel{fig:room_015_cutpoints_vs_N_K3_s1@cref}{{[figure][2][0,6]6.2}{[1][38][]39}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses.}}{39}{table.caption.38}\protected@file@percent }
-\newlabel{tab:room_015_cutpoints_quantiles}{{6.1}{39}{Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses}{table.caption.38}{}}
-\newlabel{tab:room_015_cutpoints_quantiles@cref}{{[table][1][0,6]6.1}{[1][39][]39}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Room 015: weeks of monitoring until the $N$-th vote, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states. Grey lines are the individual datasets. The dashed green line marks $N=100$ votes, reached after 35.4 weeks on average, and the dashed red line marks 46 weeks, where the mean reaches $N=130$ votes.}}{40}{figure.caption.39}\protected@file@percent }
-\newlabel{fig:room_015_weeks_vs_N_K3}{{6.3}{40}{Room 015: weeks of monitoring until the $N$-th vote, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states. Grey lines are the individual datasets. The dashed green line marks $N=100$ votes, reached after 35.4 weeks on average, and the dashed red line marks 46 weeks, where the mean reaches $N=130$ votes}{figure.caption.39}{}}
-\newlabel{fig:room_015_weeks_vs_N_K3@cref}{{[figure][3][0,6]6.3}{[1][39][]40}{}{}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Discussion}{41}{chapter.0.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Thermal Comfort Curve of Room 15}{38}{section.0.6.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Room 015: cut-points of the thermal comfort curve on the temperature scale, $c_k = 20 + \theta _k / \beta $, estimated by ordinal logistic regression on the 38 valid votes, with delta-method standard errors and 95\,\% Wald confidence intervals.}}{38}{table.caption.36}\protected@file@percent }
+\newlabel{tab:room_015_comfort_cutpoints}{{6.1}{38}{Room 015: cut-points of the thermal comfort curve on the temperature scale, $c_k = 20 + \theta _k / \beta $, estimated by ordinal logistic regression on the 38 valid votes, with delta-method standard errors and 95\,\% Wald confidence intervals}{table.caption.36}{}}
+\newlabel{tab:room_015_comfort_cutpoints@cref}{{[table][1][0,6]6.1}{[1][38][]38}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Room 015: coefficients of the ordinal logistic regression on the 38 valid votes as reported by statsmodels, with $T$ the temperature centred at 20\,°C. The thresholds $k/(k+1)$ are statsmodels' parametrisation: the first is $\theta _1$, the others the log-increments $\log (\theta _k - \theta _{k-1})$. Significance is at the 5\,\% level.}}{38}{table.caption.37}\protected@file@percent }
+\newlabel{tab:room_015_comfort_coefficients}{{6.2}{38}{Room 015: coefficients of the ordinal logistic regression on the 38 valid votes as reported by statsmodels, with $T$ the temperature centred at 20\,°C. The thresholds $k/(k+1)$ are statsmodels' parametrisation: the first is $\theta _1$, the others the log-increments $\log (\theta _k - \theta _{k-1})$. Significance is at the 5\,\% level}{table.caption.37}{}}
+\newlabel{tab:room_015_comfort_coefficients@cref}{{[table][2][0,6]6.2}{[1][38][]38}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Sample Size Determination of Comfort Curve}{38}{section.0.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=0.5$\,°C. Grey lines are the individual datasets and the red line the true value.}}{39}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s05}{{6.1}{39}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=0.5$\,°C. Grey lines are the individual datasets and the red line the true value}{figure.caption.38}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s05@cref}{{[figure][1][0,6]6.1}{[1][39][]39}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=1$\,°C. Grey lines are the individual datasets and the red line the true value.}}{40}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s1}{{6.2}{40}{Room 015: estimated cut-points of the comfort curve against the number of votes $N$, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states and vote scale $s=1$\,°C. Grey lines are the individual datasets and the red line the true value}{figure.caption.39}{}}
+\newlabel{fig:room_015_cutpoints_vs_N_K3_s1@cref}{{[figure][2][0,6]6.2}{[1][39][]40}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses.}}{40}{table.caption.40}\protected@file@percent }
+\newlabel{tab:room_015_cutpoints_quantiles}{{6.3}{40}{Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta $) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 1$ and $\beta = 2$. The true value is given in parentheses}{table.caption.40}{}}
+\newlabel{tab:room_015_cutpoints_quantiles@cref}{{[table][3][0,6]6.3}{[1][40][]40}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Room 015: weeks of monitoring until the $N$-th vote, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states. Grey lines are the individual datasets. The dashed green line marks $N=100$ votes, reached after 35.4 weeks on average, and the dashed red line marks 46 weeks, where the mean reaches $N=130$ votes.}}{41}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:room_015_weeks_vs_N_K3}{{6.3}{41}{Room 015: weeks of monitoring until the $N$-th vote, from 200 datasets simulated from the AR(1)-HMM($\beta $) with $K=3$ states. Grey lines are the individual datasets. The dashed green line marks $N=100$ votes, reached after 35.4 weeks on average, and the dashed red line marks 46 weeks, where the mean reaches $N=130$ votes}{figure.caption.41}{}}
+\newlabel{fig:room_015_weeks_vs_N_K3@cref}{{[figure][3][0,6]6.3}{[1][40][]41}{}{}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Discussion}{42}{chapter.0.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Conclusion}{42}{chapter.0.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Conclusion}{43}{chapter.0.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{\numberline {9}Future Work}{43}{chapter.0.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {9}Future Work}{44}{chapter.0.9}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{toc}{\contentsline {chapter}{Bibliography}{45}{chapter*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Bibliography}{45}{chapter*.42}\protected@file@percent }
 \abx@aux@page{27}{45}
 \abx@aux@page{28}{45}
 \abx@aux@page{29}{45}
