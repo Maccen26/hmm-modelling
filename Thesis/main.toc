@@ -69,7 +69,12 @@
 \contentsline {section}{\numberline {6.1}Thermal Comfort Curve \% Feedback Rate Estimation of Room 15}{38}{section.0.6.1}%
 \contentsline {section}{\numberline {6.2}Sample Size Determination of Comfort Curve}{39}{section.0.6.2}%
 \contentsline {chapter}{\numberline {7}Discussion}{43}{chapter.0.7}%
-\contentsline {chapter}{\numberline {8}Conclusion}{44}{chapter.0.8}%
-\contentsline {chapter}{\numberline {9}Future Work}{45}{chapter.0.9}%
-\contentsline {chapter}{Bibliography}{47}{chapter*.42}%
-\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{49}{appendix.A}%
+\contentsline {section}{\numberline {7.1}Data and calibration}{43}{section.0.7.1}%
+\contentsline {section}{\numberline {7.2}Physical model and its assumptions}{43}{section.0.7.2}%
+\contentsline {section}{\numberline {7.3}Statistical model and results}{44}{section.0.7.3}%
+\contentsline {section}{\numberline {7.4}Thermal comfort curve}{44}{section.0.7.4}%
+\contentsline {section}{\numberline {7.5}Scope: one room in a connected building}{45}{section.0.7.5}%
+\contentsline {chapter}{\numberline {8}Conclusion}{47}{chapter.0.8}%
+\contentsline {chapter}{\numberline {9}Future Work}{48}{chapter.0.9}%
+\contentsline {chapter}{Bibliography}{49}{chapter*.42}%
+\contentsline {chapter}{\numberline {A}Proof of the AR(1) representation}{51}{appendix.A}%
