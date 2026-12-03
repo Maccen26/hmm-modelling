@@ -1,5 +1,26 @@
-\chapter{Thermal Comfort Curve Sample Size Estimation}
-\section{Thermal Comfort Curve of Room 15}
+\chapter{Thermal Comfort Curve Analysis}
+This chapter presents the thermal comfort curve and the feedback rate estimated for Room 15. These estimates
+are then used as the starting point for determining the sample size needed to estimate the thermal comfort
+curve, under the assumption that the underlying models hold.
+
+\section{Thermal Comfort Curve \% Feedback Rate Estimation of Room 15}
+\Cref{tab:room_015_comfort_cutpoints} shows the estimated cut-points of the thermal comfort curve on the
+temperature scale together with their standard errors and 95\,\% confidence intervals. The standard errors lie
+between 0.38 and 1.25\,°C, so the confidence intervals extend from about $\pm 0.75$ to $\pm 2.4$\,°C around the
+estimates. This is imprecise compared to the range spanned by the cut-points themselves, which only goes from
+20.06\,°C to 25.18\,°C, i.e.\ about 5\,°C. As a consequence, the confidence intervals overlap for two of the three
+pairs of neighbouring cut-points (opt0\,$|$\,opt1 with opt1\,$|$\,opt2, and opt2\,$|$\,opt3 with opt3\,$|$\,opt4),
+so several of the category boundaries cannot be separated significantly.
+
+\Cref{tab:room_015_comfort_coefficients} reports the coefficients of the ordinal logistic regression as estimated
+by statsmodels. All threshold parameters are significant at the 5\,\% level with $p$-values below 0.01, except the
+last threshold 3/4 ($p = 0.12$), which describes the step from category 3 to category 4. The data therefore give no
+statistically significant separation between these two categories, which agrees with the overlapping confidence
+intervals of the two lowest cut-points in \cref{tab:room_015_comfort_cutpoints}. The temperature coefficient is
+estimated to $\beta = -1.32$ with a 95\,\% confidence interval from $-2.32$ to $-0.32$. Since the slope is this
+uncertain, the bounds of the interval, $|\beta| = 0.32$ and $|\beta| = 2.32$, are used for the two sample size
+determinations in the following section.
+
 \input{Tables/room_015_comfort_cutpoints.tex}
 
 \input{Tables/room_015_comfort_coefficients.tex}
@@ -8,42 +29,56 @@
 This chapter will present the feedback estimated per state for the model AR(1)-HMM($\beta$) 
 and use this as the initial parameters for the sample size determination. 
 Given an optimistic underlying model, it will be determined how much 
-data is needed before being able to make an estimate of the thermal comfort curve. 
+data is needed before being able to make an estimate of the thermal comfort curve.
+As a reference for how many votes are needed, a cut-point is regarded as sufficiently well determined when the
+95\,\% quantile range of its estimate lies within $\pm 0.5$\,°C of the true value. This threshold was discussed
+with the supervisors of the project and is only used as a reference point for the number of votes needed, not as
+a strict requirement.
 
-Figure~\ref{fig:room_015_cutpoints_vs_N_K3_s1} and Figure~\ref{fig:room_015_cutpoints_vs_N_K3_s1} shows the estimated cutoff points given 
-the number of votes as desribed in section~[INSERT REFERNCE TO SIMULATION SETUP]. As
-different beta values is related to the variance of the cutoff points, we are using beta values of 
-1 and 2 in the plots. Comparing (Insert refrences to figures), we see that the figure with beta=1 has a much higher 
-variance in the cutoff points comapred to figure with beta=2. Witht the figure with beta=2, we see that 
-it looks like the simulation converge to some variance on the cutoff points, whcih we would expect to be 
-the raltive varianc eon the logitsitc distribution. Given $\sigma=\frac{\pi^2}{3}$, then 
-we would expect $\text{VAR}(c_j) = \frac{\sigma}{\beta}$, as its defined as 
-$$
-y^* = \beta T + e \Rightarrow j| \pi_j > \beta T + e 
-$$
-where we can then define the cutoff point in temperatre with the variance as
-$$
-\pi_j = \beta c_j + e \Leftrightarrow c_j = \frac{\pi_j - e}{\beta}
-$$
-we would therefore expect the variance of the cut off points to be 
-$$
-\text{VAR}(c_j) = \text{VAR}(\frac{\pi_j - e}{\beta})=\text{VAR}(\frac{e}{\beta}) = \frac{1}{\beta^2} \frac{\pi^2}{3}
-$$
-This mean that beta can also been seen as the scale parameter in our Ordinal logistic regression as 
-$$
-s = \frac{1}{\beta}
-$$
-We see that for for beta = 1, thre is a huge stadard deviation when there is too few observations (most of the rooms actally have way fewer votes). \\
-Looking a the figure with beta=2, we see that around 100 votes is needed before the 
-variance around the cutoff points shrinks a lot more slowely. Looking at figure with beta=1, its more in the inverbval
-of 100-150 vots before we the variance becomes more stabile. 
+\Cref{fig:room_015_cutpoints_vs_N_K3_s05,fig:room_015_cutpoints_vs_N_K3_s1} show the estimated cut-points
+$c_j = \tau_j / \beta$ from \cref{eq:ordinal-cutpoint} against the number of votes $N$ for the simulation
+described in \cref{sec:sample-size-setup}. The slope $\beta$
+of the ordinal logistic model controls how much the votes scatter around the cut-points, so the simulation is run
+with two values of $\beta$. These are taken as the bounds of the 95\,\% confidence interval of $|\beta|$ estimated
+for Room 15 in \cref{tab:room_015_comfort_coefficients}, $\beta = 0.32$ and $\beta = 2.32$, so the two runs
+cover a pessimistic and an optimistic slope for the room.
+
+For
+$\beta = 2.32$ (\cref{fig:room_015_cutpoints_vs_N_K3_s05}) the mean is close to the true cut-points from the first
+votes, and the 95\,\% quantile range of each cut-point narrows from about $\pm 1$ to $\pm 1.4$\,°C at $N = 10$ to about
+$\pm 0.4$\,°C at $N = 100$ and $\pm 0.25$\,°C at $N = 300$. Beyond 100 votes, more votes only shrink the range
+slowly. For $\beta = 0.32$ (\cref{fig:room_015_cutpoints_vs_N_K3_s1}) the estimates are far more uncertain. Below
+about 50 votes many fits are unstable, the outer cut-points $c_1$ and $c_4$ are biased outwards until about 100 votes, and even after
+$N = 300$ votes the 95\,\% quantile range is still about $\pm 1$\,°C, about as wide as the range for $\beta = 2.32$ at
+$N = 10$. Room 15 has 38 valid votes, which for $\beta = 2.32$ gives cut-points within about $\pm 0.65$\,°C, but
+for $\beta = 0.32$ only within $\pm 3$ to $\pm 6$\,°C.
 \input{Plots/simulation/room_015_cutpoints_vs_N_K3_s05.tex}
 
 \input{Plots/simulation/room_015_cutpoints_vs_N_K3_s1.tex}
 
-Table~\ref{tab:room_015_cutpoints_quantiles} shows the mean and CI of for the Figures~\ref{fig:room_015_cutpoints_vs_N_K3_s05} \& 
-\ref{fig:room_015_cutpoints_vs_N_K3_s1}. 
+\Cref{tab:room_015_cutpoints_quantiles} gives the mean and the 2.5\,\% and 97.5\,\% quantiles over the simulated
+datasets behind \cref{fig:room_015_cutpoints_vs_N_K3_s05,fig:room_015_cutpoints_vs_N_K3_s1} at
+$N = 10, 40, 100, 200$ and $300$ votes. At $N = 10$ the ordinal logistic model could only be fitted to 56
+($\beta = 0.32$) and 93 ($\beta = 2.32$) of the 200 datasets, so this column rests on fewer datasets than the rest.
 \input{Tables/room_015_cutpoints_quantiles.tex}
+
+Measured against the $\pm 0.5$\,°C threshold, the two slopes lead to very different sample sizes. For
+$\beta = 0.32$ the uncertainty is very large even at $N = 100$ votes, where the 95\,\% quantile range of $c_1$ goes
+from 14.15 to 18.57\,°C and that of $c_4$ from 21.37 to 26.25\,°C. At $N = 300$ the ranges are still about
+$\pm 1$\,°C, so more than 300 votes would be needed to reach the threshold. For $\beta = 2.32$ all four cut-points
+are within about $\pm 0.5$\,°C of the true values at $N = 100$, so around 100 votes are sufficient.
+
+\Cref{fig:room_015_weeks_vs_N_K3} shows the number of weeks of monitoring needed to collect $N$ votes. On average,
+100 votes are collected after about 35 weeks. The red line at 46 weeks marks one year of monitoring. The simulation
+only generates ordinary working weeks (\cref{sec:sample-size-setup}), so holiday weeks are assumed to produce no
+votes, and each office is assumed to have 6 weeks of holiday per year, which leaves 46 working weeks in a year. One
+year of monitoring therefore gives about 130 votes on average. The purple line shows that 300 votes take 106.3 weeks
+on average, and dividing the number of weeks by 46 gives the number of years needed, here about 2.3 years.
+
+These durations are based on Room 15, the room whose occupants had the highest feedback rate of all the rooms.
+They are therefore the most optimistic estimate of how long a room has to be monitored before anything can be said
+about its thermal comfort curve. Even so, for $\beta = 2.32$ the 100 votes needed take about 35 weeks, and for
+$\beta = 0.32$ more than 300 votes, i.e.\ more than 2.3 years, would be needed.
 
 \input{Plots/simulation/room_015_weeks_vs_N_K3.tex}
 

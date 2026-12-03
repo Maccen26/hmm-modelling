@@ -515,7 +515,20 @@ cut-offs ($\alpha = 0$). The category probabilities are
 \begin{equation}
     P(V = j \mid x) = s(\tau_j - \beta x) - s(\tau_{j-1} - \beta x),
 \end{equation} \label{eq:ordinal-categori-prob}
-where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}. The slope and cut-offs
+where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}.
+
+The cut-offs $\tau_j$ live on the scale of the latent variable. To express them on the scale
+of the covariate, the event $V \leq j$ is rewritten in terms of $x$. For $\beta > 0$,
+\begin{equation}
+    V \leq j \iff y^* \leq \tau_j \iff x \leq \frac{\tau_j - \varepsilon}{\beta} = c_j - \frac{\varepsilon}{\beta},
+    \qquad c_j = \frac{\tau_j}{\beta},
+    \label{eq:ordinal-cutpoint}
+\end{equation}
+so $c_j$ is the cut-point on the covariate scale, around which the value of $x$ where the
+response switches from category $j$ to $j+1$ is scattered. With the temperature as covariate,
+$c_j$ is the temperature at which an occupant switches from one comfort category to the next.
+
+The slope and cut-offs
 are estimated by maximum likelihood using the \texttt{OrderedModel} class from
 \texttt{statsmodels} \parencite{statsmodels_ordered}.
 
