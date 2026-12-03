@@ -1,197 +1,116 @@
 \chapter{Model Results}
 This chapter will present what type of model best predicts the data and describes the training data, 
-and what number of states best describes the data. Then the working and natural parameters of the choosen model(s) will be presented
-along a analysis of the dynamics in the states from from the FFBS described in \ref{sec:theory-ffbs}. 
+and what number of states best describes the data. Then the working and natural parameters of the chosen model(s) will be presented along with an analysis of the dynamics in the states from the FFBS described in Section~\ref{sec:theory-ffbs}. 
 
 
 
 \section{Model Selection \& Comparison}
-As described in the experimental setup, we fit 4 models with an increasing order of complexity.
-Each increase adds a new layer to the structure of the models and capture a new dynamic of the room. \\
+As described in the experimental setup, 4 models are fitted with an increasing order of complexity.
+Each increase adds a new layer to the structure of the models and captures a new dynamic of the room. \\
 
 \subsection{In-sample comparison}
 \label{sec:results-in-sample}
-The following tables pressent in sample fits of our fitted models for state $2$ to $6$. 
+The following table presents the in-sample fits of the fitted models for $2$ to $6$ states. 
 \input{Tables/model_comparison_room_015_calibrated_anchor.tex}
 In Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, it is shown that across all states, 
 the test statistics always favour the more complex models for states 3 and 4.
-For state 6, there is no statistically significant evidence that HMM($\beta$) is better than the HMM model. We see that for states 5 and 6,
-the AIC and BIC do not always improve as well when we increase the model complexity, which is an indication that there are too many states
-in the models. Given our likelihood ratio test, it is conclueded that the complexity of the model shold be the 
-AR(1)-HMM($\beta$) model, as this is true across all states in the in sample. \\ 
-Within this model hiearchy, it can be seen that that from the BIC, that the 4 states model are the best. 
-The AIC, as described in \ref{sec:aic}, does not account for the incresement of parameters in our model, which can lead to 
-overfitting. We see that the 6 state model has a worse AIC than the 5 states, whcih also leads to conclude that 6 states is just worse. \\
-It' seen that from the BIC, that the two closes model in the incresement and decreasement of the states are state 3 and 5. 
+For 6 states, there is no statistically significant evidence that HMM($\beta$) is better than the HMM model. For 5 and 6 states, the AIC and BIC do not always improve as well when the model complexity is increased, which is an indication that there are too many states in the models. Given the likelihood ratio test, it is concluded that the complexity of the model should be the AR(1)-HMM($\beta$) model, as this is true across all numbers of states in sample. \\ 
+Within this model hierarchy, it can be seen from the BIC that the 4-state model is the best. 
+The AIC, as described in Section~\ref{sec:aic}, does not account for the increase of parameters in the model, which can lead to overfitting. The 6-state model has a worse AIC than the 5-state model, which also leads to the conclusion that 6 states is just worse. \\
+It is seen from the BIC that the two closest models when increasing and decreasing the number of states are the 3- and 5-state models. 
 \bigskip
 
 \subsection{Out-of-sample comparison}
 \label{sec:results-out-of-sample}
-Because in sample fits also denote how well our model explains the data, we also need an out of sample fit, 
-to make sure our model havent just "remembered" outliers with it states. \\
+Because in-sample fits also denote how well the model explains the data, an out-of-sample fit is also needed to make sure the model has not just ``remembered'' outliers with its states. \\
 This can very well be done by assigning a state that captures these outliers. 
 \input{Tables/forecast_comparison_room_015_calibrated_anchor_val.tex}
-Figure ~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} present the forecast metrics for the
-horizons $h=1,2,4,6,8$ steps, which corresponds to a range of $30$min to $4$ hours. This range is presented
+Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} presents the forecast metrics for the
+horizons $h=1,2,4,6,8$ steps, which correspond to a range of $30$ minutes to $4$ hours. This range is presented
 as it shows what complexities of the models capture what horizons and that the model should be able to predict around $3-4$
 hours ahead if it should be used to predict occupancy. \\
-In genereal across the horizons, when increasing the model complexity, the predictive metrics alsways becomes better. 
-We can see, that adding the autoregressive term drasitccally improve the preditvie metrics across all horizons compared to 
-the HMM($\beta$) and HMM models. This is a indications that the model is indeed modelled by a AR(1) process. \\
-Comparing AR(1)-HMM and AR(1)-HMM($\beta$) across the horizons, hte predictive metrics are almost the same up to horizon
-2. This tells us that so far, the change in co2 is only modelled by the AR(1) process, wich makes sense because as this captures the current dynamics and
-occupant behavour and this weights more than the covariates. However, from $h=4$ to $h=8$, we see that the AR(1)-HMM($\beta$) starts 
-outpreforming the AR(1)-HMM model. This tells us that on a longer forecast horizon, the covariates models the room dynamics. This also makes sense, 
-as on generel in a longer forecast horizons, the ocupant behvaour of the room has shifted. The predictive metrics therefore 
-indicate that the best model is again AR(1)-HMM($\beta$), as it prefroms the same on shorted horizons than HMM($\beta$), but better
-than all the other models on the longer horizons. \\
+In general, across the horizons, when increasing the model complexity, the predictive metrics always become better. 
+Adding the autoregressive term drastically improves the predictive metrics across all horizons compared to the HMM($\beta$) and HMM models. This is an indication that the data is indeed modelled by an AR(1) process. \\
+Comparing AR(1)-HMM and AR(1)-HMM($\beta$) across the horizons, the predictive metrics are almost the same up to horizon 2. This shows that so far, the change in $\text{CO}_2$ is only modelled by the AR(1) process, which makes sense, as this captures the current dynamics and occupant behaviour, and this weighs more than the covariates. However, from $h=4$ to $h=8$, the AR(1)-HMM($\beta$) starts outperforming the AR(1)-HMM model. This shows that on a longer forecast horizon, the covariates model the room dynamics. This also makes sense, as in general, on longer forecast horizons, the occupant behaviour of the room has shifted. The predictive metrics therefore indicate that the best model is again AR(1)-HMM($\beta$), as it performs the same on shorter horizons as HMM($\beta$), but better than all the other models on the longer horizons. \\
 \\
-Within the model AR(1)-HMM($\beta$), the $2,3$ and $4$ states preform the best on predictive metrics. We see for the $s=5$
-states, that on $h=8$, it acually has the worst MAPE score $4\%$ points. Looking the theRMSE, the 2 states preform almost the same on the predictive metrics
-as the 3 and 4 states. It is a bit worse on the RMSE score, but relatively, it is very little. We see that the 3 states preform the best on $h=6$ compared to the 4 state, 
-but the 4 states preform better on $h=8$. \\
+Within the model AR(1)-HMM($\beta$), the $2$, $3$ and $4$ states perform the best on the predictive metrics. For $s=5$ states, at $h=8$, the model actually has the worst MAPE score, by about $4\%$ points. Looking at the RMSE, the 2 states perform almost the same on the predictive metrics as the 3 and 4 states. It is a bit worse on the RMSE score, but relatively, it is very little. The 3 states perform the best on $h=6$ compared to the 4 states, but the 4 states perform better on $h=8$. \\
 \\
-Because the 4 states best explain the traning data and is one of the best preforming models on the horizons, we will chose 
-this model as a candidate for explaing the rooms dynamics. The second model we will choose as a candita is the 3 states, as it exlained the training data almost as well 
-as the 5 states, but preformed the same as the 4 states on predictive metrics. 
+Because the 4-state model best explains the training data and is one of the best performing models on the horizons, this model is chosen as a candidate for explaining the room's dynamics. The second model chosen as a candidate is the 3-state model, as it explained the training data almost as well as the 5-state model, but performed the same as the 4-state model on the predictive metrics. 
 \bigskip
 
 \subsection{Comparing 3 and 4 states for the AR(1)-HMM($\beta$)}
 \label{sec:results-3-vs-4-states}
-We now want to look at the residuals of our models on the training data and our validation data. 
+The residuals of the models on the training data and the validation data are now examined. 
 
 \input{Plots/results/room_015_ar1_hmm_beta_residuals_qq.tex}
-Figure ~\ref{fig:room_015_ar1_hmm_beta_residuals_qq} shows the forecast pseudo residuals on
-both the training and validation data, to see how well our model explain an insample data set and a out of sample dataset. 
-We can see that the 4 state model explain the dataset best in sample and out of sample. The 3 state model seems to miss capturing the more 
-extrame values compared to the 4 states, only seem to miss capturing the higher extreme values. This tells us that model 4 
-explains both in sample and out of sample data best. 
+Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_qq} shows the forecast pseudo-residuals on both the training and validation data, to see how well the models explain an in-sample dataset and an out-of-sample dataset. 
+The 4-state model explains the dataset best in sample and out of sample. The 3-state model seems to miss capturing the more extreme values compared to the 4-state model, which only seems to miss capturing the higher extreme values. This shows that the 4-state model explains both in-sample and out-of-sample data best. 
 
 \input{Plots/results/room_015_ar1_hmm_beta_residuals_acf.tex}
-Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows the autocorrelation in the forecast pseudo residuals for both the traning and validation dataset. 
+Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows the autocorrelation in the forecast pseudo-residuals for both the training and validation datasets. 
 In both ACFs the most noticeable feature is a negative autocorrelation at lag 1, about $-0.12$ for $K=3$ and
 $-0.19$ for $K=4$. For $K=3$, lags 2--5 also lie slightly above the band, while for $K=4$ nearly all lags
 beyond lag 1 are inside or at the edge of the band. With a pointwise 95\% band over 48 lags, 2--3 lags
-outside the band are expected by chance, so apart from lag 1 the residuals are close to uncorrelated, but there seem 
-to be some cycle left in the residuals, as for all 4 subplots, the 47 acf lag is outside it confidence band. We see that 
-the autocorrelation in the training data is the same as in the validation data. \\
+outside the band are expected by chance, so apart from lag 1 the residuals are close to uncorrelated, but there seems to be some cycle left in the residuals, as for all 4 subplots, the ACF at lag 47 is outside its confidence band. The autocorrelation in the training data is the same as in the validation data. \\
 \bigskip
 
-Both models preforms the same on the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} for the
-AR(1)-HMM($\beta$) models for states 3 and 4. In Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, its seen that the 
-test-statistics almost always favor the more complex model, and that within the AR(1)-HMM($\beta$) models, the 4 states is the best in the BIC statistics, 
-which also penalizy the number of parameters. The 3 state model is second closes to the best explainng model. In the QQ-plots of the forecast 
-pseud residuals in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_qq}, it's seen that state 4 explains the traning data very well, and that the 3 states miss 
-some lower outliers, whcih can be due to sudden drops in the co2 levels. In the validation QQ-plot, it's shown that the 4 states again capure the data 
-a bit better compared to the 3 states, but both seems to miss sudden rises in the co2 levels. The autorccorelation plot in 
-Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} tells us that the models capture the same temporal dynamics in the data, but seems 
-to not capture all, as there is more than the expected number of algs outside the confidence band, and there seems to be a patteren for every around 24 hours, 
-where the lag becomes significant again. \\
-Due to model 3 and 4 preforming the same on the predictive metrics and they both capture the same amount 
-of temporal dynamics in the data, we will move on with both models and inspect the working and natural parameters of both. \\
+Both models perform the same on the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} for the AR(1)-HMM($\beta$) models with 3 and 4 states. In Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, it is seen that the test statistics almost always favour the more complex model, and that within the AR(1)-HMM($\beta$) models, the 4-state model is the best in the BIC statistic, which also penalises the number of parameters. The 3-state model is the second closest to the best explaining model. In the QQ-plots of the forecast pseudo-residuals in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_qq}, it is seen that the 4-state model explains the training data very well, and that the 3-state model misses some lower outliers, which can be due to sudden drops in the $\text{CO}_2$ levels. In the validation QQ-plot, it is shown that the 4-state model again captures the data a bit better compared to the 3-state model, but both seem to miss sudden rises in the $\text{CO}_2$ levels. The autocorrelation plot in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows that the models capture the same temporal dynamics in the data, but seem not to capture all of them, as there are more than the expected number of lags outside the confidence band, and there seems to be a pattern around every 24 hours, where the lag becomes significant again. \\
+Because the 3- and 4-state models perform the same on the predictive metrics and both capture the same amount of temporal dynamics in the data, both models are carried forward, and the working and natural parameters of both are inspected. \\
 \bigskip
 
-To make a final comparison of the models, we will look at the test predictive metrics to check that the
-models can indeed be compared. \\
+To make a final comparison of the models, the predictive metrics on the test set are examined to check that the models can indeed be compared. \\
 \input{Tables/test_metrics_room_015_calibrated_anchor.tex}
-In Table~\ref{tab:test_metrics_room_015_calibrated_anchor} the horizon predictions are shown on the test set for the model 
-AR(1)-HMM($\beta$) for state 3 and 4. It can be seen, that the 3 states mainly preform better on the 
-predictive metrics. They are tied in MAPE at $h=8$, and the 3 model is slightly better in the $h=6$ horizon.
-Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, the models 
-seems to preform worse in the MAPE metrics, but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
+In Table~\ref{tab:test_metrics_room_015_calibrated_anchor}, the horizon predictions are shown on the test set for the model AR(1)-HMM($\beta$) with 3 and 4 states. It can be seen that the 3 states mainly perform better on the predictive metrics. They are tied in MAPE at $h=8$, and the 3-state model is slightly better at the $h=6$ horizon.
+Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, the models seem to perform worse on the MAPE metric, but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
 
 \section{AR(1)-HMM($\beta$) with 3 states}
 \label{sec:results-K3}
-This section present the natural parameters of the choosen models and their 
-interpretability. 
+This section presents the natural parameters of the chosen models and their interpretability. 
 \subsection{Emission parameters}
-Due to the constraints on our proberbility tranisition matrix and label swiching in the optimizer, we have transformed our working 
-parameters such that we have avoided label witching and removed the constrants.\\
+Due to the constraints on the probability transition matrix and label switching in the optimiser, the working parameters have been transformed such that label switching is avoided and the constraints are removed.\\
 \bigskip
 
-In Tabel~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the emission working parameters 
+In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the emission working parameters 
 are presented for 3 states. 
 \input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
-In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, we see that none of log difference in the my values 
-is negative, meaning that there is difference in the mean of the states. Its also clear that there is a difference in the distance between the means, as the distnace between 
-means from state 2 to 3 is larger. We see that state 1 mean sits close to the outside co2 with around 100pm difference. It's seen that none of the working paramers sit close to a boundary. \\
+In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, none of the log differences in the $\mu$ values is negative, meaning that there is a difference in the means of the states. It is also clear that there is a difference in the distance between the means, as the distance between the means from state 2 to 3 is larger. The state 1 mean sits close to the outside $\text{CO}_2$ level, with a difference of around 100 ppm. It is seen that none of the working parameters sit close to a boundary. \\
 \\
-In Figure~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters are presented with CI and the 
-marginal standard deviation of the state dependent emission distributions.  \\
-When looking at the natural parameters, state 1 is intepreted as a steady state. The wald CI around the mean 
-is narrow, and the estimated standard devation is also very small. The marginal standard devation is also small compared to the mean, and we
-see that with 2 standard deviations, most of the proberbility mass lies in the range of $(376\text{;}652)$. we see 
-that the state is concetrated on the lower co2 levels capture when the rooms more steady. This also shows in the high phi value, meaning
-this can be interpretened as a closed door state. For state 2 we see a mugh higher mean. but also a much higher marginal standard devation. Most of its proberbility
-mass lies in the range of $(819;2919)$ wich is a very volatile state. The lower phi value is 0.86 and its wald CI is not overlapping with any of the other states, 
-which means that this is a indications of increse in air change for this room. This state will can then be interpretated as a state
-which contains a open door or window for some period of time. The last state, state 3, containt a very high 
-co2 level, whcih is a bit odd. Looking at the marginal standard devation also, most of the proberbility mass would lay in the range 
-of $(4994;6646)$, which again is very high. We notice the standard devation is much lower in the last state even tough we would expect more erradic readings
-in state with higher co2, and espcially in a state with so high co2 mean, as this indicates that there is severel people present in the rooom
-and that the productin rate is high. 
+In Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters are presented with CIs and the marginal standard deviation of the state-dependent emission distributions.  \\
+When looking at the natural parameters, state 1 is interpreted as a steady state. The Wald CI around the mean 
+is narrow, and the estimated standard deviation is also very small. The marginal standard deviation is also small compared to the mean, and with 2 standard deviations, most of the probability mass lies in the range of $(376\text{;}652)$. The state is concentrated on the lower $\text{CO}_2$ levels captured when the room is more steady. This also shows in the high phi value, meaning this can be interpreted as a closed-door state. State 2 has a much higher mean, but also a much higher marginal standard deviation. Most of its probability mass lies in the range of $(819;2919)$, which makes it a very volatile state. The lower phi value is 0.86, and its Wald CI does not overlap with those of any of the other states, which is an indication of an increase in air change for this room. This state can then be interpreted as a state which contains an open door or window for some period of time. The last state, state 3, contains a very high $\text{CO}_2$ level, which is a bit odd. Looking at the marginal standard deviation also, most of the probability mass would lie in the range of $(4994;6646)$, which again is very high. The standard deviation is much lower in the last state, even though more erratic readings would be expected in a state with higher $\text{CO}_2$, and especially in a state with such a high $\text{CO}_2$ mean, as this indicates that there are several people present in the room and that the production rate is high. 
 \input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
 \subsection{Transition parameters}
-In Figure~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the working parameters of the 
-the tranistion matrix is presetned. What is quicly notices is that the tranisition for state 3 to 1 sits at the boudary of 
-our constraint, and the wald CI should there be ignored, as there are small to no cuvature in the objective function in this direction. This also aplies for state 2 to 3, 
-as this have a -53 negative logits.  \\
-We see that most of our beta parameters is containing zero in its wald CI. all the off days contains zero in its wald ci, 
-which would tells us that there is a indication that the base logits already model the off days. For our working hours, the only tranisitions, 
-that do not contain 0 in their wald CIs, is state 1 to 3 and 2 to 1. Here, the log odds increase going out of the state to state 3,  
-and decrease for gout out of state 2 to 1. This tells us that the chain wants to move to state 2 and be more likely to state in 2 of working hours. 
+In Table~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the working parameters of the transition matrix are presented. What is quickly noticed is that the transition from state 3 to 1 sits at the boundary of the constraint, and the Wald CI should therefore be ignored, as there is little to no curvature in the objective function in this direction. This also applies to state 2 to 3, as this has a negative logit of $-53$.  \\
+Most of the beta parameters contain zero in their Wald CI. All the off-day parameters contain zero in their Wald CI, 
+which is an indication that the base logits already model the off days. For the working hours, the only transitions that do not contain 0 in their Wald CIs are state 1 to 3 and 2 to 1. Here, the log-odds increase for going out of state 1 to state 3, and decrease for going out of state 2 to 1. This shows that the chain wants to move to state 2 and is more likely to stay in state 2 during working hours. 
 
 
 \input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
-In Figure~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters is shown of the tranistiion matrix
-for the $K=3$ states. Starting off with the base logits, we see that the chain almost certanily stay in state 1. 
-If it moves to state 2 or 3, it quickly, with in a few steps, move 1 state down. We also notice that moving
-from state 2 to 3 is zero, and state 3 to 1 is also zero, meaning that you can only enter state 3 from state 1, and you can only 
-move from state 3 to 1 trough state 2. As presente in (REF TO EMISSION PARAMETER SECTION), state 2 is volatile, meaning it must go to a more volatile state 
-before it can pass on to a steady state. We will not look at the off days, as we cannot say that there is a difference between these parameters and the 
-base tranisition matrix. However, looking at the working hours, we see a shift in the proberbilty of tranisiting. \\
-It becomes much more likely to go grom state 1 to 3, and there is a increase in the proberbility of staying in state 3 compared to the base transition. 
-There is also a increate in the proberbility of staying in state 2, as there is a decrease from going to state 1 from 2. This
-tells us that there is a higher chance og foing to state 3 from 1, in state 3 we cant say if there is a change in the transition 
-proberbilities, as those beta coefficients contained 0 in their Wald CI, but there is a increase in staying  state 2 and a lower proerbility 
-of going to state 1. 
+In Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters of the transition matrix are shown for $K=3$ states. Starting off with the base logits, the chain almost certainly stays in state 1. 
+If it moves to state 2 or 3, it quickly, within a few steps, moves 1 state down. The probability of moving from state 2 to 3 is zero, and from state 3 to 1 is also zero, meaning that state 3 can only be entered from state 1, and the chain can only move from state 3 to 1 through state 2. As presented in (REF TO EMISSION PARAMETER SECTION), state 2 is volatile, meaning it must go to a more volatile state 
+before it can pass on to a steady state. The off days will not be examined, as it cannot be said that there is a difference between these parameters and the base transition matrix. However, looking at the working hours, there is a shift in the probability of transitioning. \\
+It becomes much more likely to go from state 1 to 3, and there is an increase in the probability of staying in state 3 compared to the base transition. 
+There is also an increase in the probability of staying in state 2, as there is a decrease in going from state 2 to state 1. This shows that there is a higher chance of going to state 3 from 1. In state 3, it cannot be said whether there is a change in the transition probabilities, as those beta coefficients contained 0 in their Wald CI, but there is an increase in staying in state 2 and a lower probability of going to state 1. 
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
 \subsection{State dynamics}
-Trough our Monte Carlo simulation desribed in sec.~\ref{sec:ffbs-setup}, some summary statistics has been compauted
-to analyze the observed co2 valus associated with each state. \\
-Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} shows us the observed CO2 mean trough the process and the 
-mean drift with quantiles in our states. As Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} is computed from the 
-posteiour distribution, its descirbes our emission sequence and their underlying paths. What we see is that for state 1, the Mean CO2 is actually
-much higher than the estimated $\mu$ value, and the mean drift is negative with a very little positive drift at the $Q_{0.75}$ qantile. This tells us that state 1 
-is mainly a empty room and steade room, and enter the state from a higher co2 state. From the drift, we also see that most of the change in co2 is little
-negative, which again advocates for a empty room with a closed door. This state also sometomes seems to contain a little occupancy, as
-there is production of co2 that is higher than the air change in the room. \\
-The mean observed co2 values in state 2 and 3 is very interesting, as they are almost the same, 
-even tough state 3 had a much higher estomated mean in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}.
-The range of the observed co2 values is almost the same, so what differentiates is in wich way the place the distribution of the state.
-As seen in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the mean co2 siths closed to the estimated mean $\mu_2 \approx 1870$. 
-With a phi value of $\phi_2 = 0.86$, this gives us a mean value in the distribution of 
+Through the Monte Carlo simulation described in Section~\ref{sec:ffbs-setup}, some summary statistics have been computed to analyse the observed $\text{CO}_2$ values associated with each state. \\
+Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} shows the observed $\text{CO}_2$ mean through the process and the mean drift with quantiles in the states. As Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} is computed from the posterior distribution, it describes the emission sequence and its underlying paths. For state 1, the mean $\text{CO}_2$ is actually much higher than the estimated $\mu$ value, and the mean drift is negative, with a very small positive drift at the $Q_{0.75}$ quantile. This shows that state 1 is mainly an empty and steady room, which is entered from a higher $\text{CO}_2$ state. From the drift, it is also seen that most of the change in $\text{CO}_2$ is slightly negative, which again advocates for an empty room with a closed door. This state also sometimes seems to contain a little occupancy, as there is production of $\text{CO}_2$ that is higher than the air change in the room. \\
+The mean observed $\text{CO}_2$ values in states 2 and 3 are very interesting, as they are almost the same, even though state 3 had a much higher estimated mean in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}.
+The range of the observed $\text{CO}_2$ values is almost the same, so what differentiates them is in which way they place the distribution of the state.
+As seen in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the mean $\text{CO}_2$ sits close to the estimated mean $\mu_2 \approx 1870$. 
+With a phi value of $\phi_2 = 0.86$, this gives a mean value in the distribution of 
 $$
 \mu_2 + \phi_2(\hat{y} - \mu_2) = 1764.22
 $$
 
-As this is almost the same as the mean co2, this indicates that the room has found a equilibrum state here, were
-there is some open door perhaps that compensates for the production. This would also explain the drops and rises in state 2, as
-this would mean that the person just left the room or just closed the door. State 3 mayli containts postive drifts in CO2, meaning this is a
-build up state for the CO2 rooms. The range here would then indicate that state 3 definitely has occupancy given the model assumptions are true.
+As this is almost the same as the mean $\text{CO}_2$, this indicates that the room has found an equilibrium state here, where there is perhaps some open door that compensates for the production. This would also explain the drops and rises in state 2, as
+this would mean that the person just left the room or just closed the door. State 3 mainly contains positive drifts in $\text{CO}_2$, meaning this is a build-up state for the $\text{CO}_2$ in the room. The range here would then indicate that state 3 definitely has occupancy, given that the model assumptions are true.
 \input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
-In Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3}, both the off days and working hours are presented as mean proberbilites over the 
-sampled paths. In sub-figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_working}, we see that the proberbility if being in state 1 drops around the start 
-of the day and rises quickly at arund 16. Close to 18, the proberbilty is already over 0.8. For Room 3, we see 
-that it rises in the morning till around 10 and slowly decline after this, where at state 2 proberbility rises. This could be explained 
-as over a period of time, were the rooms has risen, the proberbility of it entering a steady state or people leaving the room or 
-having a open door is higher. Looking at subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_off}, itss
-pretty clear that the chain mainly just stays in state 1. We see a little increase in state 3 around working hours, 
-and this could be explained by that someone has actually worked in the weekend or been there for a short amount of time. 
+In Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3}, both the off days and working hours are presented as mean probabilities over the sampled paths. In Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_working}, the probability of being in state 1 drops around the start of the day and rises quickly at around 16. Close to 18, the probability is already over 0.8. For state 3, the probability rises in the morning until around 10 and slowly declines after this, whereas the state 2 probability rises. This could be explained by the fact that over a period of time where the room's $\text{CO}_2$ has risen, the probability of it entering a steady state or people leaving the room or having an open door is higher. Looking at Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_off}, it is pretty clear that the chain mainly just stays in state 1. There is a small increase in state 3 around working hours, and this could be explained by someone having actually worked at the weekend or been there for a short amount of time. 
 
 
 
@@ -200,30 +119,19 @@ and this could be explained by that someone has actually worked in the weekend o
 
 \section{AR(1)-HMM($\beta$) with 4 states}
 
-This section present the parameters and state dynamics of the same model, but with 4 states. 
+This section presents the parameters and state dynamics of the same model, but with 4 states. 
 \label{sec:results-K4}
 \subsection{Emission parameters}
-Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, the working parameters is presetned. We see here, that 
-one fo the parameters, the mean value in state 3, sits a the bounday and therefore the wald CI cannot be used. We see that the parameters of the mean
-is increasing again, besides in state 3, and that the working phi values is again different, besides 
-for state 3 and 4. \\
+In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, the working parameters are presented. Here, one of the parameters, the mean value in state 3, sits at the boundary, and therefore the Wald CI cannot be used. The parameters of the mean are increasing again, besides in state 3, and the working phi values are again different, besides for states 3 and 4. \\
 \input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} is the working parameters of the room. 
-We quickly notice the weird states 2 and 3. Bioth have the exact same mean values, but state 2 have a very large marginal 
-standard devation with a compared to its mean. We see that with 2 sd range, most of the proberbility mass lies in the 
-range of $(-369;1567)$, which seems to be a all observing state. State 3 has the same mean, buyt a mch smaller margianl standard devation, 
-so we would expect the emission distribution to have a more dense mass around the mean here. If look at state 4, 
-the mean is very high, much higher than we would expect the room to be in, and most of its mass lies in the range of $(3716;5520)$, 
-which is ofcourse also very high. It seens that state 2, which is the volatile state, has a lower phi value and a Wald CI
+Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the natural parameters of the room. 
+The weird states 2 and 3 are quickly noticed. Both have the exact same mean values, but state 2 has a very large marginal standard deviation compared to its mean. Within a range of 2 standard deviations, most of the probability mass lies in the range of $(-369;1567)$, which seems to be an all-observing state. State 3 has the same mean, but a much smaller marginal standard deviation, so the emission distribution would be expected to have a denser mass around the mean here. Looking at state 4, the mean is very high, much higher than the room would be expected to be in, and most of its mass lies in the range of $(3716;5520)$, which is of course also very high. It is seen that state 2, which is the volatile state, has a lower phi value and a Wald CI
 outside the range of the others. This indicates that the volatile state again captures open windows or open doors to the room, as there is
 a higher air change. 
 \input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 \subsection{Transition parameters}
-In Table~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, it is seen that most of the Wald CI's 
-, as for the tranistion parameters in K=3, they contain 0 in the $95\% CI's$. For the off days, 
-only transition $s_3 \rightarrow s_1, s_3 \rightarrow s_4$ is posistive and without 0 in the CI's. \\
-For working hours, only $s_3 \rightarrow s_4, s_4 \rightarrow s_1$ has not 0 in their wald ci. The transition
-from $s_3$ to $s_4$ is postive and $s_4 \rightarrow s_1$ is negative. 
+In Table~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, it is seen that most of the Wald CIs, as for the transition parameters for $K=3$, contain 0 in the 95\% CIs. For the off days, only the transitions $s_3 \rightarrow s_1$ and $s_3 \rightarrow s_4$ are positive and without 0 in the CIs. \\
+For working hours, only $s_3 \rightarrow s_4$ and $s_4 \rightarrow s_1$ do not have 0 in their Wald CIs. The transition from $s_3$ to $s_4$ is positive, and $s_4 \rightarrow s_1$ is negative. 
 \input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the transition parameters of the room in natural
 parameters.
@@ -232,38 +140,21 @@ In the base case, states 1 and 3 are very persistent ($\gamma_{11} = 0.97$, $\ga
 are left within a few steps. State 1 is almost only left to state 3, and $\gamma_{12}$ sits at the boundary, so state 2
 cannot be entered directly from state 1. The row of state 2 is poorly determined, as none of its base logits exclude 0. \\
 On off days, the significant betas lower the persistence of state 3 from $0.99$ to $0.79$, and the chain mainly
-goes back to state 1 ($\gamma_{31}$: $0.006 \rightarrow 0.16$), which fits a empty room on off days. \\
+goes back to state 1 ($\gamma_{31}$: $0.006 \rightarrow 0.16$), which fits an empty room on off days. \\
 In working hours, state 3 is left to state 4 with almost equal probability as staying ($\gamma_{34}$: $0.003 \rightarrow 0.49$),
 and state 4 rarely drops directly to state 1 ($\gamma_{41}$: $0.09 \rightarrow 0.01$), making state 4 more persistent
 ($\gamma_{44}$: $0.71 \rightarrow 0.86$). This gives a working day path of $s_1 \rightarrow s_3 \rightarrow s_4 \rightarrow s_2$,
-where the CO$_2$ builds up in state 4 and decays trough the volatile state 2, as also seen for $K=3$. The chain seems to be indefferent between 
-going to $s_3$ or $s_4$ from $s_2$ on working days, and $s_2$ and $s_3$ is likely to be visited for a few steps 
+where the CO$_2$ builds up in state 4 and decays through the volatile state 2, as also seen for $K=3$. The chain seems to be indifferent between 
+going to $s_3$ or $s_4$ from $s_2$ on working days, and $s_2$ and $s_3$ are likely to be visited for a few steps 
 before the chain ends up in $s_4$. 
 
 
 \subsection{State dynamics}
-This subsection presents the summary state statistics for 4 states model. 
+This subsection presents the summary state statistics for the 4-state model. 
 Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the summary statistics from 
-the simulated paths. We can see here, that the mean co2 of the states is higher for state $1,2$ and $3$ compared to the narual parameters of the 
-model, as shown in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}. State 1 has a small mean drift, and the quantiles for the drift
-is not extreme, so the interpretation of state 1 would be a empty room with a door closed. State 2 is the volatile state, whcih 
-also shows in the mean drift and the quantiles. This state seems to be entered from higher co2 states, and seems to capture large drifts in 
-the co2. This state would be interpretated as a open window or door state. State 3 has a smaller mean observed co2 value than state 2, even tough 
-they had the same $\mu$ values, and the quantiles of the drift is both negative and the mean drift is also negative. The phi value in state 3 was high as in the other states, 
-so this state could be interpretated as someone just left the room with a door closed. State 4 is again a build up state with the highest co2 mean and only positive drifts, 
-so this mean that someone has entered the room. 
+the simulated paths. Here, the mean $\text{CO}_2$ of the states is higher for states $1$, $2$ and $3$ compared to the natural parameters of the model, as shown in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}. State 1 has a small mean drift, and the quantiles for the drift are not extreme, so the interpretation of state 1 would be an empty room with a door closed. State 2 is the volatile state, which also shows in the mean drift and the quantiles. This state seems to be entered from higher $\text{CO}_2$ states, and seems to capture large drifts in the $\text{CO}_2$. This state would be interpreted as an open window or door state. State 3 has a smaller mean observed $\text{CO}_2$ value than state 2, even though they had the same $\mu$ values, and the quantiles of the drift are both negative, and the mean drift is also negative. The phi value in state 3 was high, as in the other states, so this state could be interpreted as someone having just left the room with a door closed. State 4 is again a build-up state with the highest $\text{CO}_2$ mean and only positive drifts, so this means that someone has entered the room. 
 \input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states} is the average state count over the simulations, where 
-Sub Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} is on the working day in the data and 
-Sub Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_off} is the off days. Sub Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} confirms 
-the interoreated states from the parameters. We see state 4 rise quicly during the morning and a increse in 
-the decrese in the slope around 16. State 2, whcih was the volatile state, seems to follow the same patteren
-as for the 3 states, where is increases during the day. The interpreation of state 2 was not howeever seen as a steady room, as it had a large drift. And due 
-to state 4 being in a higher proberbility, this effectively means that the chain jumps back to state 4, after there a been a higher period
-of air change in the room (open door/open window). State 2 seems to act as a intermedia state between the volatile and buid up state, 
-where is rises when the day is over. This could be explained by that the room uses it as a state before entering state 1. 
-As presented in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, state 3s mean was $\mu_3 = 598$ with a 
-$\sigma=28$, where at state 1 gaussian parameters was $\mu_1 = 480$ with $\sigma_1 = 20$. Both states had the same phi values, and we would expect a higher drift in state 3, 
-as the co2 values is higher here, so 
+Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states} shows the average state count over the simulations, where Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} is for the working days in the data and Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_off} is for the off days. Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} confirms the interpreted states from the parameters. State 4 rises quickly during the morning, and there is an increase in the decrease in the slope around 16. State 2, which was the volatile state, seems to follow the same pattern as for the 3 states, where it increases during the day. The interpretation of state 2 was, however, not a steady room, as it had a large drift. And due to state 4 having a higher probability, this effectively means that the chain jumps back to state 4 after there has been a period of higher air change in the room (open door/open window). State 2 seems to act as an intermediate state between the volatile and build-up states, where it rises when the day is over. This could be explained by the room using it as a state before entering state 1. 
+As presented in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, state 3's mean was $\mu_3 = 598$ with $\sigma_3 = 28$, whereas the Gaussian parameters of state 1 were $\mu_1 = 480$ with $\sigma_1 = 20$. Both states had the same phi values, and a higher drift would be expected in state 3, as the $\text{CO}_2$ values are higher here, so 
 \input{Plots/results/room_015_ar1_hmm_beta_daily_states.tex}
 \section{Chapter Summary}

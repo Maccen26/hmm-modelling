@@ -1,9 +1,8 @@
 \chapter{Proof of the AR(1) representation}
 \label{app:ar1-proof}
 
-Given our model of the $\text{CO}_2$ dynamics with noise in \cref{eq:sde},
-we now want to show that the process can be described as a discrete-time AR(1) process. \\
-Firstly, we recognise the diffusion process as an Ornstein-Uhlenbeck process, and the solution
+Given the model of the $\text{CO}_2$ dynamics with noise in \cref{eq:sde}, it will now be shown that the process can be described as a discrete-time AR(1) process. \\
+Firstly, the diffusion process is recognised as an Ornstein-Uhlenbeck process, and the solution
 of this process is given by \textcite[Sec.~1.13.1]{iacus2008} as 
 \begin{subequations}\label{eq:ou-solution}
 \begin{align}
@@ -11,7 +10,7 @@ of this process is given by \textcite[Sec.~1.13.1]{iacus2008} as
       + \left( \tilde{C}_0 - \frac{P}{\alpha} \right) e^{-\alpha t}
       + \sigma \int_0^t e^{-\alpha (t-u)} \, \mathrm{d}W_u
       \label{eq:ou-param1} \\
-\intertext{or, in the second parametrization,}
+\intertext{or, in the second parametrisation,}
 \tilde{C}(t) &= \mu + (\tilde{C}_0 - \mu) e^{-\alpha t}
       + \sigma \int_0^t e^{-\alpha (t-u)} \, \mathrm{d}W_u ,
       \qquad \mu = \frac{P}{\alpha},
@@ -24,24 +23,24 @@ as the equilibrium state of the process, which is the state that the process ten
 
 \bigskip
 
-If we then discretize the process with a time step $\Delta t$, we can write the process as
+If the process is then discretised with a time step $\Delta t$, it can be written as
 \begin{subequations}\label{eq:ar1-proof}
 \begin{align}
 \tilde{C}_{t+\Delta t} &= \mu + (\tilde{C}_0 - \mu) e^{-\alpha (t + \Delta t)}
       + \sigma \int_0^{t + \Delta t} e^{-\alpha (t + \Delta t - u)} \, \mathrm{d}W_u ,
       \label{eq:ar1-full} \\
-\intertext{where we can split the integral into two parts as}
+\intertext{where the integral can be split into two parts as}
 \sigma \int_0^{t + \Delta t} e^{-\alpha (t + \Delta t - u)} \, \mathrm{d}W_u
   &= \sigma \biggl( e^{-\alpha \Delta t} \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \notag \\
   &\qquad + \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u \biggr) .
       \label{eq:ar1-split} \\
-\intertext{We can then write out the process as}
+\intertext{The process can then be written out as}
 \tilde{C}_{t+\Delta t} &= \mu(1 - e^{-\alpha \Delta t}) + \mu e^{-\alpha \Delta t}
       + (\tilde{C}_0 - \mu) e^{-\alpha t} e^{-\alpha \Delta t} \notag \\
   &\quad + \sigma e^{-\alpha \Delta t} \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u
       + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u ,
       \label{eq:ar1-expanded}
-\intertext{We see then that}
+\intertext{It is then seen that}
 \tilde{C}_{t+\Delta t} &= \biggl( \mu + (\tilde{C}_0 - \mu) e^{-\alpha t}
       + \sigma \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \biggr) e^{-\alpha \Delta t} \notag \\
   &\quad + \mu (1 - e^{-\alpha \Delta t})
@@ -51,18 +50,14 @@ If we then discretize the process with a time step $\Delta t$, we can write the 
       \label{eq:ar1-recursion}
 \end{align}
 \end{subequations}
-We have now shown that the diffusion process is dependent on the previous emission $\tilde{C}_t$.\\ 
-But for it to be an AR(1) process, we need to show that the drift term 
-has mean 0, constant variance and is uncorrelated over time. [\textcolor{red}{MISSING REFERENCE}].\\
-Let $\Delta t = c \in \mathbb{N}$ be a constant time step and given that $\alpha, t \in \mathbb{R}_{\geq 0}$, then from 
-\cref{eq:ar1-recursion}, we can see that the drift term is given by
+It has now been shown that the diffusion process is dependent on the previous emission $\tilde{C}_t$.\\ 
+But for it to be an AR(1) process, it needs to be shown that the drift term has mean 0 and constant variance and is uncorrelated over time. [\textcolor{red}{MISSING REFERENCE}].\\
+Let $\Delta t = c \in \mathbb{N}$ be a constant time step, and given that $\alpha, t \in \mathbb{R}_{\geq 0}$, it can be seen from \cref{eq:ar1-recursion} that the drift term is given by
 \begin{equation}
     \sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u = 
 \end{equation}
-We recognize $e^{-\alpha (t+\Delta t-u)} $ as our stochastic term, which is deterministic, meaning
-that it is Itô integrable as $\int_{0}^{T}e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u < + \infty$. \\
-Therefore, from \textcite[Thm.~1.9.1]{iacus2008},
-we now know that the mean of the drift term is
+The function $e^{-\alpha (t+\Delta t-u)} $ is recognised as the stochastic term, which is deterministic, meaning that it is Itô integrable as $\int_{0}^{T}e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u < + \infty$. \\
+Therefore, from \textcite[Thm.~1.9.1]{iacus2008}, it is now known that the mean of the drift term is
 \begin{equation}
     \mathbb{E}\left[\sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u\right] = 0,
 \end{equation}
@@ -83,12 +78,11 @@ and that the variance is
     &= \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)
 \end{align}
 \end{subequations}
-We see that the variance is independent of $t$ and 
-that it is constant over time. \\
-We now only need to show that the covariance of the drift is 0. \\
-We define the time steps as $t_1, t_2 \in \mathbb{R}_{\geq 0}$ such that $t_1 < t_2$ and that the time steps are disjoint, meaning that $[t_1, t_1 + \Delta t] \cap [t_2, t_2 + \Delta t] = \emptyset$ 
+It is seen that the variance is independent of $t$ and that it is constant over time. \\
+It now only remains to show that the covariance of the drift is 0. \\
+The time steps are defined as $t_1, t_2 \in \mathbb{R}_{\geq 0}$ such that $t_1 < t_2$ and that the time steps are disjoint, meaning that $[t_1, t_1 + \Delta t] \cap [t_2, t_2 + \Delta t] = \emptyset$ 
 and that $t_1 + \Delta t = t_2$.
-We then define $e_k$ as the drift term at time $t_k$ such that
+Then $e_k$ is defined as the drift term at time $t_k$ such that
 \begin{equation}
 \begin{aligned}
     \mathbb{E}\left[e_k\right] &= 0 \\ 
@@ -96,8 +90,7 @@ We then define $e_k$ as the drift term at time $t_k$ such that
 \end{aligned}
 \end{equation}
 
-We now see that the covariance of the drift term is given by, 
-given that $j \neq k$,
+It is now seen that the covariance of the drift term is given by, for $j \neq k$,
 \begin{equation}
 \begin{aligned}
       \text{Var}(e_k + e_j) &= \text{Var}(e_k) +  \text{Var}(e_j) + 2\text{Cov}(e_k, e_j) \\
@@ -107,8 +100,7 @@ given that $j \neq k$,
 
 
 
-To compute $\text{Var}(e_k + e_j)$, we write both drift terms as integrals over
-the same interval $[0, T]$, where $T \geq \max(t_k, t_j) + \Delta t$, by
+To compute $\text{Var}(e_k + e_j)$, both drift terms are written as integrals over the same interval $[0, T]$, where $T \geq \max(t_k, t_j) + \Delta t$, by
 introducing the deterministic functions
 \begin{equation}
     f_k(u) = \mathbb{1}_{[t_k,\, t_k + \Delta t)}(u)\, e^{-\alpha (t_k + \Delta t - u)},
@@ -142,4 +134,4 @@ gives
     \text{Cov}(e_k, e_j) = 0, \qquad j \neq k .
 \end{equation}
 Hence the drift terms have mean zero, constant variance and are uncorrelated,
-and the discretized process is an AR(1) process.
+and the discretised process is an AR(1) process.

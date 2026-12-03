@@ -212,7 +212,7 @@ def create_summary_tables(gap_room: str) -> None:
     gaps.index = range(1, len(gaps) + 1)
     emit(gaps.rename(columns={"Duration": "Duration [h]"}),
          f"{gap_room.lower().replace(' ', '_')}_gaps",
-         f"Gaps of empty {int(STEP.total_seconds() // 60)} minute bins in {gap_room} (the ten longest, if there are "
+         f"Gaps of empty {int(STEP.total_seconds() // 60)}-minute bins in {gap_room} (the ten longest, if there are "
          f"more), with the mean calibrated CO$_2$ (ppm) in the bin just before and just after each gap.",
          index_name="Rank")
 

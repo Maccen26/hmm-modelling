@@ -1,19 +1,15 @@
 \chapter{Methodology}
-This section provides the experimental setup of the training, validation and test of the models. \\
-It provides a section on how the model was analyzed and how a the model was used to simulate and estimate the 
+This chapter provides the experimental setup of the training, validation and test of the models. \\
+It provides a section on how the model was analysed and how the model was used to simulate and estimate the 
 amount of feedback needed to estimate thermal comfort curves.\\ 
-It also goes into detail about the coding envoriment, what libraries were used and why, 
-how the code was designed. For each section, a path to the file will also be mentioned such that 
+It also goes into detail about the coding environment, what libraries were used and why, and how the code was designed. For each section, a path to the file will also be mentioned such that 
 the reader can run the files themselves. 
 \section{Evaluation of Fit}
 \subsection{Train-Validation-Test split} 
-Our models are strcutred such that they can learn online and because it is important for the models to be able 
-to predict future occupancy, it has been choosen to split the data up into a training (65\%), validation (15\%) and test set. 
-The split is visualised in Figure~\ref{fig:room_015_split}, 
+The models are structured such that they can learn online, and because it is important for the models to be able to predict future occupancy, it has been chosen to split the data into a training (65\%), validation (15\%) and test set. 
+The split is visualised in Figure~\ref{fig:room_015_split}. 
 \input{Plots/data/room_015_split.tex}
-In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $\mathcal{Y}_{\text{val}}$ and 
-$\mathcal{Y}_{\text{test}}$, where $\mathcal{Y} = (\mathcal{Y}_{\text{train}},\mathcal{Y}_{\text{val}}, \mathcal{Y}_{\text{test}}$), 
-where $\mathcal{Y}$ denotes the whole observed sequence. 
+In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $\mathcal{Y}_{\text{val}}$ and $\mathcal{Y}_{\text{test}}$, where $\mathcal{Y} = (\mathcal{Y}_{\text{train}},\mathcal{Y}_{\text{val}}, \mathcal{Y}_{\text{test}}$) denotes the whole observed sequence. 
 
 \subsection{Out-of-sample}
 To evaluate the predictive performance of the models, the forecasts $\hat{y}_t$ are compared
@@ -79,7 +75,7 @@ Therefore, the pseudo-residuals can be used to assess
 the goodness-of-fit of the model by checking 
 whether they are normally distributed and uncorrelated. 
 
-\subsubsection{Information criteria}
+\subsubsection{Information criteria} \label{sec:aic}
 To compare the goodness-of-fit of different models,
 the Akaike information criterion (AIC), 
 the Bayesian information criterion (BIC) and the likelihood ratio test (LRT) are used.
@@ -121,14 +117,12 @@ for comparing nested models with the same number of states.
 
 \section{Model Fitting}
 \subsection{Seeding of models}
-It is known that the optimization problem of a HMM is typically
-a non-linear with multiple local maximas. [REFERENCE TO ZUCCHINE]
+It is known that the optimisation problem of an HMM is typically non-linear with multiple local maxima. [REFERENCE TO ZUCCHINE]
 \\
-This means that the inital starting values matter a lot, as depending on the optimizer, is random
-what local minimum the optimizer ends up in. Therefore, it is important that we try different inital starting points.
-To find different local maximias, we use a warm start from the previous model and 10 random inits from the data. 
-The warm starts are always based on the base model, where the new introduced parameters are set determinitic or from the data.
-We will now introduce the methods for initiliazing the models. 
+This means that the initial starting values matter a lot, as, depending on the optimiser, it is random which local minimum the optimiser ends up in. Therefore, it is important to try different initial starting points.
+To find different local maxima, a warm start from the previous model and 10 random initialisations from the data are used. 
+The warm starts are always based on the base model, where the newly introduced parameters are set deterministically or from the data.
+The methods for initialising the models will now be introduced. 
 \paragraph{Seeded starts.}
 Let $\mathcal{Y}_{\text{train}}$ be the training observations, $s_y$ their sample standard
 deviation, $N_{\text{states}} = |\mathcal{S}|$ be the number of states and $\hat{Q}_y(p)$ their empirical $p$-quantile. The seeded starts for the models are
@@ -176,18 +170,15 @@ The models are fitted in a chain of
 $$
 \text{HMM} \rightarrow \text{HMM}(\beta) \rightarrow \text{AR(1)-HMM} \rightarrow \text{AR(1)-HMM}(\beta) 
 $$
-Given the $k$'th time fitting the chain and the model is the $m$'th model in the chain with $N_{\text{states}}$, the 
-random number generator is seeded with $(N_{\text{states}}, m, k)$. 
+Given that the chain is fitted for the $k$'th time and that the model is the $m$'th model in the chain with $N_{\text{states}}$ states, the random number generator is seeded with $(N_{\text{states}}, m, k)$. 
 The random starts are therefore
 reproducible and differ between models and between numbers of states.
 
 \subsection{Decision rules for choosing fitted models on training data}
-When fitting the models, some selection rules have been appllied to rule out models that read a degenratiuve
-parameter fit. The models are then selected on a scoring rule, that focus on the average RMSE preformance aross
-8 steps on the validation set. For each horizon
+When fitting the models, some selection rules have been applied to rule out models that reach a degenerate parameter fit. The models are then selected on a scoring rule that focuses on the average RMSE performance across 8 steps on the validation set. For each horizon
 $h \in H=\{1, 2, 4, 6, 8\}$ (from 30 minutes to 4 hours
 ahead), the fitted model makes the rolling $h$-step-ahead forecasts over the
-validation set as desribed in \ref{sec:emission-forecasting}. 
+validation set as described in Section~\ref{sec:emission-forecasting}. 
 The score of a start is the mean
 RMSE over the horizons,
 \begin{equation}
@@ -197,9 +188,7 @@ and the start with the lowest score is selected. If every start is rejected, the
 search stops with an error.
 
 
-The models were fitted with a L-BFGS algorithm using optax. This algorithm was selected due to the problem
-being a uncontrained one. The optimizer was run with 10,000 steps and a stopping rule of $\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\geq\; \varepsilon$
-where $ \varepsilon = 10^{-6}$ and $g(\theta)$ is the objective function handed to the optimizer.
+The models were fitted with an L-BFGS algorithm using optax. This algorithm was selected due to the problem being an unconstrained one. The optimiser was run with 10,000 steps and a stopping rule of $\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\geq\; \varepsilon$, where $ \varepsilon = 10^{-6}$ and $g(\theta)$ is the objective function handed to the optimiser.
 
 \paragraph{Selection rules.}
 Before scoring, starts whose fit has collapsed onto a degenerate solution are
@@ -223,28 +212,21 @@ rejected. A fitted start is rejected if any of the following holds:
 
 \section{State Characterisation with FFBS Setup}\label{sec:ffbs-setup}
 The hidden states of a fitted model are not observed, so they are characterised
-by sampling state paths from their posterior distribution with FFBS, as
-described in the section \ref{sec:theory-ffbs}. This lets us analyze how our values behave based on the uncertani
-assicuated with the underlying state. The analysis is done for the fitted
+by sampling state paths from their posterior distribution with FFBS, as described in Section~\ref{sec:theory-ffbs}. This makes it possible to analyse how the values behave based on the uncertainty associated with the underlying state. The analysis is done for the fitted
 AR(1)-HMM($\beta$) with 3 and 4 states and uses the parameters from the training fit without
 refitting. The forward algorithm is run over the whole observed series $\mathcal{Y}$.
 %The setup simulated a $100{,}000$ state paths
 %$S^{(p)}_{1:T}$, $p = 1, \dots, P$, are drawn from
 %$P(S_{1:T} \mid y_{1:T}, \theta)$. 
-Sampling the paths, instead of computing a
-single most likely path means that simple summary statistics can be computed with spread acorss the paths. 
-This let us analyze certain characstictics and the uncertany of these statistics. \\
-For each state $i$ and path $p$, let the indicator function $\mathds{1}^{(p)}_t(i)$ denote of path $p$ at time $t$ that state $i$ was visited,
-then we compute the mean observed $\text{CO}_2$ level, the mean drift
-$y_t - y_{t-1}$ in the state, which shows whether the $\text{CO}_2$ level
-rises or falls while the room is in the state, and the share of time spent in
-each state $s$ for each path $p$.
+Sampling the paths, instead of computing a single most likely path, means that simple summary statistics can be computed with spread across the paths. 
+This makes it possible to analyse certain characteristics and the uncertainty of these statistics. \\
+For each state $i$ and path $p$, let the indicator function $\mathds{1}^{(p)}_t(i)$ denote whether path $p$ visited state $i$ at time $t$. Then the mean observed $\text{CO}_2$ level, the mean drift $y_t - y_{t-1}$ in the state, which shows whether the $\text{CO}_2$ level rises or falls while the room is in the state, and the share of time spent in each state $s$ for each path $p$ are computed.
 \begin{align}
     \bar{y}^{(p)}_i &= \frac{\sum_{t=1}^{T} y_t\, \mathds{1}^{(p)}_t(i)}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)},
     &
     d^{(p)}_i &= \frac{\sum_{t=2}^{T} (y_t - y_{t-1})\, \mathds{1}^{(p)}_t(i)}{\sum_{t=2}^{T} \mathds{1}^{(p)}_t(i)},
     &
-    \pi^{(p)}_i &= \frac{1}{T} \sum_{t=1}^{T} \mathds{1}^{(p)}_t(i),
+    \pi^{(p)}_i &= \frac{1}{T} \sum_{t=1}^{T} \mathds{1}^{(p)}_t(i).
 \end{align}
 Each statistic is reported as its mean over the paths together with
 the 2.5\% and 97.5\% quantiles across the paths. To also show the spread of
@@ -272,14 +254,14 @@ quantiles of $\{p^{(p)}_h(i)\}_{p=1}^{P}$ across the paths, such that the band
 shows how much the daily profile varies between the sampled paths.
 
 Finally, the paths are used to estimate how often feedback is given in each
-state. The occupant feedback is binned onto the 30 minute time steps of the
+state. The occupant feedback is binned onto the 30-minute time steps of the
 series, such that $f_t = 1$ if at least one feedback was given in step $t$ and
 $f_t = 0$ otherwise. For each path, the number of feedbacks given in state $i$
 and the probability of feedback given the state are
 \begin{equation}
     n^{(p)}_i = \sum_{t=1}^{T} f_t\, \mathds{1}^{(p)}_t(i),
     \qquad
-    p^{(p)}_i = \frac{n^{(p)}_i}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)},
+    p^{(p)}_i = \frac{n^{(p)}_i}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)}.
 \end{equation}
 The mean of $p^{(p)}_i$ over the paths is used as the true feedback
 probability of each state in the sample size simulation in
@@ -320,14 +302,12 @@ state statistics and daily profiles are computed by
 by \texttt{drivers/simulation/feedback\_states.py} and, from the smoothed
 probabilities, by \texttt{drivers/simulation/feedback\_rates.py}.
 
-\section{Thermal Comfort Curve Sample Estimation Setup}\label{sec:sample-size-setup}
+\section{Thermal Comfort Curve Sample Size Estimation Setup}\label{sec:sample-size-setup}
 The aim of the simulation study is to determine how many feedback samples are
 needed before the thermal comfort curve of a room can be estimated, and how long
 the room has to be monitored to collect them. \\
 
-It is done by simulating $R = 200$ datasets, where each one sample in the dataset
-is simulated one 30 minute time step at a time from the fitted
-AR(1)-HMM($\beta$) until it holds $N_{\max} = 300$ feedbacks. For each dataset, the 
+It is done by simulating $R = 200$ datasets, where each dataset is simulated one 30-minute time step at a time from the fitted AR(1)-HMM($\beta$) until it holds $N_{\max} = 300$ feedbacks. For each dataset, the 
 following has been done: 
 
 \begin{enumerate}
@@ -343,33 +323,27 @@ following has been done:
         y_t = \mu_{S_t} + \phi_{S_t} (y_{t-1} - \mu_{S_t}) + \sigma_{S_t} \varepsilon_t,
         \qquad \varepsilon_t \sim \mathcal{N}(0, 1).
     \end{equation}
-    \item \textbf{Feedback} Whether feedback is given depends only on the
+    \item \textbf{Feedback.} Whether feedback is given depends only on the
     state, $f_t \mid S_t = i \sim \operatorname{Bernoulli}(p_i)$, where $p_i$ is
     the probability of feedback given state $i$ estimated from the room's
     sampled state paths in \cref{sec:ffbs-setup}.
-    \item \textbf{Temperature} The indoor temperature is drawn as
+    \item \textbf{Temperature.} The indoor temperature is drawn as
     $T_t \sim \mathcal{U}(15, 25)$\,°C, independently of the state, the
     $\text{CO}_2$ level and the feedback.
-    \item \textbf{Temperautre Vote} Given a feedback and a temperaure of a room,
-    a ordinal logistic model is used to sample a category of the feedback for our occupant. This lets
-    us then determine the amount of category votes needed to estimate the true underlying comfort curve. 
+    \item \textbf{Temperature Vote.} Given a feedback and a temperature of a room, an ordinal logistic model is used to sample a category of the feedback for the occupant. This then makes it possible to determine the number of category votes needed to estimate the true underlying comfort curve. 
     The true comfort curves are assumed to be 
     \begin{equation*}
         \underbrace{(-\infty, 17)}_{\text{opt0}} \;
         \underbrace{[17, 19)}_{\text{opt1}} \;
         \underbrace{[19, 21)}_{\text{opt2 (comfortable)}} \;
         \underbrace{[21, 23)}_{\text{opt3}} \;
-        \underbrace{[23, \infty)}_{\text{opt4}}.
+        \underbrace{[23, \infty)}_{\text{opt4}},
     \end{equation*}
     with the cutoff temperature points $c = (17, 19, 21, 23)$\,°C. \\
-    The simulatioin is run for with two beta coefficent, namely $\beta = (1, 2)$ to see
-    how the paramitzation affects the uncertainty. 
-    The proberbility of drawing a categori $j$ is then defined as in \ref{eq:ordinal-categori-prob}
+    The simulation is run with two beta coefficients, namely $\beta = (1, 2)$, to see how the parametrisation affects the uncertainty. 
+    The probability of drawing a category $j$ is then defined as in \cref{eq:ordinal-categori-prob}.
 \end{enumerate}
-This simulation design makes three simplifying assumptions wich are \\
-1) the temperature is uniform over the range of the cut-points and it does not depend on the state of the room,\\
-2) the decision to give feedback does not depend on the temperature but only on the state in the markov chain \\
-3) Feedback on temperature only depends on the temperature of the room. 
+This simulation design makes three simplifying assumptions, which are: \\ 1) the temperature is uniform over the range of the cut-points and it does not depend on the state of the room,\\ 2) the decision to give feedback does not depend on the temperature but only on the state in the Markov chain, and \\ 3) feedback on temperature only depends on the temperature of the room. 
 
 %\paragraph{Estimation.}
 %Each dataset is cut at its $N$'th vote, at time step $t_N$, for
@@ -438,11 +412,10 @@ This simulation design makes three simplifying assumptions wich are \\
 %and the plots are made by \texttt{drivers/simulation/plot\_sample\_size.py}.
 %
 \section{Coding environment}
-This section provides a overview of the coding envoriment and the libraries used and why they
-were choosen. \\
+This section provides an overview of the coding environment and the libraries used and why they were chosen. \\
 \bigskip
 
-The implementation of the HMM models is in Python 3.11 uv \parencite{uv} is used as a package manager.
+The implementation of the HMM models is in Python 3.11, and uv \parencite{uv} is used as the package manager.
 The exact versions of every library are recorded in a lock file, so the environment can be reproduced with
 a single \texttt{uv sync} command in the terminal, and uv also installs the pinned Python
 version. \\
@@ -451,9 +424,7 @@ which contains the HMMs themselves in the directory \texttt{/src}, and a set of
 scripts that clean the data, fit the models and evaluate them in the directory \texttt{/drivers}. The model
 library only depends on a small set of libraries. 
 \begin{itemize}
-    \item \textbf{JAX} (0.9.0) \parencite{jax2018}. All model computations,
-    (the emission densities, the transition matrices and the forward
-    algorithm), are written in JAX. JAX provides automatic differentiation, so
+    \item \textbf{JAX} (0.9.0) \parencite{jax2018}. All model computations (the emission densities, the transition matrices and the forward algorithm) are written in JAX. JAX provides automatic differentiation, so
     the gradient of the log-likelihood with respect to every model parameter is
     obtained without deriving it by hand. Since the likelihood is numerically sensitive, all
     computations are done in 64-bit floating point.
@@ -471,7 +442,7 @@ library only depends on a small set of libraries.
 The scripts around the library additionally use the following libraries:
 \begin{itemize}
     \item \textbf{pandas} (3.0) for loading, cleaning and aggregating the
-    $\text{CO}_2$ time series into 30 minute intervals.
+    $\text{CO}_2$ time series into 30-minute intervals.
     \item \textbf{Matplotlib} (3.10) and \textbf{seaborn} (0.13) for all
     figures.
     \item \textbf{statsmodels} (0.14) for the autocorrelation functions and

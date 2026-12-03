@@ -6,17 +6,16 @@ This chapter will present some summary statistics of the dataset used in the the
 Then an office room will be chosen as the focus, and some descriptive analytics will be presented to show properties
 of the data and to motivate the physical and statistical models.
 
-\section{Data type \& Collection method}
+\section{Data Type \& Collection Method}
 %Goal in this chapter is to communicate what data is used, how it has been collected,
 %how it has been processed,
 The data used in this project are $\text{CO}_2$ and feedback from occupants. The $\text{CO}_2$ data comes from sensors that measure $\text{CO}_2$ levels in ppm
-and the feedback data is divided into 5 groups, where the occupants could rate the temperature of a office. Both data types was collected from
-room 15 in building 303B at DTU (Technical University of Denmark).\\ %(\textit{Matematiktorvet 303B, 2800 Lundtofte}).
+and the feedback data is divided into 5 groups, where the occupants could rate the temperature of an office. Both data types were collected from
+Room 15 in building 303B at DTU (Technical University of Denmark).\\ %(\textit{Matematiktorvet 303B, 2800 Lundtofte}).
 Several other office rooms are
-also available in the dataset, but room 15 was chosen because it has the most temperature feedback from a single user and exhibits clear signals
+also available in the dataset, but Room 15 was chosen because it has the most temperature feedback from a single user and exhibits clear signals
 of occupancy in the $\text{CO}_2$ readings.\\
-The data are provided by
-Climify \parencite{climify}, and the data was collected in the period 01-11-2023 to 09-02-2024. There is one sensor in each office,
+The data was provided by Climify \parencite{climify}, and the data was collected in the period 01-11-2023 to 09-02-2024. There is one sensor in each office,
 and the sensors are mounted above the occupied zone.\\
 \\
 The offices in building 303B belong to employees at DTU, and students do not use these rooms. The rooms are
@@ -52,7 +51,7 @@ the room has been empty for a longer period.
 \bigskip
 
 Let $C_{t}$ be the $\text{CO}_2$ ppm value at time $t$, $\tilde{C}_{t}$ be the corrected $\text{CO}_2$ ppm value at time $t$ and
-$\bar{C}_t$ be the trailing 2 hour mean of $C_t$. $\bar{C}_t$ is used to smooth the ppm values, such that a single observation cannot give a false
+$\bar{C}_t$ be the trailing 2-hour mean of $C_t$. $\bar{C}_t$ is used to smooth the ppm values, such that a single observation cannot give a false
 equilibrium reading.
 
 A causal anchor baseline $b_t$ will be used, which only uses readings up to time $t$,
@@ -73,15 +72,15 @@ The baseline starts at $b_0 = 420$ ppm and is updated by two rules:
 The resulting baseline for Room 15 is shown in Figure~\ref{fig:room_015_anchor_floor}.
 \input{Plots/data/room_015_anchor_floor.tex}
 Since Rule A acts on the smoothed $\bar{C}_t$, the smoothed calibrated series never drops below 420 ppm. The calibrated
-30 minute bins are not strictly bounded, since single readings can lie below their 2 hour mean. In Room 15, 81 of the 4827 bins ($1.7\%$)
+30-minute bins are not strictly bounded, since single readings can lie below their 2-hour mean. In Room 15, 81 of the 4827 bins ($1.7\%$)
 fall below 420 ppm, spread over 10 days. Most of them lie within 10 ppm of 420 ppm, and the lowest is 388 ppm.
 These bins are kept rather than capped at 420 ppm. The ABC algorithm uses the $1.5\%$ quantile rather than the minimum, since a single
 erratic reading would otherwise pull the baseline too low, and thereby accepts that about $1.5\%$ of the readings lie below its floor.
-The 2 hour mean in Rule A plays the same role, and the $1.7\%$ of bins below 420 ppm are treated as sensor noise that the
+The 2-hour mean in Rule A plays the same role, and the $1.7\%$ of bins below 420 ppm are treated as sensor noise that the
 emission distribution absorbs, rather than as evidence about the baseline.
 
 \subsection{Binned Calibrated \texorpdfstring{$\text{CO}_2$}{CO2} Data} \label{sec:binned_calibrated_data}
-The calibrated readings are mean aggregated into 30 minute bins. In Room 15 this leaves only 3 empty bins, which form a single
+The calibrated readings are mean aggregated into 30-minute bins. In Room 15 this leaves only 3 empty bins, which form a single
 gap during the night of 13 November, as seen in \cref{tab:room_015_gaps}. Interpolating across the gap would use the reading after it
 and thereby break the online constraint, so the empty bins are instead forward-filled with the value of the last non-empty bin.
 As the calibrated $\text{CO}_2$ level only changes from 407.7 ppm to 413.5 ppm over the gap, the error introduced is small.
@@ -155,7 +154,7 @@ are now examined.
 The first question is whether the data contains autocorrelation.
 
 \input{Plots/data/room_015_calibrated_acf_pacf.tex}
-Figure~\ref{fig:room_015_calibrated_acf_pacf} clearly shows a 24 hour cycle, where the lag of one day is the most
+Figure~\ref{fig:room_015_calibrated_acf_pacf} clearly shows a 24-hour cycle, where the lag of one day is the most
 correlated of the daily peaks. After 7 days (336 bins), the correlation rises again, to a level above the lag of one day.
 This indicates a high correlation between observations 7 days apart, which also makes sense,
 as people can then be assumed to behave the same way on any given Monday.\\
@@ -181,19 +180,18 @@ also the weekday. There does not seem to be a weekly pattern, such as no people 
 \input{Plots/data/room_015_weekly_working_hours.tex}
 
 \section{Summary}
-In this chapter, the data used in the thesis was presented. The data consists of $\text{CO}_2$ readings from room 15 in building 303B at DTU,
+In this chapter, the data used in the thesis was presented. The data consists of $\text{CO}_2$ readings from Room 15 in building 303B at DTU,
 collected by Climify in the period 01-11-2023 to 09-02-2024, together with temperature feedback from a single user.\\
 \\
 Because the sensors drift and the room does not reach the outside level of 420 ppm, the ABC algorithm could not be used directly.
 Instead, an online calibration with a causal anchor baseline was presented in \cref{eq:calibration_anchor}. The baseline moves down at once
 when the smoothed readings fall below it, and moves up slowly towards daily anchors where the $\text{CO}_2$ has levelled off.
-The calibrated readings were mean aggregated into 30 minute bins, where a single gap of 3 bins was forward-filled to keep the online constraint,
+The calibrated readings were mean aggregated into 30-minute bins, where a single gap of 3 bins was forward-filled to keep the online constraint,
 and the temperature feedback was cleaned from 52 to 38 responses.\\
 \\
 The exploratory data analysis showed strong autocorrelation in the data, with a cyclic pattern that peaks every 24 hours
 and a correlation at a lag of 7 days above the lag of one day. The partial autocorrelation is significant for the first 3 lags,
 where the negative second lag can be interpreted as the earlier observation carrying less effect into the current observation. \\
-Finally, there were strong indications of a difference in the behaviour in the office between off days and working days,
-and that people are present from 8--17 in Room 15. This pattern is the same across the working days, which motivates covariates
+Finally, there were strong indications that the behaviour in the office differs between off days and working days, and that people are present from 8--17 in Room 15. This pattern is the same across the working days, which motivates covariates
 for the working hours and the weekday in the models.
 

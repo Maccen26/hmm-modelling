@@ -355,7 +355,7 @@ $p(X_t \mid Y_{1:t-1})$.
     \State $f_t \gets \max(f_t, 10^{-10})$
         \Comment{Clip to avoid division by zero}
     \State $u_{t|t} \gets \dfrac{u_t \odot g_t}{f_t}$
-        \Comment{Filtered state distribution (normalized)}
+        \Comment{Filtered state distribution (normalised)}
 \EndFor
 \State \Return $\{u_t\}$, $\{u_{t|t}\}$, $\{f_t\}$
 \end{algorithmic}
@@ -369,9 +369,9 @@ The log-likelihood is obtained by summing the log of the step likelihoods:
 Each likelihood step $f_t$ is the sum of the predicted state distribution $u_t$ multiplied by the emission densities $g_t$ for all states, 
 which gives the marginal likelihood of observing $y_t$ given the previous observations $y_{1:t-1}$.
 
-In litterature, the Baum-Welch algorithm is commonly used to learn parameters of a Hidden Markov Model.\\
-Unfortunately, this require motifying the algorithm for each new class of HMM.
-In this thesis, we will rely on the maximum likelihood estimate instead for learning the parameters of our mode. \\
+In the literature, the Baum-Welch algorithm is commonly used to learn the parameters of a Hidden Markov Model.\\
+Unfortunately, this requires modifying the algorithm for each new class of HMM.
+In this thesis, the maximum likelihood estimate is instead relied on for learning the parameters of the model. \\
 This can be defined as
 
 $$
@@ -379,15 +379,13 @@ $$
 $$
 %\subsection{Forward Backward Filtering} 
 %% I am unsure if this section is needed. Depends on if I write it into the model diagnostics
-Because the working parameters lies in the range of $(-\infty;\infty)$ wich is mapped into 
-a natural parameter range of $(0;1)$, the parameters can keep pushing to $-\infty$ if that transtiion is 0. \\
-However, we can stop this by making the optimization convex in the transition matrix by adding a ridge penality. Adding
-a ridge penality is the same as adding Gaussian priors on the transtion logits. optimization is defined as 
+Because the working parameters lie in the range of $(-\infty;\infty)$, which is mapped into a natural parameter range of $(0;1)$, the parameters can keep pushing to $-\infty$ if a transition is 0. \\
+However, this can be stopped by making the optimisation convex in the transition matrix by adding a ridge penalty. Adding a ridge penalty is the same as adding Gaussian priors on the transition logits. The optimisation is then defined as 
 $$
-\hat{\theta} = \arg\min_{\theta}(-\ell(\theta) - \lambda || \theta||^2)
+\hat{\theta} = \arg\min_{\theta}\left(-\ell(\theta) + \lambda \|\beta\|^2\right)
 $$
 where the prior variance is defined as $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$ 
-and the mean is $\mu_{\text{prior}} = 0$
+and the mean is $\mu_{\text{prior}} = 0$.
 \subsection{Smoothed state probabilities} \label{sec:theory-smoothing}
 The smoothed state probability is the probability of being in state $i$ at time $t$ given the
 whole emission sequence, $P(S_t = i \mid y_{1:T}, \theta)$. It is computed by the forward-backward
