@@ -1,33 +1,82 @@
 \chapter{Introduction}
 %Maybe give a brief overview on Carbon Emissions
 % and the important of reducing them - Maybe too easy?
-Reduction in the usage of energy in buildings is a crucial aspect
-if one wants to go towards a more sustainable future.
-It has long been known that buildings are responsible for X\% of the total energy
-consumption in the world, and that a large part of this energy
-is for HVAC systems [\textcolor{red}{MISSING REFERENCE}].
-The energy consumption of HVAC systems has been directly related to the occupant behaviour in the
-buildings. This imposes a challenge, as one has to be able to understand the behaviour of the occupants in the buildings before the largest optimisation in energy consumption can be gained.
-(\textcolor{red}{MISSING REFERENCE}) has shown that there is a large variability in the behaviour of occupants, such as
-thermal comfort, lighting \& ventilation needs and presence hours.
-\bigskip
+Reducing energy use in buildings is crucial for moving towards a more
+sustainable future. A 2025 report by the WMO~\cite{wmo2026climate}, which
+compares several climate datasets, shows that CO$_2$ levels in the atmosphere
+are rising, and so is the global surface temperature. This introduces several
+risks to humanity, including health issues, food insecurity and water scarcity.
+As atmospheric CO$_2$ and surface temperatures rise, so does the need to reduce
+greenhouse gas emissions. A 2025 study by the International Energy
+Agency~\cite{iea2025efficiency} estimates that buildings account for 30\% of
+global energy demand, of which 30\% is attributed to public and commercial
+buildings.
 
-%Maybe write in the drawbacks on the current methods of heating
-%i.e. assuming constant thermal comfort and presence
-Within the context of energy consumption in buildings, heating has been estimated
-to contribute to X\% [\textcolor{red}{MISSING REFERENCE}] of the consumption.
-An aspect of heating a building is that it is a byproduct of the thermal comfort of the occupants in the building,
-and therefore, if the thermal comfort of the occupants in the buildings can be understood, the energy consumption can be optimised drastically. However, the thermal comfort curve is a personal preference of the occupants, and it should therefore be expected to differ depending on the individual buildings and the number of occupants.
+When looking at the energy demand of commercial buildings, several factors
+come into play. The demand depends on the outdoor climate, the physical
+properties of the building, such as its size, thermal insulation and
+airtightness, and how the building is used. Other factors are the technical
+systems needed to keep the building comfortable and functional, such as
+heating, ventilation, cooling, lighting and office equipment. In a survey of
+energy consumption in commercial buildings in the US in 2018, the U.S. Energy
+Information Administration~\cite{eia2022cbecs} found that space heating was the
+single largest end use, accounting for 32\% of the energy consumed.
 
-%Write out litterature already done on the topic and the drawbacks of these methods.
-%Maybe Write out the benefits of using a HMM
-\bigskip
-This project aims to understand when the occupants of a single office are present,
-and how much thermal comfort feedback needs to be collected from the occupants in order to be able to infer the true thermal comfort of the occupants in the building.
-The goal is also to build a codebase others can easily download and extend.\\
-This will be done by using a Hidden Markov Model (HMM) to model the state of the room.
-%Write out why using CO2 data is a good proxy for the presence of the occupants in the building.
+Space heating does not serve the building itself, but its occupants. Its
+purpose is to keep the indoor environment within a range that is thermally
+comfortable for the people using the room and heating demand is
+therefore closely tied to occupancy. Heating a room that is empty, or heating
+it beyond what its occupants need, uses energy without providing any comfort.
+Occupant behaviour has been estimated to hold an energy-saving potential of
+5--30\% in commercial buildings~(\cite{zhang2018}). This motivates a
+better understanding of the occupants bevhaours of the buildings, 
+so that space heating can be matched to the
+actual needs of the occupants rather than to fixed schedules or design
+assumptions.
 
-
-\bigskip
-\textcolor{red}{WRITTEN OUTLINE OF EACH CHAPTER AND WHAT QUESTIONS THEY ANSWER}
+In this thesis, occupancy is inferred from indoor CO$_2$ concentrations by
+formulating a physical mass-balance model as a hidden Markov model (HMM), whose
+hidden states represent the occupancy of a room. Since thermal comfort feedback
+can only be given when occupants are present, the feedback rate is assumed to
+depend on the occupancy state, and a simulation study is used to determine how
+many samples are needed to estimate the thermal comfort curve. \\
+%The thesis
+%addresses the following research questions:
+%\begin{enumerate}
+%    \item How can a CO$_2$ mass-balance model be formulated as an HMM whose
+%    states describe room occupancy?
+%    \item How well do the models forecast CO$_2$ levels, and do the estimated
+%    states have a meaningful physical interpretation?
+%    \item How many samples are needed to estimate the thermal comfort curve,
+%    given a state-dependent feedback rate?
+%\end{enumerate}
+%\bigskip
+%
+%It has long been known that buildings are responsible for X\% of the total energy
+%consumption in the world, and that a large part of this energy
+%is for HVAC systems [\textcolor{red}{MISSING REFERENCE}].
+%The energy consumption of HVAC systems has been directly related to the occupant behaviour in the
+%buildings. This imposes a challenge, as one has to be able to understand the behaviour of the occupants in the buildings before the largest optimisation in energy consumption can be gained.
+%(\textcolor{red}{MISSING REFERENCE}) has shown that there is a large variability in the behaviour of occupants, such as
+%thermal comfort, lighting \& ventilation needs and presence hours.
+%\bigskip
+%
+%%Maybe write in the drawbacks on the current methods of heating
+%%i.e. assuming constant thermal comfort and presence
+%Within the context of energy consumption in buildings, heating has been estimated
+%to contribute to X\% [\textcolor{red}{MISSING REFERENCE}] of the consumption.
+%An aspect of heating a building is that it is a byproduct of the thermal comfort of the occupants in the building,
+%and therefore, if the thermal comfort of the occupants in the buildings can be understood, the energy consumption can be optimised drastically. However, the thermal comfort curve is a personal preference of the occupants, and it should therefore be expected to differ depending on the individual buildings and the number of occupants.
+%
+%%Write out litterature already done on the topic and the drawbacks of these methods.
+%%Maybe Write out the benefits of using a HMM
+%\bigskip
+%This project aims to understand when the occupants of a single office are present,
+%and how much thermal comfort feedback needs to be collected from the occupants in order to be able to infer the true thermal comfort of the occupants in the building.
+%The goal is also to build a codebase others can easily download and extend.\\
+%This will be done by using a Hidden Markov Model (HMM) to model the state of the room.
+%%Write out why using CO2 data is a good proxy for the presence of the occupants in the building.
+%
+%
+%\bigskip
+%\textcolor{red}{WRITTEN OUTLINE OF EACH CHAPTER AND WHAT QUESTIONS THEY ANSWER}
