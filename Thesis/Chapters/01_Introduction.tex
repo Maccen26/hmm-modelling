@@ -8,7 +8,7 @@ are rising, and so is the global surface temperature. This introduces several
 risks to humanity, including health issues, food insecurity and water scarcity.
 As atmospheric CO$_2$ and surface temperatures rise, so does the need to reduce
 greenhouse gas emissions. A 2025 study by the International Energy
-Agency~\cite{iea2025efficiency} estimates that buildings account for 30\% of
+Agency~(\cite{iea2025efficiency}) estimates that buildings account for 30\% of
 global energy demand, of which 30\% is attributed to public and commercial
 buildings.
 
@@ -18,8 +18,7 @@ properties of the building, such as its size, thermal insulation and
 airtightness, and how the building is used. Other factors are the technical
 systems needed to keep the building comfortable and functional, such as
 heating, ventilation, cooling, lighting and office equipment. In a survey of
-energy consumption in commercial buildings in the US in 2018, the U.S. Energy
-Information Administration~\cite{eia2022cbecs} found that space heating was the
+energy consumption in commercial buildings in the US in 2018, \cite{eia2022cbecs} found that space heating was the
 single largest end use, accounting for 32\% of the energy consumed.
 
 Space heating does not serve the building itself, but its occupants. Its
@@ -35,10 +34,10 @@ actual needs of the occupants rather than to fixed schedules or design
 assumptions.
 
 In this thesis, occupancy is inferred from indoor CO$_2$ concentrations by
-formulating a physical mass-balance model as a hidden Markov model (HMM), whose
-hidden states represent the occupancy of a room. Since thermal comfort feedback
+formulating a stochastic physical mass-balance model as a hidden Markov model (HMM), whose
+hidden states represent the occupancy and ventilation of a room. Since thermal comfort feedback
 can only be given when occupants are present, the feedback rate is assumed to
-depend on the occupancy state, and a simulation study is used to determine how
+depend on the state of the model, and a simulation study is used to determine how
 many samples are needed to estimate the thermal comfort curve. \\
 
 \noindent The thesis is structured as follows:
