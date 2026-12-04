@@ -40,6 +40,31 @@ hidden states represent the occupancy of a room. Since thermal comfort feedback
 can only be given when occupants are present, the feedback rate is assumed to
 depend on the occupancy state, and a simulation study is used to determine how
 many samples are needed to estimate the thermal comfort curve. \\
+
+\noindent The thesis is structured as follows:
+\begin{itemize}
+    \item \textbf{Chapter 2 (Data)} presents the CO$_2$ readings and temperature
+    feedback from Room 15 at DTU, the online calibration of the drifting sensors,
+    and the exploratory analysis that motivates the AR(1) structure and the
+    working-hour and off-day covariates.
+    \item \textbf{Chapter 3 (Theory)} derives the CO$_2$ mass-balance model as an
+    SDE, discretises it to an AR(1) process with an occupancy-dependent production
+    rate, and presents the HMMs, inference algorithms and the ordinal logistic
+    regression used for the thermal comfort curve.
+    \item \textbf{Chapter 4 (Methodology)} describes the train-validation-test
+    split, the in-sample and out-of-sample evaluation, how the models are fitted
+    and selected, and the setup of the state characterisation and the sample size
+    simulation, together with the coding environment.
+    \item \textbf{Chapter 5 (Model Results)} compares the four models for 2--6
+    states, selects the AR(1)-HMM($\beta$) with 3 and 4 states, and interprets
+    their parameters and state dynamics.
+    \item \textbf{Chapter 6 (Thermal Comfort Curve Analysis)} estimates the
+    comfort curve and feedback rates for Room 15 and determines how many votes,
+    and how many weeks of monitoring, are needed to estimate the curve.
+    \item \textbf{Chapter 7 (Discussion)} discusses the data, the physical and
+    statistical models, the comfort curve simulation and the scope of the thesis.
+    \item \textbf{Chapters 8 and 9} conclude the thesis and suggest future work.
+\end{itemize}
 %The thesis
 %addresses the following research questions:
 %\begin{enumerate}
