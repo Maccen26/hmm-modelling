@@ -804,6 +804,74 @@
       \verb 10.1016/j.buildenv.2020.107317
       \endverb
     \endentry
+    \entry{ji2022}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=e837243957ebed8b3b58f083ef434fe0}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Wenjie},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=359700994438fb0bae7a4d2751305d5b}{%
+           family={Dear},
+           familyi={D\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod},
+           prefixun=0}}%
+        {{un=0,uniquepart=base,hash=380d481f5b69f7489442ff08127d8574}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Jungsoo},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c476e03ca972346d1874bc5b37afd929}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Yingxin},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2e3fd72270bd050d3e558ce291841caf}{%
+           family={Cao},
+           familyi={C\bibinitperiod},
+           given={Bin},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f8203e3cd719529c275f5ee6fd3f7347}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Shuli},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d2561a857304835bcda92c2204223073}
+      \strng{fullhash}{1d649a0a799ccd9037b0ec7131325ebc}
+      \strng{fullhashraw}{1d649a0a799ccd9037b0ec7131325ebc}
+      \strng{bibnamehash}{d2561a857304835bcda92c2204223073}
+      \strng{authorbibnamehash}{d2561a857304835bcda92c2204223073}
+      \strng{authornamehash}{d2561a857304835bcda92c2204223073}
+      \strng{authorfullhash}{1d649a0a799ccd9037b0ec7131325ebc}
+      \strng{authorfullhashraw}{1d649a0a799ccd9037b0ec7131325ebc}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0360-1323}
+      \field{journaltitle}{Building and Environment}
+      \field{number}{Part A}
+      \field{title}{Study on the Influence of Climatic Thermal Exposure Environment Changed from Cold to Hot on Human Thermal Preference}
+      \field{volume}{207}
+      \field{year}{2022}
+      \field{pages}{108430}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.buildenv.2021.108430
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

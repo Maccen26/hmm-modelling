@@ -7,7 +7,7 @@
 \providecommand{\sugg}[1]{\textcolor{blue}{[Suggested] #1}}
 
 \section{Data and calibration}
-\begin{itemize}
+\begin{itemize} \label{dis:data}
     \item \textbf{Does the anchor calibration matter compared to the ABC algorithm?}
     The calibrated series from the causal anchor baseline (\cref{fig:room_015_anchor_floor}) and the ABC floor
     (\cref{fig:room_015_raw_floor}) show the same behaviour. The baseline rises and falls at the same times, the anchor
@@ -72,14 +72,14 @@
 
 \section{Statistical model and results}\label{sec:statistical-model-results}
 \begin{itemize}
-    \item \textbf{Artifically high emission means.} State 3 for $K=3$ and state 4 for $K=4$ have means far above any
-    observed $\text{CO}_2$ level, while the observed mean in the state is much lower
-    (\cref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}). With a high $\phi$, the AR(1) mean is
-    an equilibrium level that the process reverts towards but never reaches during a working day, so $\mu_i$ is
-    poorly identified and should be read as a direction of build-up rather than a level. This changed the intepreation of the state, as the 
-    last state mean should not be interpretated as a the stationary distribution of the process in the state, but more how much the state wants to 
-    build up the co2 levels. 
-
+    %\item \textbf{Artifically high emission means.} State 3 for $K=3$ and state 4 for $K=4$ have means far above any
+    %observed $\text{CO}_2$ level, while the observed mean in the state is much lower
+    %(\cref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}). With a high $\phi$, the AR(1) mean is
+    %an equilibrium level that the process reverts towards but never reaches during a working day, so $\mu_i$ is
+    %poorly identified and should be read as a direction of build-up rather than a level. This changed the intepreation of the state, as the 
+    %last state mean should not be interpretated as a the stationary distribution of the process in the state, but more how much the state wants to 
+    %build up the co2 levels. 
+%
     %\item \sugg{\textbf{Boundary parameters and Wald CIs.} Several transition logits sit at the boundary (e.g.\
     %$\gamma_{23}$ and $\gamma_{31}$ for $K=3$), and most covariate effects contain 0 in their Wald CI. With about
     %3 months of data, the covariate-dependent transitions are only weakly determined.}
@@ -108,58 +108,58 @@
     value. This would be a local maximum created by the ordering of the means and not by the data.
     %\item \sugg{\textbf{Online versus offline.} The calibration is online, but the state characterisation and the
     %feedback rates use FFBS over the whole series (smoothing), so they are not available in real time.}
-    \item \textbf{RMSE and MAPE as validation or predictive metrics.}
-    \item \textbf{Choice of covariates.}
+    \item \textbf{RMSE and MAPE as predictive metrics} RMSE and MAPE has been choosen as the predictive metrics to meaure on as they describe differeetn aspects of a predictiveness, but 
+    no threshold has been established for what preformance would be expected. This would be crucial to evaluate if the models even preform as a minimum of what is required to use them
+    to predict CO2 levels. A further analysis of the residuals on the emission forecasting has not been carried out also, at this would require more empathise 
+    on predictive metrics over interpretability of the parameters of the hmm models. 
+    \item \textbf{Choice of covariates} The choice of covariates is purely based on the observed structure in the data from the plots in sec. [MAKE REFERENCE TO THE DATA SECTION], 
+    and a search for the optimixal covairates has not been conducted. It has also been assumed, based on the plots, that type of day doesnt matter and there is no seasonas covaraites to capture, but this 
+    problem has already been partly adreeed in at subsection \ref{dis:data}
+    \item \textbf{Wald CI} The way we estimate the 95\% CI's of the parameters is by using the Wald CI from the Fischer Information
+    of the parameters. As one know, the Fisher Information is defined as the negative Hessian of the objective function, meaning our Wald CI is a quandratic 
+    function of the curvature at our maximum. This CI rests on the assumption that our CI is approximatete around the profile likelihood of our parameers, 
+    but as one now, this is not alwayus the case, and maybe even less for a HMM. 
 \end{itemize}
 
 \section{Thermal comfort curve}
 \begin{itemize}
-    \item \textbf{Feedback does not depend on temperature.} The sample size simulation assumes that the decision to
-    give feedback only depends on the state of the room and not on the temperature
-    (\cref{sec:sample-size-setup}). This is not what we would expect: at a comfortable temperature an occupant has no
-    reason to complain, while at a cold temperature we would expect them to complain quickly. The votes are therefore
-    likely biased towards the uncomfortable categories, and the comfortable category is under-represented.
+    \item \textbf{Feedback rate is constant per state.} The sample size simulation assumes that the decision to
+    give feedback only depends on the state of the room and not on the temperature or any other covariates
+    It would be expected for occupants to have more intentiatve to provide feedback if they are freezing or too hot. 
+    This perspective contradics the observed feedback in each cateogry in [REFERENCE TO THE FEEDBACK CATEGORIES], but can of course 
+    also be due to to the specific occupant of the room being good at providing feedback in comfort temperature times. We would then 
+    also expect to observe different rates in each category based on the occupants behaviour. 
+
     \item \textbf{Exposing the occupants.} To get votes from the whole temperature range, the occupants would probably
     have to be exposed to temperatures we expect to be cold or hot. Without this, the outer cut-points are only
-    weakly determined, as seen for $c_1$ and $c_4$ in \cref{tab:room_015_cutpoints_quantiles}.
-    \item \sugg{\textbf{Uniform temperature.} The simulation draws the temperature uniformly on 15--25\,°C,
-    independently of the state. In a real office, the temperature is controlled and mostly lies in a narrow band, so
-    votes at the outer cut-points would be even rarer than simulated, and the sample sizes are optimistic.}
-    \item \textbf{Other factors than the indoor temperature.} The ordinal model only uses the indoor temperature,
-    but the perceived comfort likely depends on many other things:
-    \begin{itemize}
-        \item the outdoor temperature: if it is very cold outside and the occupant has just come in, we would expect
-        them to prefer a warmer room, e.g.\ in the morning,
-        \item the time of day,
-        \item \sugg{clothing, activity level, humidity and the season.}
-    \end{itemize}
-    Leaving these out means that their effect ends up in the noise $\varepsilon$, i.e.\ a smaller $\beta$, which requires many more votes
-    (\cref{tab:room_015_cutpoints_quantiles}).
-    \item \sugg{\textbf{The assumed true curve differs from the estimated one.} The simulation uses equally spaced
+    weakly determined, as seen for $c_1$ and $c_4$ in \cref{tab:room_015_cutpoints_quantiles}. In our setup, the temperature is uniform distributied
+    in our setup, meaning we should observed, over time, the same amount of votes per category. As desribed above, the temperature band would proberbly 
+    be centered around the middel category, meaning the more extreme categories would have fewer votes, based on this assumption.
+    \item \textbf{is the temperature comfort curve dependent on more than just indoor temperature?} The ordinal model only uses the indoor temperature
+    when estimating the temperature cutoff points for the categories, but ,
+    but the perceived comfort likely depends on many other things like what is the surrounding outdoor climate of the occupant, the clothing of the occupants and so on. 
+    In study by \cite{ji2022} found that there were statistically difference between the prefered thermal comfort indoor between immigrants 
+    from a cold climate against a group of immigrants from the same climate, that have resided in a hotter climater for a longer time. This therefore emplyes, that the
+    outdoor climate changes occupants thermal comfort bands. 
+
+    \item \textbf{The assumed true curve differs from the estimated one.} The simulation uses equally spaced
     cut-points $(17, 19, 21, 23)$\,°C and a positive slope, while the estimated cut-points for Room 15 lie between
     20 and 25\,°C, are unevenly spaced and have a negative slope (\cref{tab:room_015_comfort_cutpoints}). Only the
-    slope magnitude is taken from Room 15, so the required sample size for the actual room could differ.}
-    \item \sugg{\textbf{Fitting failures at small $N$.} The datasets where a category got no vote, or where the fit
-    failed, are left out at small $N$. The reported quantiles at small $N$ are therefore conditional on a
-    successful fit and look better than an actual experiment would.}
-    \item \sugg{\textbf{Feedback in the empty state.} The estimated feedback probability in state 1 (the empty,
-    steady state) is not zero ($p_1 \approx 0.0016$). Either the state is sometimes occupied, which fits the small
-    positive drifts in state 1, or feedback can be given without being in the room. This affects how the feedback
-    rates per state should be interpreted.}
-    \item \textbf{Optimistic time estimate.} Room 15 is the room whose occupant gave the most feedback of all rooms, so
-    the 35 weeks for 100 votes and 2.3 years for 300 votes in \cref{fig:room_015_weeks_vs_N_K3} are the most optimistic
-    case. \sugg{Together with the assumptions above, this suggests that passive feedback alone is unlikely to give a
-    usable comfort curve within a reasonable time, and that active sampling (asking the occupant) may be needed.}
+    slope magnitude is taken from Room 15, so the required sample size for the actual room could differ and would be expected to be even longer, 
+    as we would increase the variance around the cutoff temperaure points. 
+    \item \textbf{Optimistic time estimate.} Room 15 is the room whose occupant gave the most feedback of all rooms, so 
+    the estimated feedback rates are the higest for this room. As mentiioned before, the sampled indoor temperature is uniform, and we therefore 
+    get even more information about our cutoff points in the outer categories. The vutoff points is more spread out, meaning that we have reduced
+    the variance around the cutoff temperaiutre points. As this is a simple and optimistic setup for sampling temperature, the estimated time for 
+    the 35 weeks for 100 votes and 2.3 years for 300 votes in \cref{fig:room_015_weeks_vs_N_K3} should be viewever for a estimate of a lower 
+    bound of time we would need before we could estimate the comfort cuve. 
 \end{itemize}
 
 \section{Scope: one room in a connected building}
 \begin{itemize}
     \item Only one room has been modelled, but the rooms in the building are connected, and the connections between
-    the rooms (shared corridors, doors, ventilation) have not been modelled. $\text{CO}_2$ moving between rooms
-    breaks the single-room mass balance.
-    \item It has not been examined how the Markov chains would differ between the rooms, e.g.\ whether rooms with more
-    occupants or meeting rooms need more states, or whether the transition structure is shared across offices.
-    \item \sugg{Room 15 was chosen because it has the most feedback and clear occupancy signals, so the results may
-    not carry over to rooms with weaker signals. A hierarchical or pooled model across rooms could share information
-    between rooms and reduce the data needed per room.}
+    the rooms (shared corridors, doors, ventilation) have not been modelled. 
+    \item Room 15 was chosen because it has the most feedback and had clear occupancy signals, so it cannot be expected that there 
+    can be fitted a model to the other rooms. If a room have many changing occupants over a period, a markov chain would be needed to be fitted
+    to each occupant, as the chain describes the behaviour of the occupants.
 \end{itemize}
