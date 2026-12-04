@@ -70,7 +70,7 @@
     and could be modelled as a function of the CO2 in the room. 
 \end{itemize}
 
-\section{Statistical model and results}
+\section{Statistical model and results}\label{sec:statistical-model-results}
 \begin{itemize}
     \item \textbf{Artifically high emission means.} State 3 for $K=3$ and state 4 for $K=4$ have means far above any
     observed $\text{CO}_2$ level, while the observed mean in the state is much lower
@@ -80,17 +80,36 @@
     last state mean should not be interpretated as a the stationary distribution of the process in the state, but more how much the state wants to 
     build up the co2 levels. 
 
-    \item \sugg{\textbf{Boundary parameters and Wald CIs.} Several transition logits sit at the boundary (e.g.\
-    $\gamma_{23}$ and $\gamma_{31}$ for $K=3$), and most covariate effects contain 0 in their Wald CI. With about
-    3 months of data, the covariate-dependent transitions are only weakly determined.}
-    \item \sugg{\textbf{3 versus 4 states.} The BIC favours 4 states, but the 3-state model is better on the test set
-    (\cref{tab:test_metrics_room_015_calibrated_anchor}), and the 4-state model has two states with the same mean.
-    The choice of $K$ is therefore not clear-cut. The open question about MAPE versus RMSE on the test set in
-    \cref{sec:results-3-vs-4-states} also belongs here.}
-    \item \textbf{How do we find gloabl maximas?} Only one seeded start and 10 random starts are used per model, so it cannot be
-    ruled out that a better optimum exists, especially for the larger $K$.
-    \item \sugg{\textbf{Online versus offline.} The calibration is online, but the state characterisation and the
-    feedback rates use FFBS over the whole series (smoothing), so they are not available in real time.}
+    %\item \sugg{\textbf{Boundary parameters and Wald CIs.} Several transition logits sit at the boundary (e.g.\
+    %$\gamma_{23}$ and $\gamma_{31}$ for $K=3$), and most covariate effects contain 0 in their Wald CI. With about
+    %3 months of data, the covariate-dependent transitions are only weakly determined.}
+    %\item \sugg{\textbf{3 versus 4 states.} The BIC favours 4 states, but the 3-state model is better on the test set
+    %(\cref{tab:test_metrics_room_015_calibrated_anchor}), and the 4-state model has two states with the same mean.
+    %The choice of $K$ is therefore not clear-cut. The open question about MAPE versus RMSE on the test set in
+    %\cref{sec:results-3-vs-4-states} also belongs here.}
+    \item \textbf{How do we find the global maximum?} The models are fitted by maximising the likelihood with a
+    gradient-based optimiser, and it is known that the likelihood of an HMM typically has multiple local maxima
+    \parencite[Sec.~3.3]{zucchini2016}. Which maximum the optimiser ends up in therefore depends on the starting values.
+    This thesis has not put much emphasis on how to properly search the parameter space. Each model is fitted from only
+    one seeded start and 10 random starts, while the AR(1)-HMM($\beta$) has 27 parameters for $K=3$ and 48 parameters
+    for $K=4$ (\cref{tab:model_comparison_room_015_calibrated_anchor}). It is questionable whether 11 starts are enough
+    to cover a parameter space of this size, especially for the larger $K$, where the number of parameters grows
+    quickly. On top of this, the selection rules reject starts that are judged as degenerate, and the final model is chosen
+    on the validation RMSE and not on the likelihood. A rejected start could therefore have had a higher likelihood than
+    the model we end up with.
+
+    The 4-state model also suggests that the optimiser can get stuck in a local maximum. In
+    \cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, states 2 and 3 have the exact same mean,
+    i.e.\ the working parameter of the mean of state 3 sits at the boundary. Due to the reparameterisation in
+    \cref{eq:mu-reparam}, the means must be increasing, and each mean is tied to the standard deviation and the AR
+    coefficient of its state. The model could want to push the mean of one of the two states past the other, but it
+    cannot, as the ordering does not allow it, and the standard deviation and AR coefficient cannot move with the mean to
+    the other state. The optimiser therefore has to find a compromise between the two means, and they end up at the same
+    value. This would be a local maximum created by the ordering of the means and not by the data.
+    %\item \sugg{\textbf{Online versus offline.} The calibration is online, but the state characterisation and the
+    %feedback rates use FFBS over the whole series (smoothing), so they are not available in real time.}
+    \item \textbf{RMSE and MAPE as validation or predictive metrics.}
+    \item \textbf{Choice of covariates.}
 \end{itemize}
 
 \section{Thermal comfort curve}
