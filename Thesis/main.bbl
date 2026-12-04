@@ -728,6 +728,82 @@
       \verb 10.1038/s41586-020-2649-2
       \endverb
     \endentry
+    \entry{yang2020}{article}{}{}
+      \name{author}{8}{}{%
+        {{un=0,uniquepart=base,hash=13b67d4d83b1d3002d9480fa84cdc9ee}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Liu},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=84785f55a4584e0c0ca3fcd8a94553e9}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xueni},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=13af9768d9e6479f3ac9abc5fb1045ee}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Minghui},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d1654f226dfdf60d9b41a59d7e0d44d1}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Xiang},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=09a070448f45f113c665111e77335bac}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Shichao},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f5b8b674eea6432492c32e093925682}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Hui},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d125480bf80827533934f0bcd5474078}{%
+           family={Arens},
+           familyi={A\bibinitperiod},
+           given={Edward},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dd00539d5e8cbaf05f71e982b6d44663}{%
+           family={Zhai},
+           familyi={Z\bibinitperiod},
+           given={Yongchao},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4f0ef627241c9004d6a7e972cf3722db}
+      \strng{fullhash}{1f960f2a8503d1f8245e040a3974de2b}
+      \strng{fullhashraw}{1f960f2a8503d1f8245e040a3974de2b}
+      \strng{bibnamehash}{4f0ef627241c9004d6a7e972cf3722db}
+      \strng{authorbibnamehash}{4f0ef627241c9004d6a7e972cf3722db}
+      \strng{authornamehash}{4f0ef627241c9004d6a7e972cf3722db}
+      \strng{authorfullhash}{1f960f2a8503d1f8245e040a3974de2b}
+      \strng{authorfullhashraw}{1f960f2a8503d1f8245e040a3974de2b}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0360-1323}
+      \field{journaltitle}{Building and Environment}
+      \field{title}{Carbon Dioxide Generation Rates of Different Age and Gender Under Various Activity Levels}
+      \field{volume}{186}
+      \field{year}{2020}
+      \field{pages}{107317}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.buildenv.2020.107317
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

@@ -10,62 +10,76 @@
 \begin{itemize}
     \item \textbf{Does the anchor calibration matter compared to the ABC algorithm?}
     The calibrated series from the causal anchor baseline (\cref{fig:room_015_anchor_floor}) and the ABC floor
-    (\cref{fig:room_015_raw_floor}) show the same behaviour: the baseline rises and falls at the same times, the anchor
-    baseline is just smoother. It is therefore expected that the drift in the states, and the trend in the drift,
-    would be the same with either method. It is an open question whether the more elaborate method actually changes
-    the fitted models.
-    \begin{itemize}
-        \item \sugg{This could be tested directly by fitting the AR(1)-HMM($\beta$) on ABC-calibrated data and comparing
-        the parameters, the state drifts and the forecast RMSE. If they are nearly the same, the simpler
-        method would be the one to recommend.}
-        \item \sugg{The anchor rules have hand-picked tuning constants (2-hour mean, 3 ppm/h slope, 7-day ramp, max 30 ppm
-        per anchor). No sensitivity analysis has been done, and there is no ground truth to check the baseline against.}
-        \item \sugg{The background level is fixed at 420 ppm, but the outdoor $\text{CO}_2$ level varies over the day
-        and between seasons, especially in an urban area.}
-    \end{itemize}
-    \item \sugg{\textbf{Short and seasonal data.} The data covers about 100 days from November to February. Only
-    winter behaviour is observed, where windows are likely opened less than in summer, so the air change and the
-    open-door/window states may look different in other seasons. The 3-month window also limits how well the weekly
-    and holiday effects can be estimated.}
-    \item \sugg{\textbf{Feedback data.} The comfort curve rests on 38 votes from one user. The 30-minute de-duplication
-    rule is a choice that removed 9 of the 12 Opt 4 responses (\cref{tab:room_015_feedback_counts}), so it directly
-    affects the estimated cut-points.}
+    (\cref{fig:room_015_raw_floor}) show the same behaviour. The baseline rises and falls at the same times, the anchor
+    baseline is just smoother. It is therefore questopmable if the correctopm algorithm really calibrates the room, 
+    and this is a research question in itself. It is known that these kind of sensors need some kind of calibration, 
+    and it should be checked against the outside CO2 ppms. 
+
+    \item \textbf{Is there any seasonal effect in the data?} The data only ranges from end of autumn and in the winter, 
+    and it has not been researched if there is any seasonal effects in the working days in the data. Given a hot day in may, 
+    it would be expected that the time a window is open is much higher compared to a cold day in december. A look at seasonal effects in the 
+    data would be needed 
+
+    \item \textbf{Do we filter out usefull sparse feedback data?} In section [REFERENCE TO FEEDBACK FILTEREING], repeted votes in the same 
+    category has been filtered out. It has been treated as not containing more useful information, but it does say something about how 
+    cold users percieve the temperature. If it is not an error, then it does say something about the thermal comfort curve, and if
+    the feedback is also adjusting the temperature of the room, then it says something about how "desperate" the occupants are 
+    for reaching a temperature that is within theur comfort band. 
 \end{itemize}
 
 \section{Physical model and its assumptions}
 \begin{itemize}
-    \item \textbf{Perfectly mixed room.} The mass-balance model in \cref{eq:mass-balance} assumes that the room is
+    \item \textbf{Is the $\text{CO}_2$ in the rooms perfectly mixed?} The mass-balance model in \cref{eq:mass-balance} assumes that the room is
     perfectly mixed, so a single sensor represents the whole room. In practice, the room is probably not perfectly
-    mixed, e.g.\ the $\text{CO}_2$ close to an occupant or close to an open door will differ from the reading at the
-    sensor above the occupied zone. Using two sensors in the room would make it possible to track how far the room is
-    from perfectly mixed, and whether the sensor position biases the readings.
-    \item \sugg{\textbf{Production rate (you dropped this in your notes -- keep or delete).} The production rate is
-    assumed to depend only on the number of occupants. It does not depend on the activity level or on who the
-    occupant is, so a person exercising, talking or sitting still all give the same production.}
-    \item \sugg{\textbf{States capture ventilation, not only occupancy.} The theory links the states to the number of
-    occupants through $P(t)$, with a single air change rate $\alpha$. But since $\phi = e^{-\alpha \Delta t}$, the
-    state-dependent $\phi_i$ means that each state also has its own air change rate. The results interpret the
-    volatile state (lowest $\phi$) as an open door/window (\cref{sec:results-K3}). The states are therefore a mix of
-    occupancy and ventilation, which should be discussed when the states are used as a proxy for presence.}
-    \item \sugg{\textbf{No ground truth for occupancy.} The state interpretations (empty, build-up, open door) cannot
-    be validated, as there is no occupancy data. A short period with logged presence or a door sensor would make it
-    possible to check the interpretations.}
-    \item \sugg{\textbf{Constant diffusion.} The noise is a linear diffusion with constant $\sigma$ per state. The
-    QQ-plots (\cref{fig:room_015_ar1_hmm_beta_residuals_qq}) show that sudden rises and drops are not captured,
-    which could point to a state- or level-dependent noise.}
+    mixed as $\text{CO}_2$ close to an occupant or close to an open door will differ from the reading at the
+    sensor above the occupied zone. Wether or not this difference the mixture of CO2 in the room is high enough to matter
+    would have to be researched by either providong the rooms with 1 or more CO2 sensors to measure the difference between the readings
+    or reformulate the underlying model to accumpany for this and compare it against the model in this thesis as a base model. 
+    %\item \textbf{What is the ground truth of our state interpretation?} As this  
+    %Using two sensors in the room would make it possible to track how far the room is
+    %from perfectly mixed, and whether the sensor position biases the readings. 
+    \item \textbf{Production Rate as a step function} A assumption in our model is that the production rate is only dependend 
+    on the amount of people in the room, but this is of course a very simple assumption. In generel, the production rate 
+    would be dependend of the individual person and what they are doing in the room. A study by \cite{yang2020}, 
+    which experimentally determines human CO2 generation rates for use in building design and control applications, found that gender
+    had a significant impact in how much CO2 was produced as the actiaivty level rose. 
+    %\item \sugg{\textbf{States capture ventilation, not only occupancy.} The theory links the states to the number of
+    %occupants through $P(t)$, with a single air change rate $\alpha$. But since $\phi = e^{-\alpha \Delta t}$, the
+    %state-dependent $\phi_i$ means that each state also has its own air change rate. The results interpret the
+    %volatile state (lowest $\phi$) as an open door/window (\cref{sec:results-K3}). The states are therefore a mix of
+    %occupancy and ventilation, which should be discussed when the states are used as a proxy for presence.}
+    %\item \sugg{\textbf{No ground truth for occupancy.} The state interpretations (empty, build-up, open door) cannot
+    %be validated, as there is no occupancy data. A short period with logged presence or a door sensor would make it
+    %possible to check the interpretations.}
+    \item \textbf{Is AR(1) the right process?} In Figure~\ref{fig:room_015_calibrated_acf_pacf}, the partiel autocorrelation show a significant 
+    negative value at the second lag. The fitted AR(1) HMM models also leave a negative lag in the ACF in the Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf}
+    show a negative first lag. This indicates that the underlying process doesnt capture all of the temporal strcutre, and the naturaæ 
+    extention would be a ARMA process or AR(2) proces. 
+    %, where the natural next step would be 
+    %to model the process as a ARMA(1,1) process as 
+    %\begin{equation}
+    %    Y_k = \phi Y_{k-1} + (1-\phi)\mu + \eta_k + \varepsilon_k - \phi \varepsilon_{k-1}
+    %    \label{eq:arma11}
+    %\end{equation}
+    %where $\varepsilon_k$ is the noise introduced by the wiener process and $\varepsilon_k$ is the noise in the sensors.
+
+    \item \textbf{Does Constant diffusion capture all the process noise?} The noise is a linear diffusion with constant $\sigma$ per state. The
+    QQ-plots (\cref{fig:room_015_ar1_hmm_beta_residuals_qq}) show heavier tails than expected for the forecast pseudo residuans, meaning that there is some 
+    CO2 observations that have been attributed more to theur neighboring state, which has a lower or higher mean. The lower tails are more heavy for K=3, 
+    wich suggest it's because of sudden, proberbly larger, drops in Co2. This suggests that maybe our wiener process does not follow a linear coefficent diffusion term
+    and could be modelled as a function of the CO2 in the room. 
 \end{itemize}
 
 \section{Statistical model and results}
 \begin{itemize}
-    \item \sugg{\textbf{Implausible emission means.} State 3 for $K=3$ and state 4 for $K=4$ have means far above any
+    \item \textbf{Artifically high emission means.} State 3 for $K=3$ and state 4 for $K=4$ have means far above any
     observed $\text{CO}_2$ level, while the observed mean in the state is much lower
     (\cref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}). With a high $\phi$, the AR(1) mean is
     an equilibrium level that the process reverts towards but never reaches during a working day, so $\mu_i$ is
-    poorly identified and should be read as a direction of build-up rather than a level.}
-    \item \sugg{\textbf{Remaining structure in the residuals.} The pseudo-residuals have a negative lag-1
-    autocorrelation and a peak around lag 47--48, i.e.\ one day
-    (\cref{fig:room_015_ar1_hmm_beta_residuals_acf}). The covariates (working hours and off days) do not capture the
-    whole daily cycle, and a smoother time-of-day effect (e.g.\ harmonics) could be considered.}
+    poorly identified and should be read as a direction of build-up rather than a level. This changed the intepreation of the state, as the 
+    last state mean should not be interpretated as a the stationary distribution of the process in the state, but more how much the state wants to 
+    build up the co2 levels. 
+
     \item \sugg{\textbf{Boundary parameters and Wald CIs.} Several transition logits sit at the boundary (e.g.\
     $\gamma_{23}$ and $\gamma_{31}$ for $K=3$), and most covariate effects contain 0 in their Wald CI. With about
     3 months of data, the covariate-dependent transitions are only weakly determined.}
@@ -73,8 +87,8 @@
     (\cref{tab:test_metrics_room_015_calibrated_anchor}), and the 4-state model has two states with the same mean.
     The choice of $K$ is therefore not clear-cut. The open question about MAPE versus RMSE on the test set in
     \cref{sec:results-3-vs-4-states} also belongs here.}
-    \item \sugg{\textbf{Local optima.} Only one seeded start and 10 random starts are used per model, so it cannot be
-    ruled out that a better optimum exists, especially for the larger $K$.}
+    \item \textbf{How do we find gloabl maximas?} Only one seeded start and 10 random starts are used per model, so it cannot be
+    ruled out that a better optimum exists, especially for the larger $K$.
     \item \sugg{\textbf{Online versus offline.} The calibration is online, but the state characterisation and the
     feedback rates use FFBS over the whole series (smoothing), so they are not available in real time.}
 \end{itemize}
