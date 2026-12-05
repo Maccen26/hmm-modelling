@@ -1,8 +1,7 @@
 """Plots of a saved `sample_size` run, read from its CSVs and run.json, so nothing is refitted:
 
-    p_feedback_vs_N.png     p_hat_s against N per state: per-dataset lines, mean, 95 % CI of the mean, the 2.5-97.5 %
-                            quantiles over the datasets and the truth
-    cutpoints_vs_N.png      the same for each cut-point c_k of the ordered-logit comfort curve
+    cutpoints_vs_N.png      each cut-point c_k of the ordered-logit comfort curve against N: per-dataset lines, mean,
+                            95 % CI of the mean, the 2.5-97.5 % quantiles over the datasets and the truth
     weeks_vs_N.png          weeks of monitoring until the N-th vote: per-dataset lines, mean, 95 % CI of the mean and
                             the 2.5-97.5 % quantiles over the datasets
 
@@ -59,21 +58,6 @@ def finish(fig, axes, run: dict, path: str):
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
-
-
-def plot_p(estimates: pd.DataFrame, summary: pd.DataFrame, run: dict, path: str):
-    """One panel per state: the HMM-weighted p_hat_s per dataset, their CI/quantiles against N and the true p_s."""
-    K = run["states"]
-    fig, axes = panels(K)
-    for s, ax in enumerate(axes.flat[:K]):
-        name = f"p_{s}"
-        rows = summary[(summary["parameter"] == name) & (summary["estimator"] == "hmm")]
-        true = rows["true"].iloc[0]
-        plot_bands(ax, estimates, summary, name, "hmm", "tab:blue", "HMM")
-        ax.axhline(true, color="tab:red", lw=1, label="true")
-        ax.set_ylim(0, max(2 * true, 1.5 * rows.loc[rows["n_votes"] >= 25, "q_hi"].max()))
-        ax.set_title(f"$p_{s}$ = P(feedback | state {s})", loc="left", fontsize=10)
-    finish(fig, axes, run, path)
 
 
 def plot_cutpoints(estimates: pd.DataFrame, summary: pd.DataFrame, run: dict, path: str, half_width: float = 2.5):
@@ -149,7 +133,6 @@ if __name__ == "__main__":
     read = lambda name: pd.read_csv(os.path.join(out_dir, f"{name}.csv"))
     estimates, summary = read("estimates"), read("summary")
 
-    plot_p(estimates, summary, run, os.path.join(plot_dir, "p_feedback_vs_N.png"))
     plot_cutpoints(estimates, summary, run, os.path.join(plot_dir, "cutpoints_vs_N.png"))
     plot_weeks(estimates, run, os.path.join(plot_dir, "weeks_vs_N.png"))
     print(f"Saved plots to {plot_dir}")

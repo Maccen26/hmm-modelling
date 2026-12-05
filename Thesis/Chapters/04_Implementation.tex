@@ -344,13 +344,14 @@ following has been done:
     \item \textbf{Filtering of datasets.} For each number of votes $N$, the ordinal logistic model is fitted to the
     first $N$ votes of each dataset. A dataset is left out at that $N$ if
     \begin{itemize}
-        \item one of the five categories has no votes, since every cut-point needs votes on both sides to be estimated,
-        \item the estimated slope is $\hat{\beta} \leq 0$, so the votes do not increase with temperature and the
-        cut-points $c_j = \tau_j / \hat{\beta}$ have no meaning, or
-        \item the fit does not converge or its Hessian is singular. This happens when the votes are perfectly
-        separated by temperature, so $\hat{\beta}$ grows without bound.
+        \item one of the five categories has no votes, since every cut-point needs votes on both sides to be estimated, or
+        \item the fit does not converge. This happens when the votes are perfectly separated by temperature, so
+        $\hat{\beta}$ grows without bound.
     \end{itemize}
-    This mainly happens for small $N$, where a category is easily missed. The estimates at small $N$ are therefore
+    Fits with an estimated slope $\hat{\beta} \leq 0$ are kept, since they are what the votes give. The cut-points
+    $c_j = \tau_j / \hat{\beta}$ then come out in reverse order, which shows up as outliers in the spread of the
+    estimates.
+    Leaving out datasets mainly happens for small $N$, where a category is easily missed. The estimates at small $N$ are therefore
     based only on the datasets that got a vote in every category, and the mean and quantiles are only shown where
     at least half of the datasets are kept.
 \end{enumerate}

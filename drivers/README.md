@@ -91,7 +91,7 @@ Every driver in `models/`, `analysis/` and `simulation/` is used. Some used file
 |  | `state_table.py` | table (+ CSV) | `state_analysis.py`: the daily-profile plot is **done** (dropped); the rename is still to do |
 |  | `plot_daily_states.py` | plot | `daily_state_bands.py`: imports **done**; the rename is still to do |
 |  | `feedback_states.py` | compute | **done**: unused bar plot dropped |
-|  | `sample_size.py` | compute | **done**: `ThesisTables` and `WeekPlot` dropped (unused outputs) |
+|  | `sample_size.py` | compute | **done**: only the comfort-curve cut-points and t_N are estimated (the p̂_s re-estimation, power tests, `ThesisTables` and `WeekPlot` are gone). Feedback rates come only from `feedback_states` (FFBS) |
 |  | `plot_sample_size.py` | plot | **done**: imports from `common` |
 |  | `cutpoints_table.py` | table | **done** (reproduces the hand-made table byte for byte): writes `Tables/room_015_cutpoints_quantiles.tex` from the `summary.csv` of the scale 3.125 and 0.431034 runs (`parameter = c_k`, `estimator = logit`, columns `q_lo`, `mean`, `q_hi`; β = 1/scale) at N = 10, 40, 100, 200, 300 |
 

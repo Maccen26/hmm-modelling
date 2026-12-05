@@ -1,26 +1,24 @@
-"""Simulation-based sample size for occupant feedback: how many votes before P(feedback | state) and the comfort curve
-are estimated precisely, and the comfort-vote bands can be told apart.
+"""Simulation-based sample size for the thermal comfort curve: how many votes before its cut-points are estimated
+precisely, and how many weeks of monitoring that takes.
 
 R datasets are simulated from a saved AR(1)-HMM, each until N_MAX votes. Every step gets a temperature
 T_t ~ U(15, 25), feedback f_t ~ Bernoulli(p[z_t]) and, if feedback is given, the vote is drawn from the ordered logit
-P(vote <= k | T_t) = σ((c_{k+1} - T_t) / s) with the true cut-points 17 | 19 | 21 | 23:
+P(vote <= k | T_t) = σ(β (c_{k+1} - T_t)), β = 1/scale, with the true cut-points 17 | 19 | 21 | 23:
 
     opt0 (< 17) | opt1 (17-19) | opt2 (19-21, fine) | opt3 (21-23) | opt4 (> 23)
 
-The true p defaults to the P(feedback | state) estimated by drivers.simulation.feedback_states. On the grid
-N = n_step, 2·n_step, ..., N_MAX each dataset is cut at its N-th vote (t <= t_N) and
+The true p is the P(feedback | state) that drivers.simulation.feedback_states estimated from the room's FFBS state
+paths (or --p). On the grid N = n_step, 2·n_step, ..., N_MAX each dataset is cut at its N-th vote (time t_N), and the
+ordered logit (statsmodels OrderedModel) is fitted to its first N votes, giving the cut-points c_1..c_4. A fit is left
+out (NaN) when one of the five categories has no vote yet or the optimiser does not converge; fits with a slope
+β_hat <= 0 are kept.
 
-    p_hat_s = sum_t f_t γ_t(s) / W_s, W_s = sum_t γ_t(s)    γ_t(s) = P(z_t = s | y_1:t_N), smoothed with the true model
-    c, s    ordered-logit MLE (statsmodels OrderedModel) on the (T_t, vote_t) pairs of the first N votes
-    z_k     = w_k / se(w_k)                                            w_k = c_{k+1} - c_k, the width of band opt_k
+Writes estimates.csv (the cut-points and t_N per dataset and N), summary.csv (mean, sd, CI of the mean and
+2.5 / 97.5 % quantiles over the datasets per cut-point and N), run.json and the datasets to
+results/.../sample_size/<run>/. `plot_sample_size` and `cutpoints_table` turn them into the thesis figures and table.
 
-The smoothing only uses the CO2 seen up to the N-th vote, as an experiment stopped there would.
-
-Power at N is the share of the datasets with z_k > 1.645 (the band is wider than 0 at the 5 % level). The N needed is
-the first N from which the power stays >= 80 %.
-
-    uv run python -m drivers.simulation.sample_size --room 15 -K 4
-    uv run python -m drivers.simulation.sample_size --room 15 -K 4 --R 4 --n-max 30 --n-step 10   # smoke run
+    uv run python -m drivers.simulation.sample_size --room 15 -K 3 --scale 0.431034
+    uv run python -m drivers.simulation.sample_size --room 15 -K 3 --R 4 --n-max 30 --n-step 10   # smoke run
 """
 import jax
 jax.config.update("jax_enable_x64", True)
@@ -30,7 +28,6 @@ import json
 import os
 import time
 import warnings
-from dataclasses import dataclass
 from typing import Callable
 
 import jax.numpy as jnp
@@ -42,22 +39,13 @@ from statsmodels.miscmodels.ordinal_model import OrderedModel
 
 from drivers.models.utils import RESULTS_DIR, covariates, load_saved, room_name
 from drivers.simulation.common import CUT_NAMES, CUTPOINTS, N_CATS, WEEK, add_run_args, run_dirs
-from src.api.v5 import ForwardAlgorithm, Params
-from src.api.v5.inference.backward import BackwardAlgorithm
+from src.api.v5 import Params
 
-T_BUCKET = 2048           # smoothed series are padded to a multiple of this, so only a few shapes get compiled
 CHUNK = 4 * WEEK          # steps simulated between checks of the vote count
 TEMP_RANGE = (15.0, 25.0)
 T_CENTRE = 20.0           # temperatures are centred here for the logit fit
-COMFORT = CUT_NAMES + ["scale", "centre", "width"]  # centre and width of the comfort band opt2
-BANDS = [f"z_{k}" for k in range(1, N_CATS - 1)]    # Wald z of the widths of the inner bands opt1..opt3
-ALPHA, POWER = 0.05, 0.8
-Z_CRIT = stats.norm.ppf(1 - ALPHA)
-TEST_LABELS = {"z_1": "opt1 width > 0", "z_2": "opt2 (comfort band) width > 0", "z_3": "opt3 width > 0",
-               "bands_all": "all bands distinguishable"}
+TRUE = dict(zip(CUT_NAMES, CUTPOINTS))
 
-
-# --- Helpers ------------------------------------------------------------------------
 
 def week_covariates(N: int, cols, start: str = "2024-03-04") -> jax.Array:
     """(N, C) covariates for the β models: one ordinary Mon-Sun week (30 min steps, no holidays) stacked until N rows."""
@@ -65,39 +53,24 @@ def week_covariates(N: int, cols, start: str = "2024-03-04") -> jax.Array:
     return jnp.tile(week, (N // len(week) + 1, 1))[:N]
 
 
-def ratio(num: np.ndarray, den: np.ndarray) -> np.ndarray:
-    """num / den; NaN for a state with no weight yet."""
-    with np.errstate(invalid="ignore", divide="ignore"):
-        return np.where(den > 0, num / den, np.nan)
-
-
-def true_values(p: np.ndarray, scale: float) -> dict[str, float]:
-    return {**{f"p_{s}": p[s] for s in range(len(p))}, **dict(zip(CUT_NAMES, CUTPOINTS)), "scale": scale,
-            "centre": (CUTPOINTS[1] + CUTPOINTS[2]) / 2, "width": CUTPOINTS[2] - CUTPOINTS[1]}
-
-
-# --- True feedback rates ------------------------------------------------------------
+# --- True feedback rates (from the FFBS paths) --------------------------------------
 
 def feedback_csv(room: str, states: int, model: str, tag: str) -> str:
     return os.path.join(RESULTS_DIR, room, tag, f"states_{states}", "simulation", f"{model}_feedback_given_state.csv")
 
 
-def estimated_feedback(path: str, K: int) -> tuple[np.ndarray, int]:
-    """P(feedback | state) estimated by feedback_states (its `state` column is 1-based) and the room's feedback count."""
-    df = pd.read_csv(path).sort_values("state")
-    if len(df) != K:
-        raise SystemExit(f"{path} has {len(df)} states, expected {K}")
-    return df["p_feedback_mean"].to_numpy(), int(round(df["events_mean"].sum()))
-
-
-def true_feedback(args) -> tuple[np.ndarray, int | None]:
-    """The true p (--p, else the feedback_states estimate) and the room's number of feedbacks (None without that csv)."""
+def true_feedback(args) -> np.ndarray:
+    """The true p: --p, else the P(feedback | state) estimated by feedback_states (its `state` column is 1-based)."""
+    if args.p is not None:
+        return np.asarray(args.p)
     csv = feedback_csv(room_name(args.room), args.states, args.model, args.tag)
-    if not os.path.exists(csv) and args.p is None:
+    if not os.path.exists(csv):
         raise SystemExit(f"No {csv}; run drivers.simulation.feedback_states {args.model} --room {args.room} "
                          f"-K {args.states} first, or pass --p")
-    p_est, n_room = estimated_feedback(csv, args.states) if os.path.exists(csv) else (None, None)
-    return (p_est if args.p is None else np.asarray(args.p)), n_room
+    df = pd.read_csv(csv).sort_values("state")
+    if len(df) != args.states:
+        raise SystemExit(f"{csv} has {len(df)} states, expected {args.states}")
+    return df["p_feedback_mean"].to_numpy()
 
 
 # --- Simulation ---------------------------------------------------------------------
@@ -189,89 +162,26 @@ class DatasetDrawer:
         return sim
 
 
-# --- P(feedback | state) ------------------------------------------------------------
-
-class StateSmoother:
-    """Smoothed state probabilities P(z_t | y_1:t_N), t <= t_N, under the true model, for each cut t_N.
-
-    The forward pass is shared by all cuts. The backward pass treats every step after t_N as unobserved (density 1),
-    which leaves it exact for the prefix, so the padding to T_BUCKET does not change the result either.
-    """
-    def __init__(self, params: Params, init_dist, xs_fn: Callable[[int], jax.Array]):
-        self.params, self.init_dist, self.xs_fn = params, init_dist, xs_fn
-        self._run = jax.jit(self._smooth)
-
-    def __call__(self, ys: np.ndarray, t_ns: np.ndarray) -> np.ndarray:
-        """(len(t_ns), T, K); row i is zero after t_ns[i]."""
-        T_pad = -(-len(ys) // T_BUCKET) * T_BUCKET
-        ys_pad = jnp.pad(jnp.asarray(ys), (0, T_pad - len(ys)), mode="edge")
-        return np.asarray(self._run(ys_pad, self.xs_fn(T_pad), jnp.asarray(t_ns)))[:, :len(ys)]
-
-    def _smooth(self, ys: jax.Array, xs: jax.Array, t_ns: jax.Array) -> jax.Array:
-        gammas = self.params.transition_matrices(N=len(ys), xs=xs)
-        gs = self.params.densities(ys=ys)[:, 0, :]
-        utt = ForwardAlgorithm.run(params=self.params, initial_dist=self.init_dist, ys=ys, xs=xs)[0][:, 0, :]
-        return jax.vmap(lambda t_n: self._posterior(utt, gammas, gs, t_n))(t_ns)
-
-    def _posterior(self, utt: jax.Array, gammas: jax.Array, gs: jax.Array, t_n) -> jax.Array:
-        """(T, K) P(z_t | y_1:t_n), zero after t_n."""
-        seen = (jnp.arange(len(gs)) <= t_n)[:, None]
-        post = jnp.where(seen, utt * self._backward(gammas, jnp.where(seen, gs, 1.0)), 0.0)
-        return post / jnp.where(seen, post.sum(axis=1, keepdims=True), 1.0)
-
-    @staticmethod
-    def _backward(gammas: jax.Array, gs: jax.Array) -> jax.Array:
-        """(T, K) normalised backward probabilities, b_t = Γ_{t+1} (g_{t+1} · b_{t+1}) from b_{T-1} = 1/K."""
-        b_last, later = jnp.full(gs.shape[-1], 1.0 / gs.shape[-1]), lambda a: a[1:][::-1]
-        step_inputs = (later(gammas), later(gs), jnp.ones((len(gs) - 1, 1)))
-        _, bs = jax.lax.scan(BackwardAlgorithm.step, b_last, step_inputs)
-        return jnp.concatenate([bs[::-1], b_last[None]])
-
-
-@dataclass(frozen=True)
-class StateRates:
-    """Weighted feedback counts F_s = sum_{t<=t_N} f_t w_t(s) and weights W_s = sum_{t<=t_N} w_t(s), (cuts, K) each."""
-    F: np.ndarray
-    W: np.ndarray
-
-    @classmethod
-    def from_cuts(cls, weights: np.ndarray, feedback: np.ndarray) -> "StateRates":
-        """From (cuts, T, K) weights that are zero after each cut's t_N, e.g. the smoothed states."""
-        return cls(np.einsum("t,ntk->nk", feedback, weights), weights.sum(axis=1))
-
-    @classmethod
-    def from_path(cls, path: np.ndarray, K: int, feedback: np.ndarray, t_ns: np.ndarray) -> "StateRates":
-        """With the one-hot true states as the weights: the known-states best case."""
-        onehot = np.eye(K)[path]
-        return cls(np.cumsum(feedback[:, None] * onehot, axis=0)[t_ns], np.cumsum(onehot, axis=0)[t_ns])
-
-    @property
-    def p_hat(self) -> np.ndarray:
-        return ratio(self.F, self.W)
-
-
 # --- Comfort curve ------------------------------------------------------------------
 
 class ComfortCurve:
-    """Ordered-logit fit: cut-points c_1..c_4 [°C], scale s, comfort band (centre and width of opt2) and the Wald z of
-    each inner band.
+    """Ordered-logit fit of the cut-points c_1..c_4 [°C].
 
     statsmodels fits P(vote <= k | T) = F(τ_k - β (T - 20)) with params (β, τ_1, log(τ_2 - τ_1), ...), so
-    c_k = 20 + τ_k / β, s = 1 / β and w_k = exp(θ_k) / β. By the delta method se(w_k) = w_k · se(log w_k), so
-    z_k = 1 / se(log w_k). NaN until every category has a vote, and when the fit does not converge or its Hessian is
-    singular.
+    c_k = 20 + τ_k / β. NaN until every category has a vote, and when the optimiser does not converge (typically votes
+    perfectly separated by temperature). A slope β <= 0 is kept: it is what the data give, and the cut-points then
+    come out in reverse order.
     """
-    FAILED = dict.fromkeys(COMFORT + BANDS, np.nan)
+    FAILED = dict.fromkeys(CUT_NAMES, np.nan)
 
     @classmethod
     def fit(cls, temps: np.ndarray, votes: np.ndarray) -> dict:
         if len(np.unique(votes)) < N_CATS:
             return dict(cls.FAILED)
         res = cls._mle(temps, votes)
-        theta = np.asarray(res.params)
-        if not res.mle_retvals["converged"] or theta[0] <= 0 or res.normalized_cov_params is None:  # None: singular
+        if not res.mle_retvals["converged"]:
             return dict(cls.FAILED)
-        return {**cls._curve(theta), **cls._band_z(np.asarray(res.cov_params()), theta[0])}
+        return cls._cutpoints(np.asarray(res.params))
 
     @staticmethod
     def _mle(temps: np.ndarray, votes: np.ndarray):
@@ -280,172 +190,65 @@ class ComfortCurve:
             return OrderedModel(votes, (temps - T_CENTRE)[:, None], distr="logit").fit(method="bfgs", disp=False)
 
     @staticmethod
-    def _curve(theta: np.ndarray) -> dict:
-        c = T_CENTRE + (theta[1] + np.concatenate([[0.0], np.cumsum(np.exp(theta[2:]))])) / theta[0]
-        return {**dict(zip(CUT_NAMES, c)), "scale": 1 / theta[0], "centre": (c[1] + c[2]) / 2, "width": c[2] - c[1]}
-
-    @staticmethod
-    def _band_z(cov: np.ndarray, beta: float) -> dict:
-        var_log_w = np.diag(cov)[2:] + cov[0, 0] / beta ** 2 - 2 * cov[0, 2:] / beta
-        with np.errstate(invalid="ignore"):
-            return dict(zip(BANDS, 1 / np.sqrt(var_log_w)))
+    def _cutpoints(theta: np.ndarray) -> dict:
+        with np.errstate(divide="ignore", invalid="ignore"):
+            c = T_CENTRE + (theta[1] + np.concatenate([[0.0], np.cumsum(np.exp(theta[2:]))])) / theta[0]
+        return dict(zip(CUT_NAMES, c))
 
 
 # --- Estimation ---------------------------------------------------------------------
 
-class DatasetEstimates:
-    """The estimates and test statistics of one dataset at every N of the grid."""
-    def __init__(self, sim: dict, k: int, grid: np.ndarray, smoother: StateSmoother):
-        self.vote_times = np.flatnonzero(sim["feedback"])
-        self.t_ns, self.grid = self.vote_times[grid - 1], grid
-        self.base = {"dataset": k, "seed": sim["seed"]}
-        self.hmm, self.known = self._rates(sim, smoother)
-        self.comfort = [self._comfort(sim, n) for n in grid]
-
-    def _rates(self, sim: dict, smoother: StateSmoother) -> tuple[StateRates, StateRates]:
-        """P(feedback | state) weighted by the smoothed states and by the true states."""
-        smoothed = smoother(sim["emissions"], self.t_ns)
-        known = StateRates.from_path(sim["path"], smoothed.shape[-1], sim["feedback"], self.t_ns)
-        return StateRates.from_cuts(smoothed, sim["feedback"]), known
-
-    def _comfort(self, sim: dict, n: int) -> dict:
-        first = self.vote_times[:n]
-        return ComfortCurve.fit(sim["temps"][first], sim["votes"][first])
-
-    def rows(self) -> tuple[list[dict], list[dict]]:
-        """Rows of the estimates (one per N, parameter and estimator) and of the tests (one per N)."""
-        estimates = [row for i in range(len(self.grid)) for row in self._estimate_rows(i)]
-        return estimates, [self._test_row(i) for i in range(len(self.grid))]
-
-    def _base(self, i: int) -> dict:
-        return {**self.base, "n_votes": int(self.grid[i]), "t_N": int(self.t_ns[i])}
-
-    def _test_row(self, i: int) -> dict:
-        return {**self._base(i), **{b: self.comfort[i][b] for b in BANDS}}
-
-    def _estimate_rows(self, i: int) -> list[dict]:
-        rows = [("hmm", f"p_{s}", x) for s, x in enumerate(self.hmm.p_hat[i])]
-        rows += [("known", f"p_{s}", x) for s, x in enumerate(self.known.p_hat[i])]
-        rows += [("logit", name, self.comfort[i][name]) for name in COMFORT]
-        return [{**self._base(i), "parameter": p, "estimator": e, "estimate": x} for e, p, x in rows]
+def dataset_rows(sim: dict, k: int, grid: np.ndarray) -> list[dict]:
+    """One row per (N, cut-point): the cut-point fitted to the dataset's first N votes and t_N, its N-th vote."""
+    vote_times = np.flatnonzero(sim["feedback"])
+    rows = []
+    for n, t_n in zip(grid, vote_times[grid - 1]):
+        first = vote_times[:n]
+        fit = ComfortCurve.fit(sim["temps"][first], sim["votes"][first])
+        base = {"dataset": k, "seed": sim["seed"], "n_votes": int(n), "t_N": int(t_n)}
+        rows += [{**base, "parameter": name, "estimator": "logit", "estimate": fit[name]} for name in CUT_NAMES]
+    return rows
 
 
-class Estimator:
-    """Estimates every dataset on the grid of N."""
-    def __init__(self, smoother: StateSmoother, grid: np.ndarray):
-        self.smoother, self.grid = smoother, grid
-
-    def analyse(self, sims: list[dict]) -> tuple[list[dict], list[dict]]:
-        rows = [self._estimate(sim, k, len(sims)).rows() for k, sim in enumerate(sims)]
-        return [r for est, _ in rows for r in est], [r for _, tests in rows for r in tests]
-
-    def _estimate(self, sim: dict, k: int, R: int) -> DatasetEstimates:
+def estimate(sims: list[dict], grid: np.ndarray) -> pd.DataFrame:
+    rows = []
+    for k, sim in enumerate(sims):
         t0 = time.time()
-        estimates = DatasetEstimates(sim, k, self.grid, self.smoother)
-        print(f"Estimated dataset {k + 1}/{R} ({time.time() - t0:.1f} s)")
-        return estimates
+        rows += dataset_rows(sim, k, grid)
+        print(f"Estimated dataset {k + 1}/{len(sims)} ({time.time() - t0:.1f} s)")
+    estimates = pd.DataFrame(rows)
+    estimates["true"] = estimates["parameter"].map(TRUE)
+    return estimates
 
 
-# --- Power --------------------------------------------------------------------------
-
-class PowerAnalysis:
-    """Per (band test, N): the share of the datasets that reject at the 5 % level, and the mean weeks to N."""
-    def __init__(self, tests: pd.DataFrame):
-        self.tests = tests
-        self.table = self._table(BANDS + ["bands_all"])
-
-    def _table(self, order: list[str]) -> pd.DataFrame:
-        rows = [row for n, at_n in self.tests.groupby("n_votes") for row in self._rows_at(n, at_n)]
-        rank = {t: i for i, t in enumerate(order)}
-        return pd.DataFrame(rows).sort_values(["test", "n_votes"], key=lambda c: c.map(rank) if c.name == "test" else c)
-
-    def _rows_at(self, n: int, at_n: pd.DataFrame) -> list[dict]:
-        base = {"n_votes": n, "weeks": (at_n["t_N"].mean() + 1) / WEEK}
-        return [{**base, "test": test, "power": x} for test, x in self._bands(at_n).items()]
-
-    @staticmethod
-    def _bands(at_n: pd.DataFrame) -> dict:
-        reject = at_n[BANDS].to_numpy() > Z_CRIT  # a failed fit (NaN) does not reject
-        return {**dict(zip(BANDS, reject.mean(axis=0))), "bands_all": reject.all(axis=1).mean()}
-
-    def needed(self, n_room: int | None) -> pd.DataFrame:
-        """Per test: the first N from which the power stays >= 80 %, the weeks to reach it and the power at the room's N."""
-        return pd.DataFrame([self._needed_row(t, g, n_room) for t, g in self.table.groupby("test", sort=False)])
-
-    @staticmethod
-    def _needed_row(test: str, g: pd.DataFrame, n_room: int | None) -> dict:
-        ok, ns = g["power"].to_numpy() >= POWER, g["n_votes"].to_numpy()
-        i = next((i for i in range(len(ok)) if ok[i:].all()), None)
-        room = np.interp(n_room, ns, g["power"], left=np.nan, right=np.nan) if n_room else np.nan
-        return {"test": test, "label": TEST_LABELS[test], "n_80": None if i is None else int(ns[i]),
-                "weeks_80": np.nan if i is None else g["weeks"].iloc[i], "power_room": room}
+def summarise(estimates: pd.DataFrame) -> pd.DataFrame:
+    """Per (parameter, estimator, N): the number R of usable fits, mean, sd, SE and CI of the mean and the
+    2.5 / 97.5 % quantiles over the datasets."""
+    groups = estimates.groupby(["parameter", "estimator", "n_votes"], sort=False)[["estimate", "true"]]
+    return groups.apply(_summary_row).reset_index()
 
 
-# --- Tables -------------------------------------------------------------------------
+def _summary_row(group: pd.DataFrame) -> pd.Series:
+    x = group["estimate"].dropna().to_numpy()
+    nan = dict.fromkeys(["mean", "sd", "se", "ci_lo", "ci_hi", "q_lo", "q_hi"], np.nan)
+    return pd.Series({"R": len(x), **(_intervals(x) if len(x) >= 2 else nan), "true": group["true"].iloc[0]})
 
-class ResultTables:
-    """Per N: the comfort curve and P(feedback | state), each as mean [2.5 %, 97.5 %] over the datasets, with the
-    mean weeks to reach N, and the SE, CI of the mean and quantile summary of every parameter."""
-    def __init__(self, estimates: pd.DataFrame, p: np.ndarray, scale: float):
-        self.estimates, self.p, self.scale = estimates, p, scale
-        self.weeks = ((estimates.groupby("n_votes")["t_N"].mean() + 1) / WEEK).round(1)
 
-    def comfort(self) -> pd.DataFrame:
-        truth, table = true_values(self.p, self.scale), self._cells(COMFORT, "logit", 2)
-        table.columns = [f"c{k + 1} [°C] (true {c:g})" for k, c in enumerate(CUTPOINTS)] + [
-            f"s [°C] (true {self.scale:g})", f"comfort centre (true {truth['centre']:g})",
-            f"comfort width (true {truth['width']:g})"]
-        return self._with_weeks(table)
-
-    def p_feedback(self) -> pd.DataFrame:
-        table = self._cells([f"p_{s}" for s in range(len(self.p))], "hmm", 4)
-        table.columns = [f"state {s} (true {x:.4f})" for s, x in enumerate(self.p)]
-        return self._with_weeks(table)
-
-    def _with_weeks(self, table: pd.DataFrame) -> pd.DataFrame:
-        table.insert(0, "weeks", self.weeks)
-        table.index.name = "votes N"
-        return table
-
-    def _cells(self, params: list[str], estimator: str, digits: int) -> pd.DataFrame:
-        """(N, params) cells "mean [2.5 %, 97.5 %]" over the datasets: where one experiment's estimate lands."""
-        q = self._quantiles(params, estimator)
-        q["cell"] = [f"{m:.{digits}f} [{lo:.{digits}f}, {hi:.{digits}f}]" for m, lo, hi in zip(q["mean"], q["lo"], q["hi"])]
-        return q.pivot(index="n_votes", columns="parameter", values="cell").reindex(columns=params).fillna("–")
-
-    def _quantiles(self, params: list[str], estimator: str) -> pd.DataFrame:
-        e = self.estimates[(self.estimates["estimator"] == estimator) & self.estimates["parameter"].isin(params)]
-        return e.dropna(subset=["estimate"]).groupby(["n_votes", "parameter"])["estimate"].agg(
-            mean="mean", lo=lambda x: x.quantile(0.025), hi=lambda x: x.quantile(0.975)).reset_index()
-
-    def summary(self) -> pd.DataFrame:
-        """Per (parameter, estimator, N): mean, sd, the SE and CI of the mean and the 2.5 / 97.5 % quantiles over the
-        datasets."""
-        groups = self.estimates.groupby(["parameter", "estimator", "n_votes"], sort=False)[["estimate", "true"]]
-        return groups.apply(self._summary_row).reset_index()
-
-    @classmethod
-    def _summary_row(cls, group: pd.DataFrame) -> pd.Series:
-        x = group["estimate"].dropna().to_numpy()
-        nan = dict.fromkeys(["mean", "sd", "se", "ci_lo", "ci_hi", "q_lo", "q_hi"], np.nan)
-        return pd.Series({"R": len(x), **(cls._intervals(x) if len(x) >= 2 else nan), "true": group["true"].iloc[0]})
-
-    @staticmethod
-    def _intervals(x: np.ndarray) -> dict:
-        mean, sd, t = x.mean(), x.std(ddof=1), stats.t.ppf(0.975, df=len(x) - 1)
-        se = sd / np.sqrt(len(x))
-        q_lo, q_hi = np.quantile(x, [0.025, 0.975])
-        return {"mean": mean, "sd": sd, "se": se, "ci_lo": mean - t * se, "ci_hi": mean + t * se, "q_lo": q_lo,
-                "q_hi": q_hi}
+def _intervals(x: np.ndarray) -> dict:
+    mean, sd, t = x.mean(), x.std(ddof=1), stats.t.ppf(0.975, df=len(x) - 1)
+    se = sd / np.sqrt(len(x))
+    q_lo, q_hi = np.quantile(x, [0.025, 0.975])
+    return {"mean": mean, "sd": sd, "se": se, "ci_lo": mean - t * se, "ci_hi": mean + t * se, "q_lo": q_lo,
+            "q_hi": q_hi}
 
 
 # --- Study --------------------------------------------------------------------------
 
 class SampleSizeStudy:
-    """One run: simulate the datasets, estimate them on the grid of N and save the results."""
+    """One run: simulate the datasets, fit the comfort curve on the grid of N and save the results."""
     def __init__(self, args: argparse.Namespace):
         self.args, self.room, self.K = args, room_name(args.room), args.states
-        self.p, self.n_room = true_feedback(args)
+        self.p = true_feedback(args)
         self.params, self.cols, self.room_data = self._load_model(args)
         self.out_dir, _ = run_dirs(args)
         os.makedirs(self.out_dir, exist_ok=True)
@@ -463,65 +266,32 @@ class SampleSizeStudy:
     @property
     def title(self) -> str:
         p = ", ".join(f"{x:.4f}" for x in self.p)
-        return f"{self.args.model}, {self.room}, K={self.K}, p=({p}), s={self.args.scale:g}"
+        return f"{self.args.model}, {self.room}, K={self.K}, p=({p}), beta={round(1 / self.args.scale, 2):g}"
 
     @property
     def grid(self) -> np.ndarray:
         return np.unique(np.append(np.arange(self.args.n_step, self.args.n_max + 1, self.args.n_step), self.args.n_max))
 
     def run(self):
-        print(f"True P(feedback | state) = {np.round(self.p, 5)}; the room has {self.n_room} feedbacks")
-        sims = self.simulate()
-        estimates, tests = self.estimate(sims)
-        self.save(estimates, tests, PowerAnalysis(tests))
-
-    def simulate(self) -> list[dict]:
+        print(f"True P(feedback | state) = {np.round(self.p, 5)}")
         simulator = FeedbackSimulator(self.params, self.room_data.init_dist, self.xs, self.args.scale)
-        drawer, a = DatasetDrawer(simulator, self.args.n_max, self.out_dir), self.args
-        sims = drawer.draw(self.p, [a.seed + k for k in range(a.R)])
-        self.share = self._state_share(sims)
-        return sims
-
-    def _state_share(self, sims: list[dict]) -> np.ndarray:
-        """The share of time the datasets spend in each state."""
-        share = np.bincount(np.concatenate([s["path"] for s in sims]), minlength=self.K) / sum(len(s["path"]) for s in sims)
-        print(f"State time share {np.round(share, 3)}")
-        return share
-
-    def estimate(self, sims: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame]:
-        estimator = Estimator(StateSmoother(self.params, self.room_data.init_dist, self.xs), self.grid)
-        rows, tests = estimator.analyse(sims)
-        estimates, truth = pd.DataFrame(rows), true_values(self.p, self.args.scale)
-        estimates["true"] = estimates["parameter"].map(truth)
-        return estimates, pd.DataFrame(tests)
-
-    def save(self, estimates: pd.DataFrame, tests: pd.DataFrame, power: PowerAnalysis):
-        tables, needed = ResultTables(estimates, self.p, self.args.scale), power.needed(self.n_room)
-        curve, p_table = tables.comfort(), tables.p_feedback()
-        self._csvs({"estimates": estimates, "tests": tests, "power": power.table, "needed_n": needed,
-                    "summary": tables.summary()}, {"comfort_curve": curve, "p_feedback": p_table})
+        sims = DatasetDrawer(simulator, self.args.n_max, self.out_dir).draw(
+            self.p, [self.args.seed + k for k in range(self.args.R)])
+        estimates = estimate(sims, self.grid)
+        summary = summarise(estimates)
+        estimates.to_csv(os.path.join(self.out_dir, "estimates.csv"), index=False)
+        summary.to_csv(os.path.join(self.out_dir, "summary.csv"), index=False)
         self._run_json()
-        self._report(needed, curve, p_table)
-
-    def _csvs(self, flat: dict[str, pd.DataFrame], indexed: dict[str, pd.DataFrame]):
-        for name, df in flat.items():
-            df.to_csv(os.path.join(self.out_dir, f"{name}.csv"), index=False)
-        for name, df in indexed.items():
-            df.to_csv(os.path.join(self.out_dir, f"{name}.csv"))
+        print("\nUsable fits per N:\n" + summary.pivot(index="n_votes", columns="parameter", values="R").to_string())
+        print(f"\nSaved results to {self.out_dir}\nPlot with "
+              f"drivers.simulation.plot_sample_size --room {self.args.room} -K {self.K} --scale {self.args.scale:g}")
 
     def _run_json(self):
         a = self.args
-        run = {"room": self.room, "model": a.model, "states": self.K, "p": self.p.tolist(), "share": self.share.tolist(), "n_room": self.n_room, "scale": a.scale, "cutpoints": CUTPOINTS.tolist(),
-               "n_max": a.n_max, "R": a.R, "title": self.title}
+        run = {"room": self.room, "model": a.model, "states": self.K, "p": self.p.tolist(), "scale": a.scale,
+               "cutpoints": CUTPOINTS.tolist(), "n_max": a.n_max, "R": a.R, "title": self.title}
         with open(os.path.join(self.out_dir, "run.json"), "w") as f:
             json.dump(run, f, indent=2)
-
-    def _report(self, needed: pd.DataFrame, curve: pd.DataFrame, p_table: pd.DataFrame):
-        print("\nVotes needed for 80 % power:\n" + needed.to_string(index=False))
-        print("\nComfort curve, mean [2.5 %, 97.5 % over the datasets]:\n" + curve.to_string())
-        print("\nP(feedback | state), smoothed HMM, mean [2.5 %, 97.5 % over the datasets]:\n" + p_table.to_string())
-        print(f"\nSaved results to {self.out_dir}\nPlot with "
-              f"drivers.simulation.plot_sample_size --room {self.args.room} -K {self.K}")
 
 
 # --- CLI ----------------------------------------------------------------------------
