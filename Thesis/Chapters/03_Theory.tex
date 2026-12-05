@@ -445,14 +445,14 @@ $p(X_t \mid Y_{1:t-1})$.
         \Comment{Predicted state distribution, $1 \times N$}
     \State $g_t \gets \textsc{Density}(\theta, t, y_t, x_t)$
         \Comment{Emission densities for all states, $1 \times N$}
-    \State $f_t \gets \sum_{i=1}^{N} \left[ u_t \odot g_t \right]_i$
+    \State $f_t \gets \sum_{i=1}^{N} \left[ u_{t|t-1} \odot g_t \right]_i$
         \Comment{Marginal likelihood at time $t$}
-    \State $f_t \gets \max(f_t, 10^{-10})$
-        \Comment{Clip to avoid division by zero}
-    \State $u_{t|t} \gets \dfrac{u_t \odot g_t}{f_t}$
+    %\State $f_t \gets \max(f_t, 10^{-10})$
+    %    \Comment{Clip to avoid division by zero}
+    \State $u_{t|t} \gets \dfrac{u_{t|t-1} \odot g_t}{f_t}$
         \Comment{Filtered state distribution (normalised)}
 \EndFor
-\State \Return $\{u_t\}$, $\{u_{t|t}\}$, $\{f_t\}$
+\State \Return $\{u_{t|t-1}\}$, $\{u_{t|t}\}$, $\{f_t\}$
 \end{algorithmic}
 \end{algorithm}
 
@@ -461,13 +461,16 @@ The log-likelihood is obtained by summing the log of the step likelihoods:
 \begin{equation}
     \ell(\theta) = \sum_{t=1}^{T} \log f_t .
 \end{equation}
-Each likelihood step $f_t$ is the sum of the predicted state distribution $u_t$ multiplied by the emission densities $g_t$ for all states, 
+Each likelihood step $f_t$ is the sum of the predicted state distribution $u_{t|t-1}$ multiplied by the emission densities $g_t$ for all states, 
 which gives the marginal likelihood of observing $y_t$ given the previous observations $y_{1:t-1}$.
 
-In the literature, the Baum-Welch algorithm is commonly used to learn the parameters of a Hidden Markov Model.\\
-Unfortunately, this requires modifying the algorithm for each new class of HMM.
-In this thesis, the maximum likelihood estimate is instead relied on for learning the parameters of the model. \\
-This can be defined as
+In the literature, the Baum-Welch algorithm, an instance of the EM algorithm,
+is commonly used to estimate the parameters of a hidden Markov model
+\parencite[Ch.~4]{zucchini2016}. However, it requires deriving the conditional
+expectations of the missing data and solving the maximisation step for each new
+class of HMM. In this thesis, the maximum likelihood
+estimate is therefore found by numerically maximising the likelihood directly
+\parencite[Ch.~3]{zucchini2016}, which is defined as
 
 $$
 \hat{\theta} = \arg\min_{\theta} \left(-\ell(\theta)\right)
