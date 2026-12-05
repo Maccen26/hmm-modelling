@@ -49,7 +49,6 @@ Outputs of used files that the thesis does not include: `replot`'s `{slug}.png` 
 
 The merge plan is in `../README.md`.
 
-- `replot` gets its plotting functions from `models/evaluate.py`, which is otherwise an evaluation library.
 - `comfort_curve` matches each vote to the last temperature reading ≤ 30 min before it (`merge_asof`) and re-cleans the votes itself. `clean_room_data_anchor` already writes `feedback.csv` with a temperature per vote, matched differently (the mean of the readings before and after). This puts cleaning logic in an analysis script, and the two can disagree.
 - Shared loaders live in CLI scripts (`load_saved` in `state_confusion`, `natural` in `show_params`, `load_metrics` in `predictive_metrics_across_states_table`). So a used driver depends on an unused one.
 

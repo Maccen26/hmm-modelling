@@ -27,7 +27,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RESULTS_DIR = os.path.join(ROOT, "results")
 PLOTS_DIR = os.path.join(ROOT, "plots")
 HORIZONS = (1, 2, 4, 6, 8)  # rolling-forecast horizons (steps ahead) for the validation set
-PLOT_HORIZONS = (6, 8)  # subset of HORIZONS drawn in the residual and first-week plots
 TAG = "calibrated_anchor"   # default data tag: the folder of the room CSVs, and a level of the results/plots tree
 
 OBS_COLS = ("co2",)         # ≥2 columns -> multivariate emission
@@ -51,6 +50,15 @@ class Loss:
     def slug(self) -> str:
         """e.g. nll, ridge_beta_lam0.01"""
         return f"ridge_beta_lam{self.beta_lam:g}" if self.beta_lam else "nll"
+
+
+# (slug, name, loss, dynamic, autoregressive), in fit order
+CHAIN = (
+    ("hmm_1", "HMM(1)", Loss(), False, False),
+    ("hmm_beta_1", "HMM(b,1)", Loss(beta_lam=1e-2), True, False),
+    ("ar1_hmm_1", "AR(1)-HMM(1)", Loss(), False, True),
+    ("ar1_hmm_beta_1", "AR(1)-HMM(b,1)", Loss(beta_lam=1e-2), True, True),
+)
 
 
 @dataclass(frozen=True)
@@ -223,3 +231,12 @@ def fit_and_report(name: str, params: Params, data: tuple, cfg: Config) -> Solve
 def fit_path(room: str, states: int, slug: str, tag: str = TAG) -> str:
     """Path of a saved fit."""
     return os.path.join(RESULTS_DIR, room, tag, f"states_{states}", f"{slug}.pkl")
+
+
+# --- Fitted parameters --------------------------------------------------------------
+
+def emission_summary(params: Params) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
+    em = params.emission
+    if hasattr(em, "phi_tilde"):  # the AR mean depends on the lag; mu_vals is the state level
+        return np.asarray(em.mu_vals(0, 0)), np.asarray(em.sigma(0, 0)), np.asarray(em.phi()).ravel()
+    return np.asarray(em.mu(0, 0)), np.asarray(em.sigma(0, 0)), None

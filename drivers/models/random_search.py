@@ -23,8 +23,8 @@ import numpy as np
 import pandas as pd
 
 from drivers.models.evaluate import _columns, history, metrics_table, rolling_predictions
-from drivers.models.utils import (COVARIATE_COLS, HORIZONS, OBS_COLS, RESULTS_DIR, Config, Data, Loss,
-                                  add_run_args, ar1_emission_from, fit_and_report, floored_transition_matrix,
+from drivers.models.utils import (CHAIN, COVARIATE_COLS, OBS_COLS, RESULTS_DIR, Config, Data, add_run_args,
+                                  ar1_emission_from, emission_summary, fit_and_report, floored_transition_matrix,
                                   load_data, negative_likelihood, room_name, seed_emission, seed_transition)
 from drivers.utils import save_model
 from src.api.v5 import AutoregressiveGaussEmission, DynamicTransition, GaussEmission, Params, StaticTransition
@@ -35,14 +35,6 @@ SIGMA_MIN = 1.0       # ppm; below this a state has collapsed onto a point and t
 SIGMA_MAX = 1e4       # ppm; above this a state has blown up into a flat catch-all (CO2 never spans this)
 MU_REL_TOL = 0.01     # two states whose means differ by < 1 % ...
 SIGMA_RATIO_TOL = 1.5  # ... and whose sigmas are within a factor 1.5 are duplicates
-
-# (slug, name, loss, dynamic, autoregressive), in fit order
-CHAIN = (
-    ("hmm_1", "HMM(1)", Loss(), False, False),
-    ("hmm_beta_1", "HMM(b,1)", Loss(beta_lam=1e-2), True, False),
-    ("ar1_hmm_1", "AR(1)-HMM(1)", Loss(), False, True),
-    ("ar1_hmm_beta_1", "AR(1)-HMM(b,1)", Loss(beta_lam=1e-2), True, True),
-)
 
 
 # --- Starts -------------------------------------------------------------------------
@@ -84,13 +76,6 @@ def seeded_params(slug: str, cfg: Config, data: Data, chosen: dict[str, Params])
 
 # --- Checks and scores --------------------------------------------------------------
 
-def emission_summary(params: Params) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
-    em = params.emission
-    if hasattr(em, "phi_tilde"):  # the AR mean depends on the lag; mu_vals is the state level
-        return np.asarray(em.mu_vals(0, 0)), np.asarray(em.sigma(0, 0)), np.asarray(em.phi()).ravel()
-    return np.asarray(em.mu(0, 0)), np.asarray(em.sigma(0, 0)), None
-
-
 def collapse_reason(params: Params) -> str:
     """Why a fit is inadmissible, or '' if it is fine."""
     mu, sigma, phi = emission_summary(params)
@@ -114,10 +99,6 @@ def collapse_reason(params: Params) -> str:
 def score(table: pd.DataFrame) -> float:
     """Selection score: mean RMSE over the forecast horizons (lower is better)."""
     return float(table["RMSE"].mean())
-
-
-def run_dir(cfg: Config) -> str:
-    return cfg.run_dir(RESULTS_DIR)
 
 
 # --- Search -------------------------------------------------------------------------
@@ -154,7 +135,7 @@ def search(room: str, states: int, tag: str, n_inits: int = N_INITS):
     rows, val_tables, test_tables = [], [], []
     for m, (slug, name, loss, dynamic, autoregressive) in enumerate(CHAIN):
         cfg = Config(room, OBS_COLS, COVARIATE_COLS, states, loss=loss, tag=tag)
-        out = run_dir(cfg)
+        out = cfg.run_dir(RESULTS_DIR)
         train, val, test = load_data(cfg), load_data(cfg, "val"), load_data(cfg, "test")
 
         starts = [("seeded", seeded_params(slug, cfg, train, chosen))]

@@ -79,15 +79,15 @@ Used files also produce outputs the thesis does not include. These are listed in
 |  | `clean_data.py` | clean | `clean_room_data_anchor.py` (unchanged logic, imports from `io`) |
 |  | `plot_data.py` | plot | `create_data_plots.py` (imports only from `io`) |
 |  | `data_tables.py` | table | `create_summary_tables.py` (imports only from `io`; the gap table reads the cleaned split instead of rerunning `causal_baseline`) |
-| `models/` | `utils.py` (lib) | + `CHAIN`, `load_saved`, `model_label` | `CHAIN` from `random_search`, `load_saved` from `analysis/state_confusion`, `model_label` from `simulation/state_analysis` |
-|  | `evaluate.py` (lib) | Forecasts, residuals, metrics only | Plot helpers move out to `analysis/plot_diagnostics.py` |
-|  | `random_search.py` | fit | unchanged (imports `CHAIN` from `utils`) |
+| `models/` | `utils.py` (lib) | + `CHAIN`, `emission_summary` (**done**), `load_saved`, `model_label` | `CHAIN`/`emission_summary` from `random_search` (done), `load_saved` from `analysis/state_confusion`, `model_label` from `simulation/state_analysis` |
+|  | `evaluate.py` (lib) | Forecasts, residuals, metrics only (**done**) | Plot helpers moved into `analysis/replot.py` |
+|  | `random_search.py` | fit | **done**: imports `CHAIN` from `utils`; `run_dir` removed |
 | `analysis/` | `common.py` (lib) | `load_metrics`, `states_dirs`, `SPLIT_NAMES`, table-name helpers, `natural` | `predictive_metrics_across_states_table.py`, `model_comparison_table.folder_parts`, `show_params.natural` |
 |  | `model_comparison_table.py` | table | unchanged |
 |  | `test_metrics_table.py` | table | unchanged; fix the hard-coded caption, which mentions nested K=4 models that are not in the table |
 |  | `standard_errors.py` | compute | unchanged |
 |  | `params_table.py` | table | unchanged |
-|  | `plot_diagnostics.py` | plot | `replot.py` + the `plot_*` helpers of `models/evaluate.py` |
+|  | `plot_diagnostics.py` | plot | `replot.py`, which already holds the `plot_*` helpers formerly in `models/evaluate.py` |
 |  | `comfort_curve.py` | compute + table | unchanged; see decision B |
 | `simulation/` | `common.py` (lib) | `paths_file`, `whole_series`, `load_paths` (the `np.load` block repeated in 4 scripts), `CHUNK`, `summary_table`, `smoothed_probs`, `feedback_on` | `sample_paths`, `state_analysis`, `feedback_states` |
 |  | `sample_paths.py` | compute | unchanged |

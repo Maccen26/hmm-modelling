@@ -32,8 +32,7 @@ import numpy as np
 import pandas as pd
 
 from drivers.models.evaluate import _covariates
-from drivers.models.random_search import CHAIN
-from drivers.models.utils import PLOTS_DIR, TAG, fit_path, room_name
+from drivers.models.utils import CHAIN, PLOTS_DIR, TAG, fit_path, room_name
 from drivers.simulation.sample_paths import paths_file, whole_series
 from drivers.utils import load_model, save_thesis_table
 from src.api.v5.inference.forward_backward import ForwardBackwardAlgorithm

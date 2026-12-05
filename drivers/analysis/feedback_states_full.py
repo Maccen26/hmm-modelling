@@ -21,8 +21,7 @@ import pandas as pd
 from drivers.analysis.feedback_states import plot, state_counts
 from drivers.data.clean_room_data import add_feedback
 from drivers.models.evaluate import _covariates
-from drivers.models.random_search import emission_summary, run_dir
-from drivers.models.utils import PLOTS_DIR, Config, load_data, room_name
+from drivers.models.utils import PLOTS_DIR, RESULTS_DIR, Config, emission_summary, load_data, room_name
 from drivers.utils import load_model
 from src.api.v5 import BackwardSampler, ForwardAlgorithm
 
@@ -42,7 +41,7 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
-    out = run_dir(Config(room_name(args.room), (), (), args.states, tag=args.tag))
+    out = Config(room_name(args.room), (), (), args.states, tag=args.tag).run_dir(RESULTS_DIR)
     saved = load_model(os.path.join(out, f"{args.model}.pkl"))
     params, cfg = saved["result"].params, saved["config"]
     parts = [saved["data"], load_data(cfg, "val"), load_data(cfg, "test")]

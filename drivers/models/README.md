@@ -16,14 +16,18 @@ For the thesis it is run for `--states 2 3 4 5 6` (one call per K), because the 
 | File | Job | Used in the thesis? |
 |---|---|---|
 | `random_search.py` | **Fitting (CLI).** Fits and selects the four models and writes the `.pkl` fits, `candidates.csv`, `val_metrics.csv` and `test_metrics.csv` | Yes. Every Results and Simulation output reads its fits or metrics |
-| `evaluate.py` | **Library, no CLI.** Rolling forecasts, pseudo-residuals and metrics (`rolling_predictions`, `pseudo_residuals`, `metrics_table`, `history`), **plus** the diagnostic plot helpers (`plot_diagnostics`, `plot_residual_qq`, `plot_residual_acf`, `plot_first_week`) used by `analysis/replot` | Yes |
-| `utils.py` | **Library, no CLI.** `Config` / `Data` / `Loss`, data loading and covariates, the likelihood, seeding, `fit_path` and the path constants (`RESULTS_DIR`, `PLOTS_DIR`, `TAG`) | Yes |
+| `evaluate.py` | **Library, no CLI.** Rolling forecasts, pseudo-residuals and metrics (`rolling_predictions`, `pseudo_residuals`, `metrics_table`, `history`). No plotting: the diagnostic plot helpers live in `analysis/replot.py` | Yes |
+| `utils.py` | **Library, no CLI.** `Config` / `Data` / `Loss`, the model `CHAIN`, data loading and covariates, the likelihood, seeding, fitting, `emission_summary`, `fit_path` and the path constants (`RESULTS_DIR`, `PLOTS_DIR`, `TAG`) | Yes |
+
+Other drivers import only from `utils.py` and `evaluate.py`, never from the `random_search` CLI.
+
+Keep `Config`, `Data` and `Loss` in `utils.py` under these names: the saved `.pkl` fits pickle them by the path `drivers.models.utils`, so moving or renaming them breaks loading every saved fit.
 
 ## Not used in the thesis
 
 Nothing. All three files are needed.
 
-Mixed concerns: `evaluate.py` holds both evaluation (forecasts, metrics) and plotting. `random_search.py` also scores the chosen models on the test split, which is needed for `analysis/test_metrics_table`. See the merge plan in `../README.md`.
+`random_search.py` also scores the chosen models on the test split (`test_metrics.csv`), which `analysis/test_metrics_table` needs.
 
 `covariates_fit.ipynb` and `notebooks/data_simulation.ipynb` also import from `models.utils` / `models.evaluate`, so keep the names they use in mind when moving functions.
 

@@ -1,14 +1,7 @@
-"""Out-of-sample forecasts, metrics and diagnostic plots of a fitted model."""
-import os
-
+"""Out-of-sample forecasts, pseudo-residuals and metrics of a fitted model."""
 import jax.numpy as jnp
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
-from statsmodels.graphics.tsaplots import plot_acf
 
 from drivers.models.utils import HORIZONS, Config, Data
 from drivers.utils import mape
@@ -60,88 +53,3 @@ def metrics_table(name: str, slug: str, cfg: Config, y_val: np.ndarray, preds: d
                          "R2": 1 - ss_res / ss_tot, "RMSE": float(np.sqrt(np.mean((y - p) ** 2))),
                          "MAPE": mape(y, p), "n_val": len(y)})
     return pd.DataFrame(rows)
-
-
-def plot_diagnostics(name: str, y: np.ndarray, preds: dict[int, np.ndarray], res: np.ndarray, path: str,
-                     split: str = "validation"):
-    """Residuals vs predicted, residual histogram, and QQ/ACF of the pseudo-residuals for one obs column."""
-    fig, axes = plt.subplots(2, 2, figsize=(12, 9))
-    ax_res, ax_hist, ax_qq, ax_acf = axes.ravel()
-
-    for k, p in preds.items():
-        ax_res.scatter(p, y - p, s=6, alpha=0.5, label=f"k={k}")
-        ax_hist.hist(y - p, bins=50, alpha=0.4, label=f"k={k}")
-    ax_res.axhline(0, color="black", lw=1)
-    ax_res.set(title="Residuals vs predicted", xlabel="Predicted", ylabel="Observed − predicted")
-    ax_res.legend()
-    ax_hist.set(title="Histogram of prediction residuals", xlabel="Observed − predicted", ylabel="Count")
-    ax_hist.legend()
-
-    _plot_qq_acf(res, ax_qq, ax_acf)
-    _save(fig, f"{name}: {split} set", path)
-
-
-def plot_residual_qq(name: str, res_train: np.ndarray, res_val: np.ndarray, path: str):
-    """QQ plots of the forecast pseudo-residuals on the training (left) and validation (right) set."""
-    fig, (ax_train, ax_val) = plt.subplots(1, 2, figsize=(12, 4.5), sharex=True, sharey=True)
-    _plot_qq(res_train, ax_train, "Training set")
-    _plot_qq(res_val, ax_val, "Validation set")
-    _save(fig, f"{name}: QQ plot of forecast pseudo-residuals", path)
-
-
-def plot_residual_acf(name: str, res_train: np.ndarray, res_val: np.ndarray, path: str):
-    """ACF of the forecast pseudo-residuals on the training (left) and validation (right) set."""
-    fig, (ax_train, ax_val) = plt.subplots(1, 2, figsize=(12, 4.5), sharey=True)
-    _plot_acf(res_train, ax_train, "Training set")
-    _plot_acf(res_val, ax_val, "Validation set")
-    _save(fig, f"{name}: ACF of forecast pseudo-residuals", path)
-
-
-def _plot_qq_acf(res: np.ndarray, ax_qq, ax_acf):
-    _plot_qq(res, ax_qq, "QQ plot of forecast pseudo-residuals")
-    _plot_acf(res, ax_acf, "ACF of forecast pseudo-residuals")
-
-
-def _plot_qq(res: np.ndarray, ax, title: str):
-    sm.qqplot(res[~np.isnan(res)], line="45", ax=ax)
-    ax.set_title(title)
-
-
-def _plot_acf(res: np.ndarray, ax, title: str):
-    plot_acf(res[~np.isnan(res)], ax=ax, lags=48, zero=False, markersize=3)
-    ax.set_ylim(-0.3, 0.3)
-    ax.set_title(title)
-
-
-def _save(fig, title: str, path: str):
-    fig.suptitle(title)
-    fig.tight_layout()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
-def plot_first_week(name: str, col: str, dt: pd.DatetimeIndex, y: np.ndarray, preds: dict[int, np.ndarray],
-                    table: pd.DataFrame, path: str, split: str = "validation"):
-    """Observed vs k-step predicted emission over the first week of the split, one subplot per k."""
-    week = np.asarray(dt < dt[0] + pd.Timedelta(days=7))
-    fig, axes = plt.subplots(len(preds), 1, figsize=(14, 2.6 * len(preds)), sharex=True, squeeze=False)
-
-    for ax, (k, p) in zip(axes[:, 0], preds.items()):
-        m = table[(table["horizon"] == k) & (table["obs_col"] == col)].iloc[0]
-        ax.plot(dt[week], y[week], color="black", lw=1.2, label="Observed")
-        ax.plot(dt[week], p[week], color="tab:orange", lw=1.2, label=f"Predicted (k={k})")
-        ax.set_title(f"k={k}   RMSE={m.RMSE:.1f}   R²={m.R2:.3f}   MAPE={m.MAPE:.1f}%", loc="left")
-        ax.set_ylabel(col)
-        ax.legend(loc="upper right")
-
-    fig.suptitle(f"{name}: first week of the {split} set (metrics over the full {split} set)")
-    fig.tight_layout()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
-def run_label(name: str, cfg: Config) -> str:
-    """Plot-title prefix naming the model, room, number of states and loss."""
-    return f"{name} — {cfg.room}, K={cfg.states}, loss={cfg.loss.slug}"

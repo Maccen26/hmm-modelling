@@ -13,7 +13,7 @@ import re
 
 import pandas as pd
 
-from drivers.models.random_search import CHAIN
+from drivers.models.utils import CHAIN
 from drivers.utils import save_thesis_table
 
 SPLIT_FILES = {"val": "val_metrics.csv", "test": "test_metrics.csv"}
