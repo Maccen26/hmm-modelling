@@ -583,32 +583,6 @@ transition matrices.
 %Note that it still depends on the initial distribution $\pi$ through the forward
 %recursion, although this influence decays for large $t$.
 
-%\subsection{Generating emission sequences from an HMM}
-%This section describes how synthetic data can be generated from a fitted HMM. First, a path
-%$\mathcal{S} = (S_1, \dots, S_T)$ is sampled from the Markov chain, by drawing the first state
-%from the initial distribution and each following state from the row of the transition matrix
-%belonging to the previous state,
-%\begin{equation}
-%    S_1 \sim \pi, \qquad S_t \mid S_{t-1} = i \sim \Gamma_t(i, \cdot), \quad t = 2, \dots, T.
-%\end{equation}
-%Then, for each state in the path, an emission is sampled from the emission density of that state,
-%\begin{equation}
-%    Y_t \mid S_t = i \sim p_i, \quad t = 1, \dots, T.
-%\end{equation}
-%In this project, $p_i$ is the Gaussian density $\mathcal{N}(\mu_i, \sigma_i^2)$ with the fitted
-%mean $\mu_i$ and standard deviation $\sigma_i$ of state $i$.
-%Repeating this gives any number of independent paths with corresponding emission sequences.
-%
-%For the autoregressive models, the emission density depends on the previous emission. At
-%$t = 1$ there is no previous emission, so the state mean is used in its place,
-%$y_0 = \mu_{S_1}$, and the following emissions are sampled forward using the previously
-%sampled emission,
-%\begin{equation}
-%    Y_t \mid S_t = i,\, Y_{t-1} = y_{t-1} \sim
-%    \mathcal{N}\!\left( \mu_i + \phi_i \left( y_{t-1} - \mu_i \right),\, \sigma_i^2 \right),
-%    \quad t = 1, \dots, T.
-%\end{equation}
-
 \section{Ordinal logistic regression for Thermal Comfort Estimation}
 As presented in \cref{sec:thermal-feedback-and-temp}, the occupants could give
 thermal feedback in 5 categories, which can be ordered from cold to hot. This
