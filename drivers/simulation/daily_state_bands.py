@@ -21,9 +21,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from drivers.models.utils import PLOTS_DIR, TAG, room_name
-from drivers.simulation.sample_paths import paths_file
-from drivers.simulation.state_analysis import CHUNK, WORK_END, WORK_START, model_label
+from drivers.models.utils import PLOTS_DIR, TAG, model_label, room_name
+from drivers.simulation.common import CHUNK, WORK_END, WORK_START, paths_file
 
 QUANTILES = (0.025, 0.975)
 

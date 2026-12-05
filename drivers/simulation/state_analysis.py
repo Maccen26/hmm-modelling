@@ -11,34 +11,22 @@ CO2 and drift quantiles are instead taken over all values pooled into one series
 that is in s contributes its y_t (and, for t >= 2, its y_t - y_{t-1}). The thesis table
 (`Thesis/Tables/state_summary_<room>_<tag>_<model>_K<K>.tex`) gives the mean CO2 and mean drift (the mean over
 paths of each path's mean), the 25 % and 75 % quantiles of the pooled CO2 and drifts and the time share.
-The daily profiles plot the smoothed P(z_t = s | y_1:T) (from ForwardBackwardAlgorithm on the saved fit)
-averaged over the days by time of day, once for working days (working hours 08-17 shaded) and once for
-off days (weekends and Danish holidays, the model's off_day covariate).
+The daily state profiles are plotted by `daily_state_bands`.
 
-CSV in results/{room}/{tag}/states_{K}/simulation/, plots in plots/{room}/{tag}/states_{K}/simulation/.
+CSV in results/{room}/{tag}/states_{K}/simulation/.
 
     uv run python -m drivers.simulation.state_analysis ar1_hmm_beta_1 --room 15 -K 4
 """
-import jax
-jax.config.update("jax_enable_x64", True)
-
 import argparse
 import os
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from drivers.models.evaluate import _covariates
-from drivers.models.utils import CHAIN, PLOTS_DIR, TAG, fit_path, room_name
-from drivers.simulation.sample_paths import paths_file, whole_series
-from drivers.utils import load_model, save_thesis_table
-from src.api.v5.inference.forward_backward import ForwardBackwardAlgorithm
+from drivers.models.utils import TAG, model_label, room_name
+from drivers.simulation.common import CHUNK, paths_file, summary_table
+from drivers.utils import save_thesis_table
 
-WORK_START, WORK_END = 8, 17
-CHUNK = 5_000  # paths per chunk, so the (paths, T) boolean masks stay small
 QUANTILES = (0.25, 0.75)
 
 
@@ -60,16 +48,6 @@ def per_path_stats(paths: np.ndarray, ys: np.ndarray, num_states: int) -> tuple[
             share[start:start + len(chunk), s] = in_s.mean(axis=1)
             occupancy[:, s] += in_s.sum(axis=0)
     return co2, drift, share, occupancy / len(paths)
-
-
-def summary_table(stats: dict[str, np.ndarray]) -> pd.DataFrame:
-    """Mean and 2.5-97.5 % range across paths of each (P, K) statistic; one row per state."""
-    cols = {}
-    for name, v in stats.items():
-        lo, hi = np.nanpercentile(v, [2.5, 97.5], axis=0)
-        cols |= {f"{name}_mean": np.nanmean(v, axis=0), f"{name}_lo_2.5": lo, f"{name}_hi_97.5": hi}
-    k = next(iter(stats.values())).shape[1]
-    return pd.DataFrame(cols, index=pd.Index(np.arange(1, k + 1), name="state"))
 
 
 def pooled_quantiles(values: np.ndarray, occupancy: np.ndarray, n_paths: int, name: str) -> pd.DataFrame:
@@ -102,42 +80,6 @@ def thesis_table(summary: pd.DataFrame) -> pd.DataFrame:
                          "Time in state (%)": 100 * summary["time_share_mean"].to_numpy()})
 
 
-def model_label(slug: str) -> str:
-    """e.g. ar1_hmm_beta_1 -> AR(1)-HMM($\\beta$,1), for plot titles."""
-    name = {s: n for s, n, *_ in CHAIN}.get(slug, slug)
-    return name.replace("(b,", "($\\beta$,")
-
-
-def smoothed_probs(room: str, states: int, model: str, tag: str) -> np.ndarray:
-    """(T, K) smoothed P(z_t = s | y_1:T) of the saved fit over the whole series."""
-    saved = load_model(fit_path(room, states, model, tag))
-    params = saved["result"].params
-    data, _ = whole_series(saved["config"])
-    xs = _covariates(params, data)
-    return np.asarray(ForwardBackwardAlgorithm.run(params=params, initial_dist=data.init_dist, ys=data.ys, xs=xs))
-
-
-def daily_profile(probs: np.ndarray, dt: pd.DatetimeIndex, days: np.ndarray) -> pd.DataFrame:
-    """Mean P(z_t = s | y_1:T) by time of day over the selected steps; index is hours since midnight."""
-    hour = dt.hour + dt.minute / 60
-    return pd.DataFrame(probs[days]).groupby(np.asarray(hour[days])).mean()
-
-
-def plot_daily(profile: pd.DataFrame, n_days: int, title: str, path: str, working_hours: bool):
-    fig, ax = plt.subplots(figsize=(11, 4.5))
-    if working_hours:
-        ax.axvspan(WORK_START, WORK_END, color="lightgrey", alpha=0.5, lw=0, label="Working hours")
-    for s in profile.columns:
-        ax.plot(profile.index, profile[s], lw=1.8, label=f"State {s + 1}")
-    ax.set(title=f"{title} ({n_days} days)", xlabel="Time of day [h]", ylabel="P(state | y$_{1:T}$)",
-           xlim=(0, 24), ylim=(0, 1), xticks=range(0, 25, 2))
-    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False)
-    fig.tight_layout()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("model", nargs="?", default="ar1_hmm_beta_1", help="slug of the saved fit")
@@ -149,8 +91,7 @@ if __name__ == "__main__":
     room = room_name(args.room)
     src = paths_file(room, args.states, args.model, args.tag)
     saved = np.load(src)
-    paths, ys, off_day = saved["paths"], saved["ys"], saved["off_day"].astype(bool)
-    dt = pd.DatetimeIndex(saved["datetime"])
+    paths, ys = saved["paths"], saved["ys"]
     print(f"{args.model} — {room}, K={args.states}: {len(paths)} paths over {paths.shape[1]} bins from {src}")
 
     co2, drift, share, occupancy = per_path_stats(paths, ys, args.states)
@@ -173,12 +114,3 @@ if __name__ == "__main__":
                 f"share are the mean over paths of each path's value. The quantiles $Q_{{0.25}}$ and $Q_{{0.75}}$ "
                 f"of CO$_2$ and drift are taken over the values of all paths pooled into one series.",
         max_width=True))
-
-    probs = smoothed_probs(room, args.states, args.model, args.tag)
-    plot_dir = os.path.join(PLOTS_DIR, room, args.tag, f"states_{args.states}", "simulation")
-    title = f"{room_title}, {model_label(args.model)}, $K={args.states}$"
-    for name, days, label in (("working_days", ~off_day, "working days"), ("off_days", off_day, "off days")):
-        path = os.path.join(plot_dir, f"{args.model}_daily_states_{name}.png")
-        plot_daily(daily_profile(probs, dt, days), dt[days].normalize().nunique(),
-                   f"{title}: mean smoothed state probability over the day, {label}", path, working_hours=name == "working_days")
-        print(f"Saved {path}")

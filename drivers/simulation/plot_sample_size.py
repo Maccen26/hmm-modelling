@@ -20,7 +20,7 @@ import pandas as pd
 
 from scipy import stats
 
-from drivers.simulation.sample_size import CAT_LABELS, CUT_NAMES, WEEK, add_run_args, run_dirs
+from drivers.simulation.common import CAT_LABELS, CUT_NAMES, WEEK, add_run_args, run_dirs
 
 BANDS = ["mean", "ci_lo", "ci_hi", "q_lo", "q_hi"]
 

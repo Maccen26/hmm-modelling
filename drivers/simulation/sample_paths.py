@@ -21,27 +21,13 @@ jax.config.update("jax_enable_x64", True)
 import argparse
 import os
 
-import jax.numpy as jnp
 import numpy as np
 
 from drivers.models.evaluate import _covariates
-from drivers.models.utils import RESULTS_DIR, TAG, Data, covariates, fit_path, load_data, room_name
+from drivers.models.utils import TAG, Data, covariates, fit_path, room_name
+from drivers.simulation.common import paths_file, whole_series
 from drivers.utils import load_model
 from src.api.v5 import BackwardSampler, ForwardAlgorithm, Params
-
-SPLITS = ("train", "val", "test")
-
-
-def paths_file(room: str, states: int, model: str, tag: str = TAG) -> str:
-    return os.path.join(RESULTS_DIR, room, tag, f"states_{states}", "simulation", f"{model}_paths.npz")
-
-
-def whole_series(cfg) -> tuple[Data, np.ndarray]:
-    """Train, val and test joined into one Data, and the end index of each split."""
-    parts = [load_data(cfg, split) for split in SPLITS]
-    data = Data(ys=jnp.concatenate([p.ys for p in parts]), xs=jnp.concatenate([p.xs for p in parts]),
-                init_dist=parts[0].init_dist, datetime=parts[0].datetime.append([p.datetime for p in parts[1:]]))
-    return data, np.cumsum([len(p.ys) for p in parts])
 
 
 def sample_paths(params: Params, data: Data, n_paths: int, batch: int, seed: int) -> np.ndarray:

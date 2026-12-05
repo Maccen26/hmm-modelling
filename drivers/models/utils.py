@@ -61,6 +61,12 @@ CHAIN = (
 )
 
 
+def model_label(slug: str) -> str:
+    """e.g. ar1_hmm_beta_1 -> AR(1)-HMM($\\beta$,1), for plot titles."""
+    name = {s: n for s, n, *_ in CHAIN}.get(slug, slug)
+    return name.replace("(b,", "($\\beta$,")
+
+
 @dataclass(frozen=True)
 class Config:
     room: str                       # e.g. "room_009"

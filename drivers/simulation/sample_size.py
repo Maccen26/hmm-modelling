@@ -34,37 +34,25 @@ from dataclasses import dataclass
 from typing import Callable
 
 import jax.numpy as jnp
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.dates as mdates
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.special import expit
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 
-from drivers.models.utils import PLOTS_DIR, RESULTS_DIR, TAG, covariates, load_saved, room_name
-from drivers.simulation.state_analysis import model_label
-from drivers.utils import save_thesis_table
+from drivers.models.utils import RESULTS_DIR, covariates, load_saved, room_name
+from drivers.simulation.common import CUT_NAMES, CUTPOINTS, N_CATS, WEEK, add_run_args, run_dirs
 from src.api.v5 import ForwardAlgorithm, Params
 from src.api.v5.inference.backward import BackwardAlgorithm
 
-WEEK = 7 * 48
-ROOM_WEEK = "2023-11-27"  # an ordinary Mon-Sun week in the training split, shown next to the simulated weeks
 T_BUCKET = 2048           # smoothed series are padded to a multiple of this, so only a few shapes get compiled
 CHUNK = 4 * WEEK          # steps simulated between checks of the vote count
 TEMP_RANGE = (15.0, 25.0)
 T_CENTRE = 20.0           # temperatures are centred here for the logit fit
-CUTPOINTS = np.array([17.0, 19.0, 21.0, 23.0])
-N_CATS = len(CUTPOINTS) + 1
-CAT_LABELS = [f"opt{k}" for k in range(N_CATS)]
-CUT_NAMES = [f"c_{k + 1}" for k in range(N_CATS - 1)]
 COMFORT = CUT_NAMES + ["scale", "centre", "width"]  # centre and width of the comfort band opt2
 BANDS = [f"z_{k}" for k in range(1, N_CATS - 1)]    # Wald z of the widths of the inner bands opt1..opt3
 ALPHA, POWER = 0.05, 0.8
 Z_CRIT = stats.norm.ppf(1 - ALPHA)
-TABLE_N = (10, 20, 30, 40, 50, 75, 100, 150, 200, 250, 300)  # rows of the thesis estimate tables
 TEST_LABELS = {"z_1": "opt1 width > 0", "z_2": "opt2 (comfort band) width > 0", "z_3": "opt3 width > 0",
                "bands_all": "all bands distinguishable"}
 
@@ -75,10 +63,6 @@ def week_covariates(N: int, cols, start: str = "2024-03-04") -> jax.Array:
     """(N, C) covariates for the β models: one ordinary Mon-Sun week (30 min steps, no holidays) stacked until N rows."""
     week = covariates(pd.date_range(start, periods=WEEK, freq="30min"), cols)
     return jnp.tile(week, (N // len(week) + 1, 1))[:N]
-
-
-def vote_colors():
-    return plt.cm.coolwarm(np.linspace(0, 1, N_CATS))
 
 
 def ratio(num: np.ndarray, den: np.ndarray) -> np.ndarray:
@@ -455,96 +439,6 @@ class ResultTables:
                 "q_hi": q_hi}
 
 
-class ThesisTables:
-    """The headline tables as LaTeX in Thesis/Tables: votes needed for 80 % power, the comfort curve and p_hat by N."""
-    def __init__(self, room: str, model: str, K: int, n_max: int, n_room: int | None):
-        self.stem, self.n_max, self.n_room = f"{room}_{model}_K{K}", n_max, n_room
-        self.who = f"{room.replace('_', ' ').title()}, {model_label(model)}, $K={K}$"
-
-    def save(self, needed: pd.DataFrame, curve: pd.DataFrame, p_table: pd.DataFrame) -> list[str]:
-        return [self._power(needed), self._by_n(curve, "feedback_comfort", "Ordered-logit comfort curve"),
-                self._by_n(p_table, "feedback_p", "HMM-smoothed P(feedback | state)")]
-
-    def _power(self, needed: pd.DataFrame) -> str:
-        caption = (f"Votes needed before 80\\,\\% of simulated experiments find the band wider than 0 at the 5\\,\\% level, "
-                   f"and the weeks of monitoring that takes. {self.who}.")
-        name = f"feedback_power_{self.stem}"
-        return save_thesis_table(self._power_rows(needed), name, caption, f"tab:{name}")
-
-    def _power_rows(self, needed: pd.DataFrame) -> pd.DataFrame:
-        return pd.DataFrame({
-            "test": needed["label"],
-            "votes for 80% power": [f"{int(n)}" if pd.notna(n) else f"$>{self.n_max}$" for n in needed["n_80"]],
-            "weeks": [f"{w:.0f}" if pd.notna(w) else "–" for w in needed["weeks_80"]],
-            f"power at N = {self.n_room}": [f"{x:.2f}" if pd.notna(x) else "–" for x in needed["power_room"]],
-        })
-
-    def _by_n(self, table: pd.DataFrame, name: str, what: str) -> str:
-        rows, name = table[table.index.isin(TABLE_N)].reset_index().astype(str), f"{name}_{self.stem}"
-        caption = f"{what} by number of votes, mean [2.5\\,\\%, 97.5\\,\\%] over the simulated experiments. {self.who}."
-        return save_thesis_table(rows, name, caption, f"tab:{name}", max_width=True)
-
-
-# --- Plots --------------------------------------------------------------------------
-
-class WeekPlot:
-    """First week of the first three datasets (states coloured, votes marked by category) above the observed room week."""
-    def __init__(self, room_data, cols, K: int):
-        self.dt = pd.date_range(ROOM_WEEK, periods=WEEK, freq="30min")
-        self.room = pd.Series(np.asarray(room_data.ys).ravel(), index=room_data.datetime).reindex(self.dt)
-        self.work = self._working_hours(cols)
-        self.K, self.colors, self.vcolors = K, plt.cm.tab10(np.arange(K)), vote_colors()
-
-    @staticmethod
-    def _working_hours(cols) -> np.ndarray:
-        if "working_hours" not in cols:
-            return np.zeros(WEEK, dtype=bool)
-        return np.asarray(week_covariates(WEEK, cols)[:, list(cols).index("working_hours")]).astype(bool)
-
-    def save(self, sims: list[dict], title: str, path: str):
-        fig, axes = plt.subplots(len(sims[:3]) + 1, 1, figsize=(12, 10), sharex=True)
-        for ax, sim in zip(axes, sims[:3]):
-            self._simulated(ax, sim)
-        self._observed(axes[-1])
-        self._finish(fig, axes, title)
-        fig.savefig(path, dpi=150)
-        plt.close(fig)
-
-    def _simulated(self, ax, sim: dict):
-        y, s, v = sim["emissions"][:WEEK], sim["path"][:WEEK], sim["votes"][:WEEK]
-        dt = self.dt[:len(y)]  # a run can reach n_max votes before a full week
-        ax.plot(dt, y, color="0.6", lw=0.8)
-        self._markers(ax, dt, y, s, v)
-        ax.set_title(f"Simulated, seed {sim['seed']} ({int((v >= 0).sum())} votes this week, "
-                     f"{len(sim['path'])} steps in total)", loc="left", fontsize=10)
-
-    def _markers(self, ax, dt, y: np.ndarray, s: np.ndarray, v: np.ndarray):
-        for k in range(self.K):
-            ax.scatter(dt[s == k], y[s == k], color=self.colors[k], s=8, label=f"state {k}", zorder=3)
-        for c in range(N_CATS):
-            ax.scatter(dt[v == c], y[v == c], marker="X", color=self.vcolors[c], edgecolor="k", lw=0.5, s=60,
-                       label=CAT_LABELS[c], zorder=4)
-
-    def _observed(self, ax):
-        ax.plot(self.dt, self.room, color="k", lw=1)
-        ax.set_title("Observed room", loc="left", fontsize=10)
-
-    def _finish(self, fig, axes, title: str):
-        for ax in axes:
-            ax.fill_between(self.dt, 0, 1, where=self.work, transform=ax.get_xaxis_transform(), color="0.92",
-                            step="post", zorder=0)
-            ax.set_ylabel("CO$_2$ [ppm]")
-        axes[0].legend(ncol=self.K + N_CATS, loc="upper right", fontsize=7, frameon=False)
-        self._date_axis(axes[-1])
-        fig.suptitle(f"{title}; shaded = working hours")
-        fig.tight_layout()
-
-    @staticmethod
-    def _date_axis(ax):
-        ax.xaxis.set_major_locator(mdates.DayLocator())
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%a %d %b"))
-
-
 # --- Study --------------------------------------------------------------------------
 
 class SampleSizeStudy:
@@ -553,9 +447,8 @@ class SampleSizeStudy:
         self.args, self.room, self.K = args, room_name(args.room), args.states
         self.p, self.n_room = true_feedback(args)
         self.params, self.cols, self.room_data = self._load_model(args)
-        self.out_dir, self.plot_dir = run_dirs(args)
-        for d in (self.out_dir, self.plot_dir):
-            os.makedirs(d, exist_ok=True)
+        self.out_dir, _ = run_dirs(args)
+        os.makedirs(self.out_dir, exist_ok=True)
 
     @staticmethod
     def _load_model(args) -> tuple:
@@ -587,7 +480,6 @@ class SampleSizeStudy:
         drawer, a = DatasetDrawer(simulator, self.args.n_max, self.out_dir), self.args
         sims = drawer.draw(self.p, [a.seed + k for k in range(a.R)])
         self.share = self._state_share(sims)
-        WeekPlot(self.room_data, self.cols, self.K).save(sims, self.title, os.path.join(self.plot_dir, "simulated_week.png"))
         return sims
 
     def _state_share(self, sims: list[dict]) -> np.ndarray:
@@ -609,8 +501,7 @@ class SampleSizeStudy:
         self._csvs({"estimates": estimates, "tests": tests, "power": power.table, "needed_n": needed,
                     "summary": tables.summary()}, {"comfort_curve": curve, "p_feedback": p_table})
         self._run_json()
-        tex = ThesisTables(self.room, self.args.model, self.K, self.args.n_max, self.n_room).save(needed, curve, p_table)
-        self._report(needed, curve, p_table, tex)
+        self._report(needed, curve, p_table)
 
     def _csvs(self, flat: dict[str, pd.DataFrame], indexed: dict[str, pd.DataFrame]):
         for name, df in flat.items():
@@ -625,36 +516,15 @@ class SampleSizeStudy:
         with open(os.path.join(self.out_dir, "run.json"), "w") as f:
             json.dump(run, f, indent=2)
 
-    def _report(self, needed: pd.DataFrame, curve: pd.DataFrame, p_table: pd.DataFrame, tex: list[str]):
+    def _report(self, needed: pd.DataFrame, curve: pd.DataFrame, p_table: pd.DataFrame):
         print("\nVotes needed for 80 % power:\n" + needed.to_string(index=False))
         print("\nComfort curve, mean [2.5 %, 97.5 % over the datasets]:\n" + curve.to_string())
         print("\nP(feedback | state), smoothed HMM, mean [2.5 %, 97.5 % over the datasets]:\n" + p_table.to_string())
-        print(f"\nSaved results to {self.out_dir}\nSaved thesis tables to {', '.join(tex)}\nPlot with "
+        print(f"\nSaved results to {self.out_dir}\nPlot with "
               f"drivers.simulation.plot_sample_size --room {self.args.room} -K {self.K}")
 
 
 # --- CLI ----------------------------------------------------------------------------
-
-def add_run_args(parser: argparse.ArgumentParser):
-    """The arguments that name a run; shared with plot_sample_size."""
-    parser.add_argument("--room", "-r", type=int, required=True, help="room number, e.g. 15 for room_015")
-    parser.add_argument("--states", "-K", type=int, default=4)
-    parser.add_argument("--model", default="ar1_hmm_beta_1", help="slug of the saved AR(1) fit to simulate from")
-    parser.add_argument("--tag", default=TAG, help=f"data tag (default {TAG})")
-    parser.add_argument("--p", type=float, nargs="+", default=None,
-                        help="true P(feedback | state), one value per state; defaults to the feedback_states estimate")
-    parser.add_argument("--scale", type=float, default=0.55,
-                        help="scale s [°C] of the ordered logit the votes are drawn from (slope β = 1/s)")
-    parser.add_argument("--R", type=int, default=200, help="number of simulated datasets")
-    parser.add_argument("--seed", type=int, default=0, help="dataset k uses seed + k")
-
-
-def run_dirs(args) -> tuple[str, str]:
-    p = "pest" if args.p is None else "p" + "-".join(f"{x:g}" for x in args.p)
-    run = os.path.join(room_name(args.room), args.tag, f"states_{args.states}", "sample_size",
-                       f"{args.model}_{p}_scale{args.scale:g}_R{args.R}_seed{args.seed}")
-    return os.path.join(RESULTS_DIR, run), os.path.join(PLOTS_DIR, run)
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()

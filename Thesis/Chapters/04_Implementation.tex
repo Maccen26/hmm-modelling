@@ -297,10 +297,9 @@ probability of each state in the sample size simulation in
 %feedback or the uncertainty of the fit.
 %
 The paths are sampled by \texttt{drivers/simulation/sample\_paths.py}, the
-state statistics and daily profiles are computed by
-\texttt{drivers/simulation/state\_analysis.py}, and the feedback probabilities
-by \texttt{drivers/simulation/feedback\_states.py} and, from the smoothed
-probabilities, by \texttt{drivers/simulation/feedback\_rates.py}.
+state statistics are computed by \texttt{drivers/simulation/state\_analysis.py},
+the daily profiles by \texttt{drivers/simulation/daily\_state\_bands.py}, and the
+feedback probabilities by \texttt{drivers/simulation/feedback\_states.py}.
 
 \section{Thermal Comfort Curve Sample Size Estimation Setup}\label{sec:sample-size-setup}
 The aim of the simulation study is to determine how many feedback samples are
