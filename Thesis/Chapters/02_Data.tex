@@ -93,10 +93,10 @@ series can still be below. This is however fine, as the background CO$_2$ is not
 The calibrated readings are mean aggregated into 30-minute bins. In Room 15 this leaves only 3 empty bins, which form a single
 gap during the night of 13 November, as seen in \cref{tab:room_015_gaps}. Interpolating across the gap would use the reading after it
 and thereby break the online constraint, so the empty bins are instead forward-filled with the value of the last non-empty bin.
-As the calibrated $\text{CO}_2$ level only changes from 407.7 ppm to 413.5 ppm over the gap, the error introduced is small.
-\input{Tables/data/room_015_gaps}
-In Room 15, 81 of the 4827 bins ($1.7\%$)
+As the calibrated $\text{CO}_2$ level only changes from 407.7 ppm to 413.5 ppm over the gap, the error introduced is small. \\
+When binning the CO$_2$ data, 81 of the 4827 bins ($1.7\%$)
 fall below 420 ppm, spread over 10 days. Most of them lie within 10 ppm of 420 ppm, and the lowest is 388 ppm.
+\input{Tables/data/room_015_gaps}
 %These bins are kept rather than capped at 420 ppm, as this is a online algorithm and the trade off using the smoothed mean in 
 %in sec.~\ref{sec:calibration}. 
 
@@ -109,10 +109,24 @@ fall below 420 ppm, spread over 10 days. Most of them lie within 10 ppm of 420 p
 The thermal feedback in Room 15 consists of 52 responses from a single user, each choosing one of five answer options.
 The feedback is cleaned in two steps. First, 3 exact duplicates are removed. Second, a response is only kept if the same user
 has not given a kept response in the same category within the preceding 30 minutes, as repeated clicks on the same option
-within a short time is assumed to express the same feedback. This leaves 38 responses, as seen in \cref{tab:room_015_feedback_counts}.
-Most of the removed responses are in Opt 4, where 12 responses are reduced to 3.
-\input{Plots/data/room_015_feedback_temperature.tex}
+within a short time is assumed to express the same thermal feedback. This leaves 38 responses, as seen in \cref{tab:room_015_feedback_counts}.
+Most of the removed responses are in Opt 4, where 12 responses are reduced to 3. 
+
+Figure~\ref{fig:room_015_feedback_temperature} shows the observed indoor temperature for each valid thermal feedback response in each category.
+If a thermal feedback response fell between two observations of the indoor temperature, the mean of the two observations
+was used as the observed indoor temperature for that response. There appears to be a negative trend in Figure~\ref{fig:room_015_feedback_temperature},
+which leads us to define the order of the categories as follows: 
+    \begin{equation*}
+        \underbrace{\text{Cold}}_{\text{opt4}} \;
+        \underbrace{\text{Little Cold}}_{\text{opt3}} \;
+        \underbrace{\text{Comfortable}}_{\text{opt2}} \;
+        \underbrace{\text{Little Hot}}_{\text{opt1}} \;
+        \underbrace{\text{Hot}}_{\text{opt0}},
+    \end{equation*}
 \input{Tables/data/room_015_feedback_counts}
+
+\input{Plots/data/room_015_feedback_temperature.tex}
+
 
 
 
@@ -169,22 +183,27 @@ Most of the removed responses are in Opt 4, where 12 responses are reduced to 3.
 %
 
 \section{Exploratory Data Analysis}
-Given that the data has now been calibrated as in \cref{eq:calibration_anchor} and
-binned as described in Section~\ref{sec:binned_calibrated_data}, some properties of the cleaned data in Room 15
-are now examined.
+With the data calibrated as in \cref{eq:calibration_anchor} and binned as
+described in \cref{sec:binned_calibrated_data}, some properties of the cleaned
+data in Room 15 are now examined.
 
 \subsection{Autocorrelation}
-The first question is whether the data contains autocorrelation.
+First, we look at the temporal structure in our data. 
+Figure~\ref{fig:room_015_calibrated_acf_pacf} shows the autocorrelation and partiel autocorrelation in the cleaned 
+CO$_2$ data. Figure~\ref{fig:room_015_calibrated_acf_pacf} clearly shows a 24-hour cycle, where the lag after 1 day is the most
+correlated of the daily peaks. After 7 days (336 bins), the correlation rises again, to a level above the lag of day 1.
+After 7 days (336 bins), the autocorrelation rises again, to a level above the
+lag of 1 day, showing a high correlation between observations 7 days apart.
+Since the CO$_2$ concentration depends on whether occupants are present and on
+their behaviour regarding ventilation, this indicates a weekly pattern in
+occupant behaviour. 
+The partial autocorrelation shows no significant correlation with previous
+observations after 3 bins, which tells us that the current CO$_2$ observation
+is directly described by the previous 3 observations. The partial
+autocorrelation at the second bin is is negative, and this may seem
+counterintuitive, as this
 
 \input{Plots/data/room_015_calibrated_acf_pacf.tex}
-Figure~\ref{fig:room_015_calibrated_acf_pacf} clearly shows a 24-hour cycle, where the lag of one day is the most
-correlated of the daily peaks. After 7 days (336 bins), the correlation rises again, to a level above the lag of one day.
-This indicates a high correlation between observations 7 days apart, which also makes sense,
-as people can then be assumed to behave the same way on any given Monday.\\
-The partial autocorrelation shows no more correlation with the previous observations after 3 bins.
-The partial autocorrelation at the second bin is also negative. This may seem
-counterintuitive, as it suggests that a previous observation impacts the current observation negatively, but it can also be
-understood as the previous observation simply carrying less effect into the current observation.
 
 \subsection{Working Days and Working Hours}
 Figure~\ref{fig:room_015_off_days} shows the whole data series with the off days, which are Danish public holidays and weekends, marked.
