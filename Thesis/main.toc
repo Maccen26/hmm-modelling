@@ -22,9 +22,9 @@
 \contentsline {section}{\numberline {3.2}Hidden Markov models}{12}{section.0.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Model structure}{12}{subsection.0.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Homogeneous HMM: HMM}{13}{subsection.0.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Covariate-dependent transitions: HMM($\beta , 1$)}{13}{subsection.0.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.3}Covariate-dependent transitions: HMM($\beta $)}{13}{subsection.0.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}Autoregressive emissions: AR(1)-HMM}{14}{subsection.0.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Combined model: AR(1)-HMM($\beta , 1$)}{14}{subsection.0.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.5}Combined model: AR(1)-HMM($\beta $)}{14}{subsection.0.3.2.5}%
 \contentsline {section}{\numberline {3.3}Inference}{14}{section.0.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Likelihood evaluation by the forward algorithm and MLE}{14}{subsection.0.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Smoothed state probabilities}{15}{subsection.0.3.3.2}%

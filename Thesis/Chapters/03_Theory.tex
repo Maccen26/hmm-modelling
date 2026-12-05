@@ -367,22 +367,22 @@ where $\zeta \in \mathbb{R}^{n}$.
 %The unconstrained parameters $\eta \in \mathbb{R}^{n}$,
 %$\xi \in \mathbb{R}^{n \times (n-1)}$ and $\zeta \in \mathbb{R}^{n}$ are therefore the quantities
 %that are optimised during the fitting process.
-\subsection{Covariate-dependent transitions: \texorpdfstring{HMM($\beta, 1$)}{HMM(beta)}} \label{sec:hmm(b)-theory}
-In this model, the transition probabilities depend on covariates, which can include
-time-of-day, weekday, type of day, etc. The motivation for this is the assumption
-that the occupancy state of the room is dependent
-on time (or any external covariates in general), as the room is used for work.  \\
+\subsection{Covariate-dependent transitions: \texorpdfstring{HMM($\beta$)}{HMM(beta)}} \label{sec:hmm(b)-theory}
+In this model, the transition probabilities depend on covariates, such as the
+time of day, the weekday or the type of day. The motivation for this is the
+assumption that the state of the room depends on time, or on external
+covariates in general.
 
 Let $x_t \in \mathbb{R}^{p}$ be a vector of $p$ covariates at time $t$.
 The transition logits are then defined as
 \begin{equation}
     \xi_{ij}(t) = \beta_{ij}^{T} x_t + \tilde{\xi}_{ij}, \qquad i \neq j,
 \end{equation}
-where $\beta_{ij} \in \mathbb{R}^{p}$ is a vector of regression 
-coefficients for the transition from state $i$ to state $j$ and 
-$\tilde{\xi}_{ij}$ is the intercept term. 
-The transition matrix is then obtained as in \cref{eq:gamma-reparam}, and the transition matrix is now
-denoted as $\Gamma^t_{i,j} = P(S_{t} = j \mid S_{t-1} = i, t)$.
+where $\beta_{ij} \in \mathbb{R}^{p}$ is a vector of regression coefficients
+for the transition from state $i$ to state $j$, and $\tilde{\xi}_{ij}$ is the
+intercept. The transition matrix is then obtained as in
+\cref{eq:gamma-reparam} and is denoted
+$\Gamma_{ij}(t) = P(S_t = j \mid S_{t-1} = i, x_t)$.
 
 
 \subsection{Autoregressive emissions: AR(1)-HMM}\label{sec:ar-hmm-theory}
@@ -395,23 +395,24 @@ $t$, the observation is modelled as
     \label{eq:ar-emission}
 \end{equation}
 Each state therefore has its own AR(1) coefficient $\phi_i \in (-1, 1)$ in addition to a
-mean and a standard deviation. \\
-The transition matrix $\Gamma$, the means $\mu$ and the standard deviations $\sigma$ are parameterised
-exactly as in the HMM, and the AR coefficients are reparameterised as
+mean and a standard deviation.
+
+The transition matrix $\Gamma$, the means $\mu$ and the standard deviations $\sigma$ are reparametrised
+exactly as in the HMM (\cref{sec:hmm-theory}), and the AR coefficients are reparametrised as
 \begin{equation}
-    \phi_i = 2\, s(\psi_i) - 1, \qquad s(z) = \frac{1}{1 + e^{-z}},
+    \phi_i = 2\, s(\kappa_i) - 1, \qquad s(z) = \frac{1}{1 + e^{-z}},
     \label{eq:phi-reparam}
 \end{equation}
 where $s(\cdot)$ is the logistic sigmoid, to enforce the stationarity constraint
-$|\phi_i| \leq 1$. The unconstrained parameter $\psi_i \in \mathbb{R}$ is the one passed to the
+$|\phi_i| < 1$. The unconstrained parameter $\kappa_i \in \mathbb{R}$ is the one passed to the
 optimiser, with the inverse mapping
 \begin{equation}
-    \psi_i = \operatorname{logit}\!\left( \frac{\phi_i + 1}{2} \right).
+    \kappa_i = \operatorname{logit}\!\left( \frac{\phi_i + 1}{2} \right).
 \end{equation}
-\subsection{Combined model: \texorpdfstring{AR(1)-HMM($\beta, 1$)}{AR(1)-HMM(beta)}}
+\subsection{Combined model: \texorpdfstring{AR(1)-HMM($\beta$)}{AR(1)-HMM(beta)}}
 This model is the combination of the AR(1)-HMM and the HMM($\beta$)-model, 
-where the transition probabilities depend on covariates as in Section~\ref{sec:hmm(b)-theory} 
-and the emission distribution is autoregressive as in Section~\ref{sec:ar-hmm-theory}.
+where the transition probabilities depend on covariates as in \cref{sec:hmm(b)-theory} 
+and the emission distribution is autoregressive as in \cref{sec:ar-hmm-theory}.
 
 \section{Inference}
 This section will present the inference algorithms used in this project to compute 
