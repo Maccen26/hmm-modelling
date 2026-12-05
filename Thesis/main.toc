@@ -27,9 +27,8 @@
 \contentsline {subsection}{\numberline {3.2.5}Combined model: AR(1)-HMM($\beta $)}{14}{subsection.0.3.2.5}%
 \contentsline {section}{\numberline {3.3}Inference}{14}{section.0.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Likelihood evaluation by the forward algorithm and MLE}{14}{subsection.0.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Smoothed state probabilities}{15}{subsection.0.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Posterior Sampling of State Paths}{16}{subsection.0.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}Generating emission sequences from an HMM}{16}{subsection.0.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.2}Posterior Sampling of State Paths}{16}{subsection.0.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Generating emission sequences from an HMM}{16}{subsection.0.3.3.3}%
 \contentsline {section}{\numberline {3.4}Ordinal logistic regression}{17}{section.0.3.4}%
 \contentsline {chapter}{\numberline {4}Methodology}{18}{chapter.0.4}%
 \contentsline {section}{\numberline {4.1}Evaluation of Fit}{18}{section.0.4.1}%

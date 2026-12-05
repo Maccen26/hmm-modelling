@@ -472,50 +472,66 @@ class of HMM. In this thesis, the maximum likelihood
 estimate is therefore found by numerically maximising the likelihood directly
 \parencite[Ch.~3]{zucchini2016}, which is defined as
 
-$$
-\hat{\theta} = \arg\min_{\theta} \left(-\ell(\theta)\right)
-$$
-%\subsection{Forward Backward Filtering} 
-%% I am unsure if this section is needed. Depends on if I write it into the model diagnostics
-Because the working parameters lie in the range of $(-\infty;\infty)$, which is mapped into a natural parameter range of $(0;1)$, the parameters can keep pushing to $-\infty$ if a transition is 0. \\
-However, this can be stopped by making the optimisation convex in the transition matrix by adding a ridge penalty. Adding a ridge penalty is the same as adding Gaussian priors on the transition logits. The optimisation is then defined as 
-$$
-\hat{\theta} = \arg\min_{\theta}\left(-\ell(\theta) + \lambda \|\beta\|^2\right)
-$$
-where the prior variance is defined as $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$ 
-and the mean is $\mu_{\text{prior}} = 0$.
-\subsection{Smoothed state probabilities} \label{sec:theory-smoothing}
-The smoothed state probability is the probability of being in state $i$ at time $t$ given the
-whole emission sequence, $P(S_t = i \mid y_{1:T}, \theta)$. It is computed by the forward-backward
-algorithm \parencite{zucchini2016}, which combines the filtered distribution
-$u_{t|t}(i) = P(S_t = i \mid y_{1:t}, \theta)$ from \cref{alg:forward} with the backward probabilities
-\begin{equation*}
-    b_t(i) = P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta), \qquad b_T(i) = 1.
-\end{equation*}
-These are computed backwards in time, for $t = T-1, \dots, 1$, by
 \begin{equation}
-    b_t(i) = \sum_{j=1}^{k} \Gamma_{t+1}(i, j)\, p_j(y_{t+1})\, b_{t+1}(j),
-    \label{eq:backward}
+    \hat{\theta} = \arg\min_{\theta} \left(-\ell(\theta)\right),
 \end{equation}
-where $p_j(y_{t+1})$ is the emission density of state $j$, which for the AR(1) emissions is
-conditional on $y_t$ (\cref{eq:ar-emission}). By Bayes' theorem, the smoothed probability is then
+subject to the constraints on $\theta$. Since $\psi = g(\theta)$ is a bijection
+between the natural and the working parameters, the constrained problem is
+equivalent to the unconstrained problem
 \begin{equation}
-    P(S_t = i \mid y_{1:T}, \theta)
-    = \frac{P(S_t = i \mid y_{1:t}, \theta)\, P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta)}
-           {P(y_{t+1:T} \mid y_{1:t}, \theta)}
-    = \frac{u_{t|t}(i)\, b_t(i)}{\sum_{j=1}^{k} u_{t|t}(j)\, b_t(j)}.
-    \label{eq:smoothed}
+    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right)\right),
+    \qquad \hat{\theta} = g^{-1}(\hat{\psi}),
 \end{equation}
-To avoid numerical underflow, $b_t$ is normalised to sum to one after each step of
-\cref{eq:backward}. The normalising constant cancels in \cref{eq:smoothed}, so the smoothed
-probabilities are unchanged.
+by the invariance of the maximum
+likelihood estimator.
+
+However, as the working parameters lie in $\mathbb{R}$ and are mapped to
+transition probabilities in $(0, 1)$, a transition probability can only reach 0 or 1
+when its logit tends to $\pm \infty$. If a transition never occurs for certain
+values of the covariates, the optimiser can therefore keep pushing the
+corresponding regression coefficients towards $\pm\infty$ without converging.
+To ensure finite estimates, a ridge penalty is added on the regression
+coefficients of the transition logits,
+\begin{equation}
+    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right) + \lambda \|\beta\|^2\right),
+\end{equation}
+where $\beta$ contains the coefficients $\beta_{ij}$ for all $i \neq j$. This is
+equivalent to placing independent Gaussian priors with mean
+$\mu_{\text{prior}} = 0$ and variance $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$
+on the coefficients, such that $\hat{\psi}$ is the maximum a posteriori (MAP)
+estimate rather than the maximum likelihood estimate.
+
+%\subsection{Smoothed state probabilities} \label{sec:theory-smoothing}
+%The smoothed state probability is the probability of being in state $i$ at time $t$ given the
+%whole emission sequence, $P(S_t = i \mid y_{1:T}, \theta)$. It is computed by the forward-backward
+%algorithm \parencite{zucchini2016}, which combines the filtered distribution
+%$u_{t|t}(i) = P(S_t = i \mid y_{1:t}, \theta)$ from \cref{alg:forward} with the backward probabilities
+%\begin{equation*}
+%    b_t(i) = P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta), \qquad b_T(i) = 1.
+%\end{equation*}
+%These are computed backwards in time, for $t = T-1, \dots, 1$, by
+%\begin{equation}
+%    b_t(i) = \sum_{j=1}^{k} \Gamma_{t+1}(i, j)\, p_j(y_{t+1})\, b_{t+1}(j),
+%    \label{eq:backward}
+%\end{equation}
+%where $p_j(y_{t+1})$ is the emission density of state $j$, which for the AR(1) emissions is
+%conditional on $y_t$ (\cref{eq:ar-emission}). By Bayes' theorem, the smoothed probability is then
+%\begin{equation}
+%    P(S_t = i \mid y_{1:T}, \theta)
+%    = \frac{P(S_t = i \mid y_{1:t}, \theta)\, P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta)}
+%           {P(y_{t+1:T} \mid y_{1:t}, \theta)}
+%    = \frac{u_{t|t}(i)\, b_t(i)}{\sum_{j=1}^{k} u_{t|t}(j)\, b_t(j)}.
+%    \label{eq:smoothed}
+%\end{equation}
+%To avoid numerical underflow, $b_t$ is normalised to sum to one after each step of
+%\cref{eq:backward}. The normalising constant cancels in \cref{eq:smoothed}, so the smoothed
+%probabilities are unchanged.
 
 \subsection{Posterior Sampling of State Paths} \label{sec:theory-ffbs}
 Because the underlying paths of the emission sequence cannot be observed, a method for sampling paths 
 from the posterior distribution will be introduced to enable analysis of the underlying path. 
 The method will be referred to as Forward Filtering Backward Sampling (FFBS). The method is defined in
 \textcite[Sec.~7.1.2]{zucchini2016}. 
-\bigskip
 
 %\\
 %
