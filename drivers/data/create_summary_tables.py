@@ -14,10 +14,10 @@ from pathlib import Path
 import pandas as pd
 
 from drivers.data.clean_room_data import BIN, OUTSIDE_CO2, clean_df
-from drivers.data.clean_room_data_anchor import causal_baseline
+from drivers.data.clean_room_data_anchor import (DEDUP_WINDOW, causal_baseline, filter_repeat_complaints,
+                                                 load_feedback)
 from drivers.utils import load_base_data_path, save_thesis_table
 
-DEDUP_WINDOW = pd.Timedelta("30min")
 STEP = pd.Timedelta(BIN)
 TABLES_SUBDIR = "data"  # tables go to `Thesis/Tables/data/`
 
@@ -39,25 +39,6 @@ def load_raw(room_name: str) -> pd.DataFrame:
     df = pd.read_csv(raw_dir() / "timeseries" / f"{room_name}.csv")
     df["datetime"] = pd.to_datetime(df["datetime"])
     return df
-
-
-def load_feedback(room_name: str) -> pd.DataFrame:
-    df = pd.read_csv(raw_dir() / "feedback" / f"{room_name}.csv")
-    df["datetime"] = pd.to_datetime(df["datetime"])
-    return df.drop_duplicates().dropna(subset=["value"])
-
-
-def filter_repeat_complaints(df: pd.DataFrame) -> pd.DataFrame:
-    """Keep a complaint only if the same user has not made a kept complaint
-    in the same category within `DEDUP_WINDOW` before it."""
-    keep = pd.Series(False, index=df.index)
-    for _, group in df.sort_values("datetime").groupby(["userId", "value"]):
-        last_kept = None
-        for idx, t in group["datetime"].items():
-            if last_kept is None or t - last_kept > DEDUP_WINDOW:
-                keep[idx] = True
-                last_kept = t
-    return df[keep].sort_values("datetime")
 
 
 def load_all() -> tuple[dict, dict, dict, dict]:

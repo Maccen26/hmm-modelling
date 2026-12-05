@@ -3,7 +3,8 @@
 Figures: missing bins and their linear interpolation, the raw readings against the causal anchor
 baseline, 8 and 15 day trailing floors of the raw readings, and, on the anchor-calibrated series (`calibrated_anchor` tag, written by
 `clean_room_data_anchor`): log CO2, ACF / PACF, diurnal and weekly profiles (all days, working vs
-off days, working hours), the series with off days marked, and the train / val / test split.
+off days, working hours), the series with off days marked, the train / val / test split, and the
+temperature at each cleaned thermal feedback per answer option (`feedback.csv`).
 
     uv run python -m drivers.data.create_data_plots --room 15 [--tag calibrated_anchor]
 """
@@ -17,7 +18,7 @@ import pandas as pd
 from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 
 from drivers.data.clean_room_data import OUTSIDE_CO2, clean_df, load_co2, room_slug
-from drivers.data.create_summary_tables import STEP, gap_table, load_raw, raw_dir
+from drivers.data.create_summary_tables import STEP, gap_table, load_raw, option_label, raw_dir
 from drivers.models.utils import PLOTS_DIR, TAG
 from drivers.utils import load_base_data_path, load_y_df
 
@@ -234,6 +235,21 @@ def plot_off_days(co2_bin, off_day, room_name):
     return fig
 
 
+def plot_feedback_temperature(feedback, room_name):
+    """Raw room temperature at each cleaned vote against its answer option, jittered sideways."""
+    options = sorted(feedback["value"].unique())
+    jitter = np.random.default_rng(0)
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for i, option in enumerate(options):
+        temp = feedback.loc[feedback["value"] == option, "temperature"]
+        ax.scatter(i + jitter.uniform(-0.15, 0.15, len(temp)), temp, s=30, color="navy", alpha=0.7)
+    ax.set_xticks(range(len(options)), labels=[option_label(o) for o in options])
+    ax.set(title=f"{room_name}: temperature at each thermal feedback", xlabel="Feedback",
+           ylabel="Temperature [°C]")
+    ax.grid(True, axis="y", linestyle="--", alpha=0.6)
+    return fig
+
+
 def plot_split(data_name, tag, room_name):
     split = {key: load_y_df(data_name, tag, key).set_index("datetime")["co2"] for key, _, _ in SPLITS}
     n_total = sum(len(s) for s in split.values())
@@ -292,6 +308,8 @@ def create_data_plots(room_name: str, tag: str = TAG) -> list[str]:
         "weekly_working_hours": plot_weekly_working_hours(normal),
         "off_days": plot_off_days(co2_bin, off_day, room_name),
         "split": plot_split(data_name, tag, room_name),
+        "feedback_temperature": plot_feedback_temperature(
+            pd.read_csv(os.path.join(load_base_data_path(), data_name, tag, "feedback.csv")), room_name),
     }
     return [save(fig, save_dir, f"{data_name}_{name}") for name, fig in figures.items()]
 

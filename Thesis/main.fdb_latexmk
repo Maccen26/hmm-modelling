@@ -1,17 +1,17 @@
 # Fdb version 4
-["biber main"] 1796459477.01849 "main.bcf" "main.bbl" "main" 1796461254.94254 0
+["biber main"] 1796459477.01849 "main.bcf" "main.bbl" "main" 1796461986.90888 0
   "bibliography.bib" 1796399306.95001 8210 b234a9059f42d4e968026376dc176b47 ""
-  "main.bcf" 1796461252.44669 109999 9cde4975351cc3a58fb30af0131bc4ad "xelatex"
+  "main.bcf" 1796461984.23105 109999 9cde4975351cc3a58fb30af0131bc4ad "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796461252.53347 "main.xdv" "main.pdf" "main" 1796461254.94492 0
-  "main.xdv" 1796461252.44746 1348860 8c9f1ca96886272bb64f23a25938cfcc "xelatex"
+["xdvipdfmx"] 1796461984.31577 "main.xdv" "main.pdf" "main" 1796461986.91184 0
+  "main.xdv" 1796461984.23192 1352824 b2f62a9e8a92fa3c22b34016c2ce32bf "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1796461249.91177 "/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/main.tex" "main.xdv" "main" 1796461254.9426 0
+["xelatex"] 1796461981.8562 "/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/main.tex" "main.xdv" "main" 1796461986.90894 0
   "../plots/room_015/calibrated_anchor/states_3/ar1_hmm_beta_1_residuals_acf.png" 1796120073.09974 45472 e0c6ff2a672b28a6fb27f3552f679433 ""
   "../plots/room_015/calibrated_anchor/states_3/ar1_hmm_beta_1_residuals_qq.png" 1796120073.04354 82372 be3f2054e7b37793de8b4820626a6afa ""
   "../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png" 1796293189.71671 261772 d9e4edac1b1263c53c39052f671c22b3 ""
@@ -23,12 +23,13 @@
   "../plots/room_015/calibrated_anchor/states_4/ar1_hmm_beta_1_residuals_qq.png" 1796120075.09068 81471 572944f96084e2287e989807d70ccc0f ""
   "../plots/room_015/calibrated_anchor/states_4/simulation/ar1_hmm_beta_1_daily_states_bands_off_days.png" 1795976482.80337 82759 598d18a5b6cf79328fa10de05c4099e5 ""
   "../plots/room_015/calibrated_anchor/states_4/simulation/ar1_hmm_beta_1_daily_states_bands_working_days.png" 1795976481.68453 137937 dddd14d31066bb9009c8c581db38a712 ""
-  "../plots/room_015/summary/room_015_anchor_floor.png" 1795686032.42504 47098 24dd55601ded8897663b3fe5f5af3a22 ""
-  "../plots/room_015/summary/room_015_calibrated_acf_pacf.png" 1795686032.59694 63428 21a55a9998fe56eccdfa2e79ead29ebc ""
-  "../plots/room_015/summary/room_015_diurnal_off_days.png" 1795686032.71349 144114 2bfd8babbd97e1e7d717595a2bb5e026 ""
-  "../plots/room_015/summary/room_015_off_days.png" 1795686032.89568 150746 033ff3d36a1c258313b91dee806871e5 ""
-  "../plots/room_015/summary/room_015_split.png" 1795686032.96363 172326 de8f3f03ae64781266c7a2f2b73fb906 ""
-  "../plots/room_015/summary/room_015_weekly_working_hours.png" 1795686032.83017 199096 c6e2b0f7176a79478aa699b928edf2a2 ""
+  "../plots/room_015/summary/room_015_anchor_floor.png" 1796461942.28067 47098 24dd55601ded8897663b3fe5f5af3a22 ""
+  "../plots/room_015/summary/room_015_calibrated_acf_pacf.png" 1796461942.45469 63428 21a55a9998fe56eccdfa2e79ead29ebc ""
+  "../plots/room_015/summary/room_015_diurnal_off_days.png" 1796461942.56973 144114 2bfd8babbd97e1e7d717595a2bb5e026 ""
+  "../plots/room_015/summary/room_015_feedback_temperature.png" 1796461942.86238 42755 eb0c4db1d9479cbe22656117b817e2d5 ""
+  "../plots/room_015/summary/room_015_off_days.png" 1796461942.75829 150746 033ff3d36a1c258313b91dee806871e5 ""
+  "../plots/room_015/summary/room_015_split.png" 1796461942.82766 172326 de8f3f03ae64781266c7a2f2b73fb906 ""
+  "../plots/room_015/summary/room_015_weekly_working_hours.png" 1796461942.69099 199096 c6e2b0f7176a79478aa699b928edf2a2 ""
   "/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/main.tex" 1793445523.70765 1296 3fc2b228c179afd30af2eeedb4e17105 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
@@ -295,7 +296,7 @@
   "Backmatter/Appendix.tex" 1796287474.35509 7213 a70573e2b8ea33c63880a4a85260cc25 ""
   "Backmatter/Backpage.tex" 1676123969 397 9ad66b3ddc884e568628ea53296d4e01 ""
   "Chapters/01_Introduction.tex" 1796417424.54787 6921 6610686fcc9a12e5f7240570bea9b615 ""
-  "Chapters/02_Data.tex" 1796461249.74993 16847 2966e6d7362ddc1aca46f4f35e117375 ""
+  "Chapters/02_Data.tex" 1796461976.57358 16900 0745e3fe3b027e5bfe633c1e7d429dcf ""
   "Chapters/03_Theory.tex" 1796294739.56682 29159 4f1089cfdaebacac4aa4d269a1788515 ""
   "Chapters/04_Implementation.tex" 1796297393.97959 31308 0d6b343d9304d7cf6c2f8a199b3e79d0 ""
   "Chapters/05_Results.tex" 1796287474.35465 25360 9d51189a513985d320b3cf4d6fd60b50 ""
@@ -313,6 +314,7 @@
   "Plots/data/room_015_anchor_floor.tex" 1795682582.93428 218 1174a8fadc379b936252b283d79b5337 ""
   "Plots/data/room_015_calibrated_acf_pacf.tex" 1794555488.12652 333 ff09fe46578b34328233a90c668cfacb ""
   "Plots/data/room_015_diurnal_off_days.tex" 1795008318.23785 327 9c46aa883dde648dabfbc75ca2376bdf ""
+  "Plots/data/room_015_feedback_temperature.tex" 1796461951.09769 392 64fac17ae1cbbd7a358fc7f1cfd7287b ""
   "Plots/data/room_015_off_days.tex" 1794485657.69833 241 e5eab378ac77195ea030de62575ca36b ""
   "Plots/data/room_015_split.tex" 1795801849.78286 228 0bd668ab1f3f1fc91ef08124d1c9ce6e ""
   "Plots/data/room_015_weekly_working_hours.tex" 1795008311.19918 265 2026804cf39d6f337d736ad488e219e5 ""
@@ -344,12 +346,12 @@
   "Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex" 1796215030.54442 1096 5148d9ffc75cc5ea5f897462b34ba5cc ""
   "Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex" 1796237590.86638 1020 d0583c1a16c2d56aaa00eea72917cbab ""
   "Tables/test_metrics_room_015_calibrated_anchor.tex" 1796127487.42793 670 a27c249ac362d9dfc85404d11045d084 ""
-  "main.aux" 1796461252.43834 54156 ce2be8f045ab1e9a64c13becd112ca0d "xelatex"
+  "main.aux" 1796461984.22264 54844 95aff68a038efb1813e3a02bfd8573e3 "xelatex"
   "main.bbl" 1796459478.96148 39465 4ed761f52362e1d98fea9be1412f2177 "biber main"
-  "main.out" 1796461252.44445 15943 34d274ad63ac424ff9ccd9fa99b7035d "xelatex"
-  "main.run.xml" 1796461252.44731 2348 b640d1eb684dea903c080d939b8dff5f "xelatex"
+  "main.out" 1796461984.22881 15943 68109e5f18a7e7a0420054c72d389b72 "xelatex"
+  "main.run.xml" 1796461984.23168 2348 b640d1eb684dea903c080d939b8dff5f "xelatex"
   "main.tex" 1793445523.70765 1296 3fc2b228c179afd30af2eeedb4e17105 ""
-  "main.toc" 1796461252.4474 7056 6a433022f575999d5a6f56df129b9eec "xelatex"
+  "main.toc" 1796461984.23186 7058 7481a2fc21be7b5428b256ed601cdbe6 "xelatex"
   (generated)
   "main.aux"
   "main.bcf"

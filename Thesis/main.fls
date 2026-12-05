@@ -548,6 +548,12 @@ INPUT ./Tables/data/room_015_gaps.tex
 INPUT ./Tables/data/room_015_gaps.tex
 INPUT ./Tables/data/room_015_gaps.tex
 INPUT Tables/data/room_015_gaps.tex
+INPUT ./Plots/data/room_015_feedback_temperature.tex
+INPUT ./Plots/data/room_015_feedback_temperature.tex
+INPUT Plots/data/room_015_feedback_temperature.tex
+INPUT ../plots/room_015/summary/room_015_feedback_temperature.png
+INPUT ../plots/room_015/summary/room_015_feedback_temperature.png
+INPUT ../plots/room_015/summary/room_015_feedback_temperature.png
 INPUT ./Tables/data/room_015_feedback_counts.tex
 INPUT ./Tables/data/room_015_feedback_counts.tex
 INPUT ./Tables/data/room_015_feedback_counts.tex

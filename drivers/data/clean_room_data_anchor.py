@@ -14,6 +14,11 @@ on online:
 The baseline starts at OUTSIDE_CO2 (trust the sensor until there is evidence), and empty bins are
 forward-filled rather than interpolated.
 
+The thermal feedback is cleaned too (Sec. 2.2.3): exact duplicates are dropped, and a vote is only kept
+if the same user has no kept vote in the same category within the preceding DEDUP_WINDOW. Each kept
+vote gets the raw temperature at its time (`match_temperature`), and the votes are written to
+`feedback.csv` next to the CO2 split.
+
     uv run python -m drivers.data.clean_room_data_anchor "Room 015" ["Room 009" ...]
 """
 
@@ -23,7 +28,8 @@ import sys
 import numpy as np
 import pandas as pd
 
-from drivers.data.clean_room_data import (BIN, OUTSIDE_CO2, build_metadata, load_co2, room_slug, save_metadata,
+from drivers.data.clean_room_data import (BIN, OUTSIDE_CO2, build_metadata, feedback_path, load_co2,
+                                          load_temperature, match_temperature, room_slug, save_metadata,
                                           save_split, split_frames)
 from drivers.utils import load_base_data_path
 
@@ -33,6 +39,7 @@ LOOKBACK = "3h"       # slope window going into a day's minimum
 MAX_SLOPE = 3.0       # ppm/h; with a decay time of ~10 h this is within ~30 ppm of fresh air
 MAX_STEP = 30.0       # ppm an anchor may raise or lower the baseline
 RAMP = "7D"           # time to move from the current baseline to an anchor's target
+DEDUP_WINDOW = pd.Timedelta("30min")  # repeated votes in one category within this window count once
 
 
 # --- Anchors ------------------------------------------------------------
@@ -87,6 +94,34 @@ def bin_causal(series: pd.Series) -> pd.Series:
     return series.resample(BIN).mean().ffill()
 
 
+# --- Thermal feedback ---------------------------------------------------
+
+def load_feedback(room_name: str) -> pd.DataFrame:
+    """Raw votes without exact duplicates or missing answers."""
+    df = pd.read_csv(feedback_path(room_name), parse_dates=["datetime"])
+    return df.drop_duplicates().dropna(subset=["value"])
+
+
+def filter_repeat_complaints(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep a complaint only if the same user has not made a kept complaint
+    in the same category within `DEDUP_WINDOW` before it."""
+    keep = pd.Series(False, index=df.index)
+    for _, group in df.sort_values("datetime").groupby(["userId", "value"]):
+        last_kept = None
+        for idx, t in group["datetime"].items():
+            if last_kept is None or t - last_kept > DEDUP_WINDOW:
+                keep[idx] = True
+                last_kept = t
+    return df[keep].sort_values("datetime")
+
+
+def clean_feedback(room_name: str) -> pd.DataFrame:
+    """Cleaned votes, each with the raw room temperature at the time of the vote."""
+    feedback = filter_repeat_complaints(load_feedback(room_name))
+    feedback["temperature"] = match_temperature(feedback["datetime"], load_temperature(room_name))
+    return feedback.reset_index(drop=True)
+
+
 # --- Driver -------------------------------------------------------------
 
 def save_anchors(days: pd.DataFrame, data_name: str, tag: str) -> None:
@@ -95,8 +130,19 @@ def save_anchors(days: pd.DataFrame, data_name: str, tag: str) -> None:
     days.to_csv(path, index=False)
 
 
+def save_feedback(room_name: str, data_name: str, tag: str) -> None:
+    """Write the cleaned votes with their temperatures to `feedback.csv`; rooms without a feedback file are skipped."""
+    if not feedback_path(room_name).exists():
+        print(f"  {room_name}: no feedback file, no feedback.csv written")
+        return
+    feedback = clean_feedback(room_name)
+    feedback.to_csv(os.path.join(load_base_data_path(), data_name, tag, "feedback.csv"), index=False)
+    print(f"  feedback: {len(feedback)} cleaned votes")
+
+
 def clean_room_data_anchor(room_name: str, tag: str = TAG, val_size: float = 0.15, test_size: float = 0.20) -> None:
-    """Clean one room and write y/floor train/val/test CSVs, anchors.csv and metadata to `{DATA_PATH}/<room>/<tag>/`.
+    """Clean one room and write y/floor train/val/test CSVs, anchors.csv, feedback.csv and metadata to
+    `{DATA_PATH}/<room>/<tag>/`.
     `co2_raw = co2 + floor - offset`, as for `clean_room_data`, with offset = OUTSIDE_CO2."""
     co2 = load_co2(room_name)
     floor, days, rule_a_share = causal_baseline(co2)
@@ -110,6 +156,7 @@ def clean_room_data_anchor(room_name: str, tag: str = TAG, val_size: float = 0.1
     save_split(y_split, data_name, tag, "y")
     save_split(split_frames(floor_binned, val_size, test_size), data_name, tag, "floor")
     save_anchors(days, data_name, tag)
+    save_feedback(room_name, data_name, tag)
     metadata = build_metadata(room_name, tag, y_split, OUTSIDE_CO2)
     metadata.update(method="anchor_causal", smooth=SMOOTH, lookback=LOOKBACK,
                     max_slope=MAX_SLOPE, max_step=MAX_STEP, ramp=RAMP, n_anchors=int(days["valid"].sum()),

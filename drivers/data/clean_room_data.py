@@ -6,6 +6,7 @@ The calibration itself lives in `clean_room_data_anchor`, which writes the `cali
 import os
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from drivers.utils import load_base_data_path
@@ -40,6 +41,24 @@ def load_co2(room_name: str) -> pd.Series:
     df = pd.read_csv(raw_path(room_name))
     df["datetime"] = pd.to_datetime(df["datetime"])
     return clean_df(df).set_index("datetime")["co2"]
+
+
+def load_temperature(room_name: str) -> pd.Series:
+    """Raw temperature readings indexed by datetime, de-duplicated and without missing values."""
+    df = pd.read_csv(raw_path(room_name), parse_dates=["datetime"])
+    df = df.drop_duplicates().dropna(subset=["temperature"]).drop_duplicates(subset="datetime")
+    return df.sort_values("datetime").set_index("datetime")["temperature"]
+
+
+def match_temperature(times: pd.Series, temperature: pd.Series) -> np.ndarray:
+    """Temperature at each of `times`: the reading at that time if there is one, otherwise the mean of
+    the readings just before and just after (or the one that exists, beyond either end of the series)."""
+    values, n = temperature.to_numpy(), len(temperature)
+    before = temperature.index.searchsorted(times, side="right") - 1  # last reading at or before t
+    after = temperature.index.searchsorted(times, side="left")        # first reading at or after t
+    lo, hi = values[np.clip(before, 0, n - 1)], values[np.clip(after, 0, n - 1)]
+    lo, hi = np.where(before >= 0, lo, hi), np.where(after < n, hi, lo)
+    return (lo + hi) / 2
 
 
 # --- Occupant feedback --------------------------------------------------
