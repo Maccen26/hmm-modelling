@@ -10,7 +10,7 @@ import jax.numpy as jnp
 import numpy as np
 import pandas as pd
 
-from drivers.utils import build_covariates, load_y_df
+from drivers.utils import build_covariates, load_model, load_y_df
 from src.api.v5 import (
     AutoregressiveGaussEmission,
     ForwardAlgorithm,
@@ -231,6 +231,14 @@ def fit_and_report(name: str, params: Params, data: tuple, cfg: Config) -> Solve
 def fit_path(room: str, states: int, slug: str, tag: str = TAG) -> str:
     """Path of a saved fit."""
     return os.path.join(RESULTS_DIR, room, tag, f"states_{states}", f"{slug}.pkl")
+
+
+def load_saved(model: str, room: int, states: int, tag: str = TAG):
+    path = fit_path(room_name(room), states, model, tag)
+    if not os.path.exists(path):
+        raise SystemExit(f"No saved fit at {path}")
+    saved = load_model(path)
+    return saved["result"].params, saved["config"], saved["data"]
 
 
 # --- Fitted parameters --------------------------------------------------------------

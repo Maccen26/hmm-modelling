@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2
 
-from drivers.analysis.predictive_metrics_across_states_table import SPLIT_NAMES, load_metrics
+from drivers.analysis.common import SPLIT_NAMES, folder_parts, load_metrics
 from drivers.utils import THESIS_TABLES_DIR, load_model
 
 # slug -> row label, in table order
@@ -149,11 +149,6 @@ def forecast_latex(metrics: pd.DataFrame, states: list[int], horizons: list[int]
     caption = (f"Out-of-sample forecast comparison for $K = {min(states)}, \\dots, {max(states)}$ states. "
                f"RMSE (ppm) and MAPE of the $h$-steps-ahead forecasts on the {SPLIT_NAMES[split]} set.")
     return table_env("ll" + "|rr" * len(horizons), header, blocks, caption, name)
-
-
-def folder_parts(results_dir: str) -> list[str]:
-    parts = os.path.normpath(results_dir).split(os.sep)
-    return parts[parts.index("results") + 1:] if "results" in parts else parts[-3:]
 
 
 def default_name(results_dir: str) -> str:

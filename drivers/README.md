@@ -53,13 +53,6 @@ done
 
 | File | Status |
 |---|---|
-| `analysis/decode_states.py` | Unused, imported by nothing |
-| `analysis/transition_plots.py` | Unused, imported by nothing |
-| `analysis/feedback_states.py` | Unused and **broken**: it reads a `feedback` column the cleaned data no longer has |
-| `analysis/feedback_states_full.py` | Unused, superseded by `simulation/` |
-| `analysis/state_confusion.py` | CLI unused. `load_saved` is imported by 3 drivers |
-| `analysis/show_params.py` | CLI unused. `natural` is imported by `params_table` |
-| `analysis/predictive_metrics_across_states_table.py` | CLI unused. `load_metrics` is imported by the two metric tables |
 | `simulation/feedback_rates.py` | No output in the thesis. Named in one sentence of `04_Implementation.tex` |
 | `simulation/feedback_rubin.py` | Unused, imported by nothing |
 
@@ -69,7 +62,7 @@ Used files also produce outputs the thesis does not include. These are listed in
 
 ## Merge plan: one driver = one job
 
-**Rule.** Each CLI script does exactly one job: *clean*, *fit*, *compute* (write a CSV/NPZ), *table* (write `.tex`) or *plot* (write `.png`). Code that more than one script needs lives in a library module with no `__main__`. A script never imports from another CLI script. Today several used drivers import from unused ones (`params_table` → `show_params`, `sample_size` → `analysis/state_confusion`), and a plot script imports its loaders from a table script (`create_data_plots` → `create_summary_tables`).
+**Rule.** Each CLI script does exactly one job: *clean*, *fit*, *compute* (write a CSV/NPZ), *table* (write `.tex`) or *plot* (write `.png`). Code that more than one script needs lives in a library module with no `__main__`. A script never imports from another CLI script. `models/` and `analysis/` follow this rule now. What is left: a plot script imports its loaders from a table script (`create_data_plots` → `create_summary_tables`), `comfort_curve` imports from `create_summary_tables` too, and `sample_size` imports `model_label` from `simulation/state_analysis`.
 
 ### Target layout
 
@@ -79,14 +72,14 @@ Used files also produce outputs the thesis does not include. These are listed in
 |  | `clean_data.py` | clean | `clean_room_data_anchor.py` (unchanged logic, imports from `io`) |
 |  | `plot_data.py` | plot | `create_data_plots.py` (imports only from `io`) |
 |  | `data_tables.py` | table | `create_summary_tables.py` (imports only from `io`; the gap table reads the cleaned split instead of rerunning `causal_baseline`) |
-| `models/` | `utils.py` (lib) | + `CHAIN`, `emission_summary` (**done**), `load_saved`, `model_label` | `CHAIN`/`emission_summary` from `random_search` (done), `load_saved` from `analysis/state_confusion`, `model_label` from `simulation/state_analysis` |
+| `models/` | `utils.py` (lib) | + `CHAIN`, `emission_summary`, `load_saved` (**done**), `model_label` | `CHAIN`/`emission_summary` from `random_search` and `load_saved` from `analysis/state_confusion` (done), `model_label` from `simulation/state_analysis` |
 |  | `evaluate.py` (lib) | Forecasts, residuals, metrics only (**done**) | Plot helpers moved into `analysis/replot.py` |
 |  | `random_search.py` | fit | **done**: imports `CHAIN` from `utils`; `run_dir` removed |
-| `analysis/` | `common.py` (lib) | `load_metrics`, `states_dirs`, `SPLIT_NAMES`, table-name helpers, `natural` | `predictive_metrics_across_states_table.py`, `model_comparison_table.folder_parts`, `show_params.natural` |
-|  | `model_comparison_table.py` | table | unchanged |
-|  | `test_metrics_table.py` | table | unchanged; fix the hard-coded caption, which mentions nested K=4 models that are not in the table |
+| `analysis/` | `common.py` (lib) | **done**: `load_metrics`, `states_dirs`, `SPLIT_NAMES`, `folder_parts` | `predictive_metrics_across_states_table.py`, `model_comparison_table.folder_parts` |
+|  | `model_comparison_table.py` | table | **done**: imports from `common` |
+|  | `test_metrics_table.py` | table | **done**: imports from `common`; still to do: fix the hard-coded caption, which mentions nested K=4 models that are not in the table |
 |  | `standard_errors.py` | compute | unchanged |
-|  | `params_table.py` | table | unchanged |
+|  | `params_table.py` | table | **done**: holds `natural` (from `show_params`), imports `folder_parts` from `common` |
 |  | `plot_diagnostics.py` | plot | `replot.py`, which already holds the `plot_*` helpers formerly in `models/evaluate.py` |
 |  | `comfort_curve.py` | compute + table | unchanged; see decision B |
 | `simulation/` | `common.py` (lib) | `paths_file`, `whole_series`, `load_paths` (the `np.load` block repeated in 4 scripts), `CHUNK`, `summary_table`, `smoothed_probs`, `feedback_on` | `sample_paths`, `state_analysis`, `feedback_states` |
@@ -102,10 +95,10 @@ Off days are already defined once, in `drivers/utils.off_day_mask` (weekends + D
 
 ### Delete
 
-These go after their helpers have moved:
+**Done for `analysis/`:** `decode_states`, `transition_plots`, `feedback_states`, `feedback_states_full`, `state_confusion`, `show_params` and `predictive_metrics_across_states_table` were deleted after their helpers moved.
 
-- `analysis/decode_states.py`, `analysis/transition_plots.py`, `analysis/feedback_states.py`, `analysis/feedback_states_full.py`
-- `analysis/state_confusion.py` (after `load_saved` → `models/utils`), `analysis/show_params.py` (after `natural` → `analysis/common`), `analysis/predictive_metrics_across_states_table.py` (after `load_metrics` → `analysis/common`)
+Still to go:
+
 - `simulation/feedback_rubin.py`
 - `simulation/feedback_rates.py`. Also remove "and, from the smoothed probabilities, by `drivers/simulation/feedback_rates.py`" from `04_Implementation.tex`, or keep the file if that estimate should stay in the thesis.
 

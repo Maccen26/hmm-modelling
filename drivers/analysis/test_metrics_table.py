@@ -7,11 +7,10 @@ Reads `states_{K}/test_metrics.csv` under one results folder and writes one row 
         --rows hmm_1:4 hmm_beta_1:4 ar1_hmm_1:4 ar1_hmm_beta_1:3 ar1_hmm_beta_1:4
 """
 import argparse
-import os
 
 import pandas as pd
 
-from drivers.analysis.predictive_metrics_across_states_table import default_name, load_metrics
+from drivers.analysis.common import folder_parts, load_metrics
 from drivers.utils import save_thesis_table
 
 
@@ -42,8 +41,7 @@ if __name__ == "__main__":
     table = metrics_table(load_metrics(args.results_dir, "test"), parse_rows(args.rows))
     print(table.to_string(index=False))
 
-    name = args.name or default_name(args.results_dir, "test", 0).removesuffix("_test_h0").replace(
-        "predictive_metrics", "test_metrics")
+    name = args.name or "_".join(["test_metrics", *folder_parts(args.results_dir)])
     path = save_thesis_table(
         table,
         name=name,

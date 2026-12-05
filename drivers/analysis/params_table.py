@@ -23,10 +23,25 @@ import os
 import numpy as np
 import pandas as pd
 
-from drivers.analysis.show_params import natural
+from drivers.analysis.common import folder_parts
 from drivers.utils import THESIS_TABLES_DIR, load_model, save_thesis_table
+from src.api.v5 import Params
 
 Z = 1.959964  # two-sided 95% normal quantile
+
+
+def natural(params: Params, ys) -> dict[str, np.ndarray]:
+    em, tr = params.emission, params.transition
+    mu = em.mu_vals(0, ys) if hasattr(em, "mu_vals") else em.mu(0, ys)  # AR: means before the AR correction
+    out = {"mu": mu, "sigma": em.sigma(0, ys)}
+    if hasattr(em, "phi"):
+        out["phi"] = em.phi()
+    if hasattr(tr, "base_transition_matrix"):
+        out["Gamma (base, x = 0)"] = tr.base_transition_matrix()
+        out["beta"] = tr.beta
+    else:
+        out["Gamma"] = tr.transition_matrix()
+    return {k: np.asarray(v) for k, v in out.items()}
 
 
 def load_se(path: str) -> dict[str, float]:
@@ -122,9 +137,7 @@ def transition_latex(blocks: dict[str, tuple[np.ndarray, np.ndarray, str]], capt
 
 def default_name(results_dir: str, model: str, states: int) -> str:
     """e.g. `room_015_calibrated_anchor_ar1_hmm_beta_1_K4`."""
-    parts = os.path.normpath(results_dir).split(os.sep)
-    parts = parts[parts.index("results") + 1:] if "results" in parts else parts[-3:]
-    return "_".join([*parts, model, f"K{states}"])
+    return "_".join([*folder_parts(results_dir), model, f"K{states}"])
 
 
 if __name__ == "__main__":

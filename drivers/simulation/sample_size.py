@@ -44,8 +44,7 @@ from scipy import stats
 from scipy.special import expit
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 
-from drivers.analysis.state_confusion import load_saved
-from drivers.models.utils import PLOTS_DIR, RESULTS_DIR, TAG, covariates, room_name
+from drivers.models.utils import PLOTS_DIR, RESULTS_DIR, TAG, covariates, load_saved, room_name
 from drivers.simulation.state_analysis import model_label
 from drivers.utils import save_thesis_table
 from src.api.v5 import ForwardAlgorithm, Params

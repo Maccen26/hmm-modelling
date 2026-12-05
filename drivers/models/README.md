@@ -17,7 +17,7 @@ For the thesis it is run for `--states 2 3 4 5 6` (one call per K), because the 
 |---|---|---|
 | `random_search.py` | **Fitting (CLI).** Fits and selects the four models and writes the `.pkl` fits, `candidates.csv`, `val_metrics.csv` and `test_metrics.csv` | Yes. Every Results and Simulation output reads its fits or metrics |
 | `evaluate.py` | **Library, no CLI.** Rolling forecasts, pseudo-residuals and metrics (`rolling_predictions`, `pseudo_residuals`, `metrics_table`, `history`). No plotting: the diagnostic plot helpers live in `analysis/replot.py` | Yes |
-| `utils.py` | **Library, no CLI.** `Config` / `Data` / `Loss`, the model `CHAIN`, data loading and covariates, the likelihood, seeding, fitting, `emission_summary`, `fit_path` and the path constants (`RESULTS_DIR`, `PLOTS_DIR`, `TAG`) | Yes |
+| `utils.py` | **Library, no CLI.** `Config` / `Data` / `Loss`, the model `CHAIN`, data loading and covariates, the likelihood, seeding, fitting, `emission_summary`, `fit_path` / `load_saved` (load a saved fit) and the path constants (`RESULTS_DIR`, `PLOTS_DIR`, `TAG`) | Yes |
 
 Other drivers import only from `utils.py` and `evaluate.py`, never from the `random_search` CLI.
 
