@@ -116,7 +116,7 @@ which only changes when the number of occupants changes.
 %One of the main limitations of the model is that it does not assume noise in the system, which is inevitable as we use sensors. \\
 %Therefore, the next step to make the model more realistic is to add noise to the system in the form of a stochastic differential equation (SDE), which will be presented in the next subsection.
 
-\subsection{Extension of mass-balance model: Adding process noise to the system}
+\subsection{Extension of mass-balance model: Adding process noise to the system} \label{sec:sde-theory}
 %A physical model describing the $\text{CO}_2$ dynamics of an office room has been established in \cref{eq:ODE}.
 %This model has three core assumptions: 1) a perfectly mixed room, 2) no $\text{CO}_2$ sinks and 3) no errors in the sensors.\\
 %Assumption 1 would demand a second sensor in the room to check the difference between readings, or another physical model.
@@ -144,15 +144,21 @@ $W(t)$ are:
     \item For $a > b$, $W(a) - W(b) \sim \mathcal{N}(0, a-b)$ 
     \item Increments over non-overlapping intervals are independent. 
 \end{itemize}
-\Cref{eq:sde} is recognised as an Ornstein-Uhlenbeck process,
-which is a mean-reverting process, where the process tends to oscillate
-around some equilibrium state \\
-As $\alpha > 0$ is assumed, it is known from \textcite[Sec.~1.13.1]{iacus2008} that the process of $\tilde{C}(t)$ follows the distribution
+\Cref{eq:sde} is recognised as an Ornstein-Uhlenbeck process if $P$ is assumed to be constant. 
+Let $\mu = P/\alpha$ and given a positive airflow change $\alpha > 0$ is assumed, it is known from \textcite[Sec.~1.13.1]{iacus2008} that
+$\tilde{C}(t)$ has the stationary distribution
 %is ergodic and the distribution of $\tilde{C}_k$ is
 \begin{equation}
-    \tilde{C}(t) \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right),
+    \tilde{C}(t) \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right).
 \end{equation}
-which is the stationary distribution of the process. \\
+Furthermore, for any $t \geq 0$, the conditional distribution of $\tilde{C}(t)$ given
+$\tilde{C}(0) = \tilde{c}_0$ is Gaussian with mean and variance
+\begin{align}
+    \mathbb{E}\big[\tilde{C}(t) \mid \tilde{C}(0) = \tilde{c}_0\big]
+        &= \mu + \left(\tilde{c}_0 - \mu\right) \exp(-\alpha t), \\
+    \mathrm{Var}\big[\tilde{C}(t) \mid \tilde{C}(0) = \tilde{c}_0\big]
+        &= \frac{\sigma^2}{2\alpha}\left(1 - \exp(-2\alpha t)\right).
+\end{align}
 %\bigskip
 %
 %It is important to stress that the noise term in \cref{eq:sde} was
@@ -163,16 +169,16 @@ which is the stationary distribution of the process. \\
 %This is, however, out of the scope of this project, as it would require more
 %in-depth knowledge of SDEs and stochastic calculus, which is not the focus of this project. 
 \subsection{Discretisation to an AR(1) process}
-Since \cref{eq:sde} is an Ornstein-Uhlenbeck process, a solution is known in closed form
+Since \cref{eq:sde} is an Ornstein-Uhlenbeck process if $P(t)$ is constant, a solution is known in closed form
 \parencite[Sec.~1.13.1]{iacus2008}. Sampling it at $t_k = k\Delta t$ with a constant time step $\Delta t$,
 writing $\tilde{C}_k = \tilde{C}(t_k)$ and holding $P$ constant, the process can be rewritten as
 \begin{equation}
     \tilde{C}_{k+1} = \phi\, \tilde{C}_k
         + \mu \left(1 - \phi \right) + \varepsilon_{k+1},
-    \qquad \mu = \frac{P}{\alpha}, \, \phi = \exp(-\alpha \Delta t)
+    \qquad \phi = \exp(-\alpha \Delta t)
     \label{eq:ar1}
 \end{equation}
-where $\mu$ is the equilibrium level the process reverts to. \\
+where $\mu = P/\alpha$ is the equilibrium level defined in \cref{sec:sde-theory}, which the process reverts to. \\
 The noise term is defined as
 \begin{equation}
     \varepsilon_{k+1} = \sigma \int_{t_k}^{t_{k+1}} \exp(-\alpha (t_{k+1}-u)) \, \mathrm{d}W_u
