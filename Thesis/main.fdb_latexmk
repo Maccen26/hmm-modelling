@@ -1,22 +1,22 @@
 # Fdb version 4
-["biber main"] 1796462443.67803 "main.bcf" "main.bbl" "main" 1796471663.61526 0
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1796488522.2122 -1
   "bibliography.bib" 1796399306.95001 8210 b234a9059f42d4e968026376dc176b47 ""
-  "main.bcf" 1796471660.94819 109999 9cde4975351cc3a58fb30af0131bc4ad "xelatex"
+  "main.bcf" 1796488519.42885 109999 9cde4975351cc3a58fb30af0131bc4ad "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796471661.03431 "main.xdv" "main.pdf" "main" 1796471663.6184 0
-  "main.xdv" 1796471660.94894 1359996 c5ac07da1a8bad4c6f7f004fa8df22da "xelatex"
+["xdvipdfmx"] 1796488519.51365 "main.xdv" "main.pdf" "main" 1796488522.21486 0
+  "main.xdv" 1796488519.42964 1361804 158ee642d4345f5ab5968e93927cf307 "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1796471658.60973 "/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/main.tex" "main.xdv" "main" 1796471663.61532 0
+["xelatex"] 1796488517.0428 "/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/main.tex" "main.xdv" "main" 1796488522.21226 0
   "../plots/room_015/calibrated_anchor/states_3/ar1_hmm_beta_1_residuals_acf.png" 1796466191.22278 45472 e0c6ff2a672b28a6fb27f3552f679433 ""
   "../plots/room_015/calibrated_anchor/states_3/ar1_hmm_beta_1_residuals_qq.png" 1796466191.16467 82372 be3f2054e7b37793de8b4820626a6afa ""
-  "../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png" 1796470736.61715 257747 57efb25908d8b11bce030aba1122358d ""
-  "../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png" 1796470740.25536 158973 70b5befe32cdbee8c33e0465d4d2f06f ""
-  "../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale3.125_R200_seed0/cutpoints_vs_N.png" 1796470738.43375 932749 0243f2ea041b8a1bac55d76361e8069f ""
+  "../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png" 1796473326.00344 260704 d3fde2f9011482168729de381627e55f ""
+  "../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png" 1796473686.24732 158973 70b5befe32cdbee8c33e0465d4d2f06f ""
+  "../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale3.125_R200_seed0/cutpoints_vs_N.png" 1796473484.56986 929681 adf46d6d99e474383348cae57747a5ec ""
   "../plots/room_015/calibrated_anchor/states_3/simulation/ar1_hmm_beta_1_daily_states_bands_off_days.png" 1796465845.12487 55281 5b42a0c2b7202321cb89c3bcd1169773 ""
   "../plots/room_015/calibrated_anchor/states_3/simulation/ar1_hmm_beta_1_daily_states_bands_working_days.png" 1796465844.39646 118917 b841c045ba04f8b557b0c17e6fd8d8a6 ""
   "../plots/room_015/calibrated_anchor/states_4/ar1_hmm_beta_1_residuals_acf.png" 1796466196.13138 44735 cf5a04bea869ef32dd72a671c2f237dd ""
@@ -296,11 +296,11 @@
   "Backmatter/Appendix.tex" 1796287474.35509 7213 a70573e2b8ea33c63880a4a85260cc25 ""
   "Backmatter/Backpage.tex" 1676123969 397 9ad66b3ddc884e568628ea53296d4e01 ""
   "Chapters/01_Introduction.tex" 1796417424.54787 6921 6610686fcc9a12e5f7240570bea9b615 ""
-  "Chapters/02_Data.tex" 1796471608.46425 18138 af7970f79a3711e86aceaac39c90389f ""
-  "Chapters/03_Theory.tex" 1796294739.56682 29159 4f1089cfdaebacac4aa4d269a1788515 ""
-  "Chapters/04_Implementation.tex" 1796465845.63716 31275 00eb0a3745c7b313280f48bfcba023cc ""
+  "Chapters/02_Data.tex" 1796482495.2012 18421 e3bb706bd5fcd87eb30d23e404270df9 ""
+  "Chapters/03_Theory.tex" 1796488514.1828 30553 c8460c6fdc69ec3e0c5782b01eb33fbe ""
+  "Chapters/04_Implementation.tex" 1796473128.82656 31329 c874002f32e62bfc6ff1bdf085a5558d ""
   "Chapters/05_Results.tex" 1796287474.35465 25360 9d51189a513985d320b3cf4d6fd60b50 ""
-  "Chapters/06_Simulation.tex" 1796294739.69785 6664 7727a26e7fa81273a35ccdd1ccab69c2 ""
+  "Chapters/06_Simulation.tex" 1796474109.43257 6665 c74789bb1fee06efca05313f598df429 ""
   "Chapters/07_Discussion.tex" 1796393435.30419 15802 4a8a1245f94e9b81c4f150b8070690cf ""
   "Chapters/08_Conclusion.tex" 1796393474.16276 20 62fe8ebce78c4d50a9606c96530c0c05 ""
   "Chapters/09_Future_work.tex" 1796394083.15615 2092 605c1a4bfa9e4d1c4c4e29b2e3ae1002 ""
@@ -342,16 +342,16 @@
   "Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex" 1796466184.10207 2426 f6d4675ff9b9d7fa5a7d808e5dba9400 ""
   "Tables/room_015_comfort_coefficients.tex" 1796466197.46642 878 730ea5f1943cc5a7379f266c4059f020 ""
   "Tables/room_015_comfort_cutpoints.tex" 1796466197.46619 652 2834168f5490ab44adc124fa9246b32e ""
-  "Tables/room_015_cutpoints_quantiles.tex" 1796470671.55782 2064 e40ca5bd054e14df8f1f6b1cc12c2ed9 ""
+  "Tables/room_015_cutpoints_quantiles.tex" 1796473686.94502 2064 d74a3ac22c9d926de49a81ed18c21a5c ""
   "Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex" 1796470628.94455 1019 8363bf109cd6cb5875b3072b59c51b2c ""
   "Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex" 1796470633.497 1086 702cb880f82e91a7639cd09a493b90a6 ""
   "Tables/test_metrics_room_015_calibrated_anchor.tex" 1796466211.78967 670 a27c249ac362d9dfc85404d11045d084 ""
-  "main.aux" 1796471660.93966 54724 e5cc1e1e88c1da3ef297a0473ee144bb "xelatex"
+  "main.aux" 1796488519.42027 54872 56676087cc3ec33d232d68f9b4d5e7c5 "xelatex"
   "main.bbl" 1796462445.12497 39465 4ed761f52362e1d98fea9be1412f2177 "biber main"
-  "main.out" 1796471660.94575 16040 e73a62fcddcb6bcd3956dc62d377ecb7 "xelatex"
-  "main.run.xml" 1796471660.9488 2348 b640d1eb684dea903c080d939b8dff5f "xelatex"
+  "main.out" 1796488519.42656 16030 6890914cfa73d0aad55152ff1527c5b1 "xelatex"
+  "main.run.xml" 1796488519.42947 2348 b640d1eb684dea903c080d939b8dff5f "xelatex"
   "main.tex" 1793445523.70765 1296 3fc2b228c179afd30af2eeedb4e17105 ""
-  "main.toc" 1796471660.94888 7076 b36bce3a576999c91e373de4648832cc "xelatex"
+  "main.toc" 1796488519.42958 7074 1f2e176e38e1965fc2dcedd10494a99f "xelatex"
   (generated)
   "main.aux"
   "main.bcf"

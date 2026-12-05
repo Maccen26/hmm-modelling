@@ -9,7 +9,7 @@ This chapter will desribe what data was collected. Summary statistics will be pr
 and descriptive analytics of the CO2 data will be presented to show properties
 of the data and to motivate the physical and statistical models.
 
-\section{Data Description}
+\section{Data Description} \label{sec:data-overview}
 %Goal in this chapter is to communicate what data is used, how it has been collected,
 %how it has been processed,
 The data used in this project are $\text{CO}_2$, thermal feedback from occupants and indoor temperature.
@@ -205,7 +205,7 @@ counterintuitive, as this
 
 \input{Plots/data/room_015_calibrated_acf_pacf.tex}
 
-\subsection{Off Days and Working Hours}
+\subsection{Off Days and Working Days}
 Figure~\ref{fig:room_015_off_days} shows the whole data series with the off
 days marked. Off days are defined as weekends and Danish public holidays. The
 figure shows clear drops in the CO$_2$ data on off days, which indicates that
@@ -214,31 +214,47 @@ from occupants. It is also seen that the CO$_2$ level takes some time to level
 out over the weekend, which suggests a low ventilation rate in the room during
 weekends.
 \input{Plots/data/room_015_off_days.tex}
-
-Figure~\ref{fig:room_015_diurnal_off_days} shows a clear difference between the patterns of working days and off days, which further
-motivates distinguishing between off days and working days. There is also a difference in the $\text{CO}_2$ values over the hours of the day
-when separating the two types of days. There is a sudden rise at around 8 and a decline from around 17. This suggests that the working hours
-of the office are 8--17, and that people are present during those hours.
+Figure~\ref{fig:room_015_diurnal_off_days} shows the median and interquartile
+range (IQR) of the CO$_2$ concentration over a 24-hour period for working days
+and off days, where working days are defined as days that are not off days. 
+Between 00:00 and 08:00, there is no clear difference between
+the two. At 08:00, the median for working days starts to rise, while off days
+continue their previous trend. From 10:00 to midnight, the IQRs of the two do
+not overlap. For working days, the upper quartile $Q_{0.75}$ starts to decline
+at around 16:00, and the lower quartile $Q_{0.25}$ at around 17:00. This
+suggests that the working hours of the office are approximately 08:00--17:00.
 \input{Plots/data/room_015_diurnal_off_days.tex}
 
-Figure~\ref{fig:room_015_weekly_working_hours} shows whether this behaviour repeats across the individual working days, and
-the general pattern is the same across them. This motivates a covariate denoting the working hours and
-also the weekday. There does not seem to be a weekly pattern, such as no people being at the office on Tuesdays.
+Figure~\ref{fig:room_015_weekly_working_hours} shows the median and IQR of the
+CO$_2$ concentration over a working week, using only weeks without holidays,
+with working hours (08:00--17:00) shaded. The median is at a similar level on
+all working days, with Thursday slightly lower. None of the working days are
+flat as on the weekend, which indicates that the occupant behaviour is the same troughout a working week. 
 \input{Plots/data/room_015_weekly_working_hours.tex}
 
 \section{Summary}
-In this chapter, the data used in the thesis was presented. The data consists of $\text{CO}_2$ readings from Room 15 in building 303B at DTU,
-collected by Climify in the period 01-11-2023 to 09-02-2024, together with temperature feedback from a single user.\\
-\\
-Because the sensors drift and the room does not reach the outside level of 420 ppm, the ABC algorithm could not be used directly.
-Instead, an online calibration with a causal anchor baseline was presented in \cref{eq:calibration_anchor}. The baseline moves down at once
-when the smoothed readings fall below it, and moves up slowly towards daily anchors where the $\text{CO}_2$ has levelled off.
+In this chapter, the data used in the thesis was presented. Overview of the data is presented in section~\ref{sec:data-overview} and 
+the data 
+consists of $\text{CO}_2$, thermal feedback and indoor temperature for Room 15 in building 303B at DTU. 
+It was
+collected by Climify in the period 01-11-2023 to 09-02-2024
+
+Because the sensors drift, an online calibration with a causal anchor baseline was presented in \cref{eq:calibration_anchor}. 
+%The baseline moves down at once
+%when the smoothed readings fall below it, and moves up slowly towards daily anchors where the $\text{CO}_2$ has levelled off.
 The calibrated readings were mean aggregated into 30-minute bins, where a single gap of 3 bins was forward-filled to keep the online constraint,
-and the temperature feedback was cleaned from 52 to 38 responses.\\
-\\
-The exploratory data analysis showed strong autocorrelation in the data, with a cyclic pattern that peaks every 24 hours
-and a correlation at a lag of 7 days above the lag of one day. The partial autocorrelation is significant for the first 3 lags,
-where the negative second lag can be interpreted as the earlier observation carrying less effect into the current observation. \\
-Finally, there were strong indications that the behaviour in the office differs between off days and working days, and that people are present from 8--17 in Room 15. This pattern is the same across the working days, which motivates covariates
-for the working hours and the weekday in the models.
+and the temperature feedback was cleaned from 52 to 38 responses.
+Based on the observed indoor temperature at
+each response, the five feedback categories were ordered from opt4=Cold to opt0=Hot.
+
+The exploratory data analysis showed strong autocorrelation in the data, with
+a cyclic pattern that peaks every 24 hours and a correlation at a lag of 7 days
+above the lag of 1 day. The partial autocorrelation is significant for the
+first 3 lags, where the second lag was negative. 
+
+Finally, there were strong indications that the behaviour in the office
+differs between off days and working days, and that people are present from
+approximately 08:00 to 17:00 in Room 15. The room is occupied on all working
+days, which motivates covariates for the working hours and off days in the
+models.
 

@@ -10,7 +10,7 @@ with the inference algorithms used in this project.
 
 \section{Modelling \texorpdfstring{$\text{CO}_2$}{CO2} dynamics}
 This section presents the underlying assumed physical model of the $\text{CO}_2$ dynamics of a room and
-how the system can be described when noise is added, and then it will be shown that the process can be described as a discrete-time AR(1) process. 
+show how the system can be described when noise is added. Then it will be shown that the process can be described as a discrete-time AR(1) process. 
 A function for the production rate of the occupants in the room will also be presented.
 
 \subsection{Mass-balance model and assumptions}
@@ -23,7 +23,7 @@ is given as a first-order ordinary differential equation (ODE) as
 \end{equation}
 where $V$ is the room volume (m$^3$), $C_{\text{indoor}}$ and $C_{\text{outdoor}}$ are the
 indoor and outdoor $\text{CO}_2$ concentrations (mg$\cdot$m$^{-3}$), $G(t)$ is the occupant
-production rate (mg$\cdot$h$^{-1}$) and $Q$ is the outdoor air flow rate (m$^3\cdot$h$^{-1}$).
+production rate (mg$\cdot$h$^{-1}$) and $Q$ is the air flow rate (m$^3\cdot$h$^{-1}$), which descibres the volume .
 \bigskip
 
 The sensors used in this project report in ppm units, so the perfectly mixed mass balance model in \cref{eq:mass-balance} will be rewritten
@@ -41,11 +41,38 @@ $d\tilde{C}/dt = dC_{\text{indoor}}/dt$, so
     \frac{d \tilde{C}(t)}{dt} = \frac{G(t)}{V} - \frac{Q}{V} \tilde{C}(t).
 \end{equation}
 
-As ppm denotes parts per million, $\text{CO}_2$ in ppm can be related to the $\text{CO}_2$ concentration by 
-$$
-\text{CO}_2\,[\text{ppm}] = \text{CO}_2 \frac{\text{mg}}{\text{m}^3} \cdot \frac{V_m}{M_{\text{CO}_2}},$$
-with the molar mass $M_{\text{CO}_2} = 44.01$ g$\cdot$mol$^{-1}$ and the molar volume of an ideal gas $V_m \approx 24.45$ L$\cdot$mol$^{-1}$
-(25$^\circ$C, 1 atm). \\Multiplying by the constant $V_m / M_{\text{CO}_2}$ gives the model in ppm,
+As ppm denotes how many CO$_2$ molecules there are per 1 million molecules of
+air, it is proportional to the mole fraction
+\begin{equation*}
+    \text{CO}_2\,[\text{ppm}] \propto \frac{n_{\text{CO}_2}}{n_{\text{air}}}.
+\end{equation*}
+Given the molar mass of CO$_2$, $M_{\text{CO}_2} = 44.01$ g$\cdot$mol$^{-1}$, and
+the molar volume of air, $V_m \approx 24.45$ L$\cdot$mol$^{-1}$ (25$^\circ$C,
+1 atm), where air is assumed to be an ideal gas, CO$_2$ in ppm can be found from
+the mass concentration in 1 m$^3$ = 1000 L of air as
+\begin{equation*}
+    \text{CO}_2\,[\text{ppm}] \propto \text{CO}_2\,[\text{mg}\cdot\text{m}^{-3}] \cdot \frac{V_m}{M_{\text{CO}_2}}
+    = n_{\text{CO}_2} \frac{V_m}{1000\,\text{L}}
+    = \frac{n_{\text{CO}_2}}{n_{\text{air}}},
+\end{equation*}
+where $n_{\text{air}}$ and $n_{\text{CO}_2}$ are the number of moles of air and
+CO$_2$ in 1 m$^3$ of air.
+
+%For 1 m$^3$ = 1000 L of air, the moles of CO$_2$ are
+%$n_{\text{CO}_2} = \rho_{\text{CO}_2}\cdot 1\,\text{m}^3 / M_{\text{CO}_2}$, and assuming air behaves as an ideal gas,
+%$n_{\text{air}} = 1000\,\text{L} / V_m$. Hence
+%\begin{equation*}
+%    \rho_{\text{CO}_2}\frac{V_m}{M_{\text{CO}_2}}
+%    = \frac{n_{\text{CO}_2} V_m}{1000\,\text{L}}
+%    = \frac{n_{\text{CO}_2}}{n_{\text{air}}},
+%\end{equation*}
+%where $M_{\text{CO}_2} = 44.01$ g$\cdot$mol$^{-1}$ and $V_m \approx 24.45$ L$\cdot$mol$^{-1}$ (25$^\circ$C, 1 atm).
+%With $\rho_{\text{CO}_2}$ in mg$\cdot$m$^{-3}$, the conversion from mg to g and from m$^3$ to L
+%supplies the factor $10^6$, such that
+%\begin{equation*}
+%    \text{CO}_2\,[\text{ppm}] = \rho_{\text{CO}_2}\,[\text{mg}\cdot\text{m}^{-3}] \cdot \frac{V_m}{M_{\text{CO}_2}}.
+%\end{equation*}
+Multiplying by the constant $V_m / M_{\text{CO}_2}$ gives the model in ppm,
 \begin{equation}
     \frac{d \tilde{C}(t)}{dt} = P(t) - \alpha \tilde{C}(t),
     \qquad
@@ -54,9 +81,8 @@ with the molar mass $M_{\text{CO}_2} = 44.01$ g$\cdot$mol$^{-1}$ and the molar v
     \alpha = \frac{Q}{V},
     \label{eq:ODE}
 \end{equation}
-where $\tilde{C}(t)$ is now the excess $\text{CO}_2$ concentration (ppm), $P(t)$ is the
-production rate (ppm$\cdot$h$^{-1}$) and $\alpha$ is the air change rate (h$^{-1}$),
-i.e.\ the fraction of excess $\text{CO}_2$ ventilated out per hour.
+where $\tilde{C}(t)$ is now the excess $\text{CO}_2$ concentration in ppm, $P(t)$ is the
+production rate (ppm$\cdot$h$^{-1}$) and $\alpha$ is the air change rate (h$^{-1}$).
 \bigskip
 
 The assumptions in \cref{eq:mass-balance}, and therefore in \cref{eq:ODE}, are that
@@ -65,31 +91,32 @@ The assumptions in \cref{eq:mass-balance}, and therefore in \cref{eq:ODE}, are t
     \item There are no $\text{CO}_2$ sinks in the room, meaning that the $\text{CO}_2$ is not absorbed by any materials in the room and is only ventilated out of the room.
     \item The sensors measure $\text{CO}_2$ perfectly and without errors, meaning each $\text{CO}_2$ reading is the true value that occurred in the room.
 \end{itemize}
-
-However, it is important to note that the model in \cref{eq:ODE} is a
-simplification of the real-world $\text{CO}_2$ dynamics of a room, and that 
-there are many factors that can affect the $\text{CO}_2$ levels in a room, 
-such as the number of occupants, the activity level of the occupants, 
-the ventilation system, and the outdoor $\text{CO}_2$ levels. \\
-
+%
+%However, it is important to note that the model in \cref{eq:ODE} is a
+%simplification of the real-world $\text{CO}_2$ dynamics of a room, and that 
+%there are many factors that can affect the $\text{CO}_2$ levels in a room, 
+%such as the number of occupants, the activity level of the occupants, 
+%the ventilation system, and the outdoor $\text{CO}_2$ levels. \\
+%
 \subsection{Modelling $\text{CO}_2$ production rate}
 
-To be able to model the production rate of the occupants in the room, 
+To be able to model the production rate of the occupants in the room,
 it is assumed that the production rate $P(t)$ depends only on the number of occupants in the room.
-Let $S(t) = k \in \mathbb{N}$ be the number of occupants of the room
+Let $S(t) \in \mathbb{N}_0$ be the number of occupants of the room
 at time $t$. The production rate can then be modelled as
 \begin{equation}
-    P(t) = \beta_{S(t)},
+    P(t) = \beta_k \quad \text{when } S(t) = k
 \end{equation}
-where $\beta_{S(t)}$ is the production rate of the occupants in the room. 
-This assumption forces $P(t)$ to be a stepwise function. 
-\bigskip
+where $\beta_k$ is the constant production rate of CO$_2$ when $k$ occupants are in the room.
+As $S(t)$ only takes integer values, this assumption forces $P(t)$ to be a stepwise function,
+which only changes when the number of occupants changes.
+
 
 
 %One of the main limitations of the model is that it does not assume noise in the system, which is inevitable as we use sensors. \\
 %Therefore, the next step to make the model more realistic is to add noise to the system in the form of a stochastic differential equation (SDE), which will be presented in the next subsection.
 
-\subsection{Extension of mass-balance model: Adding noise to the sensors}
+\subsection{Extension of mass-balance model: Adding noise to the system}
 A physical model describing the $\text{CO}_2$ dynamics of an office room has been established in \cref{eq:ODE}.
 This model has three core assumptions: 1) a perfectly mixed room, 2) no $\text{CO}_2$ sinks and 3) no errors in the sensors.\\
 Assumption 1 would demand a second sensor in the room to check the difference between readings, or another physical model.
