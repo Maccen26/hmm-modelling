@@ -18,12 +18,12 @@ Since $\text{CO}_2$ does not decay by itself,
 the perfectly mixed mass balance model of a room \parencite{batterman2017, wang1999}
 is given as a first-order ordinary differential equation (ODE) as
 \begin{equation}
-    V \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = G(t) + Q \left( C_{\text{outdoor}}(t) - C_{\text{indoor}}(t) \right),
+    V \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = G(t) + Q(t) \left( C_{\text{outdoor}}(t) - C_{\text{indoor}}(t) \right),
     \label{eq:mass-balance}
 \end{equation}
 where $V$ is the room volume (m$^3$), $C_{\text{indoor}}$ and $C_{\text{outdoor}}$ are the
 indoor and outdoor $\text{CO}_2$ concentrations (mg$\cdot$m$^{-3}$), $G(t)$ is the occupant
-production rate (mg$\cdot$h$^{-1}$) and $Q$ is the air flow rate (m$^3\cdot$h$^{-1}$), which descibres the volume .
+production rate (mg$\cdot$h$^{-1}$) and $Q(t)$ is the air flow rate (m$^3\cdot$h$^{-1}$), which descibres the volume .
 \bigskip
 
 The sensors used in this project report in ppm units, so the perfectly mixed mass balance model in \cref{eq:mass-balance} will be rewritten
@@ -32,13 +32,13 @@ to ppm units.
 
 Dividing \cref{eq:mass-balance} by $V$ gives
 \begin{equation}
-    \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q}{V} \left( C_{\text{indoor}}(t) - C_{\text{outdoor}}(t) \right).
+    \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q(t)}{V} \left( C_{\text{indoor}}(t) - C_{\text{outdoor}}(t) \right).
 \end{equation}
 Assuming $C_{\text{outdoor}}$ is constant, the excess concentration
 $\tilde{C}(t) = C_{\text{indoor}}(t) - C_{\text{outdoor}}$ satisfies
 $\mathrm{d}\tilde{C}/dt = \mathrm{d}C_{\text{indoor}}/\mathrm{d}t$, so
 \begin{equation}
-    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q}{V} \tilde{C}(t).
+    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q(t)}{V} \tilde{C}(t).
 \end{equation}
 
 As ppm denotes how many CO$_2$ molecules there are per 1 million molecules of
@@ -74,15 +74,17 @@ CO$_2$ in 1 m$^3$ of air.
 %\end{equation*}
 Multiplying by the constant $V_m / M_{\text{CO}_2}$ gives the model in ppm,
 \begin{equation}
-    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = P(t) - \alpha \tilde{C}(t),
+    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = P(t) - \alpha(t) \tilde{C}(t),
     \qquad
     P(t) = \frac{G(t)\, V_m}{M_{\text{CO}_2}\, V},
     \qquad
-    \alpha = \frac{Q}{V},
+    \alpha(t) = \frac{Q(t)}{V},
     \label{eq:ODE}
 \end{equation}
 where $\tilde{C}(t)$ is now the excess $\text{CO}_2$ concentration in ppm, $P(t)$ is the
-production rate (ppm$\cdot$h$^{-1}$) and $\alpha$ is the air change rate (h$^{-1}$).
+production rate (ppm$\cdot$h$^{-1}$) and $\alpha(t)$ is the air change rate (h$^{-1}$).
+The air change rate is allowed to depend on time, since the ventilation of a room changes in practice,
+for example when a window is opened or the ventilation system changes its setting.
 \bigskip
 
 The assumptions in \cref{eq:mass-balance}, and therefore in \cref{eq:ODE}, are that
@@ -98,7 +100,7 @@ The assumptions in \cref{eq:mass-balance}, and therefore in \cref{eq:ODE}, are t
 %such as the number of occupants, the activity level of the occupants, 
 %the ventilation system, and the outdoor $\text{CO}_2$ levels. \\
 %
-\subsection{Modelling $\text{CO}_2$ production rate}
+\subsection{Modelling $\text{CO}_2$ production rate and air change rate}
 
 To be able to model the production rate of the occupants in the room,
 it is assumed that the production rate $P(t)$ depends only on the number of occupants in the room.
@@ -110,6 +112,17 @@ at time $t$. The production rate can then be modelled as
 where $\beta_k$ is the constant production rate of CO$_2$ when $k$ occupants are in the room.
 As $S(t)$ only takes integer values, this assumption forces $P(t)$ to be a stepwise function,
 which only changes when the number of occupants changes.
+
+In the same way, it is assumed that the air change rate $\alpha(t)$ depends only
+on the ventilation state (whether a door or window is open or
+closed etc. ) of the room. Let $Z(t) \in \{1, \dots, J\}$ denote the ventilation state of the room
+at time $t$. The air change rate can then be modelled as
+\begin{equation}
+    \alpha(t) = \alpha_j \quad \text{when } Z(t) = j,
+\end{equation}
+where $\alpha_j > 0$ is the constant air change rate in ventilation state $j$.
+As for the production rate, this assumption forces $\alpha(t)$ to be a stepwise
+function, which only changes when the ventilation state changes.
 
 
 
@@ -133,7 +146,7 @@ an occupant briefly leaving the room or a drift in the sensors.
 By adding noise to the system in the form of a linear diffusion term with constant diffusion coefficient $\sigma$,
 the mass-balance ODE can be written as a stochastic differential equation (SDE) of the form
 \begin{equation}
-    \mathrm{d} \tilde{C}(t) = \left(P(t) - \alpha \tilde{C}(t)\right) \mathrm{d}t + \sigma \, \mathrm{d}W(t),
+    \mathrm{d} \tilde{C}(t) = \left(P(t) - \alpha(t) \tilde{C}(t)\right) \mathrm{d}t + \sigma \, \mathrm{d}W(t),
     \label{eq:sde}
 \end{equation}
 where $W(t)$ is the Wiener process (also called standard Brownian motion). Some properties of a Wiener process
@@ -144,7 +157,7 @@ $W(t)$ are:
     \item For $a > b$, $W(a) - W(b) \sim \mathcal{N}(0, a-b)$ 
     \item Increments over non-overlapping intervals are independent. 
 \end{itemize}
-\Cref{eq:sde} is recognised as an Ornstein-Uhlenbeck process if $P$ is assumed to be constant. 
+\Cref{eq:sde} is recognised as an Ornstein-Uhlenbeck process if $P(t) = P$ and $\alpha(t) = \alpha$ are assumed to be constant.
 Let $\mu = P/\alpha$ and given a positive airflow change $\alpha > 0$ is assumed, it is known from \textcite[Sec.~1.13.1]{iacus2008} that
 $\tilde{C}(t)$ has the stationary distribution
 %is ergodic and the distribution of $\tilde{C}_k$ is
@@ -169,7 +182,7 @@ $\tilde{C}(0) = \tilde{c}_0$ is Gaussian with mean and variance
 %This is, however, out of the scope of this project, as it would require more
 %in-depth knowledge of SDEs and stochastic calculus, which is not the focus of this project. 
 \subsection{Discretisation to an AR(1) process}
-Since \cref{eq:sde} is an Ornstein-Uhlenbeck process when $P$ is constant, its solution is known in closed form
+Since \cref{eq:sde} is an Ornstein-Uhlenbeck process when $P$ and $\alpha$ are constant, its solution is known in closed form
 \parencite[Sec.~1.13.1]{iacus2008}. Sampling it at $t_k = k\Delta t$ with a constant time step $\Delta t$
 and writing $\tilde{C}_k = \tilde{C}(t_k)$, the process can be rewritten as
 \begin{equation}
@@ -207,9 +220,9 @@ $\tilde{C}_k = \tilde{c}_k$ follows directly from \cref{eq:ar1}:
     \sim \mathcal{N}\!\left(\phi\, \tilde{c}_k + \mu\left(1 - \phi\right),\ \sigma_\varepsilon^2\right).
 \end{equation}
 
-Because our process in \cref{eq:sde} is only an Ornstein-Uhlenbeck process if the air change rate $\alpha(t)=\alpha$ 
-and the production rate $P(t)=P$ is constant, this motivates using a Hidden Markov Model that can model the process in states, where 
-each state desribe the constant prodiction rate and air change rate. 
+The process in \cref{eq:sde} is only an Ornstein-Uhlenbeck process when both the air change rate $\alpha(t) = \alpha$
+and the production rate $P(t) = P$ are constant. This motivates the use of a hidden Markov model, which models the
+process in states, where each state describes a constant production rate and air change rate.
 %As $\alpha > 0$, it is known from \textcite[Sec.~1.13.1]{iacus2008} that the process of $\tilde{C}_k$ follows the distribution
 %%is ergodic and the distribution of $\tilde{C}_k$ is
 %\begin{equation}
@@ -259,7 +272,7 @@ where $\Gamma_t$ is the transition matrix
     \qquad
     \Gamma_t(i, j) = P(S_t = j \mid S_{t-1} = i),
 \end{equation*}
-i.e. $\Gamma_t(i, j)$ is the probability of transitioning to state $j$ at time $t$, given that the chain is in state $i$ at time $t-1$.
+wich $\Gamma_t(i, j)$ denotes the probability of transitioning to state $j$ at time $t$, given that the chain is in state $i$ at time $t-1$.
 
 For the emission sequence $\mathcal{Y}$, each state $i$ has a uniquely defined probability distribution
 $p_i(y_t) = P(Y_t = y_t \mid S_t = i)$. These are collected in the diagonal matrix
@@ -286,26 +299,40 @@ commonly used in the literature. The transition probabilities are constant and d
 depend on time, the observations or any covariates, and neither does the emission density.\\
 \\
 For this model, the parameters to be estimated are $\theta = \{\Gamma, \mu, \sigma\}$, where
-$\Gamma \in \mathbb{R}^{n \times n}$ is the transition matrix, $\mu \in \mathbb{R}^{n}$ is the
+$\Gamma \in \mathbb{R}^{n \times n}$ is the constant transition matrix, $\mu \in \mathbb{R}^{n}$ is the
 mean vector of the Gaussian emission density and $\sigma \in \mathbb{R}^{n}$ is the standard
-deviation vector of the Gaussian emission density. Because the Markov chain is finite,
-discrete and homogeneous, a unique strictly positive stationary distribution $\delta$ exists
-\parencite[Sec.~1.3.2]{zucchini2016} and is given by
-\begin{equation}
-    \delta = \mathbf{1}^{T} \left( I - \Gamma + E \right)^{-1},
-    \label{eq:stationary}
-\end{equation}
-where $E$ is an $n \times n$ matrix of ones.
+deviation vector of the Gaussian emission density. 
 
-To handle the natural bounds on the standard deviations and the transition probabilities,
-the parameters are reparameterised. The standard deviations are given by
+Since the parameters $\theta$ of the HMM are subject to constraints, such as
+positive variances and transition probabilities that sum to one, finding the
+maximum likelihood estimate is a constrained optimisation problem. To make the
+problem unconstrained, $\theta$ is reparametrised as $\psi = g(\theta)$, where
+$\psi$ can take any real values.
+
+%Because the Markov chain is finite,
+%discrete and homogeneous, a unique strictly positive stationary distribution $\delta$ exists
+%\parencite[Sec.~1.3.2]{zucchini2016} and is given by
+%\begin{equation}
+%    \delta = \mathbf{1}^{T} \left( I - \Gamma + E \right)^{-1},
+%    \label{eq:stationary}
+%\end{equation}
+%where $E$ is an $n \times n$ matrix of ones.
+
+To handle the natural bound $\sigma_i > 0$ on the standard deviations, the
+standard deviations are reparametrised by
 \begin{equation}
-    \sigma_i = \exp(\eta_i).
+    \sigma_i = \exp(\eta_i), \qquad \eta_i \in \mathbb{R},
     \label{eq:sigma-reparam}
 \end{equation}
-For the transition matrix, the $n(n-1)$ off-diagonal entries are parameterised. The diagonal
-is used as the reference category with log-odds fixed to zero, such that the logits form a
-matrix of the form
+
+For the transition matrix, the $n(n-1)$ off-diagonal entries are reparametrised
+with the diagonal as the reference category, whose log-odds are fixed to zero.
+For $i \neq j$, the entry $\Gamma_{ij}$ is reparametrised as
+\begin{equation*}
+    \xi_{ij} = \log\!\left(\frac{P(S_t = j \mid S_{t-1} = i)}{P(S_t = i \mid S_{t-1} = i)}\right),
+    \qquad \xi_{ij} \in \mathbb{R},
+\end{equation*}
+such that the logits form the matrix
 \begin{equation}
     \xi =
     \begin{pmatrix}
@@ -313,18 +340,17 @@ matrix of the form
         \xi_{21}   & -        & \cdots & \xi_{2n} \\
         \vdots     & \vdots   & \ddots & \vdots   \\
         \xi_{n1}   & \xi_{n2} & \cdots & -
-    \end{pmatrix}.
+    \end{pmatrix},
     \label{eq:xi-matrix}
 \end{equation}
-Concretely, the unconstrained parameters are stored as a matrix
-$\xi \in \mathbb{R}^{n \times (n-1)}$ that holds the off-diagonal logits. The transition
-matrix is then obtained by exponentiating these logits in the off-diagonal positions of an
-identity matrix (so the diagonal is $\exp(0) = 1$) and row-normalising:
+where the diagonal is left out, as it holds the reference category. The
+transition matrix is then obtained by exponentiating the logits, setting the
+diagonal to $\exp(0) = 1$, and normalising each row:
 \begin{equation}
     \Gamma_{ij} =
     \begin{cases}
-        \dfrac{\exp(\xi_{ij})}{1 + \sum_{k \neq i} \exp(\xi_{ik})}, & j \neq i, \\[2ex]
-        \dfrac{1}{1 + \sum_{k \neq i} \exp(\xi_{ik})}, & j = i.
+        \dfrac{\exp(\xi_{ij})}{1 + \sum_{l \neq i} \exp(\xi_{il})}, & j \neq i, \\[2ex]
+        \dfrac{1}{1 + \sum_{l \neq i} \exp(\xi_{il})}, & j = i.
     \end{cases}
     \label{eq:gamma-reparam}
 \end{equation}
@@ -337,9 +363,10 @@ reparameterisation
     \mu_i = \zeta_1 + \sum_{k=2}^{i} \exp(\zeta_k), \quad i = 2, \dots, n,
     \label{eq:mu-reparam}
 \end{equation}
-where $\zeta \in \mathbb{R}^{n}$. The unconstrained parameters $\eta \in \mathbb{R}^{n}$,
-$\xi \in \mathbb{R}^{n \times (n-1)}$ and $\zeta \in \mathbb{R}^{n}$ are therefore the quantities
-that are optimised during the fitting process.
+where $\zeta \in \mathbb{R}^{n}$. 
+%The unconstrained parameters $\eta \in \mathbb{R}^{n}$,
+%$\xi \in \mathbb{R}^{n \times (n-1)}$ and $\zeta \in \mathbb{R}^{n}$ are therefore the quantities
+%that are optimised during the fitting process.
 \subsection{Covariate-dependent transitions: \texorpdfstring{HMM($\beta, 1$)}{HMM(beta)}} \label{sec:hmm(b)-theory}
 In this model, the transition probabilities depend on covariates, which can include
 time-of-day, weekday, type of day, etc. The motivation for this is the assumption
