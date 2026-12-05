@@ -2,6 +2,8 @@
 
 Tools that read the saved `random_search` fits in `results/{room}/{tag}/states_{K}/`. None of them refit. Tools taking `--tag` default to `calibrated_anchor`. Every file here is used in the thesis.
 
+`uv run python -m drivers.analysis.main [--room 15]` runs the commands below in order.
+
 ```bash
 R=results/room_015/calibrated_anchor
 uv run python -m drivers.analysis.model_comparison_table $R --states 2 3 4 5 6 --horizons 1 2 4 6 8
@@ -21,6 +23,7 @@ uv run python -m drivers.analysis.comfort_curve --room 15
 | `replot.py` | **Plotting.** Diagnostic plots of the saved fits: validation residuals, first validation week, and train/validation QQ and ACF of the pseudo-residuals | `plots/.../states_{3,4}/ar1_hmm_beta_1_residuals_{qq,acf}.png` via `Plots/results/room_015_ar1_hmm_beta_residuals_{qq,acf}.tex` (Results) |
 | `comfort_curve.py` | **Model + tables.** Ordinal-logit comfort curve on the valid votes | `Tables/room_015_comfort_cutpoints.tex`, `Tables/room_015_comfort_coefficients.tex` (Simulation) |
 | `common.py` | **Library, no CLI.** Loading the per-K metrics CSVs (`load_metrics`, `states_dirs`, `SPLIT_NAMES`) and the results-folder part of table names (`folder_parts`) | Used by `model_comparison_table`, `test_metrics_table`, `params_table` |
+| `main.py` | **Runs the folder.** Every command above, in order | All of the above |
 
 Fits are loaded with `load_model` / `fit_path` / `load_saved` from `drivers/models/utils.py`.
 

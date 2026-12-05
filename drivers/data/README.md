@@ -1,5 +1,7 @@
 # Data drivers
 
+`uv run python -m drivers.data.main [--room 15]` runs the three commands below in order.
+
 ```bash
 uv run python -m drivers.data.clean_room_data_anchor "Room 015" ["Room 009" ...]   # raw CO2 -> {DATA_PATH}/room_015/calibrated_anchor/
 uv run python -m drivers.data.create_data_plots --room 15                           # Data-chapter figures -> plots/room_015/summary/

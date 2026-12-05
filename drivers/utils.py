@@ -1,10 +1,21 @@
 import os
 import pickle
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def run_driver(module: str, *args) -> None:
+    """Run `python -m <module> <args>` from the repo root, as the folder `main.py` scripts do; stops on failure."""
+    cmd = [sys.executable, "-m", module, *map(str, args)]
+    print(f"\n>>> {' '.join(cmd[1:])}", flush=True)
+    subprocess.run(cmd, cwd=REPO_ROOT, check=True)
 
 
 def load_y_df(data_name: str, tag: str, arr_type: str) -> pd.DataFrame:

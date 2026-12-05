@@ -9,7 +9,7 @@ uv run python -m drivers.models.random_search --room 15 --states 4 --inits 20   
 uv run python -m drivers.models.random_search --room 15 --states 4 --tag calibrated_anchor
 ```
 
-For the thesis it is run for `--states 2 3 4 5 6` (one call per K), because the model-comparison tables cover K = 2, …, 6.
+For the thesis it is run for `--states 2 3 4 5 6` (one call per K), because the model-comparison tables cover K = 2, …, 6. `uv run python -m drivers.models.main [--room 15]` runs those five fits in order.
 
 ## What each file does
 

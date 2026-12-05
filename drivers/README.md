@@ -9,7 +9,16 @@ Runnable entry points on top of `src/api/v5`. Run everything from the repo root 
 | `analysis/` | Thesis tables, diagnostic plots and the comfort curve for saved fits. See `analysis/README.md` | `Thesis/Tables/`, `plots/`, `results/` |
 | `simulation/` | Sampled state paths and the state analysis built on them, plus the feedback sample-size simulation. See `simulation/README.md` | `results/`, `plots/`, `Thesis/Tables/` |
 
-`utils.py` holds the shared IO, covariate and LaTeX-table helpers (`load_y_df`, `build_covariates`, `save_model`/`load_model`, `save_thesis_table`).
+Each folder has a `main.py` that runs all of that folder's thesis commands below, in order, and stops at the first failure. Run them in this order, because each folder needs the outputs of the one before (`--room` defaults to 15):
+
+```bash
+uv run python -m drivers.data.main         # 1. clean the data, Data-chapter plots and tables
+uv run python -m drivers.models.main       # 2. fit the chain for K = 2..6 (minutes per K)
+uv run python -m drivers.analysis.main     # 3. Results-chapter tables and plots, comfort curve
+uv run python -m drivers.simulation.main   # 4. state paths and analysis, sample-size runs (slow)
+```
+
+`utils.py` holds the shared IO, covariate and LaTeX-table helpers (`load_y_df`, `build_covariates`, `save_model`/`load_model`, `save_thesis_table`), and `run_driver`, which the `main.py` scripts use to run each driver as `python -m` from the repo root.
 
 `results/` and `plots/` live at the repo root, laid out as `{room}/{tag}/states_{K}/`. The tag defaults to `calibrated_anchor` (`TAG` in `models/utils.py`).
 

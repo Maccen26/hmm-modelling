@@ -2,6 +2,8 @@
 
 All of them read a saved `random_search` fit from `results/{room}/{tag}/states_{K}/`. The tag defaults to `calibrated_anchor`.
 
+`uv run python -m drivers.simulation.main [--room 15]` runs the commands below in order. It is slow: 100,000 paths per K and 200 simulated datasets per scale.
+
 ## Used in the thesis
 
 ```bash
@@ -26,6 +28,7 @@ done
 | `sample_size.py` | **Simulation.** Simulates R datasets from the AR(1) fit and estimates p̂_s and the ordered-logit cut-points at a growing number of votes N → CSVs, the datasets and `run.json` in `results/.../sample_size/<run>/` | None directly. `plot_sample_size` plots its CSVs |
 | `plot_sample_size.py` | **Plotting.** `p_feedback_vs_N.png`, `cutpoints_vs_N.png`, `weeks_vs_N.png` from a saved run | `cutpoints_vs_N.png` for scale 0.431034 and 3.125 (`Plots/simulation/room_015_cutpoints_vs_N_K3_s{05,1}.tex`), `weeks_vs_N.png` for scale 0.5 (`room_015_weeks_vs_N_K3.tex`) (Simulation) |
 | `common.py` | **Library, no CLI.** The paths file and whole series (`paths_file`, `whole_series`), `CHUNK`, the working hours and `summary_table` for the path scripts. The naming of a sample-size run (`add_run_args`, `run_dirs`, `WEEK`, the cut-points and category labels) for `sample_size` and `plot_sample_size` | Used by every script above |
+| `main.py` | **Runs the folder.** Every command above, in order | All of the above |
 
 Plot titles get the model name from `model_label` in `drivers/models/utils.py`.
 
