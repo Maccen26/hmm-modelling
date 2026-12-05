@@ -2,32 +2,59 @@
 
 All of them read a saved `random_search` fit from `results/{room}/{tag}/states_{K}/`. The tag defaults to `calibrated_anchor`.
 
-## Sampled state paths
+## Used in the thesis
 
 ```bash
-uv run python -m drivers.simulation.sample_paths ar1_hmm_beta_1 --room 15 -K 4      # 100,000 paths
-uv run python -m drivers.simulation.state_analysis ar1_hmm_beta_1 --room 15 -K 4
+for K in 3 4; do
+  uv run python -m drivers.simulation.sample_paths ar1_hmm_beta_1 --room 15 -K $K        # 100,000 paths
+  uv run python -m drivers.simulation.state_analysis ar1_hmm_beta_1 --room 15 -K $K
+  uv run python -m drivers.simulation.daily_state_bands ar1_hmm_beta_1 --room 15 -K $K
+done
+uv run python -m drivers.simulation.feedback_states ar1_hmm_beta_1 --room 15 -K 3     # true p for sample_size
+for S in 0.431034 3.125 0.5; do                                                        # beta = 2.32, beta = 0.32, weeks plot
+  uv run python -m drivers.simulation.sample_size --room 15 -K 3 --scale $S
+  uv run python -m drivers.simulation.plot_sample_size --room 15 -K 3 --scale $S
+done
 ```
 
-- `sample_paths` runs the forward filter over the whole observed series (train + val + test) and draws state paths from P(z_1:T | y_1:T) with `BackwardSampler`. It saves the paths, CO2, timestamps and off-day flag to `results/.../states_{K}/simulation/{model}_paths.npz` (about 37 MB for 100,000 paths).
-- `state_analysis` reads that file. For each state it computes the mean observed CO2, the mean drift y_t - y_{t-1} and the share of time spent in the state, per path (mean and 2.5-97.5 % range across paths) → `{model}_state_summary.csv`. The path means, with the 25 % and 75 % quantiles of the drifts of all paths pooled into one series, also go to `Thesis/Tables/state_summary_<room>_<tag>_<model>_K<K>.tex`. It also plots the mean state probability over the day, for working days (working hours shaded) and for off days → `plots/.../states_{K}/simulation/`.
+| File | Job | Thesis output (chapter) |
+|---|---|---|
+| `sample_paths.py` | **Simulation.** Forward filter over train + val + test, then draws state paths from P(z_1:T \| y_1:T) with `BackwardSampler` → `results/.../states_{K}/simulation/{model}_paths.npz` (about 37 MB for 100,000 paths) | None directly. The input of every script below except `sample_size` |
+| `state_analysis.py` | **Table** (+ a plot). Per state: mean CO2, drift y_t − y_{t−1} and time share per path, plus pooled 25/75 % quantiles → `{model}_state_summary.csv` and the thesis table. It also plots the mean smoothed state probability over the day (`{model}_daily_states_{working,off}_days.png`) | `Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K{3,4}.tex` (Results) |
+| `daily_state_bands.py` | **Plotting.** Daily state profiles per path, with the mean and the 2.5–97.5 % band over the paths, for working days and off days | `plots/.../states_{3,4}/simulation/ar1_hmm_beta_1_daily_states_bands_{working,off}_days.png` via `Plots/results/room_015_ar1_hmm_beta_daily_states{_K3,}.tex` (Results) |
+| `feedback_states.py` | **Estimation** (+ a plot). P(feedback \| state) and the feedback count per state from the paths → `{model}_feedback_given_state.csv` and `{model}_feedback_given_state.png` | None directly. `sample_size` reads its CSV as the true p. Named in `04_Implementation.tex` |
+| `sample_size.py` | **Simulation** (+ tables and a plot). Simulates R datasets from the AR(1) fit and estimates p̂_s and the ordered-logit cut-points at a growing number of votes N → CSVs in `results/.../sample_size/<run>/` | None directly. `plot_sample_size` plots its CSVs |
+| `plot_sample_size.py` | **Plotting.** `p_feedback_vs_N.png`, `cutpoints_vs_N.png`, `weeks_vs_N.png` from a saved run | `cutpoints_vs_N.png` for scale 0.431034 and 3.125 (`Plots/simulation/room_015_cutpoints_vs_N_K3_s{05,1}.tex`), `weeks_vs_N.png` for scale 0.5 (`room_015_weeks_vs_N_K3.tex`) (Simulation) |
 
-## Feedback by state
+**`Tables/room_015_cutpoints_quantiles.tex` (Simulation chapter) has no driver.** It holds the 2.5 % / mean / 97.5 % of ĉ_k at N = 10, 40, 100, 200, 300 for β = 0.32 and β = 2.32. These numbers are in the `summary.csv` of the scale 3.125 and 0.431034 runs, but no script writes the table, so it was made by hand. The merge plan in `../README.md` adds a driver for it.
 
-```bash
-uv run python -m drivers.simulation.feedback_states ar1_hmm_beta_1 --room 15 -K 4
-```
+The weeks in `weeks_vs_N.png` do not depend on the scale, only on p. The scale 0.5 run is just the one the figure was taken from.
 
-`feedback_states` reads the same paths file and bins the room's raw occupant feedback onto the series. For each state and path it counts the feedback events in the state and P(feedback | state), the share of the path's steps in the state that received feedback. The mean and 2.5-97.5 % range across paths go to `{model}_feedback_given_state.csv`, and a bar plot (labelled with the feedback count per state) goes to `plots/.../states_{K}/simulation/{model}_feedback_given_state.png`.
+## Not used in the thesis
 
-## Feedback sample size
+| File | What it does | Notes |
+|---|---|---|
+| `feedback_rates.py` | P(feedback \| state) weighted by the forward-backward smoothed probabilities, with a binomial SE using n_eff, plus a histogram of the per-path rates → `{model}_feedback_smoothed.{csv,png}`, `{model}_feedback_paths_hist.png` | No output is in the thesis. It is named in one sentence of `04_Implementation.tex` (line ~303). It imports `StateRates` from `sample_size` |
+| `feedback_rubin.py` | P(feedback \| state) pooled over the paths with Rubin's rules on the log-odds → `{model}_feedback_rubin.{csv,png}` | Not referenced anywhere |
 
-```bash
-uv run python -m drivers.simulation.sample_size --room 15 -K 4        # needs feedback_states to have been run
-uv run python -m drivers.simulation.plot_sample_size --room 15 -K 4
-```
+Outputs of used files that the thesis does not include:
 
-`sample_size` answers: how many occupant votes are needed before (a) P(feedback | state) and the comfort-curve cut-points are estimated precisely and (b) the thermal-comfort vote bands can be told apart? It simulates `--R` experiments (default 200) from a saved AR(1) fit and estimates them at a growing number of votes N. Results go to `results/.../states_{K}/sample_size/<run>/`, plots to `plots/.../sample_size/<run>/`, and the headline tables to `Thesis/Tables/feedback_{power,comfort,p}_<room>_<model>_K<K>.tex`.
+- `state_analysis`: the plain daily profile plots `{model}_daily_states_{working,off}_days.png`. The thesis uses the band version from `daily_state_bands`.
+- `feedback_states`: the bar plot `{model}_feedback_given_state.png` (only its CSV is needed).
+- `sample_size`: the thesis tables `Thesis/Tables/feedback_{power,comfort,p}_*.tex` (deleted from `Thesis/Tables/`) and `simulated_week.png`.
+- `plot_sample_size`: `p_feedback_vs_N.png`.
+- Every K = 4 sample-size run, and the scale 0.55 / 1 runs.
+
+## Concerns that are mixed today
+
+The merge plan is in `../README.md`.
+
+- `state_analysis` does a table **and** a daily-profile plot. The plot duplicates `daily_state_bands` without the bands.
+- `sample_size` simulates, writes LaTeX tables (`ThesisTables`) **and** plots (`WeekPlot`), so plotting is split between it and `plot_sample_size`.
+- Shared helpers live in CLI scripts: `CHUNK`, `WORK_START`/`WORK_END`, `model_label`, `smoothed_probs` and `summary_table` in `state_analysis`, `feedback_on` in `feedback_states`, `StateRates` in `sample_size`, and `Z_95`/`plot_rates` in `feedback_rates`.
+- `feedback_states` / `feedback_rates` / `feedback_rubin` bin the **raw** feedback file (`clean_room_data.add_feedback`) instead of the cleaned `feedback.csv` that the Data chapter counts. Today both give 38 votes for Room 015, but they come from two different sources.
+
+## Feedback sample size: details
 
 ### How a dataset is simulated
 

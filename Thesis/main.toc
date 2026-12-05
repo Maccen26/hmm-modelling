@@ -8,7 +8,7 @@
 \contentsline {section}{\numberline {2.2}Preprocessing of Data}{3}{section.0.2.2}%
 \contentsline {subsection}{\numberline {2.2.1}Data Calibration}{3}{subsection.0.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}Binned Calibrated $\text {CO}_2$ Data}{4}{subsection.0.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Thermal Feedback}{4}{subsection.0.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.3}Thermal Feedback \& Indoor Temperature}{4}{subsection.0.2.2.3}%
 \contentsline {section}{\numberline {2.3}Exploratory Data Analysis}{5}{section.0.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Autocorrelation}{5}{subsection.0.2.3.1}%
 \contentsline {subsection}{\numberline {2.3.2}Working Days and Working Hours}{6}{subsection.0.2.3.2}%

@@ -57,10 +57,16 @@ def weather_path() -> Path:
 
 
 def is_holiday_mask(dt: pd.DatetimeIndex) -> np.ndarray:
+    """True on Danish public holidays (the `holidays` package)."""
     import holidays as _holidays
 
     dk = _holidays.Denmark(years=sorted(set(dt.year)))
     return np.array([d.date() in dk for d in dt])
+
+
+def off_day_mask(dt: pd.DatetimeIndex) -> np.ndarray:
+    """True on weekends and Danish public holidays: the models' `off_day` covariate."""
+    return np.asarray(dt.dayofweek >= 5) | is_holiday_mask(dt)
 
 
 def fourier_columns(angle, harmonics, label):
@@ -108,8 +114,7 @@ def build_covariates(
     cols, names = [], []
 
     if use_off_day:
-        is_weekend = dt.dayofweek >= 5
-        cols.append((is_weekend | is_holiday_mask(dt)).astype(float))
+        cols.append(off_day_mask(dt).astype(float))
         names.append("off_day")
 
     seconds_into_week = dt.dayofweek * 86400 + dt.hour * 3600 + dt.minute * 60 + dt.second

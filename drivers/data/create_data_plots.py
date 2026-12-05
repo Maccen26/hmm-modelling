@@ -6,6 +6,9 @@ baseline, 8 and 15 day trailing floors of the raw readings, and, on the anchor-c
 off days, working hours), the series with off days marked, the train / val / test split, and the
 temperature at each cleaned thermal feedback per answer option (`feedback.csv`).
 
+Off days are weekends and Danish public holidays (`drivers.utils.off_day_mask`), the same `off_day` the models are
+fitted with, so the days between Christmas and New Year are working days.
+
     uv run python -m drivers.data.create_data_plots --room 15 [--tag calibrated_anchor]
 """
 
@@ -18,9 +21,9 @@ import pandas as pd
 from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 
 from drivers.data.clean_room_data import OUTSIDE_CO2, clean_df, load_co2, room_slug
-from drivers.data.create_summary_tables import STEP, gap_table, load_raw, option_label, raw_dir
+from drivers.data.create_summary_tables import STEP, gap_table, load_raw, option_label
 from drivers.models.utils import PLOTS_DIR, TAG
-from drivers.utils import load_base_data_path, load_y_df
+from drivers.utils import is_holiday_mask, load_base_data_path, load_y_df, off_day_mask
 
 ACF_LAGS = 48 * 7  # seven days of 30 min bins
 PACF_LAGS = 5
@@ -43,27 +46,11 @@ def load_split_series(data_name: str, tag: str, arr_name: str) -> pd.Series:
     return pd.concat(parts)
 
 
-def load_holidays(year: int) -> pd.DatetimeIndex:
-    df = pd.read_excel(raw_dir() / f"holidays_{year}.xlsx", skiprows=1)
-    df.columns = df.columns.str.strip()
-    return pd.DatetimeIndex(df["DATE"]).normalize()
-
-
-def all_holidays() -> pd.DatetimeIndex:
-    """DTU holidays, with the whole Christmas break (24/12 - 01/01) as off days."""
-    holidays = load_holidays(2023).union(load_holidays(2024))
-    return holidays.union(pd.date_range("2023-12-24", "2024-01-01", freq="D"))
-
-
-def off_day_mask(index: pd.DatetimeIndex, holidays: pd.DatetimeIndex) -> np.ndarray:
-    return (index.dayofweek >= 5) | index.normalize().isin(holidays)  # Saturday = 5, Sunday = 6
-
-
-def normal_weeks(co2_bin: pd.Series, holidays: pd.DatetimeIndex) -> pd.Series:
-    """Complete Mon-Sun weeks without holidays, so the weekend is the only off time."""
+def normal_weeks(co2_bin: pd.Series) -> pd.Series:
+    """Complete Mon-Sun weeks without a Danish public holiday, so the weekend is the only off time."""
     week = co2_bin.index.to_period("W-SUN")
     complete = pd.Series(week).map(pd.Series(week).value_counts()).to_numpy() == 7 * 48
-    keep = ~week.isin(holidays.to_period("W-SUN")) & complete
+    keep = ~week.isin(week[is_holiday_mask(co2_bin.index)]) & complete
     print(f"  normal weeks: {week[keep].nunique()} of {week.nunique()} weeks")
     return co2_bin[keep]
 
@@ -287,10 +274,9 @@ def create_data_plots(room_name: str, tag: str = TAG) -> list[str]:
     co2_bin = load_split_series(data_name, tag, "y")
     floor = load_split_series(data_name, tag, "floor")
 
-    holidays = all_holidays()
-    off_day = off_day_mask(co2_bin.index, holidays)
+    off_day = off_day_mask(co2_bin.index)  # weekends + Danish public holidays, as in the fitted models
     print(f"  off days: {co2_bin.index.normalize()[off_day].nunique()} of {co2_bin.index.normalize().nunique()} days")
-    normal = normal_weeks(co2_bin, holidays)
+    normal = normal_weeks(co2_bin)
 
     save_dir = os.path.join(PLOTS_DIR, data_name, "summary")
     os.makedirs(save_dir, exist_ok=True)

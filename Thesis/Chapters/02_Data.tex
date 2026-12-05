@@ -97,15 +97,15 @@ As the calibrated $\text{CO}_2$ level only changes from 407.7 ppm to 413.5 ppm o
 \input{Tables/data/room_015_gaps}
 In Room 15, 81 of the 4827 bins ($1.7\%$)
 fall below 420 ppm, spread over 10 days. Most of them lie within 10 ppm of 420 ppm, and the lowest is 388 ppm.
-These bins are kept rather than capped at 420 ppm, as this is a online algorithm and the trade off using the smoothed mean in 
-in sec.~\ref{sec:calibration}. 
+%These bins are kept rather than capped at 420 ppm, as this is a online algorithm and the trade off using the smoothed mean in 
+%in sec.~\ref{sec:calibration}. 
 
 
 %The ABC algorithm uses the $1.5\%$ quantile rather than the minimum, since a single
 %erratic reading would otherwise pull the baseline too low, and thereby accepts that about $1.5\%$ of the readings lie below its floor.
 %The 2-hour mean in Rule A plays the same role, and the $1.7\%$ of bins below 420 ppm are treated as sensor noise that the
 %emission distribution absorbs, rather than as evidence about the baseline.
-\subsection{Thermal Feedback}
+\subsection{Thermal Feedback \& Indoor Temperature}
 The thermal feedback in Room 15 consists of 52 responses from a single user, each choosing one of five answer options.
 The feedback is cleaned in two steps. First, 3 exact duplicates are removed. Second, a response is only kept if the same user
 has not given a kept response in the same category within the preceding 30 minutes, as repeated clicks on the same option
@@ -187,7 +187,7 @@ counterintuitive, as it suggests that a previous observation impacts the current
 understood as the previous observation simply carrying less effect into the current observation.
 
 \subsection{Working Days and Working Hours}
-Figure~\ref{fig:room_015_off_days} shows the whole data series with the off days, which are holidays and weekends, marked.
+Figure~\ref{fig:room_015_off_days} shows the whole data series with the off days, which are Danish public holidays and weekends, marked.
 There is a clear drop in the $\text{CO}_2$ series on off days, which indicates that
 the room is most likely empty on off days.
 \input{Plots/data/room_015_off_days.tex}
