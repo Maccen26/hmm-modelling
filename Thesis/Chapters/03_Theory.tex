@@ -18,7 +18,7 @@ Since $\text{CO}_2$ does not decay by itself,
 the perfectly mixed mass balance model of a room \parencite{batterman2017, wang1999}
 is given as a first-order ordinary differential equation (ODE) as
 \begin{equation}
-    V \frac{d C_{\text{indoor}}(t)}{dt} = G(t) + Q \left( C_{\text{outdoor}}(t) - C_{\text{indoor}}(t) \right),
+    V \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = G(t) + Q \left( C_{\text{outdoor}}(t) - C_{\text{indoor}}(t) \right),
     \label{eq:mass-balance}
 \end{equation}
 where $V$ is the room volume (m$^3$), $C_{\text{indoor}}$ and $C_{\text{outdoor}}$ are the
@@ -32,13 +32,13 @@ to ppm units.
 
 Dividing \cref{eq:mass-balance} by $V$ gives
 \begin{equation}
-    \frac{d C_{\text{indoor}}(t)}{dt} = \frac{G(t)}{V} - \frac{Q}{V} \left( C_{\text{indoor}}(t) - C_{\text{outdoor}}(t) \right).
+    \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q}{V} \left( C_{\text{indoor}}(t) - C_{\text{outdoor}}(t) \right).
 \end{equation}
 Assuming $C_{\text{outdoor}}$ is constant, the excess concentration
 $\tilde{C}(t) = C_{\text{indoor}}(t) - C_{\text{outdoor}}$ satisfies
-$d\tilde{C}/dt = dC_{\text{indoor}}/dt$, so
+$\mathrm{d}\tilde{C}/dt = \mathrm{d}C_{\text{indoor}}/\mathrm{d}t$, so
 \begin{equation}
-    \frac{d \tilde{C}(t)}{dt} = \frac{G(t)}{V} - \frac{Q}{V} \tilde{C}(t).
+    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q}{V} \tilde{C}(t).
 \end{equation}
 
 As ppm denotes how many CO$_2$ molecules there are per 1 million molecules of
@@ -74,7 +74,7 @@ CO$_2$ in 1 m$^3$ of air.
 %\end{equation*}
 Multiplying by the constant $V_m / M_{\text{CO}_2}$ gives the model in ppm,
 \begin{equation}
-    \frac{d \tilde{C}(t)}{dt} = P(t) - \alpha \tilde{C}(t),
+    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = P(t) - \alpha \tilde{C}(t),
     \qquad
     P(t) = \frac{G(t)\, V_m}{M_{\text{CO}_2}\, V},
     \qquad
@@ -116,21 +116,28 @@ which only changes when the number of occupants changes.
 %One of the main limitations of the model is that it does not assume noise in the system, which is inevitable as we use sensors. \\
 %Therefore, the next step to make the model more realistic is to add noise to the system in the form of a stochastic differential equation (SDE), which will be presented in the next subsection.
 
-\subsection{Extension of mass-balance model: Adding noise to the system}
-A physical model describing the $\text{CO}_2$ dynamics of an office room has been established in \cref{eq:ODE}.
-This model has three core assumptions: 1) a perfectly mixed room, 2) no $\text{CO}_2$ sinks and 3) no errors in the sensors.\\
-Assumption 1 would demand a second sensor in the room to check the difference between readings, or another physical model.
-Assumption 2 would probably also require another physical model (SHOULD BE REVISED). 
-Assumption 3 of perfect readings can be removed by extending the mass-balance model with a stochastic diffusion term, which 
-models noise in the sensors. \\
-\\
+\subsection{Extension of mass-balance model: Adding process noise to the system}
+%A physical model describing the $\text{CO}_2$ dynamics of an office room has been established in \cref{eq:ODE}.
+%This model has three core assumptions: 1) a perfectly mixed room, 2) no $\text{CO}_2$ sinks and 3) no errors in the sensors.\\
+%Assumption 1 would demand a second sensor in the room to check the difference between readings, or another physical model.
+%Assumption 2 would probably also require another physical model (SHOULD BE REVISED). 
+%Assumption 3 of perfect readings can be removed by extending the mass-balance model with a stochastic diffusion term, which 
+%models noise in the sensors. \\
+%\\
+The physical model describing the $\text{CO}_2$ dynamics of an office room has been established in \cref{eq:ODE}, 
+but this mass balance model assumes no noise in the system. In practice, the CO$_2$ concentration is affected by 
+random disturbances that the model does not capture, which are modelled as process noise. 
+The process noise can account for several different effects, such as a gust of wind into the office,
+an occupant briefly leaving the room or a drift in the sensors.
+
 By adding noise to the system in the form of a linear diffusion term with constant diffusion coefficient $\sigma$,
 the mass-balance ODE can be written as a stochastic differential equation (SDE) of the form
 \begin{equation}
     \mathrm{d} \tilde{C}(t) = \left(P(t) - \alpha \tilde{C}(t)\right) \mathrm{d}t + \sigma \, \mathrm{d}W(t),
     \label{eq:sde}
 \end{equation}
-where $W(t)$ is the Wiener process (also called standard Brownian motion). Some properties of a Wiener process 
+where $W(t)$ is the Wiener process (also called standard Brownian motion). Some properties of a Wiener process
+\parencite[Sec.~1.6]{iacus2008} 
 $W(t)$ are:
 \begin{itemize}
     \item $W(t) \sim \mathcal{N}(0, t)$
@@ -139,43 +146,52 @@ $W(t)$ are:
 \end{itemize}
 \Cref{eq:sde} is recognised as an Ornstein-Uhlenbeck process,
 which is a mean-reverting process, where the process tends to oscillate
-around some equilibrium state \parencite[Sec.~1.13.1]{iacus2008}. \\
-\bigskip
-
-It is important to stress that the noise term in \cref{eq:sde} was
-assumed to be a linear diffusion term with constant diffusion coefficient $\sigma$,
-as this is the simplest noise to add to the system.\\
-However, one could also add
-a non-linear diffusion term, where the diffusion coefficient is a function of the state of the system.
-This is, however, out of the scope of this project, as it would require more
-in-depth knowledge of SDEs and stochastic calculus, which is not the focus of this project. 
+around some equilibrium state \\
+As $\alpha > 0$ is assumed, it is known from \textcite[Sec.~1.13.1]{iacus2008} that the process of $\tilde{C}(t)$ follows the distribution
+%is ergodic and the distribution of $\tilde{C}_k$ is
+\begin{equation}
+    \tilde{C}(t) \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right),
+\end{equation}
+which is the stationary distribution of the process. \\
+%\bigskip
+%
+%It is important to stress that the noise term in \cref{eq:sde} was
+%assumed to be a linear diffusion term with constant diffusion coefficient $\sigma$,
+%as this is the simplest noise to add to the system.\\
+%However, one could also add
+%a non-linear diffusion term, where the diffusion coefficient is a function of the state of the system.
+%This is, however, out of the scope of this project, as it would require more
+%in-depth knowledge of SDEs and stochastic calculus, which is not the focus of this project. 
 \subsection{Discretisation to an AR(1) process}
 Since \cref{eq:sde} is an Ornstein-Uhlenbeck process, a solution is known in closed form
 \parencite[Sec.~1.13.1]{iacus2008}. Sampling it at $t_k = k\Delta t$ with a constant time step $\Delta t$,
 writing $\tilde{C}_k = \tilde{C}(t_k)$ and holding $P$ constant, the process can be rewritten as
 \begin{equation}
     \tilde{C}_{k+1} = \phi\, \tilde{C}_k
-        + \mu \left(1 - \phi \right) + e_{k+1},
-    \qquad \mu = \frac{P}{\alpha}, \, \phi = e^{-\alpha \Delta t}
+        + \mu \left(1 - \phi \right) + \varepsilon_{k+1},
+    \qquad \mu = \frac{P}{\alpha}, \, \phi = \exp(-\alpha \Delta t)
     \label{eq:ar1}
 \end{equation}
 where $\mu$ is the equilibrium level the process reverts to. \\
 The noise term is defined as
 \begin{equation}
-    e_{k+1} = \sigma \int_{t_k}^{t_{k+1}} e^{-\alpha (t_{k+1}-u)} \, \mathrm{d}W_u
-    \sim \mathcal{N}\!\left(0,\ \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)\right)
+    \varepsilon_{k+1} = \sigma \int_{t_k}^{t_{k+1}} \exp(-\alpha (t_{k+1}-u)) \, \mathrm{d}W_u
+    \sim \mathcal{N}\!\left(0,\ \frac{\sigma^2}{2\alpha}\left(1 - \exp(-2\alpha \Delta t)\right)\right)
 \end{equation}
-where the $e_k$ have mean zero and constant variance and are uncorrelated over time.
+where the $\varepsilon_k$ have mean zero, constant variance and are uncorrelated over time.
 \Cref{eq:ar1} is therefore an AR(1) process with autoregressive coefficient
-$\phi = e^{-\alpha \Delta t}$. \\
-The full derivation is given in Appendix~\ref{app:ar1-proof}.\\
-\bigskip
+$\phi = \exp(-\alpha \Delta t)$. \\
+The full derivation is given in Appendix~\ref{app:ar1-proof}.
 
-As $\alpha > 0$, it is known from \textcite[Sec.~1.13.1]{iacus2008} that the process is ergodic and the distribution of $\tilde{C}_k$ is
-\begin{equation}
-    \tilde{C}_k \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right),
-\end{equation}
-which is the stationary distribution of the process. \\
+Because $\tilde{C}_k$ is shown to be a AR(1) process with gaussian errors, which follows from the SDE in \Cref{eq:sde} and discritaxation of the process, 
+the distribution of 
+
+%As $\alpha > 0$, it is known from \textcite[Sec.~1.13.1]{iacus2008} that the process of $\tilde{C}_k$ follows the distribution
+%%is ergodic and the distribution of $\tilde{C}_k$ is
+%\begin{equation}
+%    \tilde{C}_k \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right),
+%\end{equation}
+%which is the stationary distribution of the process. \\
 
 
 

@@ -63,11 +63,12 @@
     %\end{equation}
     %where $\varepsilon_k$ is the noise introduced by the wiener process and $\varepsilon_k$ is the noise in the sensors.
 
-    \item \textbf{Does Constant diffusion capture all the process noise?} The noise is a linear diffusion with constant $\sigma$ per state. The
+    \item \textbf{Does Constant diffusion capture all the process noise?} The noise in \cref{eq:sde} is a linear diffusion with constant $\sigma$ per state. The
     QQ-plots (\cref{fig:room_015_ar1_hmm_beta_residuals_qq}) show heavier tails than expected for the forecast pseudo residuans, meaning that there is some 
     CO2 observations that have been attributed more to theur neighboring state, which has a lower or higher mean. The lower tails are more heavy for K=3, 
     wich suggest it's because of sudden, proberbly larger, drops in Co2. This suggests that maybe our wiener process does not follow a linear coefficent diffusion term
-    and could be modelled as a function of the CO2 in the room. 
+    and could be modelled as a function of the CO2 in the room. Such a non-linear diffusion term has been left out of the scope of this
+    thesis, as it would require more in-depth knowledge of SDEs and stochastic calculus, but it would be a natural extension of the model.
 \end{itemize}
 
 \section{Statistical model and results}\label{sec:statistical-model-results}
