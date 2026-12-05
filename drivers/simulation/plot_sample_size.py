@@ -45,9 +45,17 @@ def panels(n: int):
     return fig, axes
 
 
+def title(run: dict, slope: bool = True) -> str:
+    """Plot title naming the run by the vote slope β = 1/s, not the logistic scale s it was simulated with.
+    `slope=False` leaves β out, for plots that do not depend on it (the weeks to N votes)."""
+    p = ", ".join(f"{x:.4f}" for x in run["p"])
+    beta = f", $\\beta$={round(1 / run['scale'], 2):g}" if slope else ""
+    return f"{run['model']}, {run['room']}, K={run['states']}, p=({p}){beta}"
+
+
 def finish(fig, axes, run: dict, path: str):
     axes.flat[0].legend(frameon=False, fontsize=7, loc="upper right")
-    fig.suptitle(run["title"], fontsize=10)
+    fig.suptitle(title(run), fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -124,7 +132,7 @@ def plot_weeks(estimates: pd.DataFrame, run: dict, path: str):
     ax.set_xlabel("N, number of votes")
     ax.set_ylabel("weeks")
     ax.legend(frameon=False, fontsize=7, loc="center right", bbox_to_anchor=(0.98, 0.4))
-    fig.suptitle(run["title"], fontsize=10)
+    fig.suptitle(title(run, slope=False), fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)

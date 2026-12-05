@@ -1,5 +1,5 @@
 """Run every simulation driver for one room: sampled state paths and the state analysis on them, the feedback
-rates and the feedback sample-size runs with their plots.
+rates, and the feedback sample-size runs with their plots and the cut-point quantile table.
 
 Needs the fits from `drivers.models.main`. Slow: 100,000 paths per K and 200 simulated datasets per scale.
 
@@ -13,6 +13,7 @@ MODEL = "ar1_hmm_beta_1"
 PATH_STATES = (3, 4)                # state paths, state tables and daily profiles
 SAMPLE_SIZE_STATES = 3
 SCALES = (0.431034, 3.125, 0.5)     # beta = 2.32 and beta = 0.32 (cut-point plots), and the weeks plot
+TABLE_SCALES = (3.125, 0.431034)    # the runs in the cut-point quantile table (beta = 0.32 and 2.32)
 
 
 def main(room: int):
@@ -24,6 +25,7 @@ def main(room: int):
     for scale in SCALES:
         run_driver("drivers.simulation.sample_size", "--room", room, "-K", SAMPLE_SIZE_STATES, "--scale", scale)
         run_driver("drivers.simulation.plot_sample_size", "--room", room, "-K", SAMPLE_SIZE_STATES, "--scale", scale)
+    run_driver("drivers.simulation.cutpoints_table", "--room", room, "-K", SAMPLE_SIZE_STATES, "--scales", *TABLE_SCALES)
 
 
 if __name__ == "__main__":

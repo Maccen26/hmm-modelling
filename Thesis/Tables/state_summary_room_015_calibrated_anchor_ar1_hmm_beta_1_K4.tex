@@ -1,17 +1,17 @@
-\begin{table}[H]
+\begin{table}[ht]
 \centering
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccccc}
 \hline
-State & Mean CO$_2$ (ppm) & Mean drift (ppm / 30 min) & Drift $Q_{0.25}$ (ppm / 30 min) & Drift $Q_{0.75}$ (ppm / 30 min) & Time in state (\%) \\
+State & Mean CO$_2$ (ppm) & CO$_2$ $Q_{0.25}$ (ppm) & CO$_2$ $Q_{0.75}$ (ppm) & Mean drift (ppm / 30 min) & Drift $Q_{0.25}$ (ppm / 30 min) & Drift $Q_{0.75}$ (ppm / 30 min) \\
 \hline
-1 & 642.86 & $-7.29$ & $-21.36$ & $8.67$ & 51.71 \\
-2 & 1566.02 & $-194.04$ & $-339.36$ & $37.50$ & 4.81 \\
-3 & 1071.47 & $-38.06$ & $-62.67$ & $-6.00$ & 29.29 \\
-4 & 1822.40 & $169.86$ & $63.33$ & $268.33$ & 14.20 \\
+1 & 642.86 & 479.06 & 676.53 & $-7.29$ & $-21.36$ & $8.67$ \\
+2 & 1566.02 & 1139.05 & 1881.00 & $-194.04$ & $-339.36$ & $37.50$ \\
+3 & 1071.47 & 729.67 & 1278.05 & $-38.06$ & $-62.67$ & $-6.00$ \\
+4 & 1822.40 & 1305.45 & 2217.33 & $169.86$ & $63.33$ & $268.33$ \\
 \hline
 \end{tabular}
 \end{adjustbox}
-\caption{Room 015: mean observed CO$_2$, drift $y_t - y_{t-1}$ and share of time spent in each state of the AR(1)-HMM($\beta$,1) with $K=4$ states, from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The mean CO$_2$, mean drift and time share are the mean over paths of each path's value. The quantiles $Q_{0.25}$ and $Q_{0.75}$ are taken over the drifts of all paths pooled into one series.}
+\caption{Room 015: mean observed CO$_2$ and drift $y_t - y_{t-1}$ in each state of the AR(1)-HMM($\beta$,1) with $K=4$ states, from 100{,}000 state paths sampled from $P(z_{1:T} \mid y_{1:T})$ over the whole series. The mean CO$_2$ and mean drift are the mean over paths of each path's value. The quantiles $Q_{0.25}$ and $Q_{0.75}$ of CO$_2$ and drift are taken over the values of all paths pooled into one series.}
 \label{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}
 \end{table}

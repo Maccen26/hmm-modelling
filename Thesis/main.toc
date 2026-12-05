@@ -11,7 +11,7 @@
 \contentsline {subsection}{\numberline {2.2.3}Thermal Feedback \& Indoor Temperature}{4}{subsection.0.2.2.3}%
 \contentsline {section}{\numberline {2.3}Exploratory Data Analysis}{5}{section.0.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Autocorrelation}{5}{subsection.0.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Working Days and Working Hours}{6}{subsection.0.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.2}Off Days and Working Hours}{6}{subsection.0.2.3.2}%
 \contentsline {section}{\numberline {2.4}Summary}{7}{section.0.2.4}%
 \contentsline {chapter}{\numberline {3}Theory}{9}{chapter.0.3}%
 \contentsline {section}{\numberline {3.1}Modelling $\text {CO}_2$ dynamics}{9}{section.0.3.1}%

@@ -10,7 +10,8 @@ Each is computed per path; the CSV gives the mean over paths and the 2.5-97.5 % 
 CO2 and drift quantiles are instead taken over all values pooled into one series: every step t of every path
 that is in s contributes its y_t (and, for t >= 2, its y_t - y_{t-1}). The thesis table
 (`Thesis/Tables/state_summary_<room>_<tag>_<model>_K<K>.tex`) gives the mean CO2 and mean drift (the mean over
-paths of each path's mean), the 25 % and 75 % quantiles of the pooled CO2 and drifts and the time share.
+paths of each path's mean) and the 25 % and 75 % quantiles of the pooled CO2 and drifts; the time share is
+only in the CSV.
 The daily state profiles are plotted by `daily_state_bands`.
 
 CSV in results/{room}/{tag}/states_{K}/simulation/.
@@ -76,8 +77,7 @@ def thesis_table(summary: pd.DataFrame) -> pd.DataFrame:
                             for q in QUANTILES},
                          "Mean drift (ppm / 30 min)": drift("drift_mean"),
                          **{f"Drift $Q_{{{q:g}}}$ (ppm / 30 min)": drift(f"drift_q{round(100 * q)}")
-                            for q in QUANTILES},
-                         "Time in state (%)": 100 * summary["time_share_mean"].to_numpy()})
+                            for q in QUANTILES}})
 
 
 if __name__ == "__main__":
@@ -108,9 +108,9 @@ if __name__ == "__main__":
     n_paths = f"{len(paths):,}".replace(",", "{,}")  # 100{,}000: a bare comma in math-free text gets odd spacing
     print("Saved", save_thesis_table(
         thesis_table(summary), name=name, label=f"tab:{name}",
-        caption=f"{room_title}: mean observed CO$_2$, drift $y_t - y_{{t-1}}$ and share of time spent in each state "
+        caption=f"{room_title}: mean observed CO$_2$ and drift $y_t - y_{{t-1}}$ in each state "
                 f"of the {model_label(args.model)} with $K={args.states}$ states, from {n_paths} state paths sampled "
-                f"from $P(z_{{1:T}} \\mid y_{{1:T}})$ over the whole series. The mean CO$_2$, mean drift and time "
-                f"share are the mean over paths of each path's value. The quantiles $Q_{{0.25}}$ and $Q_{{0.75}}$ "
+                f"from $P(z_{{1:T}} \\mid y_{{1:T}})$ over the whole series. The mean CO$_2$ and mean drift "
+                f"are the mean over paths of each path's value. The quantiles $Q_{{0.25}}$ and $Q_{{0.75}}$ "
                 f"of CO$_2$ and drift are taken over the values of all paths pooled into one series.",
         max_width=True))

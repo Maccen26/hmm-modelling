@@ -17,22 +17,22 @@ for S in 0.431034 3.125 0.5; do                                                 
   uv run python -m drivers.simulation.sample_size --room 15 -K 3 --scale $S
   uv run python -m drivers.simulation.plot_sample_size --room 15 -K 3 --scale $S
 done
+uv run python -m drivers.simulation.cutpoints_table --room 15 -K 3 --scales 3.125 0.431034    # beta = 0.32 and 2.32
 ```
 
 | File | Job | Thesis output (chapter) |
 |---|---|---|
 | `sample_paths.py` | **Simulation.** Forward filter over train + val + test, then draws state paths from P(z_1:T \| y_1:T) with `BackwardSampler` → `results/.../states_{K}/simulation/{model}_paths.npz` (about 37 MB for 100,000 paths) | None directly. The input of every script below except `sample_size` |
-| `state_analysis.py` | **Table.** Per state: mean CO2, drift y_t − y_{t−1} and time share per path, plus pooled 25/75 % quantiles → `{model}_state_summary.csv` and the thesis table | `Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K{3,4}.tex` (Results) |
+| `state_analysis.py` | **Table.** Per state: mean CO2, drift y_t − y_{t−1} and time share per path, plus pooled 25/75 % quantiles → `{model}_state_summary.csv`. The thesis table shows the CO2 and drift columns (the time share is only in the CSV) | `Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K{3,4}.tex` (Results) |
 | `daily_state_bands.py` | **Plotting.** Daily state profiles per path, with the mean and the 2.5–97.5 % band over the paths, for working days and off days | `plots/.../states_{3,4}/simulation/ar1_hmm_beta_1_daily_states_bands_{working,off}_days.png` via `Plots/results/room_015_ar1_hmm_beta_daily_states{_K3,}.tex` (Results) |
 | `feedback_states.py` | **Estimation.** P(feedback \| state) and the feedback count per state from the paths → `{model}_feedback_given_state.csv` | None directly. `sample_size` reads its CSV as the true p. Named in `04_Implementation.tex` |
 | `sample_size.py` | **Simulation.** Simulates R datasets from the AR(1) fit and estimates p̂_s and the ordered-logit cut-points at a growing number of votes N → CSVs, the datasets and `run.json` in `results/.../sample_size/<run>/` | None directly. `plot_sample_size` plots its CSVs |
-| `plot_sample_size.py` | **Plotting.** `p_feedback_vs_N.png`, `cutpoints_vs_N.png`, `weeks_vs_N.png` from a saved run | `cutpoints_vs_N.png` for scale 0.431034 and 3.125 (`Plots/simulation/room_015_cutpoints_vs_N_K3_s{05,1}.tex`), `weeks_vs_N.png` for scale 0.5 (`room_015_weeks_vs_N_K3.tex`) (Simulation) |
+| `plot_sample_size.py` | **Plotting.** `p_feedback_vs_N.png`, `cutpoints_vs_N.png`, `weeks_vs_N.png` from a saved run. Titles name the run by the vote slope β = 1/scale, not the scale; `weeks_vs_N` does not depend on it and shows no β | `cutpoints_vs_N.png` for scale 0.431034 and 3.125, i.e. β = 2.32 and 0.32 (`Plots/simulation/room_015_cutpoints_vs_N_K3_s{05,1}.tex`), `weeks_vs_N.png` for scale 0.5 (`room_015_weeks_vs_N_K3.tex`) (Simulation) |
+| `cutpoints_table.py` | **Table.** 2.5 % quantile, mean and 97.5 % quantile of each ĉ_k at N = 10, 40, 100, 200, 300, one block per β, from the runs' `summary.csv` | `Tables/room_015_cutpoints_quantiles.tex` (Simulation) |
 | `common.py` | **Library, no CLI.** The paths file and whole series (`paths_file`, `whole_series`), `CHUNK`, the working hours and `summary_table` for the path scripts. The naming of a sample-size run (`add_run_args`, `run_dirs`, `WEEK`, the cut-points and category labels) for `sample_size` and `plot_sample_size` | Used by every script above |
 | `main.py` | **Runs the folder.** Every command above, in order | All of the above |
 
 Plot titles get the model name from `model_label` in `drivers/models/utils.py`.
-
-**`Tables/room_015_cutpoints_quantiles.tex` (Simulation chapter) has no driver.** It holds the 2.5 % / mean / 97.5 % of ĉ_k at N = 10, 40, 100, 200, 300 for β = 0.32 and β = 2.32. These numbers are in the `summary.csv` of the scale 3.125 and 0.431034 runs, but no script writes the table, so it was made by hand. The merge plan in `../README.md` adds a driver for it.
 
 The weeks in `weeks_vs_N.png` do not depend on the scale, only on p. The scale 0.5 run is just the one the figure was taken from.
 

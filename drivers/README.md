@@ -55,7 +55,7 @@ for S in 0.431034 3.125 0.5; do
   uv run python -m drivers.simulation.sample_size --room 15 -K 3 --scale $S
   uv run python -m drivers.simulation.plot_sample_size --room 15 -K 3 --scale $S
 done
-# Tables/room_015_cutpoints_quantiles.tex: no driver yet (see step 4 of the plan below)
+uv run python -m drivers.simulation.cutpoints_table --room 15 -K 3 --scales 3.125 0.431034
 ```
 
 ## Not used in the thesis
@@ -93,7 +93,7 @@ Every driver in `models/`, `analysis/` and `simulation/` is used. Some used file
 |  | `feedback_states.py` | compute | **done**: unused bar plot dropped |
 |  | `sample_size.py` | compute | **done**: `ThesisTables` and `WeekPlot` dropped (unused outputs) |
 |  | `plot_sample_size.py` | plot | **done**: imports from `common` |
-|  | `cutpoints_table.py` | table | **new**: writes `Tables/room_015_cutpoints_quantiles.tex` from the `summary.csv` of the scale 3.125 and 0.431034 runs (`parameter = c_k`, `estimator = logit`, columns `q_lo`, `mean`, `q_hi`; β = 1/scale) at N = 10, 40, 100, 200, 300 |
+|  | `cutpoints_table.py` | table | **done** (reproduces the hand-made table byte for byte): writes `Tables/room_015_cutpoints_quantiles.tex` from the `summary.csv` of the scale 3.125 and 0.431034 runs (`parameter = c_k`, `estimator = logit`, columns `q_lo`, `mean`, `q_hi`; β = 1/scale) at N = 10, 40, 100, 200, 300 |
 
 Off days are already defined once, in `drivers/utils.off_day_mask` (weekends + Danish public holidays from the `holidays` package), which both the model covariate and the Data-chapter plots use. The working hours (08–17) should be defined there too and imported everywhere.
 
@@ -108,7 +108,7 @@ Each step should leave every thesis output byte-identical. Check by rerunning th
 1. **Libraries first, no behaviour change.** Create `data/io.py`, `analysis/common.py`, `simulation/common.py` and move `CHAIN`/`load_saved`/`model_label` to `models/utils.py`. Re-point the imports, and re-export the old names from the old modules for now so nothing breaks.
 2. **Split mixed scripts.** Drop the daily plot from `state_analysis` (→ `state_table`), move the plot helpers from `models/evaluate` into `analysis/plot_diagnostics` (from `replot`), and strip `ThesisTables`/`WeekPlot` from `sample_size`.
 3. **Rename** to the target names (`clean_data`, `plot_data`, `data_tables`, `plot_daily_states`, `state_table`, `plot_diagnostics`). Update the commands in this README, the folder READMEs and `CLAUDE.md`. Of the driver paths named in `04_Implementation.tex`, only `simulation/state_analysis.py` (line ~301) is renamed (to `state_table.py`).
-4. **Add `simulation/cutpoints_table.py`** and check that it reproduces the current hand-made `room_015_cutpoints_quantiles.tex`.
+4. **Add `simulation/cutpoints_table.py`** and check that it reproduces the current hand-made `room_015_cutpoints_quantiles.tex`. *Done.*
 5. **Delete** the unused files listed above and remove the old-name re-exports from step 1.
 6. Optionally trim the unused outputs of the remaining scripts (listed in each folder README), or put them behind a flag.
 
