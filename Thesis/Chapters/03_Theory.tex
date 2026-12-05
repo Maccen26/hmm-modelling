@@ -499,7 +499,7 @@ where $\beta$ contains the coefficients $\beta_{ij}$ for all $i \neq j$. This is
 equivalent to placing independent Gaussian priors with mean
 $\mu_{\text{prior}} = 0$ and variance $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$
 on the coefficients, such that $\hat{\psi}$ is the maximum a posteriori (MAP)
-estimate rather than the maximum likelihood estimate.
+estimate rather than the maximum likelihood estimate (\cite{murphy2022}, Ch. 11.3). 
 
 %\subsection{Smoothed state probabilities} \label{sec:theory-smoothing}
 %The smoothed state probability is the probability of being in state $i$ at time $t$ given the
@@ -530,7 +530,7 @@ estimate rather than the maximum likelihood estimate.
 \subsection{Posterior Sampling of State Paths} \label{sec:theory-ffbs}
 Because the underlying paths of the emission sequence cannot be observed, a method for sampling paths 
 from the posterior distribution will be introduced to enable analysis of the underlying path. 
-The method will be referred to as Forward Filtering Backward Sampling (FFBS). The method is defined in
+The method will be referred to as Forward Filtering Backward Sampling (FFBS) and the method is defined in
 \textcite[Sec.~7.1.2]{zucchini2016}. 
 
 %\\
@@ -556,7 +556,7 @@ The method will be referred to as Forward Filtering Backward Sampling (FFBS). Th
 %\paragraph{Corrected derivation.}
 Let $\Gamma^{(t)}_{ji} = P(S_t = i \mid S_{t-1} = j, \theta)$ denote the transition
 from time $t-1$ to time $t$. The last state $S_T$ is sampled from the filtered
-distribution $u_{T|T}$, and then recursively, for $t = T, T-1, \dots, 2$,
+distribution $u_{T|T}$, and then recursively, for $t = T, T-1, \dots, 2$.
 $S_{t-1}$ is sampled given the already sampled $S_t = i$ from the conditional distribution
 $P(S_{t-1} = j \mid S_t = i, O_{1:T}, \theta)$. By the Markov property, the future
 observations $O_{t:T}$ carry no further information about $S_{t-1}$ once $S_t$ is
@@ -572,75 +572,100 @@ known, so
      = \frac{\Gamma^{(t)}_{ji}\, u_{t-1|t-1}(j)}{u_{t|t-1}(i)},
 \end{align}
 \end{subequations}
-where $u_{t|t-1}(i) = P(S_t = i \mid O_{1:t-1}, \theta)$ is the one-step-ahead
-predictive state distribution. The third equality uses
-$P(S_t = i \mid S_{t-1} = j, O_{1:t-1}, \theta) = P(S_t = i \mid S_{t-1} = j, \theta)$,
-i.e.\ $S_t$ is conditionally independent of $O_{1:t-1}$ given $S_{t-1}$, since the
+where $u_{t|t-1}(i) = P(S_t = i \mid O_{1:t-1}, \theta)$. 
+The third equality uses
+$P(S_t = i \mid S_{t-1} = j, O_{1:t-1}, \theta) = P(S_t = i \mid S_{t-1} = j, \theta)$ as
+$S_t$ is conditionally independent of $O_{1:t-1}$ given $S_{t-1}$, since the
 transition depends only on the previous state and not on the emissions. The method
 therefore only requires the filtered distributions from the forward pass and the
 transition matrices.
 
-Note that it still depends on the initial distribution $\pi$ through the forward
-recursion, although this influence decays for large $t$.
+%Note that it still depends on the initial distribution $\pi$ through the forward
+%recursion, although this influence decays for large $t$.
 
-\subsection{Generating emission sequences from an HMM}
-This section describes how synthetic data can be generated from a fitted HMM. First, a path
-$\mathcal{S} = (S_1, \dots, S_T)$ is sampled from the Markov chain, by drawing the first state
-from the initial distribution and each following state from the row of the transition matrix
-belonging to the previous state,
-\begin{equation}
-    S_1 \sim \pi, \qquad S_t \mid S_{t-1} = i \sim \Gamma_t(i, \cdot), \quad t = 2, \dots, T.
-\end{equation}
-Then, for each state in the path, an emission is sampled from the emission density of that state,
-\begin{equation}
-    Y_t \mid S_t = i \sim p_i, \quad t = 1, \dots, T.
-\end{equation}
-In this project, $p_i$ is the Gaussian density $\mathcal{N}(\mu_i, \sigma_i^2)$ with the fitted
-mean $\mu_i$ and standard deviation $\sigma_i$ of state $i$.
-Repeating this gives any number of independent paths with corresponding emission sequences.
+%\subsection{Generating emission sequences from an HMM}
+%This section describes how synthetic data can be generated from a fitted HMM. First, a path
+%$\mathcal{S} = (S_1, \dots, S_T)$ is sampled from the Markov chain, by drawing the first state
+%from the initial distribution and each following state from the row of the transition matrix
+%belonging to the previous state,
+%\begin{equation}
+%    S_1 \sim \pi, \qquad S_t \mid S_{t-1} = i \sim \Gamma_t(i, \cdot), \quad t = 2, \dots, T.
+%\end{equation}
+%Then, for each state in the path, an emission is sampled from the emission density of that state,
+%\begin{equation}
+%    Y_t \mid S_t = i \sim p_i, \quad t = 1, \dots, T.
+%\end{equation}
+%In this project, $p_i$ is the Gaussian density $\mathcal{N}(\mu_i, \sigma_i^2)$ with the fitted
+%mean $\mu_i$ and standard deviation $\sigma_i$ of state $i$.
+%Repeating this gives any number of independent paths with corresponding emission sequences.
+%
+%For the autoregressive models, the emission density depends on the previous emission. At
+%$t = 1$ there is no previous emission, so the state mean is used in its place,
+%$y_0 = \mu_{S_1}$, and the following emissions are sampled forward using the previously
+%sampled emission,
+%\begin{equation}
+%    Y_t \mid S_t = i,\, Y_{t-1} = y_{t-1} \sim
+%    \mathcal{N}\!\left( \mu_i + \phi_i \left( y_{t-1} - \mu_i \right),\, \sigma_i^2 \right),
+%    \quad t = 1, \dots, T.
+%\end{equation}
 
-For the autoregressive models, the emission density depends on the previous emission. At
-$t = 1$ there is no previous emission, so the state mean is used in its place,
-$y_0 = \mu_{S_1}$, and the following emissions are sampled forward using the previously
-sampled emission,
-\begin{equation}
-    Y_t \mid S_t = i,\, Y_{t-1} = y_{t-1} \sim
-    \mathcal{N}\!\left( \mu_i + \phi_i \left( y_{t-1} - \mu_i \right),\, \sigma_i^2 \right),
-    \quad t = 1, \dots, T.
-\end{equation}
+\section{Ordinal logistic regression for Thermal Comfort Estimation}
+As presented in \cref{sec:thermal-feedback-and-temp}, the occupants could give
+thermal feedback in 5 categories, which can be ordered from cold to hot. This
+motivates a cumulative link model, which models how the probability of each
+category depends on the indoor temperature and thereby estimates the
+temperatures that separate the categories. In this thesis, a cumulative link
+model with a logit link, also known as an ordinal logistic regression model,
+is used.
 
-\section{Ordinal logistic regression}
 Let $V \in \{1, \dots, J\}$ be an ordered categorical response with covariate $x$. The
 ordinal logistic regression (proportional odds) model assumes a continuous latent variable
 \begin{equation}
-    y^* = \alpha + \beta x + \varepsilon,
+    y^* =  \beta x + \varepsilon,
 \end{equation}
 where $\alpha$ is an intercept, $\beta$ is the slope and $\varepsilon$ follows a standard
 logistic distribution. The latent variable is mapped to the observed categories by the
 cut-offs $\tau_1 < \tau_2 < \dots < \tau_{J-1}$, such that $V = j$ when
 $\tau_{j-1} < y^* \leq \tau_j$, with $\tau_0 = -\infty$ and $\tau_J = \infty$. The log-odds
-of being in category $j$ or below is then \parencite{ucla_ologit}
+of being in category $j$ or below is then 
 \begin{equation}
-    \ln \frac{P(V \leq j \mid x)}{P(V > j \mid x)} = \tau_j - \alpha - \beta x,
+    \ln \frac{P(V \leq j \mid x)}{P(V > j \mid x)} = \tau_j - \beta x,
     \qquad j = 1, \dots, J-1.
 \end{equation}
-Since $\alpha$ and the cut-offs are not separately identifiable, $\alpha$ is absorbed into the
-cut-offs ($\alpha = 0$). The category probabilities are
+The category probabilities are
 \begin{equation}
     P(V = j \mid x) = s(\tau_j - \beta x) - s(\tau_{j-1} - \beta x),
 \end{equation} \label{eq:ordinal-categori-prob}
-where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}.
+where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}  \parencite{christensen_clm}.
 
-The cut-offs $\tau_j$ live on the scale of the latent variable. To express them on the scale
-of the covariate, the event $V \leq j$ is rewritten in terms of $x$. For $\beta > 0$,
+%The cut-offs $\tau_j$ live on the scale of the latent variable. To express them on the scale
+%of the covariate, the event $V \leq j$ is rewritten in terms of $x$. For $\beta > 0$,
+%\begin{equation}
+%    V \leq j \iff y^* = \beta x + \varepsilon \leq \tau_j \iff x \leq \frac{\tau_j - \varepsilon}{\beta} = c_j - \frac{\varepsilon}{\beta},
+%    \qquad c_j = \frac{\tau_j}{\beta},
+%    \label{eq:ordinal-cutpoint}
+%\end{equation}
+%so $c_j$ is the cut-point on the covariate scale, around which the value of $x$ where the
+%response switches from category $j$ to $j+1$ is scattered. With the temperature as covariate,
+%$c_j$ is the temperature at which an occupant switches from one comfort category to the next.
+The cut-offs $\tau_j$ live on the scale of the latent variable. For $\beta > 0$, the
+event $V \leq j$ can be rewritten in terms of $x$ as
 \begin{equation}
-    V \leq j \iff y^* \leq \tau_j \iff x \leq \frac{\tau_j - \varepsilon}{\beta} = c_j - \frac{\varepsilon}{\beta},
+    V \leq j \iff y^* = \beta x + \varepsilon \leq \tau_j \iff x \leq \frac{\tau_j - \varepsilon}{\beta} = c_j - \frac{\varepsilon}{\beta},
     \qquad c_j = \frac{\tau_j}{\beta},
     \label{eq:ordinal-cutpoint}
 \end{equation}
-so $c_j$ is the cut-point on the covariate scale, around which the value of $x$ where the
-response switches from category $j$ to $j+1$ is scattered. With the temperature as covariate,
-$c_j$ is the temperature at which an occupant switches from one comfort category to the next.
+so $c_j$ is the cut-off point on the covariate scale, i.e.\ the temperature at which
+an occupant switches from category $j$ to $j+1$. The switch point is scattered around
+$c_j$ with a variance that depends on $\beta$:
+\begin{equation*}
+    \operatorname{Var}\!\left(c_j - \frac{\varepsilon}{\beta}\right)
+    = \operatorname{Var}\!\left(\frac{\varepsilon}{\beta}\right)
+    = \frac{1}{\beta^2}\operatorname{Var}(\varepsilon)
+    = \frac{1}{\beta^2}\cdot\frac{\pi^2}{3},
+\end{equation*}
+where $\pi^2/3$ is the variance of the standard logistic distribution.
+
 
 The slope and cut-offs
 are estimated by maximum likelihood using the \texttt{OrderedModel} class from

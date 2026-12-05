@@ -486,36 +486,72 @@
       \field{title}{Statistical Modelling of Occupant Behaviour}
       \field{year}{2024}
     \endentry
-    \entry{ucla_ologit}{online}{}{}
+    \entry{murphy2022}{book}{}{}
       \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=d5d5d2e41282c7e8d39e8c65728e5736}{%
-           family={{UCLA: Statistical Consulting Group}},
-           familyi={U\bibinitperiod}}}%
+        {{un=0,uniquepart=base,hash=99413be56c82adf72b6474dcdf8d3023}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Kevin\bibnamedelima P.},
+           giveni={K\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
       }
-      \strng{namehash}{d5d5d2e41282c7e8d39e8c65728e5736}
-      \strng{fullhash}{d5d5d2e41282c7e8d39e8c65728e5736}
-      \strng{fullhashraw}{d5d5d2e41282c7e8d39e8c65728e5736}
-      \strng{bibnamehash}{d5d5d2e41282c7e8d39e8c65728e5736}
-      \strng{authorbibnamehash}{d5d5d2e41282c7e8d39e8c65728e5736}
-      \strng{authornamehash}{d5d5d2e41282c7e8d39e8c65728e5736}
-      \strng{authorfullhash}{d5d5d2e41282c7e8d39e8c65728e5736}
-      \strng{authorfullhashraw}{d5d5d2e41282c7e8d39e8c65728e5736}
+      \list{location}{1}{%
+        {Cambridge, Massachusetts}%
+      }
+      \list{publisher}{1}{%
+        {The MIT Press}%
+      }
+      \strng{namehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{fullhash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{fullhashraw}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{bibnamehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authorbibnamehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authornamehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authorfullhash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authorfullhashraw}{99413be56c82adf72b6474dcdf8d3023}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{extradatescope}{labelyear}
-      \field{labeldatesource}{url}
+      \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Ordinal Logistic Regression {|} Annotated Output}
-      \field{urlday}{27}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
+      \field{isbn}{978-0-262-04682-4}
+      \field{series}{Adaptive Computation and Machine Learning Series}
+      \field{title}{Probabilistic Machine Learning: An Introduction}
+      \field{year}{2022}
+    \endentry
+    \entry{christensen_clm}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=800561e57c1a80a984e3356752b83bd3}{%
+           family={Christensen},
+           familyi={C\bibinitperiod},
+           given={Rune\bibnamedelimb Haubo\bibnamedelima B.},
+           giveni={R\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim B\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{fullhash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{fullhashraw}{800561e57c1a80a984e3356752b83bd3}
+      \strng{bibnamehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authorbibnamehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authornamehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authorfullhash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authorfullhashraw}{800561e57c1a80a984e3356752b83bd3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Vignette of the {R} package \texttt{ordinal}, version 2023.12-4.1}
+      \field{note}{Technical University of Denmark \& Christensen Statistics}
+      \field{title}{Cumulative Link Models for Ordinal Regression with the {R} Package \texttt{ordinal}}
+      \field{year}{2023}
       \verb{urlraw}
-      \verb https://stats.oarc.ucla.edu/annotated-outputs/ordinal-logistic-regression/
+      \verb https://CRAN.R-project.org/package=ordinal
       \endverb
       \verb{url}
-      \verb https://stats.oarc.ucla.edu/annotated-outputs/ordinal-logistic-regression/
+      \verb https://CRAN.R-project.org/package=ordinal
       \endverb
     \endentry
     \entry{statsmodels_ordered}{online}{}{}
