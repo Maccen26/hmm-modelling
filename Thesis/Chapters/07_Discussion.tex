@@ -52,7 +52,7 @@
     %\item \sugg{\textbf{No ground truth for occupancy.} The state interpretations (empty, build-up, open door) cannot
     %be validated, as there is no occupancy data. A short period with logged presence or a door sensor would make it
     %possible to check the interpretations.}
-    \item \textbf{Is AR(1) the right process?} In Figure~\ref{fig:room_015_calibrated_acf_pacf}, the partiel autocorrelation show a significant 
+    \item \textbf{Is AR(1) the right process?}\label{sec:discussion_arma} In Figure~\ref{fig:room_015_calibrated_acf_pacf}, the partiel autocorrelation show a significant 
     negative value at the second lag. The fitted AR(1) HMM models also leave a negative lag in the ACF in the Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf}
     show a negative first lag. This indicates that the underlying process doesnt capture all of the temporal strcutre, and the naturaæ 
     extention would be a ARMA process or AR(2) proces. 

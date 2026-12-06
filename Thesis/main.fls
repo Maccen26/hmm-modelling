@@ -621,6 +621,9 @@ INPUT Tables/model_comparison_room_015_calibrated_anchor.tex
 INPUT ./Tables/forecast_comparison_room_015_calibrated_anchor_val.tex
 INPUT ./Tables/forecast_comparison_room_015_calibrated_anchor_val.tex
 INPUT Tables/forecast_comparison_room_015_calibrated_anchor_val.tex
+INPUT ./Tables/test_metrics_room_015_calibrated_anchor.tex
+INPUT ./Tables/test_metrics_room_015_calibrated_anchor.tex
+INPUT Tables/test_metrics_room_015_calibrated_anchor.tex
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/doublestroke/dsrom12.tfm
 INPUT ./Plots/results/room_015_ar1_hmm_beta_residuals_qq.tex
 INPUT ./Plots/results/room_015_ar1_hmm_beta_residuals_qq.tex
@@ -646,9 +649,6 @@ INPUT ../plots/room_015/calibrated_anchor/states_3/ar1_hmm_beta_1_residuals_acf.
 INPUT ../plots/room_015/calibrated_anchor/states_4/ar1_hmm_beta_1_residuals_acf.png
 INPUT ../plots/room_015/calibrated_anchor/states_4/ar1_hmm_beta_1_residuals_acf.png
 INPUT ../plots/room_015/calibrated_anchor/states_4/ar1_hmm_beta_1_residuals_acf.png
-INPUT ./Tables/test_metrics_room_015_calibrated_anchor.tex
-INPUT ./Tables/test_metrics_room_015_calibrated_anchor.tex
-INPUT Tables/test_metrics_room_015_calibrated_anchor.tex
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/doublestroke/dsrom12.tfm
 INPUT ./Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex
 INPUT ./Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex

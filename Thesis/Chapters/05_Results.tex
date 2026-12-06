@@ -93,7 +93,16 @@ better at $h = 6$, and the 4-state model slightly better at $h = 8$.
 As the 4-state model has the lowest BIC and is among the best performing models
 out of sample, it is chosen as a candidate for explaining the dynamics of the
 room. The 3-state model is chosen as the second candidate, as its BIC is close
-to that of the 5-state model and it forecasts as well as the 4-state model.
+to that of the 5-state model and it forecasts as well as the 4-state model. 
+
+To check the two candidates on data not used for fitting or model selection,
+they are evaluated on the test set. \cref{tab:test_metrics_room_015_calibrated_anchor} shows that the 3-state model
+has a lower RMSE and comparable MAPE than the 4-state model on the test set, supporting the choice
+of carrying the 3-state model forward as a candidate alongside the 4-state model.
+\input{Tables/test_metrics_room_015_calibrated_anchor.tex}
+
+
+
 %Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} presents the forecast metrics for the
 %horizons $h=1,2,4,6,8$ steps, which correspond to a range of $30$ minutes to $4$ hours. This range is presented
 %as it shows what complexities of the models capture what horizons and that the model should be able to predict around $3-4$
@@ -181,17 +190,21 @@ day for both models, indicating that part of the daily cycle is not captured.
 %both models are carried forward, and the working and natural parameters of both are inspected. \\
 %\bigskip
 
-To make a final comparison of the models, 
-the predictive metrics on the test set are examined to check that the models can indeed be compared. \\
-\input{Tables/test_metrics_room_015_calibrated_anchor.tex}
-In Table~\ref{tab:test_metrics_room_015_calibrated_anchor}, 
-the horizon predictions are shown on the test set for the model AR(1)-HMM($\beta$) with 3 and 4 states. 
-It can be seen that the 3 states mainly perform better on the predictive metrics. 
-They are tied in MAPE at $h=8$, and the 3-state model is slightly better at the $h=6$ horizon.
-Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, 
-the models seem to perform worse on the MAPE metric, 
-but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
-
+%To make a final comparison of the models, 
+%the predictive metrics on the test set are examined to check that the models can indeed be compared. \\
+%\input{Tables/test_metrics_room_015_calibrated_anchor.tex}
+%In Table~\ref{tab:test_metrics_room_015_calibrated_anchor}, 
+%the horizon predictions are shown on the test set for the model AR(1)-HMM($\beta$) with 3 and 4 states. 
+%It can be seen that the 3 states mainly perform better on the predictive metrics. 
+%They are tied in MAPE at $h=8$, and the 3-state model is slightly better at the $h=6$ horizon.
+%Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, 
+%the models seem to perform worse on the MAPE metric, 
+%but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
+In summary, the residuals of the two models are very similar. The 4-state model
+describes the distribution of the data slightly better, while both models leave
+a negative autocorrelation at lag 1 and part of the daily cycle unexplained. As
+the residuals do not clearly favour either model, both models are carried
+forward, and their parameters are inspected.
 \section{AR(1)-HMM($\beta$) with 3 states}
 \label{sec:results-K3}
 This section presents the natural parameters of the chosen models and their interpretability. 
