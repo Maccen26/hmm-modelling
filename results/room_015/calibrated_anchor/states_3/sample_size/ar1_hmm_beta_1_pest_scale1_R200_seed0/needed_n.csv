@@ -1,0 +1,5 @@
+test,label,n_80,weeks_80,power_room
+z_1,opt1 width > 0,20,6.989107142857144,0.99
+z_2,opt2 (comfort band) width > 0,20,6.989107142857144,0.983
+z_3,opt3 width > 0,20,6.989107142857144,0.983
+bands_all,all bands distinguishable,30,10.449151785714285,0.956

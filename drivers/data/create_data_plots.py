@@ -1,10 +1,15 @@
 """Data plots of one DTU room, ported from `summary_statistics.ipynb`, saved to `plots/<room>/summary/`.
 
-Figures: missing bins and their linear interpolation, the trailing floor vs low quantile and the
-calibration they give, log CO2, ACF / PACF, diurnal and weekly profiles (all days, working vs
-off days, working hours), the series with off days marked, and the train / val / test split.
+Figures: missing bins and their linear interpolation, the raw readings against the causal anchor
+baseline, 8 and 15 day trailing floors of the raw readings, and, on the anchor-calibrated series (`calibrated_anchor` tag, written by
+`clean_room_data_anchor`): log CO2, ACF / PACF, diurnal and weekly profiles (all days, working vs
+off days, working hours), the series with off days marked, the train / val / test split, and the
+temperature at each cleaned thermal feedback per answer option (`feedback.csv`).
 
-    uv run python -m drivers.data.create_data_plots --room 15
+Off days are weekends and Danish public holidays (`drivers.utils.off_day_mask`), the same `off_day` the models are
+fitted with, so the days between Christmas and New Year are working days.
+
+    uv run python -m drivers.data.create_data_plots --room 15 [--tag calibrated_anchor]
 """
 
 import argparse
@@ -15,16 +20,15 @@ import numpy as np
 import pandas as pd
 from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 
-from drivers.data.clean_dtu_data import room_slug
-from drivers.data.clean_room_data import (
-    OUTSIDE_CO2, QUANTILE, WINDOW, bin_and_fill, calibrate, clean_df, load_co2,
-)
-from drivers.data.create_summary_tables import STEP, gap_table, load_raw, raw_dir
-from drivers.models.utils import PLOTS_DIR
-from drivers.utils import load_y_df
+from drivers.data.clean_room_data import OUTSIDE_CO2, clean_df, load_co2, room_slug
+from drivers.data.create_summary_tables import STEP, gap_table, load_raw, option_label
+from drivers.models.utils import PLOTS_DIR, TAG
+from drivers.utils import is_holiday_mask, load_base_data_path, load_y_df, off_day_mask
 
 ACF_LAGS = 48 * 7  # seven days of 30 min bins
 PACF_LAGS = 5
+FLOOR_WINDOWS = ["8D", "15D"]
+FLOOR_QUANTILE = 0.015
 WORK_START, WORK_END = 8, 17
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 SPLITS = [("train", "Train", "tab:blue"), ("val", "Validation", "tab:orange"), ("test", "Test", "tab:green")]
@@ -32,27 +36,21 @@ SPLITS = [("train", "Train", "tab:blue"), ("val", "Validation", "tab:orange"), (
 
 # --- Load ---------------------------------------------------------------
 
-def load_holidays(year: int) -> pd.DatetimeIndex:
-    df = pd.read_excel(raw_dir() / f"holidays_{year}.xlsx", skiprows=1)
-    df.columns = df.columns.str.strip()
-    return pd.DatetimeIndex(df["DATE"]).normalize()
+def load_split_series(data_name: str, tag: str, arr_name: str) -> pd.Series:
+    """The saved train, val and test `{arr_name}` CSVs joined into one series indexed by datetime."""
+    parts = []
+    for split, _, _ in SPLITS:
+        df = pd.read_csv(os.path.join(load_base_data_path(), data_name, tag, f"{arr_name}_{split}.csv"),
+                         parse_dates=["datetime"])
+        parts.append(df.set_index("datetime").iloc[:, 0])
+    return pd.concat(parts)
 
 
-def all_holidays() -> pd.DatetimeIndex:
-    """DTU holidays, with the whole Christmas break (24/12 - 01/01) as off days."""
-    holidays = load_holidays(2023).union(load_holidays(2024))
-    return holidays.union(pd.date_range("2023-12-24", "2024-01-01", freq="D"))
-
-
-def off_day_mask(index: pd.DatetimeIndex, holidays: pd.DatetimeIndex) -> np.ndarray:
-    return (index.dayofweek >= 5) | index.normalize().isin(holidays)  # Saturday = 5, Sunday = 6
-
-
-def normal_weeks(co2_bin: pd.Series, holidays: pd.DatetimeIndex) -> pd.Series:
-    """Complete Mon-Sun weeks without holidays, so the weekend is the only off time."""
+def normal_weeks(co2_bin: pd.Series) -> pd.Series:
+    """Complete Mon-Sun weeks without a Danish public holiday, so the weekend is the only off time."""
     week = co2_bin.index.to_period("W-SUN")
     complete = pd.Series(week).map(pd.Series(week).value_counts()).to_numpy() == 7 * 48
-    keep = ~week.isin(holidays.to_period("W-SUN")) & complete
+    keep = ~week.isin(week[is_holiday_mask(co2_bin.index)]) & complete
     print(f"  normal weeks: {week[keep].nunique()} of {week.nunique()} weeks")
     return co2_bin[keep]
 
@@ -83,23 +81,34 @@ def plot_interpolation(binned, room_name):
     return fig
 
 
-def plot_floor_vs_quantile(floor, low_q, room_name):
+def plot_anchor_baseline(co2, floor, room_name):
+    """Raw readings with the causal anchor baseline that `clean_room_data_anchor` subtracts."""
     fig, ax = plt.subplots(figsize=(12, 4))
-    ax.plot(floor, label=f"Rolling {WINDOW} floor (min)", lw=1)
-    ax.plot(low_q, label=f"Rolling {WINDOW} {QUANTILE:.1%} quantile", lw=1)
-    ax.set(title=room_name, xlabel="Date", ylabel="CO$_2$ [ppm]")
+    ax.plot(co2, lw=0.6, alpha=0.7, label="Raw CO$_2$")
+    ax.plot(floor, lw=1.5, color="tab:red", label="Anchor baseline")
+    ax.set(title=room_name, xlabel="Date", ylabel="CO$_2$ [ppm]", xlim=(floor.index[0], floor.index[-1]))
     ax.legend()
     return fig
 
 
-def plot_calibrated_floors(co2, floor, low_q, room_name):
-    """Trailing minimum of the series calibrated with each floor."""
-    co2_floor = co2 - floor + OUTSIDE_CO2
-    co2_quantile, _ = calibrate(co2, low_q)
+def plot_anchor_floor(floor, room_name):
+    """The causal anchor baseline on its own."""
     fig, ax = plt.subplots(figsize=(12, 4))
-    ax.plot(co2_floor.rolling(WINDOW).min(), label=f"Rolling {WINDOW} co2 floor (min)", lw=1)
-    ax.plot(co2_quantile.rolling(WINDOW).min(), label=f"Rolling {WINDOW} co2 quantile (min)", lw=1)
-    ax.set(title=room_name, xlabel="Date", ylabel="CO$_2$ [ppm]")
+    ax.plot(floor, lw=1.5, color="tab:red", label="Anchor baseline")
+    ax.set(title=room_name, xlabel="Date", ylabel="CO$_2$ [ppm]", xlim=(floor.index[0], floor.index[-1]))
+    ax.legend()
+    return fig
+
+
+def plot_raw_floor(co2, room_name):
+    """Trailing low quantile floors of the raw readings (the old rolling calibration) over each FLOOR_WINDOWS."""
+    fig, ax = plt.subplots(figsize=(12, 4))
+    for window, color in zip(FLOOR_WINDOWS, ["tab:red", "tab:green"]):
+        floor = co2.rolling(window).quantile(FLOOR_QUANTILE)
+        ax.plot(floor[co2.index[0] + pd.Timedelta(window):], lw=1.5, color=color,  # first full window onwards
+                label=f"{window[:-1]} day trailing floor ({FLOOR_QUANTILE:.1%} quantile)")
+    ax.axhline(OUTSIDE_CO2, color="grey", ls="--", lw=1, label=f"Outdoor CO$_2$ ({OUTSIDE_CO2:.0f} ppm)")
+    ax.set(title=room_name, xlabel="Date", ylabel="CO$_2$ [ppm]", xlim=(co2.index[0], co2.index[-1]))
     ax.legend()
     return fig
 
@@ -213,6 +222,21 @@ def plot_off_days(co2_bin, off_day, room_name):
     return fig
 
 
+def plot_feedback_temperature(feedback, room_name):
+    """Raw room temperature at each cleaned vote against its answer option, jittered sideways."""
+    options = sorted(feedback["value"].unique())
+    jitter = np.random.default_rng(0)
+    fig, ax = plt.subplots(figsize=(8, 5))
+    for i, option in enumerate(options):
+        temp = feedback.loc[feedback["value"] == option, "temperature"]
+        ax.scatter(i + jitter.uniform(-0.15, 0.15, len(temp)), temp, s=30, color="navy", alpha=0.7)
+    ax.set_xticks(range(len(options)), labels=[option_label(o) for o in options])
+    ax.set(title=f"{room_name}: temperature at each thermal feedback", xlabel="Feedback",
+           ylabel="Temperature [°C]")
+    ax.grid(True, axis="y", linestyle="--", alpha=0.6)
+    return fig
+
+
 def plot_split(data_name, tag, room_name):
     split = {key: load_y_df(data_name, tag, key).set_index("datetime")["co2"] for key, _, _ in SPLITS}
     n_total = sum(len(s) for s in split.values())
@@ -241,29 +265,27 @@ def save(fig, save_dir: str, name: str) -> str:
     return path
 
 
-def create_data_plots(room_name: str, tag: str = "calibrated") -> list[str]:
+def create_data_plots(room_name: str, tag: str = TAG) -> list[str]:
     raw_clean = clean_df(load_raw(room_name))
     binned = raw_clean.set_index("datetime")["co2"].resample(STEP).mean()
-    gaps, _ = gap_table(raw_clean, top=None)
-
-    co2 = load_co2(room_name)
-    rolling = co2.rolling(WINDOW)
-    floor, low_q = rolling.min(), rolling.quantile(QUANTILE)
-    co2_bin = bin_and_fill(calibrate(co2, low_q)[0])
-
-    holidays = all_holidays()
-    off_day = off_day_mask(co2_bin.index, holidays)
-    print(f"  off days: {co2_bin.index.normalize()[off_day].nunique()} of {co2_bin.index.normalize().nunique()} days")
-    normal = normal_weeks(co2_bin, holidays)
+    gaps, _ = gap_table(binned, top=None)
 
     data_name = room_slug(room_name)
+    co2_bin = load_split_series(data_name, tag, "y")
+    floor = load_split_series(data_name, tag, "floor")
+
+    off_day = off_day_mask(co2_bin.index)  # weekends + Danish public holidays, as in the fitted models
+    print(f"  off days: {co2_bin.index.normalize()[off_day].nunique()} of {co2_bin.index.normalize().nunique()} days")
+    normal = normal_weeks(co2_bin)
+
     save_dir = os.path.join(PLOTS_DIR, data_name, "summary")
     os.makedirs(save_dir, exist_ok=True)
     figures = {
         "raw_gaps": plot_gaps(binned, gaps, room_name),
         "raw_interpolation": plot_interpolation(binned, room_name),
-        "floor_vs_quantile": plot_floor_vs_quantile(floor, low_q, room_name),
-        "calibrated_floor_vs_quantile": plot_calibrated_floors(co2, floor, low_q, room_name),
+        "anchor_baseline": plot_anchor_baseline(load_co2(room_name), floor, room_name),
+        "anchor_floor": plot_anchor_floor(floor, room_name),
+        "raw_floor": plot_raw_floor(load_co2(room_name), room_name),
         "calibrated_log": plot_log(co2_bin, room_name),
         "calibrated_acf_pacf": plot_acf_pacf(co2_bin, room_name),
         "diurnal": plot_diurnal(co2_bin),
@@ -272,6 +294,8 @@ def create_data_plots(room_name: str, tag: str = "calibrated") -> list[str]:
         "weekly_working_hours": plot_weekly_working_hours(normal),
         "off_days": plot_off_days(co2_bin, off_day, room_name),
         "split": plot_split(data_name, tag, room_name),
+        "feedback_temperature": plot_feedback_temperature(
+            pd.read_csv(os.path.join(load_base_data_path(), data_name, tag, "feedback.csv")), room_name),
     }
     return [save(fig, save_dir, f"{data_name}_{name}") for name, fig in figures.items()]
 
@@ -279,7 +303,7 @@ def create_data_plots(room_name: str, tag: str = "calibrated") -> list[str]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--room", type=int, default=15, help="room number, e.g. 15 -> 'Room 015'")
-    parser.add_argument("--tag", default="calibrated", help="data tag of the saved train/val/test split")
+    parser.add_argument("--tag", default=TAG, help=f"data tag of the saved train/val/test split (default {TAG})")
     args = parser.parse_args()
 
     for path in create_data_plots(f"Room {args.room:03d}", tag=args.tag):

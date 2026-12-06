@@ -13,10 +13,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from drivers.data.clean_room_data import BIN, clean_df
+from drivers.data.clean_room_data import BIN, OUTSIDE_CO2, clean_df
+from drivers.data.clean_room_data_anchor import (DEDUP_WINDOW, causal_baseline, filter_repeat_complaints,
+                                                 load_feedback)
 from drivers.utils import load_base_data_path, save_thesis_table
 
-DEDUP_WINDOW = pd.Timedelta("60min")
 STEP = pd.Timedelta(BIN)
 TABLES_SUBDIR = "data"  # tables go to `Thesis/Tables/data/`
 
@@ -38,25 +39,6 @@ def load_raw(room_name: str) -> pd.DataFrame:
     df = pd.read_csv(raw_dir() / "timeseries" / f"{room_name}.csv")
     df["datetime"] = pd.to_datetime(df["datetime"])
     return df
-
-
-def load_feedback(room_name: str) -> pd.DataFrame:
-    df = pd.read_csv(raw_dir() / "feedback" / f"{room_name}.csv")
-    df["datetime"] = pd.to_datetime(df["datetime"])
-    return df.drop_duplicates().dropna(subset=["value"])
-
-
-def filter_repeat_complaints(df: pd.DataFrame) -> pd.DataFrame:
-    """Keep a complaint only if the same user has not made a kept complaint
-    in the same category within `DEDUP_WINDOW` before it."""
-    keep = pd.Series(False, index=df.index)
-    for _, group in df.sort_values("datetime").groupby(["userId", "value"]):
-        last_kept = None
-        for idx, t in group["datetime"].items():
-            if last_kept is None or t - last_kept > DEDUP_WINDOW:
-                keep[idx] = True
-                last_kept = t
-    return df[keep].sort_values("datetime")
 
 
 def load_all() -> tuple[dict, dict, dict, dict]:
@@ -109,6 +91,14 @@ def valid_feedback_table(feedback: dict, valid: dict) -> pd.DataFrame:
     return table.astype(int)
 
 
+def room_feedback_table(room_name: str, valid: dict) -> pd.DataFrame:
+    """One room's complaints per answer option and in total, as read from the file and after cleaning."""
+    raw = pd.read_csv(raw_dir() / "feedback" / f"{room_name}.csv")
+    counts = feedback_table({"Raw": raw, "Cleaned": valid[room_name]})
+    return counts[[c for c in counts.columns if c != "Complaints"] + ["Complaints"]].rename(
+        columns={"Complaints": "Total"})
+
+
 def co2_table(clean: dict, valid: dict) -> pd.DataFrame:
     table = pd.DataFrame({r: summarise(df["co2"]) for r, df in clean.items()}).T
     table["N"] = table["N"].astype(int)
@@ -124,9 +114,8 @@ def waiting_time_table(clean: dict) -> pd.DataFrame:
     return table
 
 
-def gap_table(clean: pd.DataFrame, top: int | None = 10) -> tuple[pd.DataFrame, pd.Series]:
-    """The `top` longest runs of empty `BIN` bins, with the CO2 level on either side."""
-    binned = binned_co2(clean)
+def gap_table(binned: pd.Series, top: int | None = 10) -> tuple[pd.DataFrame, pd.Series]:
+    """The `top` longest runs of empty bins in `binned`, with the CO2 level on either side."""
     missing = binned.isna()
     gap_id = (missing != missing.shift()).cumsum()[missing]
     gaps = binned.index.to_series()[missing].groupby(gap_id).agg(Start="first", End="last")
@@ -187,20 +176,26 @@ def create_summary_tables(gap_room: str) -> None:
          f"Complaints per room after removing repeats: a complaint is kept only if the same user has not "
          f"made a kept complaint in the same category within the preceding "
          f"{int(DEDUP_WINDOW.total_seconds() // 60)} minutes.")
+    emit(room_feedback_table(gap_room, valid), f"{gap_room.lower().replace(' ', '_')}_feedback_counts",
+         f"Temperature feedback in {gap_room} per answer option and in total, as read from the raw file and "
+         f"after cleaning.", index_name="Feedback")
     emit(co2_table(clean, valid), "raw_co2_quantiles",
          "Summary statistics of the cleaned raw CO$_2$ readings (ppm) per room, with the number of valid (deduplicated) complaints.")
     emit(waiting_time_table(clean), "raw_waiting_times",
          "Summary statistics of the waiting time (seconds) between consecutive cleaned CO$_2$ readings.")
 
-    gaps, missing = gap_table(clean[gap_room])
+    co2 = clean[gap_room].set_index("datetime")["co2"]
+    floor, _, _ = causal_baseline(co2)
+    gaps, missing = gap_table((co2 - floor + OUTSIDE_CO2).resample(BIN).mean())
     print(f"\n{gap_room}: {missing.sum()} of {len(missing)} bins missing ({missing.mean():.1%})")
     gaps = gaps.assign(Start=gaps["Start"].dt.strftime("%Y-%m-%d %H:%M"),
                        End=gaps["End"].dt.strftime("%Y-%m-%d %H:%M"))
     gaps.index = range(1, len(gaps) + 1)
     emit(gaps.rename(columns={"Duration": "Duration [h]"}),
          f"{gap_room.lower().replace(' ', '_')}_gaps",
-         f"The ten longest gaps of empty {BIN} bins in {gap_room}, with the mean CO$_2$ (ppm) in the bin "
-         f"just before and just after each gap.", index_name="Rank")
+         f"Gaps of empty {int(STEP.total_seconds() // 60)}-minute bins in {gap_room} (the ten longest, if there are "
+         f"more), with the mean calibrated CO$_2$ (ppm) in the bin just before and just after each gap.",
+         index_name="Rank")
 
     emit(longest_run_table(clean, feedback, valid), "longest_complete_run",
          f"Longest stretch of {BIN} bins without missing data per room, with the complaints falling inside it "

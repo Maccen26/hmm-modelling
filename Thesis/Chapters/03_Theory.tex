@@ -1,188 +1,337 @@
 \chapter{Theory}
-In this chapter, a ODE of the physical model of the $\text{CO}_2$ dynamics will be presented and
-how the process is descibed as a stochastic differential equation (SDE), where noise has been added to the system. \\
-Given the presented SDE, it will be shown that the process can be desbribed as 
+
+In this chapter, an ODE of the physical model of the $\text{CO}_2$ dynamics will be presented, along with
+how the process is described as a stochastic differential equation (SDE), where noise has been added to the system. \\
+Given the presented SDE, it will be shown that the process can be described as
 a discrete-time AR(1) process, where the production rate of the occupants in the room is modelled as a function of the occupancy state of the room. \\
-Hereafter, the generel theory of the hidden markov models (HMM) will be presented along
-with the inference algorithms used in this project. 
+Hereafter, the general theory of hidden Markov models (HMMs) will be presented along
+with the inference algorithms used in this project.
 
 
-\section{Modelling $\text{CO}_2$ dynamics}
-This subsection present the underlying physical model of the $\text{CO}_2$ dynamics of a room 
-and show that it can be described as a discrete-time AR(1) process and how the production rate of the occupants in the room 
-can be modelled as a function of the occupancy state of the room. 
+\section{Modelling \texorpdfstring{$\text{CO}_2$}{CO2} dynamics}
+This section presents the underlying assumed physical model of the $\text{CO}_2$ dynamics of a room and
+show how the system can be described when noise is added. Then it will be shown that the process can be described as a discrete-time AR(1) process. 
+A function for the production rate of the occupants in the room will also be presented.
 
-\subsection{The underlying physical model \& assumptions} %Different name for this subsection
-Due to $\text{CO}_2$ does not decay by itself, 
-the perfect mixtured mass balance model of a room (\cite{batterman2017}; \cite{wang1999})
+\subsection{Mass-balance model and assumptions}
+Since $\text{CO}_2$ does not decay by itself,
+the perfectly mixed mass balance model of a room \parencite{batterman2017, wang1999}
 is given as a first-order ordinary differential equation (ODE) as
 \begin{equation}
-    V \frac{d C_{\text{indoor}}(t)}{dt} = G(t) + Q \left( C_{\text{outdoor}}(t) - C_{\text{indoor}}(t) \right),
+    V \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = G(t) + Q(t) \left( C_{\text{outdoor}}(t) - C_{\text{indoor}}(t) \right),
     \label{eq:mass-balance}
 \end{equation}
 where $V$ is the room volume (m$^3$), $C_{\text{indoor}}$ and $C_{\text{outdoor}}$ are the
 indoor and outdoor $\text{CO}_2$ concentrations (mg$\cdot$m$^{-3}$), $G(t)$ is the occupant
-production rate (mg$\cdot$h$^{-1}$) and $Q$ is the outdoor air flow rate (m$^3\cdot$h$^{-1}$).
+production rate (mg$\cdot$h$^{-1}$) and $Q(t)$ is the air flow rate (m$^3\cdot$h$^{-1}$), which descibres the volume .
 \bigskip
 
-Dividing by $V$ gives
+The sensors used in this project report in ppm units, so the perfectly mixed mass balance model in \cref{eq:mass-balance} will be rewritten
+to ppm units. 
+
+
+Dividing \cref{eq:mass-balance} by $V$ gives
 \begin{equation}
-    \frac{d C_{\text{indoor}}(t)}{dt} = \frac{G(t)}{V} - \frac{Q}{V} \left( C_{\text{indoor}}(t) - C_{\text{outdoor}}(t) \right).
+    \frac{\mathrm{d} C_{\text{indoor}}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q(t)}{V} \left( C_{\text{indoor}}(t) - C_{\text{outdoor}}(t) \right).
 \end{equation}
 Assuming $C_{\text{outdoor}}$ is constant, the excess concentration
 $\tilde{C}(t) = C_{\text{indoor}}(t) - C_{\text{outdoor}}$ satisfies
-$d\tilde{C}/dt = dC_{\text{indoor}}/dt$, so
+$\mathrm{d}\tilde{C}/dt = \mathrm{d}C_{\text{indoor}}/\mathrm{d}t$, so
 \begin{equation}
-    \frac{d \tilde{C}(t)}{dt} = \frac{G(t)}{V} - \frac{Q}{V} \tilde{C}(t).
+    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = \frac{G(t)}{V} - \frac{Q(t)}{V} \tilde{C}(t).
 \end{equation}
-The sensors report ppm, related by $C\,[\text{ppm}] = C\,[\text{mg}\cdot\text{m}^{-3}] \cdot V_m / M_{\text{CO}_2}$,
-with $M_{\text{CO}_2} = 44.01$ g$\cdot$mol$^{-1}$ and $V_m \approx 24.45$ L$\cdot$mol$^{-1}$
-(25$^\circ$C, 1 atm). Multiplying by the constant $V_m / M_{\text{CO}_2}$ gives the model in ppm,
+
+As ppm denotes how many CO$_2$ molecules there are per 1 million molecules of
+air, it is proportional to the mole fraction
+\begin{equation*}
+    \text{CO}_2\,[\text{ppm}] \propto \frac{n_{\text{CO}_2}}{n_{\text{air}}}.
+\end{equation*}
+Given the molar mass of CO$_2$, $M_{\text{CO}_2} = 44.01$ g$\cdot$mol$^{-1}$, and
+the molar volume of air, $V_m \approx 24.45$ L$\cdot$mol$^{-1}$ (25$^\circ$C,
+1 atm), where air is assumed to be an ideal gas, CO$_2$ in ppm can be found from
+the mass concentration in 1 m$^3$ = 1000 L of air as
+\begin{equation*}
+    \text{CO}_2\,[\text{ppm}] \propto \text{CO}_2\,[\text{mg}\cdot\text{m}^{-3}] \cdot \frac{V_m}{M_{\text{CO}_2}}
+    = n_{\text{CO}_2} \frac{V_m}{1000\,\text{L}}
+    = \frac{n_{\text{CO}_2}}{n_{\text{air}}},
+\end{equation*}
+where $n_{\text{air}}$ and $n_{\text{CO}_2}$ are the number of moles of air and
+CO$_2$ in 1 m$^3$ of air.
+
+%For 1 m$^3$ = 1000 L of air, the moles of CO$_2$ are
+%$n_{\text{CO}_2} = \rho_{\text{CO}_2}\cdot 1\,\text{m}^3 / M_{\text{CO}_2}$, and assuming air behaves as an ideal gas,
+%$n_{\text{air}} = 1000\,\text{L} / V_m$. Hence
+%\begin{equation*}
+%    \rho_{\text{CO}_2}\frac{V_m}{M_{\text{CO}_2}}
+%    = \frac{n_{\text{CO}_2} V_m}{1000\,\text{L}}
+%    = \frac{n_{\text{CO}_2}}{n_{\text{air}}},
+%\end{equation*}
+%where $M_{\text{CO}_2} = 44.01$ g$\cdot$mol$^{-1}$ and $V_m \approx 24.45$ L$\cdot$mol$^{-1}$ (25$^\circ$C, 1 atm).
+%With $\rho_{\text{CO}_2}$ in mg$\cdot$m$^{-3}$, the conversion from mg to g and from m$^3$ to L
+%supplies the factor $10^6$, such that
+%\begin{equation*}
+%    \text{CO}_2\,[\text{ppm}] = \rho_{\text{CO}_2}\,[\text{mg}\cdot\text{m}^{-3}] \cdot \frac{V_m}{M_{\text{CO}_2}}.
+%\end{equation*}
+Multiplying by the constant $V_m / M_{\text{CO}_2}$ gives the model in ppm,
 \begin{equation}
-    \frac{d \tilde{C}(t)}{dt} = P(t) - \alpha \tilde{C}(t),
+    \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t} = P(t) - \alpha(t) \tilde{C}(t),
     \qquad
     P(t) = \frac{G(t)\, V_m}{M_{\text{CO}_2}\, V},
     \qquad
-    \alpha = \frac{Q}{V},
+    \alpha(t) = \frac{Q(t)}{V},
     \label{eq:ODE}
 \end{equation}
-where $\tilde{C}(t)$ is now the excess $\text{CO}_2$ concentration (ppm), $P(t)$ is the
-production rate (ppm$\cdot$h$^{-1}$) and $\alpha$ is the air change rate (h$^{-1}$),
-i.e.\ the fraction of excess $\text{CO}_2$ ventilated out per hour.
+where $\tilde{C}(t)$ is now the excess $\text{CO}_2$ concentration in ppm, $P(t)$ is the
+production rate (ppm$\cdot$h$^{-1}$) and $\alpha(t)$ is the air change rate (h$^{-1}$).
+The air change rate is allowed to depend on time, since the ventilation of a room changes in practice,
+for example when a window is opened or the ventilation system changes its setting.
 \bigskip
 
-The assumptions in \ref{eq:mass-balance}, and therefore in \ref{eq:ODE}, are that
+The assumptions in \cref{eq:mass-balance}, and therefore in \cref{eq:ODE}, are that
 \begin{itemize}
-    \item The $\text{CO}_2$ in the room is perfectly mixed, meaning that the $\text{CO}_2$ is evenly distributed in the room. This ensures that the sensors are not biased by location. 
-    \item There is no $\text{CO}_2$ sinks in the room, meaning that the $\text{CO}_2$ is not absorbed by any materials in the room and is only ventilated out of the room. 
+    \item The $\text{CO}_2$ in the room is perfectly mixed, meaning that the $\text{CO}_2$ is evenly distributed in the room. This assumes that the sensors are not biased by location.
+    \item There are no $\text{CO}_2$ sinks in the room, meaning that the $\text{CO}_2$ is not absorbed by any materials in the room and is only ventilated out of the room.
+    \item The sensors measure $\text{CO}_2$ perfectly and without errors, meaning each $\text{CO}_2$ reading is the true value that occurred in the room.
 \end{itemize}
-However, it's important to note that the model in \ref{eq:ODE} is a 
-simplification of the real-world $\text{CO}_2$ dynamics of a room, and that 
-there are many factors that can affect the $\text{CO}_2$ levels in a room, 
-such as the number of occupants, the activity level of the occupants, 
-the ventilation system, and the outdoor $\text{CO}_2$ levels. \\
-\bigskip
-To be able to model the production rate of the occupants in the room, 
-we will assume that the production rate $P(t)$ is a stepwise function. 
-Let $S(t) = k \in \mathbb{N}$ be the number of occupants of the room
-at time $t$, then we can model the production rate as
+%
+%However, it is important to note that the model in \cref{eq:ODE} is a
+%simplification of the real-world $\text{CO}_2$ dynamics of a room, and that 
+%there are many factors that can affect the $\text{CO}_2$ levels in a room, 
+%such as the number of occupants, the activity level of the occupants, 
+%the ventilation system, and the outdoor $\text{CO}_2$ levels. \\
+%
+\subsection{Modelling $\text{CO}_2$ production rate and air change rate}
+
+To be able to model the production rate of the occupants in the room,
+it is assumed that the production rate $P(t)$ depends only on the number of occupants in the room.
+Let $S(t) \in \mathbb{N}_0$ be the number of occupants of the room
+at time $t$. The production rate can then be modelled as
 \begin{equation}
-    P(t) = \beta_{S(t)},
+    P(t) = \beta_k \quad \text{when } S(t) = k
 \end{equation}
-where $\beta_{S(t)}$ is the production rate of the occupants in the room,
-\bigskip
+where $\beta_k$ is the constant production rate of CO$_2$ when $k$ occupants are in the room.
+As $S(t)$ only takes integer values, this assumption forces $P(t)$ to be a stepwise function,
+which only changes when the number of occupants changes.
 
-
-One of the main limitations of the model is that it does not assume noise in the system, which is invenatiable as we use sensors. \\
-Therefore, the next step to make the model more realistics is to add noise to the system in form of a stochastic differential equation (SDE), which will be presented in the next subsection.
-
-\subsection{The ODE as a diffusion Process (Ornstein-Uhlenbeck)}
-As previous described, the model in \ref{eq:ODE} desvibe the dynamics of the $\text{CO}_2$ in a room, 
-but it does not take into account the noise in the system. \\
-By adding noise to the system in form of a linear diffusion tern with constant diffusion coefficient $\sigma$, 
-we can write the model as a stochastic differential equation (SDE) as
+In the same way, it is assumed that the air change rate $\alpha(t)$ depends only
+on the ventilation state (whether a door or window is open or
+closed etc. ) of the room. Let $Z(t) \in \{1, \dots, J\}$ denote the ventilation state of the room
+at time $t$. The air change rate can then be modelled as
 \begin{equation}
-    d \tilde{C(t)} = (P(t) - \alpha \tilde{C(t)}) d t + \sigma d W(t),
+    \alpha(t) = \alpha_j \quad \text{when } Z(t) = j,
+\end{equation}
+where $\alpha_j > 0$ is the constant air change rate in ventilation state $j$.
+As for the production rate, this assumption forces $\alpha(t)$ to be a stepwise
+function, which only changes when the ventilation state changes.
+
+
+
+%One of the main limitations of the model is that it does not assume noise in the system, which is inevitable as we use sensors. \\
+%Therefore, the next step to make the model more realistic is to add noise to the system in the form of a stochastic differential equation (SDE), which will be presented in the next subsection.
+
+\subsection{Extension of mass-balance model: Adding process noise to the system} \label{sec:sde-theory}
+%A physical model describing the $\text{CO}_2$ dynamics of an office room has been established in \cref{eq:ODE}.
+%This model has three core assumptions: 1) a perfectly mixed room, 2) no $\text{CO}_2$ sinks and 3) no errors in the sensors.\\
+%Assumption 1 would demand a second sensor in the room to check the difference between readings, or another physical model.
+%Assumption 2 would probably also require another physical model (SHOULD BE REVISED). 
+%Assumption 3 of perfect readings can be removed by extending the mass-balance model with a stochastic diffusion term, which 
+%models noise in the sensors. \\
+%\\
+The physical model describing the $\text{CO}_2$ dynamics of an office room has been established in \cref{eq:ODE}, 
+but this mass balance model assumes no noise in the system. In practice, the CO$_2$ concentration is affected by 
+random disturbances that the model does not capture, which are modelled as process noise. 
+The process noise can account for several different effects, such as a gust of wind into the office,
+an occupant briefly leaving the room or a drift in the sensors.
+
+By adding noise to the system in the form of a linear diffusion term with constant diffusion coefficient $\sigma$,
+the mass-balance ODE can be written as a stochastic differential equation (SDE) of the form
+\begin{equation}
+    \mathrm{d} \tilde{C}(t) = \left(P(t) - \alpha(t) \tilde{C}(t)\right) \mathrm{d}t + \sigma \, \mathrm{d}W(t),
     \label{eq:sde}
 \end{equation}
-where $W(t)$ is a standard Brownian motion. \\
-\ref{eq:sde} is regornized as an Ornstein-Uhlenbeck process, 
-which is a mean-reverting process, where the process tends to oscillate 
-around some equilibrium state (chap. 1.13.1, \cite{iacus2008}) \\
-\bigskip
-
-It is important to stress that the noise term in \ref{eq:sde} was 
-assumed to be a linear diffusion term with constant diffusion coefficient $\sigma$,
-as this is the simpelst noise to add to the system. However, one could also add
-a non-linear difussion term, where the diffusion coefficient is a function of the state of the system. 
-This is however out of the scope of this project, as this would require more
-in depth knowledge of SDEs and stochastic calculus, which is not the focus of this project. \\
-\\
-Next we show that, sampled at a fixed time step, the SDE in \ref{eq:sde} is a discrete-time AR(1) process.
-
-\subsection{Properties of the Ornstein-Uhlenbeck process}
-Since \ref{eq:sde} is an Ornstein-Uhlenbeck process, its solution is known in closed form
-\parencite[Sec.~1.13.1]{iacus2008}. Sampling it with a constant time step $\Delta t$ and holding
-$P$ constant over the step gives the recursion
+where $W(t)$ is the Wiener process (also called standard Brownian motion). Some properties of a Wiener process
+$W(t)$ are \parencite[Sec.~1.6]{iacus2008}:
+\begin{itemize}
+    \item $W(t) \sim \mathcal{N}(0, t)$
+    \item For $a > b$, $W(a) - W(b) \sim \mathcal{N}(0, a-b)$ 
+    \item Increments over non-overlapping intervals are independent. 
+\end{itemize}
+\Cref{eq:sde} is recognised as an Ornstein-Uhlenbeck process if $P(t) = P$ and $\alpha(t) = \alpha$ are assumed to be constant.
+Let $\mu = P/\alpha$ and given a positive airflow change $\alpha > 0$ is assumed, it is known from \textcite[Sec.~1.13.1]{iacus2008} that
+$\tilde{C}(t)$ has the stationary distribution
+%is ergodic and the distribution of $\tilde{C}_k$ is
 \begin{equation}
-    \tilde{C}_{t+\Delta t} = e^{-\alpha \Delta t}\, \tilde{C}_t
-        + \mu \left(1 - e^{-\alpha \Delta t}\right) + e_{t+\Delta t},
-    \qquad \mu = \frac{P}{\alpha},
+    \tilde{C}(t) \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right).
+\end{equation}
+Furthermore, for any $t \geq 0$, the conditional distribution of $\tilde{C}(t)$ given
+$\tilde{C}(0) = \tilde{c}_0$ is Gaussian with mean and variance
+\begin{align}
+    \mathbb{E}\big[\tilde{C}(t) \mid \tilde{C}(0) = \tilde{c}_0\big]
+        &= \mu + \left(\tilde{c}_0 - \mu\right) \exp(-\alpha t), \\
+    \mathrm{Var}\big[\tilde{C}(t) \mid \tilde{C}(0) = \tilde{c}_0\big]
+        &= \frac{\sigma^2}{2\alpha}\left(1 - \exp(-2\alpha t)\right).
+\end{align}
+%\bigskip
+%
+%It is important to stress that the noise term in \cref{eq:sde} was
+%assumed to be a linear diffusion term with constant diffusion coefficient $\sigma$,
+%as this is the simplest noise to add to the system.\\
+%However, one could also add
+%a non-linear diffusion term, where the diffusion coefficient is a function of the state of the system.
+%This is, however, out of the scope of this project, as it would require more
+%in-depth knowledge of SDEs and stochastic calculus, which is not the focus of this project. 
+\subsection{Discretisation to an AR(1) process}
+Since \cref{eq:sde} is an Ornstein-Uhlenbeck process when $P$ and $\alpha$ are constant, its solution is known in closed form
+\parencite[Sec.~1.13.1]{iacus2008}. Sampling it at $t_k = k\Delta t$ with a constant time step $\Delta t$
+and writing $\tilde{C}_k = \tilde{C}(t_k)$, the process can be rewritten as
+\begin{equation}
+    \tilde{C}_{k+1} = \phi\, \tilde{C}_k
+        + \mu \left(1 - \phi \right) + \varepsilon_{k+1},
+    \qquad \phi = \exp(-\alpha \Delta t)
     \label{eq:ar1}
 \end{equation}
-where $\mu$ is the equilibrium level the process reverts to, and the noise terms
+where $\mu = P/\alpha$ is the equilibrium level, defined in \cref{sec:sde-theory}, to which the process reverts. \\
+The noise term is defined as
 \begin{equation}
-    e_{t+\Delta t} = \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u
-    \sim \mathcal{N}\!\left(0,\ \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)\right)
+    \varepsilon_{k+1} = \sigma \int_{t_k}^{t_{k+1}} \exp(-\alpha (t_{k+1}-u)) \, \mathrm{d}W_u
+    \sim \mathcal{N}\!\left(0,\ \frac{\sigma^2}{2\alpha}\left(1 - \exp(-2\alpha \Delta t)\right)\right),
 \end{equation}
-have mean zero, constant variance and are uncorrelated over time.
-\ref{eq:ar1} is therefore an AR(1) process with autoregressive coefficient
-$\phi = e^{-\alpha \Delta t}$. The full derivation is given in Appendix~\ref{app:ar1-proof}.\\
-\bigskip
-As $\alpha > 0$, from (chapter 1.13.1 \cite{iacus2008}) it is known, that the process is ergodic the distribution of $\tilde{C}_t$ is 
+where the $\varepsilon_k$ have mean zero and constant variance, and are uncorrelated over time.
+\Cref{eq:ar1} is therefore an AR(1) process with autoregressive coefficient
+$\phi = \exp(-\alpha \Delta t)$. \\
+The full derivation is given in \cref{app:ar1-proof}.
+
+Since $\tilde{C}_k$ is an AR(1) process with Gaussian errors, which follows from the
+discretisation of the SDE in \cref{eq:sde}, its distributions are Gaussian as well.
+Denote the noise variance by
+$\sigma_\varepsilon^2 = \frac{\sigma^2}{2\alpha}\left(1 - \phi^2\right)$.
+As $\alpha > 0$ and $\Delta t > 0$ give $0 < \phi < 1$, the process is stationary, and the
+marginal distribution of $\tilde{C}_k$ is
 \begin{equation}
-    \tilde{C}_t \sim \mathcal{N}\!\left(\frac{P}{\alpha},\ \frac{\sigma^2}{2\alpha}\right),
+    \tilde{C}_k \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma_\varepsilon^2}{1 - \phi^2}\right)
+    = \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right),
 \end{equation}
-which is the stationary distribution of the process. \\
+which coincides with the stationary distribution of the Ornstein-Uhlenbeck process in
+\cref{sec:sde-theory}. The conditional distribution of $\tilde{C}_{k+1}$ given
+$\tilde{C}_k = \tilde{c}_k$ follows directly from \cref{eq:ar1}:
+\begin{equation}
+    \tilde{C}_{k+1} \mid \tilde{C}_k = \tilde{c}_k
+    \sim \mathcal{N}\!\left(\phi\, \tilde{c}_k + \mu\left(1 - \phi\right),\ \sigma_\varepsilon^2\right).
+\end{equation}
+
+The process in \cref{eq:sde} is only an Ornstein-Uhlenbeck process when both the air change rate $\alpha(t) = \alpha$
+and the production rate $P(t) = P$ are constant. This motivates the use of a hidden Markov model, which models the
+process in states, where each state describes a constant production rate and air change rate.
+%As $\alpha > 0$, it is known from \textcite[Sec.~1.13.1]{iacus2008} that the process of $\tilde{C}_k$ follows the distribution
+%%is ergodic and the distribution of $\tilde{C}_k$ is
+%\begin{equation}
+%    \tilde{C}_k \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma^2}{2\alpha}\right),
+%\end{equation}
+%which is the stationary distribution of the process. \\
 
 
 
 %% --------- HMMM ----------
-\section{Hidden Markov Model (HMM) theory} 
-This section will present the underlying models and the theory behind it 
-that models the diffusion process. Here to, inference algorithms and 
-analysis methods will be presented. 
+\section{Hidden Markov models}
+This section will present the underlying statistical models, inference algorithms and analysis methods. 
 
-\subsection{HMM Models}
-\subsubsection{Generel Theory}
+\subsection{Model structure}
 %% Write some generel theory on HMM
-Hidden markov models are markov chains where the underlying states are hidden and only a 
-random variable that is dependent on the underlying state is observed. \\
-This can be described as a markov chain with a set of hidden states $S = \{s_1, s_2, ..., s_N\}$ 
-and a set of observations $O = \{o_1, o_2, ..., o_M\}$. 
-The transition between the hidden states is governed by a transition matrix $\Gamma$ 
-and the observations are generated by an emission matrix $B$. 
-The initial state distribution is given by $\pi$. 
-The HMM stucture can then debsrib the emissions as 
+Hidden Markov models are models in which the states of an underlying discrete Markov chain are hidden,
+and only a random variable that depends on the underlying state is observed.
+Since the underlying states cannot be observed, each state is assumed to have an associated probability
+distribution from which the observations are generated, and no two states have the same probability distribution.
+
+Formally, this can be described as follows. Given a path (a sequence of states) and an emission sequence
+\begin{equation*}
+    \mathcal{S} = (S_1, S_2, \dots, S_T), \qquad \mathcal{Y} = (Y_1, Y_2, \dots, Y_T),
+\end{equation*}
+where $S_t \in \{1, 2, \dots, k\}$, $k \in \mathbb{N}$, the probability of an emission is
+$P(Y_t = y_t \mid S_t = j)$, and the probability of the next state is $P(S_{t+1} = j \mid S_t = i)$.\\
+\\
+The general structure of an HMM is the following.
+Given an initial state distribution
+$\pi=(P(S_0 = 1), P(S_0 = 2), \dots, P(S_0 = k))$, the state distribution at time $t$ is defined as
+\begin{equation*}
+    \mathbf{u}_t = (u_{1t}, u_{2t}, \dots, u_{kt}), \qquad u_{it} = P(S_t = i),
+\end{equation*}
+with $\mathbf{u}_0 = \pi$. The state distribution is then given recursively by
 \begin{equation}
-    P(O_t | S_t) = B_{S_t, O_t},
+    \mathbf{u}_t = \mathbf{u}_{t-1} \Gamma_t,
 \end{equation}
-where $B_{S_t, O_t}$ is the probability of observing $O_t$ given the hidden state $S_t$. 
-The transition between the hidden states is given by
+where $\Gamma_t$ is the transition matrix
+\begin{equation*}
+    \Gamma_t =
+    \begin{pmatrix}
+        \Gamma_t(1, 1) & \Gamma_t(1, 2) & \cdots & \Gamma_t(1, k) \\
+        \Gamma_t(2, 1) & \Gamma_t(2, 2) & \cdots & \Gamma_t(2, k) \\
+        \vdots         & \vdots         & \ddots & \vdots         \\
+        \Gamma_t(k, 1) & \Gamma_t(k, 2) & \cdots & \Gamma_t(k, k)
+    \end{pmatrix},
+    \qquad
+    \Gamma_t(i, j) = P(S_t = j \mid S_{t-1} = i),
+\end{equation*}
+wich $\Gamma_t(i, j)$ denotes the probability of transitioning to state $j$ at time $t$, given that the chain is in state $i$ at time $t-1$.
+
+For the emission sequence $\mathcal{Y}$, each state $i$ has a uniquely defined probability distribution
+$p_i(y_t) = P(Y_t = y_t \mid S_t = i)$. These are collected in the diagonal matrix
+\begin{equation*}
+    \mathbf{P}(y_t) =
+    \begin{pmatrix}
+        p_1(y_t) & 0        & \cdots & 0        \\
+        0        & p_2(y_t) & \cdots & 0        \\
+        \vdots   & \vdots   & \ddots & \vdots   \\
+        0        & 0        & \cdots & p_k(y_t)
+    \end{pmatrix}.
+\end{equation*}
+The likelihood of the emission sequence is then given by the initial distribution multiplied by
+the transition matrix and the emission matrix at each time step \parencite[Sec.~2.3.2]{zucchini2016},
 \begin{equation}
-    P(S_t | S_{t-1}) = \Gamma_{S_{t-1}, S_t},
+    L_T = \pi \Gamma_1 \mathbf{P}(y_1) \Gamma_2 \mathbf{P}(y_2) \cdots \Gamma_T \mathbf{P}(y_T) \mathbf{1}^{T},
+    \label{eq:likelihood}
 \end{equation}
-where $\Gamma_{S_{t-1}, S_t}$ is the probability of transitioning from hidden state $S_{t-1}$ to hidden state $S_t$. 
-The initial state distribution is given by
-\begin{equation}
-    P(S_1) = \pi_{S_1},
-\end{equation}
-where $\pi_{S_1}$ is the probability of starting in hidden state $S_1$.
-\subsubsection{HMM(1)-Model}
+where $\mathbf{1}$ is a row vector of ones of length $k$.
+
+\subsection{Homogeneous HMM: HMM} \label{sec:hmm-theory}
 The ordinary HMM is the simplest model implemented in this project and the one most
 commonly used in the literature. The transition probabilities are constant and do not
-depend on time, the observations or any covariates, and neither does the emission density.
-For this model, we want to estimate the parameters $\theta = \{\Gamma, \mu, \sigma\}$, where
-$\Gamma \in \mathbb{R}^{n \times n}$ is the transition matrix, $\mu \in \mathbb{R}^{n}$ is the
+depend on time, the observations or any covariates, and neither does the emission density.\\
+\\
+For this model, the parameters to be estimated are $\theta = \{\Gamma, \mu, \sigma\}$, where
+$\Gamma \in \mathbb{R}^{n \times n}$ is the constant transition matrix, $\mu \in \mathbb{R}^{n}$ is the
 mean vector of the Gaussian emission density and $\sigma \in \mathbb{R}^{n}$ is the standard
-deviation vector of the Gaussian emission density. Because the Markov chain is finite,
-discrete and homogeneous, a unique strictly positive stationary distribution $\delta$ exists
-(chapter 1.3.2, \cite{zucchini2016}) and is given by
-\begin{equation}
-    \delta = \mathbf{1}^{T} \left( I - \Gamma + E \right)^{-1},
-    \label{eq:stationary}
-\end{equation}
-where $E$ is an $n \times n$ matrix of ones.
+deviation vector of the Gaussian emission density. 
 
-To handle the natural bounds on the standard deviations and the transition probabilities,
-the parameters are reparameterised. The standard deviations are given by
+Since the parameters $\theta$ of the HMM are subject to constraints, such as
+positive variances and transition probabilities that sum to one, finding the
+maximum likelihood estimate is a constrained optimisation problem. To make the
+problem unconstrained, $\theta$ is reparametrised as $\psi = g(\theta)$, where
+$\psi$ can take any real values.
+
+%Because the Markov chain is finite,
+%discrete and homogeneous, a unique strictly positive stationary distribution $\delta$ exists
+%\parencite[Sec.~1.3.2]{zucchini2016} and is given by
+%\begin{equation}
+%    \delta = \mathbf{1}^{T} \left( I - \Gamma + E \right)^{-1},
+%    \label{eq:stationary}
+%\end{equation}
+%where $E$ is an $n \times n$ matrix of ones.
+
+To handle the natural bound $\sigma_i > 0$ on the standard deviations, the
+standard deviations are reparametrised by
 \begin{equation}
-    \sigma_i = \exp(\eta_i).
+    \sigma_i = \exp(\eta_i), \qquad \eta_i \in \mathbb{R},
     \label{eq:sigma-reparam}
 \end{equation}
-For the transition matrix, the $n(n-1)$ off-diagonal entries are parameterised. The diagonal
-is used as the reference category with log-odds fixed to zero, such that the logits form a
-matrix of the form
+
+For the transition matrix, the $n(n-1)$ off-diagonal entries are reparametrised
+with the diagonal as the reference category, whose log-odds are fixed to zero.
+For $i \neq j$, the entry $\Gamma_{ij}$ is reparametrised as
+\begin{equation*}
+    \xi_{ij} = \log\!\left(\frac{P(S_t = j \mid S_{t-1} = i)}{P(S_t = i \mid S_{t-1} = i)}\right),
+    \qquad \xi_{ij} \in \mathbb{R},
+\end{equation*}
+such that the logits form the matrix
 \begin{equation}
     \xi =
     \begin{pmatrix}
@@ -190,18 +339,17 @@ matrix of the form
         \xi_{21}   & -        & \cdots & \xi_{2n} \\
         \vdots     & \vdots   & \ddots & \vdots   \\
         \xi_{n1}   & \xi_{n2} & \cdots & -
-    \end{pmatrix}.
+    \end{pmatrix},
     \label{eq:xi-matrix}
 \end{equation}
-Concretely, the unconstrained parameters are stored as a matrix
-$\xi \in \mathbb{R}^{n \times (n-1)}$ that holds the off-diagonal logits. The transition
-matrix is then obtained by exponentiating these logits in the off-diagonal positions of an
-identity matrix (so the diagonal is $\exp(0) = 1$) and row-normalising:
+where the diagonal is left out, as it holds the reference category. The
+transition matrix is then obtained by exponentiating the logits, setting the
+diagonal to $\exp(0) = 1$, and normalising each row:
 \begin{equation}
     \Gamma_{ij} =
     \begin{cases}
-        \dfrac{\exp(\xi_{ij})}{1 + \sum_{k \neq i} \exp(\xi_{ik})}, & j \neq i, \\[2ex]
-        \dfrac{1}{1 + \sum_{k \neq i} \exp(\xi_{ik})}, & j = i.
+        \dfrac{\exp(\xi_{ij})}{1 + \sum_{l \neq i} \exp(\xi_{il})}, & j \neq i, \\[2ex]
+        \dfrac{1}{1 + \sum_{l \neq i} \exp(\xi_{il})}, & j = i.
     \end{cases}
     \label{eq:gamma-reparam}
 \end{equation}
@@ -214,29 +362,30 @@ reparameterisation
     \mu_i = \zeta_1 + \sum_{k=2}^{i} \exp(\zeta_k), \quad i = 2, \dots, n,
     \label{eq:mu-reparam}
 \end{equation}
-where $\zeta \in \mathbb{R}^{n}$. The unconstrained parameters $\eta \in \mathbb{R}^{n}$,
-$\xi \in \mathbb{R}^{n \times (n-1)}$ and $\zeta \in \mathbb{R}^{n}$ are thus the quantities
-that are optimised during the fitting process.
-\subsubsection{HMM($\beta, 1$)-model} 
-In this model, we let the transition probabilities depend on covariates which can include
-time-of-day, weekday, type of day and etc. The motivation for this is the assumption, 
-that the occupancy state of the room is dependent 
-on the time-of-day and weekday, as the room is used for work.  \\
+where $\zeta \in \mathbb{R}^{n}$. 
+%The unconstrained parameters $\eta \in \mathbb{R}^{n}$,
+%$\xi \in \mathbb{R}^{n \times (n-1)}$ and $\zeta \in \mathbb{R}^{n}$ are therefore the quantities
+%that are optimised during the fitting process.
+\subsection{Covariate-dependent transitions: \texorpdfstring{HMM($\beta$)}{HMM(beta)}} \label{sec:hmm(b)-theory}
+In this model, the transition probabilities depend on covariates, such as the
+time of day, the weekday or the type of day. The motivation for this is the
+assumption that the state of the room depends on time, or on external
+covariates in general.
 
-Let $x_t \in \mathbb{R}^{p}$ be a vector of $p$ covariates at time $t$. 
-The transition logits is then defined as
+Let $x_t \in \mathbb{R}^{p}$ be a vector of $p$ covariates at time $t$.
+The transition logits are then defined as
 \begin{equation}
     \xi_{ij}(t) = \beta_{ij}^{T} x_t + \tilde{\xi}_{ij}, \qquad i \neq j,
 \end{equation}
-where $\beta_{ij} \in \mathbb{R}^{p}$ is a vector of regression 
-coefficients for the transition from state $i$ to state $j$ and 
-$\tilde{\xi}_{ij}$ is the intercept term. 
-The transition matrix is then obtained as in \ref{eq:gamma-reparam} and we now need denote
-the transition matrix as $\Gamma^t_{i,j} = P(S_{t} = j|S_{t-1} = i)$. 
+where $\beta_{ij} \in \mathbb{R}^{p}$ is a vector of regression coefficients
+for the transition from state $i$ to state $j$, and $\tilde{\xi}_{ij}$ is the
+intercept. The transition matrix is then obtained as in
+\cref{eq:gamma-reparam} and is denoted
+$\Gamma_{ij}(t) = P(S_t = j \mid S_{t-1} = i, x_t)$.
 
 
-\subsubsection{AR(1)-HMM(1)}
-The autoregressive HMM (AR(1)-HMM(1)) extends the ordinary HMM by letting the emission
+\subsection{Autoregressive emissions: AR(1)-HMM}\label{sec:ar-hmm-theory}
+The autoregressive HMM extends the ordinary HMM by letting the emission
 distribution depend on the previous observation. Conditional on being in state $i$ at time
 $t$, the observation is modelled as
 \begin{equation}
@@ -245,33 +394,37 @@ $t$, the observation is modelled as
     \label{eq:ar-emission}
 \end{equation}
 Each state therefore has its own AR(1) coefficient $\phi_i \in (-1, 1)$ in addition to a
-mean and a standard deviation. This may be enough to capture the temporal correlation of the
-$\text{CO}_2$ signal that the ordinary HMM leaves in the pseudo-residuals. The transition
-matrix $\Gamma$, the means $\mu$ and the standard deviations $\sigma$ are parameterised
-exactly as in the HMM(1)-model, and the AR coefficients are reparameterised as
+mean and a standard deviation.
+
+The transition matrix $\Gamma$, the means $\mu$ and the standard deviations $\sigma$ are reparametrised
+exactly as in the HMM (\cref{sec:hmm-theory}), and the AR coefficients are reparametrised as
 \begin{equation}
-    \phi_i = 2\, s(\psi_i) - 1, \qquad s(z) = \frac{1}{1 + e^{-z}},
+    \phi_i = 2\, s(\kappa_i) - 1, \qquad s(z) = \frac{1}{1 + e^{-z}},
     \label{eq:phi-reparam}
 \end{equation}
 where $s(\cdot)$ is the logistic sigmoid, to enforce the stationarity constraint
-$|\phi_i| < 1$. The unconstrained parameter $\psi_i \in \mathbb{R}$ is the one passed to the
+$|\phi_i| < 1$. The unconstrained parameter $\kappa_i \in \mathbb{R}$ is the one passed to the
 optimiser, with the inverse mapping
 \begin{equation}
-    \psi_i = \operatorname{logit}\!\left( \frac{\phi_i + 1}{2} \right).
+    \kappa_i = \operatorname{logit}\!\left( \frac{\phi_i + 1}{2} \right).
 \end{equation}
-\subsubsection{AR(1)-HMM($\beta, 1$)} 
-This model is the combination of the AR(1)-HMM(1) and the HMM($\beta, 1$)-model, 
-where the transition probabilities depend on covariates as in 
-and the emission distribution is autoregressive.
+\subsection{Combined model: \texorpdfstring{AR(1)-HMM($\beta$)}{AR(1)-HMM(beta)}}
+This model is the combination of the AR(1)-HMM and the HMM($\beta$)-model, 
+where the transition probabilities depend on covariates as in \cref{sec:hmm(b)-theory} 
+and the emission distribution is autoregressive as in \cref{sec:ar-hmm-theory}.
 
-\subsection{Likelihood}
-Several methods can be used to estimate the parameters of a HMM, where at 
-some of the more common methods are the Baum-Welch algorithm [\textcolor{red}{MISSING REFERENCE}].\\ 
-In this project, we will however use the method of maximum likelihood estimation (MLE) 
-to estimate the parameters of the HMM with the forward-filtering algorithm [\textcolor{red}{MISSING REFERENCE}]. \\
+\section{Inference}
+This section will present the inference algorithms used in this project to compute 
+the likelihood and to sample paths given a model and an emission sequence. 
 
+\subsection{Likelihood evaluation by the forward algorithm and MLE}
+%Several methods can be used to estimate the parameters of an HMM, where one of the more common methods is the Baum-Welch algorithm [\textcolor{red}{MISSING REFERENCE}].\\
+%In this project, we will however use the method of maximum likelihood estimation (MLE) 
+%to estimate the parameters of the HMM with the forward-filtering algorithm [\textcolor{red}{MISSING REFERENCE}]. \\
+The method used to compute the likelihood of a hidden Markov model is called 
+the forward algorithm. 
 The forward algorithm implemented is called recursive filtering
-\parencite{moller2024}, as it constructs the current state distribution
+\parencite[Sec.~11.1]{moller2024}, as it constructs the current state distribution
 $p(X_t \mid Y_{1:t})$ recursively from the previous state distribution
 $p(X_t \mid Y_{1:t-1})$.
 
@@ -291,56 +444,119 @@ $p(X_t \mid Y_{1:t-1})$.
         \Comment{Predicted state distribution, $1 \times N$}
     \State $g_t \gets \textsc{Density}(\theta, t, y_t, x_t)$
         \Comment{Emission densities for all states, $1 \times N$}
-    \State $f_t \gets \sum_{i=1}^{N} \left[ u_t \odot g_t \right]_i$
+    \State $f_t \gets \sum_{i=1}^{N} \left[ u_{t|t-1} \odot g_t \right]_i$
         \Comment{Marginal likelihood at time $t$}
-    \State $f_t \gets \max(f_t, 10^{-10})$
-        \Comment{Clip to avoid division by zero}
-    \State $u_{t|t} \gets \dfrac{u_t \odot g_t}{f_t}$
-        \Comment{Filtered state distribution (normalized)}
+    %\State $f_t \gets \max(f_t, 10^{-10})$
+    %    \Comment{Clip to avoid division by zero}
+    \State $u_{t|t} \gets \dfrac{u_{t|t-1} \odot g_t}{f_t}$
+        \Comment{Filtered state distribution (normalised)}
 \EndFor
-\State \Return $\{u_t\}$, $\{u_{t|t}\}$, $\{f_t\}$
+\State \Return $\{u_{t|t-1}\}$, $\{u_{t|t}\}$, $\{f_t\}$
 \end{algorithmic}
 \end{algorithm}
 
 \noindent where $\odot$ denotes element-wise multiplication of vectors.
 The log-likelihood is obtained by summing the log of the step likelihoods:
 \begin{equation}
-    \mathcal{L}(\theta) = \sum_{t=1}^{T} \log f_t .
+    \ell(\theta) = \sum_{t=1}^{T} \log f_t .
 \end{equation}
-Each likelihood step $f_t$ is the sum of the predicted state distribution $u_t$ multiplied by the emission densities $g_t$ for all states, 
+Each likelihood step $f_t$ is the sum of the predicted state distribution $u_{t|t-1}$ multiplied by the emission densities $g_t$ for all states, 
 which gives the marginal likelihood of observing $y_t$ given the previous observations $y_{1:t-1}$.
 
+In the literature, the Baum-Welch algorithm, an instance of the EM algorithm,
+is commonly used to estimate the parameters of a hidden Markov model
+\parencite[Ch.~4]{zucchini2016}. However, it requires deriving the conditional
+expectations of the missing data and solving the maximisation step for each new
+class of HMM. In this thesis, the maximum likelihood
+estimate is therefore found by numerically maximising the likelihood directly
+\parencite[Ch.~3]{zucchini2016}, which is defined as
 
-%\subsection{Forward Backward Filtering} 
-%% I am unsure if this section is needed. Depends on if I write it into the model diagnostics
+\begin{equation}
+    \hat{\theta} = \arg\min_{\theta} \left(-\ell(\theta)\right),
+\end{equation}
+subject to the constraints on $\theta$. Since $\psi = g(\theta)$ is a bijection
+between the natural and the working parameters, the constrained problem is
+equivalent to the unconstrained problem
+\begin{equation}
+    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right)\right),
+    \qquad \hat{\theta} = g^{-1}(\hat{\psi}),
+\end{equation}
+by the invariance of the maximum
+likelihood estimator.
 
-\subsection{Backward Sampling} 
-When sampling a path from a hidden markov model, we can use the method 
-defined in (chapter. 7.2.1, \cite{zucchini2016}) and we will call it backward sampling. \\
-We want to sample a path of the hidden states $S_{1:T}$ given the observations 
-$O_{1:T}$ and the model parameters $\theta$. This method is very useful, as it 
-does not depend on the inital state distribution $\pi$, which is often unknown. \\
-Let $u_{t|t} = P(S_t | O_{1:t}, \theta)$ be the filtered state distribution. 
-We can then sample the last state $S_T$ from the filtered distribution $u_{T|T}$. 
-We can then sample the previous state $S_{T-1}$ from the condition distribution
+However, as the working parameters lie in $\mathbb{R}$ and are mapped to
+transition probabilities in $(0, 1)$, a transition probability can only reach 0 or 1
+when its logit tends to $\pm \infty$. If a transition never occurs for certain
+values of the covariates, the optimiser can therefore keep pushing the
+corresponding regression coefficients towards $\pm\infty$ without converging.
+To ensure finite estimates, a ridge penalty is added on the regression
+coefficients of the transition logits,
+\begin{equation}
+    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right) + \lambda \|\beta\|^2\right),
+\end{equation}
+where $\beta$ contains the coefficients $\beta_{ij}$ for all $i \neq j$. This is
+equivalent to placing independent Gaussian priors with mean
+$\mu_{\text{prior}} = 0$ and variance $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$
+on the coefficients, such that $\hat{\psi}$ is the maximum a posteriori (MAP)
+estimate rather than the maximum likelihood estimate \parencite[Sec.~11.3]{murphy2022}.
 
-\begin{subequations}
-\begin{align}
-    P(S_{t-1}=j | S_t = i, O_{1:t}, \theta) &= 
-    \frac{P(S_{t-1}=j, S_t=i | O_{1:t}, \theta )}{P(S_t=i | O_{1:t}, \theta)} \\
-    &=\frac{P(S_{t} = i|S_{t-1} = j, \theta) P(S_{t-1} = j | O_{1:t}, \theta)}{P(S_t=i | O_{1:t}, \theta)}\\
-    &=\frac{\Gamma^t_{ji} u_{t-1|t-1}(j)}{u_{t|t}(i)}
-\end{align}
-\end{subequations}
+%\subsection{Smoothed state probabilities} \label{sec:theory-smoothing}
+%The smoothed state probability is the probability of being in state $i$ at time $t$ given the
+%whole emission sequence, $P(S_t = i \mid y_{1:T}, \theta)$. It is computed by the forward-backward
+%algorithm \parencite{zucchini2016}, which combines the filtered distribution
+%$u_{t|t}(i) = P(S_t = i \mid y_{1:t}, \theta)$ from \cref{alg:forward} with the backward probabilities
+%\begin{equation*}
+%    b_t(i) = P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta), \qquad b_T(i) = 1.
+%\end{equation*}
+%These are computed backwards in time, for $t = T-1, \dots, 1$, by
+%\begin{equation}
+%    b_t(i) = \sum_{j=1}^{k} \Gamma_{t+1}(i, j)\, p_j(y_{t+1})\, b_{t+1}(j),
+%    \label{eq:backward}
+%\end{equation}
+%where $p_j(y_{t+1})$ is the emission density of state $j$, which for the AR(1) emissions is
+%conditional on $y_t$ (\cref{eq:ar-emission}). By Bayes' theorem, the smoothed probability is then
+%\begin{equation}
+%    P(S_t = i \mid y_{1:T}, \theta)
+%    = \frac{P(S_t = i \mid y_{1:t}, \theta)\, P(y_{t+1:T} \mid S_t = i, y_{1:t}, \theta)}
+%           {P(y_{t+1:T} \mid y_{1:t}, \theta)}
+%    = \frac{u_{t|t}(i)\, b_t(i)}{\sum_{j=1}^{k} u_{t|t}(j)\, b_t(j)}.
+%    \label{eq:smoothed}
+%\end{equation}
+%To avoid numerical underflow, $b_t$ is normalised to sum to one after each step of
+%\cref{eq:backward}. The normalising constant cancels in \cref{eq:smoothed}, so the smoothed
+%probabilities are unchanged.
 
-%% ---------------------------------------------------------------------------
-%% CORRECTED VERSION (for comparison) -- delete the version above once merged
-%% ---------------------------------------------------------------------------
-\paragraph{Corrected derivation.}
+\subsection{Posterior Sampling of State Paths} \label{sec:theory-ffbs}
+Because the underlying paths of the emission sequence cannot be observed, a method for sampling paths 
+from the posterior distribution will be introduced to enable analysis of the underlying path. 
+The method will be referred to as Forward Filtering Backward Sampling (FFBS) and the method is defined in
+\textcite[Sec.~7.1.2]{zucchini2016}. 
+
+%\\
+%
+%When sampling a path from a hidden Markov model, we can use the method
+%defined in \textcite[Sec.~7.1.2]{zucchini2016}, and we will call it backward sampling. \\
+%We want to sample a path of the hidden states $S_{1:T}$ given the observations
+%$O_{1:T}$ and the model parameters $\theta$. This method is very useful, as it
+%does not depend on the initial state distribution $\pi$, which is often unknown. \\
+%Let $u_{t|t} = P(S_t \mid O_{1:t}, \theta)$ be the filtered state distribution.
+%We can then sample the last state $S_T$ from the filtered distribution $u_{T|T}$.
+%We can then sample the previous state $S_{T-1}$ from the conditional distribution
+%
+%\begin{subequations}
+%\begin{align}
+%    P(S_{t-1}=j \mid S_t = i, O_{1:t}, \theta) &=
+%    \frac{P(S_{t-1}=j, S_t=i \mid O_{1:t}, \theta )}{P(S_t=i \mid O_{1:t}, \theta)} \\
+%    &=\frac{P(S_{t} = i \mid S_{t-1} = j, \theta)\, P(S_{t-1} = j \mid O_{1:t}, \theta)}{P(S_t=i \mid O_{1:t}, \theta)}\\
+%    &=\frac{\Gamma^t_{ji}\, u_{t-1|t-1}(j)}{u_{t|t}(i)}
+%\end{align}
+%\end{subequations}
+%
+%\paragraph{Corrected derivation.}
 Let $\Gamma^{(t)}_{ji} = P(S_t = i \mid S_{t-1} = j, \theta)$ denote the transition
-from time $t-1$ to time $t$. We sample the last state $S_T$ from the filtered
-distribution $u_{T|T}$, and then recursively, for $t = T, T-1, \dots, 2$, sample
-$S_{t-1}$ given the already sampled $S_t = i$ from the conditional distribution
+from time $t-1$ to time $t$. The last state $S_T$ is sampled from the filtered
+distribution $u_{T|T}$, and then recursively, for $t = T, T-1, \dots, 2$.
+$S_{t-1}$ is sampled given the already sampled $S_t = i$ from the conditional distribution
 $P(S_{t-1} = j \mid S_t = i, O_{1:T}, \theta)$. By the Markov property, the future
 observations $O_{t:T}$ carry no further information about $S_{t-1}$ once $S_t$ is
 known, so
@@ -355,60 +571,77 @@ known, so
      = \frac{\Gamma^{(t)}_{ji}\, u_{t-1|t-1}(j)}{u_{t|t-1}(i)},
 \end{align}
 \end{subequations}
-where $u_{t|t-1}(i) = P(S_t = i \mid O_{1:t-1}, \theta)$ is the one-step-ahead
-predictive state distribution. The method therefore only requires the filtered
-distributions from the forward pass and the transition matrices. Note that it
-still depends on the initial distribution $\pi$ through the forward recursion,
-although this influence decays for large $t$.
+where $u_{t|t-1}(i) = P(S_t = i \mid O_{1:t-1}, \theta)$. 
+The third equality uses
+$P(S_t = i \mid S_{t-1} = j, O_{1:t-1}, \theta) = P(S_t = i \mid S_{t-1} = j, \theta)$ as
+$S_t$ is conditionally independent of $O_{1:t-1}$ given $S_{t-1}$, since the
+transition depends only on the previous state and not on the emissions. The method
+therefore only requires the filtered distributions from the forward pass and the
+transition matrices.
 
-\subsection{Model Diagnostics}
-\subsubsection{Goodness-of-fit}
-For asessing the goodnes of fit, we will use the pseudo-residuals 
-defined in (chapter 7.3, \cite{zucchini2016}). The pseudo-residuals are defined as
-\begin{equation}
-    r_t = \Phi^{-1}\left(F_{t|t-1}(y_t \mid y_{1:t-1})\right),
-\end{equation}
-where $\Phi^{-1}$ is the inverse of the standard normal cumulative distribution function (CDF)
-and $F_{t|t-1}(y_t \mid y_{1:t-1})$ is the one-step-ahead predictive CDF of the observation $y_t$ given
-the previous observations $y_{1:t-1}$. The pseudo-residuals are expected to be
-independently and identically distributed (i.i.d.) standard normal if the model is correctly specified. 
-Therefore, we can use the pseudo-residuals to assess 
-the goodness-of-fit of the model by checking 
-if they are normally distributed and uncorrelated. 
+%Note that it still depends on the initial distribution $\pi$ through the forward
+%recursion, although this influence decays for large $t$.
 
-\subsubsection{Test Statistics for Comparison}
-For comparing the goodnes-of-fit of different models, 
-we will use the Akaike information criterion (AIC), 
-the Bayesian information criterion (BIC) and the Likelihood ratio test (LRT).
-Let $\hat{L}$ denote the maximised likelihood of a model, $k$ the number of
-estimated parameters and $T$ the number of observations.
+\section{Ordinal logistic regression for Thermal Comfort Estimation}
+As presented in \cref{sec:thermal-feedback-and-temp}, the occupants could give
+thermal feedback in 5 categories, which can be ordered from cold to hot. This
+motivates a cumulative link model, which models how the probability of each
+category depends on the indoor temperature and thereby estimates the
+temperatures that separate the categories. In this thesis, a cumulative link
+model with a logit link, also known as an ordinal logistic regression model,
+is used \parencite{christensen_clm}.
 
-The AIC \parencite{wiki_aic} is defined as
+Let $V \in \{1, \dots, J\}$ be an ordered categorical response with covariate $x$. The
+ordinal logistic regression (proportional odds) model assumes a continuous latent variable
 \begin{equation}
-    \mathrm{AIC} = 2k - 2\ln \hat{L},
+    y^* =  \beta x + \varepsilon,
 \end{equation}
-and the BIC \parencite{wiki_bic} as
+where $\alpha$ is an intercept, $\beta$ is the slope and $\varepsilon$ follows a standard
+logistic distribution. The latent variable is mapped to the observed categories by the
+cut-offs $\tau_1 < \tau_2 < \dots < \tau_{J-1}$, such that $V = j$ when
+$\tau_{j-1} < y^* \leq \tau_j$, with $\tau_0 = -\infty$ and $\tau_J = \infty$. The log-odds
+of being in category $j$ or below is then 
 \begin{equation}
-    \mathrm{BIC} = k \ln T - 2\ln \hat{L}.
+    \ln \frac{P(V \leq j \mid x)}{P(V > j \mid x)} = \tau_j - \beta x,
+    \qquad j = 1, \dots, J-1.
 \end{equation}
-Both criteria reward a high likelihood and penalise the number of parameters,
-and the model with the lowest value is preferred. Since $\ln T > 2$ for $T > 7$,
-the BIC penalises additional parameters harder than the AIC and therefore
-tends to favour simpler models.
+The category probabilities are
+\begin{equation}
+    P(V = j \mid x) = s(\tau_j - \beta x) - s(\tau_{j-1} - \beta x),
+    \label{eq:ordinal-category-prob}
+\end{equation}
+where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}.
 
-The LRT \parencite{wiki_lrt} compares two nested models, where the null model
-with parameter space $\Theta_0$ is a restricted version of the full model with
-parameter space $\Theta$. The test statistic is
+%The cut-offs $\tau_j$ live on the scale of the latent variable. To express them on the scale
+%of the covariate, the event $V \leq j$ is rewritten in terms of $x$. For $\beta > 0$,
+%\begin{equation}
+%    V \leq j \iff y^* = \beta x + \varepsilon \leq \tau_j \iff x \leq \frac{\tau_j - \varepsilon}{\beta} = c_j - \frac{\varepsilon}{\beta},
+%    \qquad c_j = \frac{\tau_j}{\beta},
+%    \label{eq:ordinal-cutpoint}
+%\end{equation}
+%so $c_j$ is the cut-point on the covariate scale, around which the value of $x$ where the
+%response switches from category $j$ to $j+1$ is scattered. With the temperature as covariate,
+%$c_j$ is the temperature at which an occupant switches from one comfort category to the next.
+The cut-offs $\tau_j$ live on the scale of the latent variable. For $\beta > 0$, the
+event $V \leq j$ can be rewritten in terms of $x$ as
 \begin{equation}
-    \lambda_{LR} = -2\left[\ell(\hat{\theta}_0) - \ell(\hat{\theta})\right],
+    V \leq j \iff y^* = \beta x + \varepsilon \leq \tau_j \iff x \leq \frac{\tau_j - \varepsilon}{\beta} = c_j - \frac{\varepsilon}{\beta},
+    \qquad c_j = \frac{\tau_j}{\beta},
+    \label{eq:ordinal-cutpoint}
 \end{equation}
-where $\ell(\hat{\theta}_0)$ and $\ell(\hat{\theta})$ are the maximised
-log-likelihoods under the null and the full model, respectively. By Wilks' theorem,
-$\lambda_{LR}$ is asymptotically $\chi^2$-distributed with degrees of freedom
-equal to $\dim\Theta - \dim\Theta_0$, provided the null hypothesis lies in the
-interior of the parameter space. Note that this condition does not hold when
-comparing HMMs with different numbers of states, as the smaller model corresponds
-to parameters on the boundary of the larger model's parameter space
-(e.g.\ a transition probability equal to zero). The LRT is therefore only used
-for comparing nested models with the same number of states.
+so $c_j$ is the cut-off point on the covariate scale, i.e.\ the temperature at which
+an occupant switches from category $j$ to $j+1$. The switch point is scattered around
+$c_j$ with a variance that depends on $\beta$:
+\begin{equation*}
+    \operatorname{Var}\!\left(c_j - \frac{\varepsilon}{\beta}\right)
+    = \operatorname{Var}\!\left(\frac{\varepsilon}{\beta}\right)
+    = \frac{1}{\beta^2}\operatorname{Var}(\varepsilon)
+    = \frac{1}{\beta^2}\cdot\frac{\pi^2}{3},
+\end{equation*}
+where $\pi^2/3$ is the variance of the standard logistic distribution.
+
+
+The slope and cut-offs
+are estimated by maximum likelihood using the \texttt{OrderedModel} class from
+\texttt{statsmodels} \parencite{statsmodels_ordered}.
 

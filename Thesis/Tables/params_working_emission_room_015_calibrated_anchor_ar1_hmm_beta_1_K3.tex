@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\hline
+State & $\mu_0$ / $\log(\mu_k - \mu_{k-1})$ & $\log \sigma$ & $\tilde{\phi}$ \\
+\hline
+1 & 514.94 [495.67, 534.21] & 3.1442 [3.1145, 3.1739] & 3.5071 [3.4695, 3.5448] \\
+2 & 7.2114 [7.0252, 7.3977] & 5.5818 [5.5068, 5.6569] & 2.6071 [2.2168, 2.9973] \\
+3 & 8.2816 [7.7346, 8.8286] & 4.8079 [4.6583, 4.9574] & 3.7726 [3.2699, 4.2754] \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Room 015: estimated working emission parameters of the AR(1)-HMM($\beta$,1) with $K=3$ states. The state means are $\mu_1 = \mu_0$ and $\mu_k = \mu_{k-1} + \exp(\log(\mu_k - \mu_{k-1}))$, $\sigma = \exp(\log \sigma)$ and $\phi = 2\,\mathrm{sigmoid}(\tilde{\phi}) - 1$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE).}
+\label{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc|ccc|ccc}
+\hline
+ & \multicolumn{3}{c}{Base logits} & \multicolumn{3}{c}{$\beta$: Off day} & \multicolumn{3}{c}{$\beta$: Working hours} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+From $\backslash$ To & 1 & 2 & 3 & 1 & 2 & 3 & 1 & 2 & 3 \\
+\hline
+1 & -- & -6.47 & -6.29 & -- & +1.32 & -4.41 & -- & -2.39 & +4.36 \\
+ &  & {\footnotesize [-8.33, -4.60]} & {\footnotesize [-7.94, -4.63]} &  & {\footnotesize [-0.72, 3.37]} & {\footnotesize [-9.77, 0.95]} &  & {\footnotesize [-8.72, 3.94]} & {\footnotesize [2.67, 6.04]} \\
+2 & -0.85 & -- & -53.99 & -0.81 & -- & +0.00 & -2.56 & -- & +0.00 \\
+ & {\footnotesize [-1.37, -0.33]} &  & {\footnotesize [-55.19, -52.79]} & {\footnotesize [-1.92, 0.30]} &  & {\footnotesize [0.00, 0.00]} & {\footnotesize [-3.61, -1.52]} &  & {\footnotesize [-0.00, 0.00]} \\
+3 & -180.95 & -1.30 & -- & -0.00 & +0.46 & -- & +0.00 & -0.44 & -- \\
+ & {\footnotesize [-174491607703201939193856.00, 174491607703201939193856.00]} & {\footnotesize [-2.38, -0.22]} &  & {\footnotesize [-0.00, -0.00]} & {\footnotesize [-4.22, 5.14]} &  & {\footnotesize [0.00, 0.00]} & {\footnotesize [-1.61, 0.73]} &  \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Room 015: estimated base logits $\log(\gamma_{ij}/\gamma_{ii})$ and the covariate effects $\beta$ added to them of the AR(1)-HMM($\beta$,1) with $K=3$ states. Rows are the current state $i$, columns the next state $j$; the diagonal is the reference category. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE).}
+\label{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}
+\end{table}

@@ -1,14 +1,15 @@
-"""LaTeX table comparing the four models of a random search across numbers of states.
+"""LaTeX tables comparing the four models of a random search across numbers of states.
 
-For each model and K it reports the number of free parameters, the training log-likelihood (the
-unpenalised NLL of the chosen fit, so the ridge-penalised beta models are comparable), AIC, BIC and the
-forecast RMSE / MAPE at one horizon. Every model but HMM(1) also gets the likelihood-ratio statistics
+Writes two tables with the same model / K rows. The in-sample table reports the number of free
+parameters, the training log-likelihood (the unpenalised NLL of the chosen fit, so the ridge-penalised
+beta models are comparable), AIC and BIC. Every model but HMM(1) also gets the likelihood-ratio statistics
 2(l_full - l_reduced) and their chi^2 p-values against its nested models (`NESTED`): HMM(b,1) and
 AR(1)-HMM(1) against HMM(1), and AR(1)-HMM(b,1) against AR(1)-HMM(1) (beta = 0) and HMM(b,1) (phi = 0).
-Writes `Thesis/Tables/<name>.tex`.
+The out-of-sample table reports the forecast RMSE / MAPE at each horizon. Writes
+`Thesis/Tables/<name>.tex` and `Thesis/Tables/<forecast-name>.tex`.
 
     uv run python -m drivers.analysis.model_comparison_table \
-        results/room_015/calibrated_anchor/random_search --states 3 4 5 6 --horizon 6 [--split val|test]
+        results/room_015/calibrated_anchor --states 3 4 5 6 --horizons 1 2 4 6 8 [--split val|test]
 """
 import jax
 jax.config.update("jax_enable_x64", True)
@@ -21,7 +22,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2
 
-from drivers.analysis.predictive_metrics_across_states_table import SPLIT_NAMES, load_metrics
+from drivers.analysis.common import SPLIT_NAMES, folder_parts, load_metrics
 from drivers.utils import THESIS_TABLES_DIR, load_model
 
 # slug -> row label, in table order
@@ -29,7 +30,7 @@ MODELS = {
     "hmm_1": "HMM",
     "hmm_beta_1": "HMM($\\beta$)",
     "ar1_hmm_1": "AR(1)-HMM",
-    "ar1_hmm_beta_1": "AR(1)-Covariates HMM",
+    "ar1_hmm_beta_1": "AR(1)-HMM($\\beta$)",
 }
 # full slug -> the nested models it is tested against, in the order shown in its LRT / p-value cells
 NESTED = {
@@ -83,35 +84,12 @@ def p_value(p: float) -> str:
     return "$<0.001$" if p < 1e-3 else f"{p:.3f}"
 
 
-def to_latex(df: pd.DataFrame, lrt: pd.DataFrame, horizon: int, split: str, name: str) -> str:
-    header = ("Model Specification & States ($K$) & Parameters ($p$) & Log-Likelihood ($\\ell$) & AIC & BIC "
-              "& RMSE & MAPE (\\%) & LRT & $p$-value \\\\")
-    blocks = []
-    for slug, label in MODELS.items():
-        lines = []
-        for i, r in enumerate(df[df["slug"] == slug].sort_values("K").itertuples()):
-            tests = lrt[(lrt["K"] == r.K) & (lrt["full"] == slug)].set_index("reduced")
-            lrt_cell = " / ".join(num(tests.loc[s, "stat"]) for s in NESTED.get(slug, ())) or "--"
-            p_cell = " / ".join(p_value(tests.loc[s, "p_value"]) for s in NESTED.get(slug, ())) or "--"
-            cells = [label if i == 0 else "", str(r.K), str(r.p), num(r.LL), num(r.AIC), num(r.BIC),
-                     num(r.RMSE), num(r.MAPE, 2), lrt_cell, p_cell]
-            lines.append(" & ".join(cells) + " \\\\")
-        blocks.append("\n".join(lines))
-
-    n = int(df["n"].iloc[0])
-    caption = (f"Model comparison for $K = {df['K'].min()}, \\dots, {df['K'].max()}$ states. "
-               f"$\\ell$ is the log-likelihood on the training set ($n = {n}$; for the covariate models without the "
-               f"ridge penalty), AIC $= 2p - 2\\ell$ and BIC $= p\\ln n - 2\\ell$. "
-               f"RMSE (ppm) and MAPE are for the {horizon}-steps-ahead forecasts on the "
-               f"{SPLIT_NAMES[split]} set. LRT gives $2(\\ell_{{\\mathrm{{full}}}} - \\ell_{{\\mathrm{{reduced}}}})$ "
-               f"with its $\\chi^2$ $p$-value: HMM($\\beta$) and AR(1)-HMM against the HMM "
-               f"($2K(K-1)$ and $K$ degrees of freedom), and the AR(1)-Covariates HMM against the AR(1)-HMM / "
-               f"HMM($\\beta$) ($2K(K-1)$ / $K$ degrees of freedom).")
+def table_env(colspec: str, header: str, blocks: list[str], caption: str, name: str) -> str:
     return (
-        "\\begin{table}[ht]\n"
+        "\\begin{table}[H]\n"
         "\\centering\n"
         "\\begin{adjustbox}{max width=\\textwidth}\n"
-        "\\begin{tabular}{llrrrrrrcc}\n"
+        f"\\begin{{tabular}}{{{colspec}}}\n"
         "\\hline\n"
         f"{header}\n"
         "\\hline\n"
@@ -125,30 +103,90 @@ def to_latex(df: pd.DataFrame, lrt: pd.DataFrame, horizon: int, split: str, name
     )
 
 
-def default_name(results_dir: str, split: str, horizon: int) -> str:
-    """e.g. `model_comparison_room_015_calibrated_anchor_random_search_val_h6`."""
-    parts = os.path.normpath(results_dir).split(os.sep)
-    parts = parts[parts.index("results") + 1:] if "results" in parts else parts[-3:]
-    return "_".join(["model_comparison", *parts, split, f"h{horizon}"])
+def in_sample_latex(df: pd.DataFrame, lrt: pd.DataFrame, name: str) -> str:
+    header = ("Model Specification & States ($K$) & Parameters ($p$) & Log-Likelihood ($\\ell$) & AIC & BIC "
+              "& LRT & $p$-value \\\\")
+    blocks = []
+    for slug, label in MODELS.items():
+        lines = []
+        for i, r in enumerate(df[df["slug"] == slug].sort_values("K").itertuples()):
+            tests = lrt[(lrt["K"] == r.K) & (lrt["full"] == slug)].set_index("reduced")
+            lrt_cell = " / ".join(num(tests.loc[s, "stat"]) for s in NESTED.get(slug, ())) or "--"
+            p_cell = " / ".join(p_value(tests.loc[s, "p_value"]) for s in NESTED.get(slug, ())) or "--"
+            cells = [label if i == 0 else "", str(r.K), str(r.p), num(r.LL), num(r.AIC), num(r.BIC),
+                     lrt_cell, p_cell]
+            lines.append(" & ".join(cells) + " \\\\")
+        blocks.append("\n".join(lines))
+
+    n = int(df["n"].iloc[0])
+    caption = (f"In-sample model comparison for $K = {df['K'].min()}, \\dots, {df['K'].max()}$ states. "
+               f"$\\ell$ is the log-likelihood on the training set ($n = {n}$; for the covariate models without the "
+               f"ridge penalty), AIC $= 2p - 2\\ell$ and BIC $= p\\ln n - 2\\ell$. "
+               f"LRT gives $2(\\ell_{{\\mathrm{{full}}}} - \\ell_{{\\mathrm{{reduced}}}})$ "
+               f"with its $\\chi^2$ $p$-value: HMM($\\beta$) and AR(1)-HMM against the HMM "
+               f"($2K(K-1)$ and $K$ degrees of freedom), and the AR(1)-Covariates HMM against the AR(1)-HMM / "
+               f"HMM($\\beta$) ($2K(K-1)$ / $K$ degrees of freedom).")
+    return table_env("llrrrrcc", header, blocks, caption, name)
+
+
+def forecast_latex(metrics: pd.DataFrame, states: list[int], horizons: list[int], split: str, name: str) -> str:
+    """Same model / K rows as the in-sample table; one RMSE / MAPE column pair per horizon."""
+    m = metrics.set_index(["slug", "K", "horizon"])
+    cell = lambda key, col, d: num(m.loc[key, col], d) if key in m.index else "--"
+    header = (" & & " + " & ".join(f"\\multicolumn{{2}}{{|c}}{{$h = {h}$}}" for h in horizons) + " \\\\\n"
+              + "".join(f"\\cline{{{3 + 2 * i}-{4 + 2 * i}}}" for i in range(len(horizons))) + "\n"
+              "Model Specification & States ($K$) & " + " & ".join("RMSE & MAPE (\\%)" for _ in horizons) + " \\\\")
+    blocks = []
+    for slug, label in MODELS.items():
+        lines = []
+        for i, k in enumerate(sorted(states)):
+            cells = [label if i == 0 else "", str(k)]
+            for h in horizons:
+                cells += [cell((slug, k, h), "RMSE", 1), cell((slug, k, h), "MAPE", 2)]
+            lines.append(" & ".join(cells) + " \\\\")
+        blocks.append("\n".join(lines))
+
+    caption = (f"Out-of-sample forecast comparison for $K = {min(states)}, \\dots, {max(states)}$ states. "
+               f"RMSE (ppm) and MAPE of the $h$-steps-ahead forecasts on the {SPLIT_NAMES[split]} set.")
+    return table_env("ll" + "|rr" * len(horizons), header, blocks, caption, name)
+
+
+def default_name(results_dir: str) -> str:
+    """e.g. `model_comparison_room_015_calibrated_anchor`."""
+    return "_".join(["model_comparison", *folder_parts(results_dir)])
+
+
+def default_forecast_name(results_dir: str, split: str) -> str:
+    """e.g. `forecast_comparison_room_015_calibrated_anchor_val`."""
+    return "_".join(["forecast_comparison", *folder_parts(results_dir), split])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("results_dir", help="folder holding the states_{K}/ subfolders")
     parser.add_argument("--states", "-K", type=int, nargs="+", default=[3, 4, 5, 6])
-    parser.add_argument("--horizon", "-H", type=int, default=6, help="forecast horizon in steps (default 6)")
+    parser.add_argument("--horizons", "-H", type=int, nargs="+", default=[1, 2, 4, 6, 8],
+                        help="forecast horizons in steps (default 1 2 4 6 8)")
     parser.add_argument("--split", choices=SPLIT_NAMES, default="val")
-    parser.add_argument("--name", help="table file name in Thesis/Tables/ (default: from the folder, split and horizon)")
+    parser.add_argument("--name", help="in-sample table file name in Thesis/Tables/ (default: from the folder)")
+    parser.add_argument("--forecast-name",
+                        help="forecast table file name in Thesis/Tables/ (default: from the folder and split)")
     args = parser.parse_args()
 
-    metrics = load_metrics(args.results_dir, args.split)
-    metrics = metrics[metrics["horizon"] == args.horizon][["K", "slug", "RMSE", "MAPE"]]
-    table = fit_summary(args.results_dir, args.states).merge(metrics, on=["K", "slug"], how="left")
+    table = fit_summary(args.results_dir, args.states)
     lrt = add_lrt(table)
+    metrics = load_metrics(args.results_dir, args.split)
+    metrics = metrics[metrics["K"].isin(args.states) & metrics["horizon"].isin(args.horizons)]
     print(table.drop(columns="n").to_string(index=False))
     print(lrt.to_string(index=False))
+    print(metrics.pivot(index=["slug", "K"], columns="horizon", values="RMSE").to_string())
 
-    name = args.name or default_name(args.results_dir, args.split, args.horizon)
+    name = args.name or default_name(args.results_dir)
     path = THESIS_TABLES_DIR / f"{name}.tex"
-    path.write_text(to_latex(table, lrt, args.horizon, args.split, name))
+    path.write_text(in_sample_latex(table, lrt, name))
+    print(f"wrote {path}")
+
+    forecast_name = args.forecast_name or default_forecast_name(args.results_dir, args.split)
+    path = THESIS_TABLES_DIR / f"{forecast_name}.tex"
+    path.write_text(forecast_latex(metrics, args.states, args.horizons, args.split, forecast_name))
     print(f"wrote {path}")

@@ -1,0 +1,6 @@
+[0] Config.pm:308> INFO - This is Biber 2.20 running in TOOL mode
+[0] Config.pm:311> INFO - Logfile is '/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/bibliography.bib.blg'
+[27] biber-darwin:340> INFO - === Thu Dec  3, 2026, 10:36:24
+[39] Biber.pm:4650> INFO - Looking for bibtex file '/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/bibliography.bib'
+[39] bibtex.pm:1713> INFO - LaTeX decoding ...
+[45] bibtex.pm:1519> INFO - Found BibTeX data source '/Users/madshaakonsson/Desktop/7-semester/hmm-modelling/Thesis/bibliography.bib'

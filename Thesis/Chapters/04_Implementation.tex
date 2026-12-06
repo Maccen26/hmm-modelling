@@ -1,23 +1,467 @@
-\chapter{Implementation}
-This section provides an overview of what envoriment was used to implement the
-models, what libraries were used and why, how the classes were designed.
-\section{Coding envoriment}
-The implementation of the HMM models is in Python 3.11 and is split into two
-parts: a model library, which contains the HMMs themselves, and a set of
-scripts that clean the data, fit the models and evaluate them. The model
-library only depends on a small numerical stack:
+\chapter{Methodology}
+This chapter describes the experimental setup used to train, validate and test
+the models. It explains how the models were analysed, and how they were used in
+a simulation study to estimate the amount of feedback needed to estimate a
+thermal comfort curve. It also describes the coding environment, the libraries
+used and the reasons for choosing them.
+Each section refers to the files containing the corresponding code, so that the
+reader can run them.
+\section{Evaluation of Fit}
+\subsection{Train-Validation-Test split} 
+The models are structured such that they can learn online, and because it is important for the models to be able to predict future occupancy, it has been chosen to split the data into a training (65\%), validation (15\%) and test set. 
+The split is visualised in \cref{fig:room_015_split}.
+\input{Plots/data/room_015_split.tex}
+In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $\mathcal{Y}_{\text{val}}$ and $\mathcal{Y}_{\text{test}}$, where $\mathcal{Y} = (\mathcal{Y}_{\text{train}},\mathcal{Y}_{\text{val}}, \mathcal{Y}_{\text{test}}$) denotes the whole observed sequence. 
+
+\subsection{Out-of-sample}
+To evaluate the predictive performance of the models, the forecasts $\hat{y}_t$ are compared
+with the observations $y_t$ over $N$ forecasted time points.
+
+\subsubsection{Root mean square error}
+The root mean square error (RMSE) is defined as
+\begin{equation}
+    \mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{t=1}^{N} \left( y_t - \hat{y}_t \right)^2 },
+\end{equation}
+and measures the typical size of the forecast error in the unit of the data (ppm). Because the
+errors are squared, large errors are penalised more heavily than small ones.
+
+\subsubsection{Mean absolute percentage error}
+The mean absolute percentage error (MAPE) is defined as
+\begin{equation}
+    \mathrm{MAPE} = \frac{100}{N} \sum_{t=1}^{N} \left| \frac{y_t - \hat{y}_t}{y_t} \right|,
+\end{equation}
+and measures the average forecast error relative to the observed level in percent.
+
+\subsection{Emission forecasting} \label{sec:emission-forecasting}
+Given the filtered state distribution $\mathbf{u}_{T|T}$ at the last observed time $T$ and a
+forecast horizon $H$ corresponding to $h$ time steps, the state distribution is propagated
+$h$ steps forward through the transition matrices,
+\begin{equation}
+    \mathbf{u}_{T+h|T} = \mathbf{u}_{T|T}\, \Gamma_{T+1} \Gamma_{T+2} \cdots \Gamma_{T+h}.
+\end{equation}
+The forecast is then the mean of the state-dependent emission means, weighted by the
+predicted state probabilities,
+\begin{equation}
+    \hat{y}_{T+h} = \sum_{i=1}^{k} u_{T+h|T}(i)\, \mu_i.
+\end{equation}
+For the autoregressive models, the state-dependent means depend on the previous emission,
+so instead of predicting $h$ steps ahead directly, the forecast is computed one step at a time.
+The first step is forecast from the last observed emission $y_T$; this forecast is then used to
+predict the second step, and so on up to step $h$. Each forecast is thus computed recursively
+from the previous forecast or observed emission,
+\begin{equation}
+    \mu_i(T+s) = \mu_i + \phi_i \left( \hat{y}_{T+s-1} - \mu_i \right), \qquad s = 1, \dots, h, \qquad \hat{y}_T = y_T,
+\end{equation}
+where $\mu_i(T+s)$ replaces $\mu_i$ in the weighted mean at step $s$.
+
+\subsection{In-sample}
+\subsubsection{Forecast Pseudo-residuals}
+To assess the goodness-of-fit, the pseudo-residuals
+\parencite[Sec.~6.2]{zucchini2016} are used. The pseudo-residuals are defined as
+\begin{equation}
+    r_t = \Phi^{-1}\left(F_{t|t-1}(y_t \mid y_{1:t-1})\right),
+\end{equation}
+where $\Phi^{-1}$ is the inverse of the standard normal cumulative distribution function (CDF)
+and $F_{t|t-1}(y_t \mid y_{1:t-1})$ is the one-step-ahead predictive CDF of the observation $y_t$ given
+the previous observations $y_{1:t-1}$. By summing over the possible states, 
+it is a mixture of the state-dependent CDFs $F_i$, 
+weighted by the one-step-ahead predictive state distribution,
+\begin{equation}
+    F_{t|t-1}(y_t \mid y_{1:t-1}) = \sum_{i=1}^{k} u_{t|t-1}(i)\, F_i(y_t),
+    \qquad \mathbf{u}_{t|t-1} = \mathbf{u}_{t-1|t-1}\, \Gamma_t,
+\end{equation}
+where $F_i$ is the cumulative distribution function of the emission density $p_i$ associated
+with state $i$. The pseudo-residuals are expected to be
+independently and identically distributed (i.i.d.) standard normal if the model is correctly specified. 
+Therefore, the pseudo-residuals can be used to assess 
+the goodness-of-fit of the model by checking 
+whether they are normally distributed and uncorrelated. 
+
+\subsubsection{Information criteria} \label{sec:aic}
+To compare the goodness-of-fit of different models,
+the Akaike information criterion (AIC), 
+the Bayesian information criterion (BIC) and the likelihood ratio test (LRT) are used.
+Let $\hat{L}$ denote the maximised likelihood of a model, $k$ the number of
+estimated parameters and $T$ the number of observations.
+
+The AIC \parencite[Sec.~6.1]{zucchini2016} is defined as
+\begin{equation}
+    \mathrm{AIC} = 2k - 2\ln \hat{L},
+\end{equation}
+and the BIC \parencite[Sec.~6.1]{zucchini2016} as
+\begin{equation}
+    \mathrm{BIC} = k \ln T - 2\ln \hat{L}.
+\end{equation}
+Both criteria reward a high likelihood and penalise the number of parameters,
+and the model with the lowest value is preferred. Since $\ln T > 2$ for $T > 7$,
+the BIC penalises additional parameters more heavily than the AIC and therefore
+tends to favour simpler models.
+
+\subsubsection{Likelihood ratio test}
+The likelihood ratio test (LRT) compares two nested models, where the simple model
+is a restricted version of the complex model \parencite[Sec.~9.5]{pawitan2001}.
+The test statistic is
+\begin{equation}
+    W = 2\left[\ell(\hat{\theta}) - \ell(\hat{\theta}_0)\right]
+    \sim \chi^2_p,
+\end{equation}
+where $\ell(\hat{\theta})$ and $\ell(\hat{\theta}_0)$ are the maximised
+log-likelihoods of the complex and the simple model, and $p$ is the difference in
+the number of parameters. The simple model is rejected at the 5\% level when
+$W > \chi^2_{p,0.95}$. 
+
+\section{Model Fitting}
+\subsection{Seeding of models}
+It is known that the optimisation problem of an HMM is typically non-linear with multiple local maxima \parencite[Sec.~3.4]{zucchini2016}.
+\\
+This means that the initial starting values of our working parameters $\psi$ matter a lot, as, 
+depending on the optimiser, it is random which local maximum the optimiser ends up in. 
+Therefore, it is important to try different initial starting points.
+To find different local maxima, a warm start from the previous model and 10 random initialisations from the data are used. 
+The warm starts are always based on the base model, where the newly introduced parameters are set deterministically or from the data.
+The methods for initialising the models will now be introduced. 
+\paragraph{Seeded starts.}
+Let $\mathcal{Y}_{\text{train}}$ be the training observations, $s_y$ their sample standard
+deviation, $N_{\text{states}} = |\mathcal{S}|$ be the number of states and $\hat{Q}_y(p)$ their empirical $p$-quantile. The seeded starts for the models are
 \begin{itemize}
-    \item \textbf{JAX} (0.9.0) \parencite{jax2018}. All model computations,
-    i.e.\ the emission densities, the transition matrices and the forward
-    algorithm, are written in JAX. JAX provides automatic differentiation, so
+    \item \textbf{HMM:} the means are placed at evenly spaced quantiles,
+    $\mu_i = \hat{Q}_y(p_i)$ with $p_i$ running from $0.05$ to $0.95$ in $N_{\text{states}}$
+    equal steps, every state gets the standard deviation $\sigma_i = s_y$, and
+    the transition matrix is $\Gamma = 0.7\, I + \frac{0.3}{N_{\text{states}}} \mathbf{1}\mathbf{1}^{T}$.
+    \item \textbf{HMM($\beta$):} the emission and the transition matrix of the
+    selected HMM, with the transition matrix used as the intercepts
+    $\tilde{\xi}_{ij}$ and every covariate effect set to $\beta_{ij} = 0.05$.
+    Before the transition matrix is converted to logits, its entries are
+    floored at $10^{-8}$ and the rows renormalised, since an entry that has
+    underflowed to zero would give an infinite logit.
+    \item \textbf{AR(1)-HMM:} the means, standard deviations and transition
+    matrix of the selected HMM, with every AR coefficient set to $\phi_i = 0.05$.
+    \item \textbf{AR(1)-HMM($\beta, 1$):} the emission of the selected AR(1)-HMM
+    combined with the transition (intercepts and $\beta$) of the selected
+    HMM($\beta, 1$).
+\end{itemize}
+
+
+\paragraph{Random starts.}
+The random starts draw every parameter independently:
+\begin{itemize}
+    \item \textbf{Means:} $n$ probability levels are drawn from
+    $\mathcal{U}(0.02, 0.98)$ and sorted, and the means are the empirical
+    quantiles of the training data at these levels. A small offset of
+    $(i-1) \cdot 10^{-3} s_y$ is added to $\mu_i$, so the means stay strictly
+    increasing as required by \cref{eq:mu-reparam}, even if two levels land
+    on the same quantile.
+    \item \textbf{Standard deviations:} $\sigma_i = s_y \, u_i$ with
+    $u_i \sim \mathcal{U}(0.1, 1)$.
+    \item \textbf{Transition matrix:} a diagonal-heavy random matrix,
+    \begin{equation}
+        \Gamma = 0.8\, I + 0.2\, D, \qquad D_{i\cdot} \sim \operatorname{Dirichlet}(1, \dots, 1),
+    \end{equation}
+    where each row of $D$ is drawn uniformly on the probability simplex, so
+    each row of $\Gamma$ sums to one and has a diagonal entry of at least $0.8$.
+    \item \textbf{AR coefficients} (AR(1) models only): $\phi_i \sim \mathcal{U}(0, 0.95)$.
+    \item \textbf{Covariate effects} ($\beta$ models only): every entry of
+    $\beta_{ij}$ is drawn from $\mathcal{N}(0, 0.5^2)$.
+\end{itemize}
+The models are fitted in a chain of 
+$$
+\text{HMM} \rightarrow \text{HMM}(\beta) \rightarrow \text{AR(1)-HMM} \rightarrow \text{AR(1)-HMM}(\beta) 
+$$
+Given that the chain is fitted for the $k$'th time and that the model is the $m$'th model in the chain with $N_{\text{states}}$ states, the random number generator is seeded with $(N_{\text{states}}, m, k)$. 
+The random starts are therefore
+reproducible and differ between models and between numbers of states.
+
+\subsection{Decision rules for choosing fitted models on training data}
+When fitting the models, some selection rules have been applied to rule out models that reach a degenerate parameter fit. The models are then selected on a scoring rule that focuses on the average RMSE performance across 8 steps on the validation set. For each horizon
+$h \in H=\{1, 2, 4, 6, 8\}$ (from 30 minutes to 4 hours
+ahead), the fitted model makes the rolling $h$-step-ahead forecasts over the
+validation set as described in \cref{sec:emission-forecasting}. 
+The score of a start is the mean
+RMSE over the horizons,
+\begin{equation}
+    \text{score} = \frac{1}{|H|} \sum_{h \in H} \mathrm{RMSE}_h,
+\end{equation}
+and the start with the lowest score is selected. If every start is rejected, the
+search stops with an error.
+
+
+The models were fitted with an L-BFGS algorithm using optax. This algorithm was selected due to the problem being an unconstrained one. The optimiser was run with 10,000 steps and a stopping rule of $\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\geq\; \varepsilon$, where $ \varepsilon = 10^{-6}$ and $g(\theta)$ is the objective function handed to the optimiser.
+
+\paragraph{Selection rules.}
+Before scoring, starts whose fit has collapsed onto a degenerate solution are
+rejected. A fitted start is rejected if any of the following holds:
+\begin{enumerate}
+    \item the fit raised an error or returned non-finite parameters,
+    \item an AR coefficient satisfies $\phi_i \geq 0.999$, i.e.\ the state has
+    a unit root and behaves as a random walk,
+    \item a standard deviation satisfies $\sigma_i < 1$ ppm, i.e.\ the state
+    has collapsed onto a single point, where the likelihood is unbounded,
+    \item a standard deviation satisfies $\sigma_i > 10^4$ ppm, i.e.\ the state
+    has turned into a flat catch-all state, as the $\text{CO}_2$ level never
+    spans this range,
+    \item two states $i$ and $j$ are duplicates, defined as means that differ by
+    less than 1\%, $|\mu_i - \mu_j| < 0.01 \max(|\mu_i|, |\mu_j|)$, together
+    with standard deviations within a factor of 1.5,
+    $\max(\sigma_i, \sigma_j) / \min(\sigma_i, \sigma_j) < 1.5$,
+    \item the forecasts on the validation set are not finite.
+\end{enumerate}
+
+
+\section{State Characterisation with FFBS Setup}\label{sec:ffbs-setup}
+The hidden states of a fitted model are not observed, so they are characterised
+by sampling state paths from their posterior distribution with FFBS, as described in \cref{sec:theory-ffbs}. This makes it possible to analyse how the values behave based on the uncertainty associated with the underlying state. The analysis is done for the fitted
+AR(1)-HMM($\beta$) with 3 and 4 states and uses the parameters from the training fit without
+refitting. The forward algorithm is run over the whole observed series $\mathcal{Y}$.
+%The setup simulated a $100{,}000$ state paths
+%$S^{(p)}_{1:T}$, $p = 1, \dots, P$, are drawn from
+%$P(S_{1:T} \mid y_{1:T}, \theta)$. 
+Sampling the paths, instead of computing a single most likely path, means that simple summary statistics can be computed with spread across the paths. 
+This makes it possible to analyse certain characteristics and the uncertainty of these statistics. \\
+For each state $i$ and path $p$, let the indicator function $\mathds{1}^{(p)}_t(i)$ denote whether path $p$ visited state $i$ at time $t$. Then the mean observed $\text{CO}_2$ level, the mean drift $y_t - y_{t-1}$ in the state, which shows whether the $\text{CO}_2$ level rises or falls while the room is in the state, and the share of time spent in each state $s$ for each path $p$ are computed.
+\begin{align}
+    \bar{y}^{(p)}_i &= \frac{\sum_{t=1}^{T} y_t\, \mathds{1}^{(p)}_t(i)}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)},
+    &
+    d^{(p)}_i &= \frac{\sum_{t=2}^{T} (y_t - y_{t-1})\, \mathds{1}^{(p)}_t(i)}{\sum_{t=2}^{T} \mathds{1}^{(p)}_t(i)},
+    &
+    \pi^{(p)}_i &= \frac{1}{T} \sum_{t=1}^{T} \mathds{1}^{(p)}_t(i).
+\end{align}
+Each statistic is reported as its mean over the paths together with
+the 2.5\% and 97.5\% quantiles across the paths. To also show the spread of
+the drift within a state, the drifts of all paths are pooled into one series,
+in which $y_t - y_{t-1}$ occurs once for every path that is in state $i$ at
+time $t$, and the 25\% and 75\% quantiles of this pooled series are reported.
+\bigskip
+
+To show how the states follow the covariates, a daily state profile is computed
+from the paths, separately for the working days and for the off days, where the
+off-day covariate is active (weekends and Danish public holidays). Let
+$\mathcal{T}_h$ be the time steps of the day type at time of day $h$ and
+$D_h = |\mathcal{T}_h|$ the number of such days. The profile is first computed
+within each path, by averaging over the days, and then summarised across the
+paths,
+\begin{align}
+    p^{(p)}_h(i) &= \frac{1}{D_h} \sum_{t \in \mathcal{T}_h} \mathds{1}^{(p)}_t(i),
+    &
+    \bar{p}_h(i) &= \frac{1}{P} \sum_{p=1}^{P} p^{(p)}_h(i),
+\end{align}
+where $p^{(p)}_h(i)$ is the share of the days on which path $p$ is in state $i$
+at time of day $h$, and $\bar{p}_h(i)$ is its mean over the $P$ paths. The
+profile is reported as $\bar{p}_h(i)$ together with the 2.5\% and 97.5\%
+quantiles of $\{p^{(p)}_h(i)\}_{p=1}^{P}$ across the paths, such that the band
+shows how much the daily profile varies between the sampled paths.
+
+Finally, the paths are used to estimate how often feedback is given in each
+state. The occupant feedback is binned onto the 30-minute time steps of the
+series, such that $f_t = 1$ if at least one feedback was given in step $t$ and
+$f_t = 0$ otherwise. For each path, the number of feedbacks given in state $i$
+and the probability of feedback given the state are
+\begin{equation}
+    n^{(p)}_i = \sum_{t=1}^{T} f_t\, \mathds{1}^{(p)}_t(i),
+    \qquad
+    p^{(p)}_i = \frac{n^{(p)}_i}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)}.
+\end{equation}
+The mean of $p^{(p)}_i$ over the paths is used as the true feedback
+probability of each state in the sample size simulation in
+\cref{sec:sample-size-setup}.
+
+%\paragraph{Feedback rates from the smoothed probabilities.}
+%The feedback rates can also be estimated without sampling paths, by weighting
+%each step's feedback with the smoothed state probability
+%$\gamma_t(i) = P(S_t = i \mid y_{1:T}, \theta)$ from \cref{eq:smoothed},
+%computed over the whole observed series. The expected number of feedbacks given
+%in state $i$, the expected number of steps spent in state $i$ and the
+%probability of feedback given the state are then
+%\begin{equation}
+%    F_i = \sum_{t=1}^{T} f_t\, \gamma_t(i),
+%    \qquad
+%    W_i = \sum_{t=1}^{T} \gamma_t(i),
+%    \qquad
+%    \hat{p}_i = \frac{F_i}{W_i}.
+%\end{equation}
+%Since $\mathds{1}^{(p)}_t(i)$ averaged over the paths converges to
+%$\gamma_t(i)$, $\hat{p}_i$ is the point estimate that the path-based estimate
+%approximates. As a step with an uncertain state counts as less than one
+%observation, the standard error uses the effective sample size
+%$n_{\text{eff},i} = W_i^2 / \sum_{t=1}^{T} \gamma_t(i)^2$, which equals the
+%number of steps in state $i$ if every state is known with certainty,
+%\begin{equation}
+%    \operatorname{se}(\hat{p}_i) = \sqrt{\frac{\hat{p}_i (1 - \hat{p}_i)}{n_{\text{eff},i}}},
+%\end{equation}
+%and the 95\% confidence interval is
+%$\hat{p}_i \pm 1.96 \operatorname{se}(\hat{p}_i)$, with the lower bound clipped
+%at zero. The standard error treats the steps as independent and the model
+%parameters as known, so it does not account for autocorrelation in the
+%feedback or the uncertainty of the fit.
+%
+The paths are sampled by \texttt{drivers/simulation/sample\_paths.py}, the
+state statistics are computed by \texttt{drivers/simulation/state\_analysis.py},
+the daily profiles by \texttt{drivers/simulation/daily\_state\_bands.py}, and the
+feedback probabilities by \texttt{drivers/simulation/feedback\_states.py}.
+
+\section{Generating Emission Sequences}\label{sec:emission-generation}
+This section describes how synthetic data can be generated from a fitted HMM. First, a path
+$\mathcal{S} = (S_1, \dots, S_T)$ is sampled from the Markov chain, by drawing the first state
+from the initial distribution and each following state from the row of the transition matrix
+belonging to the previous state,
+\begin{equation}
+    S_1 \sim \pi, \qquad S_t \mid S_{t-1} = i \sim \Gamma_t(i, \cdot), \quad t = 2, \dots, T.
+\end{equation}
+Then, for each state in the path, an emission is sampled from the emission density of that state,
+\begin{equation}
+    Y_t \mid S_t = i \sim p_i, \quad t = 1, \dots, T.
+\end{equation}
+In this project, $p_i$ is the Gaussian density $\mathcal{N}(\mu_i, \sigma_i^2)$ with the fitted
+mean $\mu_i$ and standard deviation $\sigma_i$ of state $i$.
+Repeating this gives any number of independent paths with corresponding emission sequences.
+
+For the autoregressive models, the emission density depends on the previous emission. At
+$t = 1$ there is no previous emission, so the state mean is used in its place,
+$y_0 = \mu_{S_1}$, and the following emissions are sampled forward using the previously
+sampled emission,
+\begin{equation}
+    Y_t \mid S_t = i,\, Y_{t-1} = y_{t-1} \sim
+    \mathcal{N}\!\left( \mu_i + \phi_i \left( y_{t-1} - \mu_i \right),\, \sigma_i^2 \right),
+    \quad t = 1, \dots, T.
+\end{equation}
+
+\subsection{Sample Size Determination for the Thermal Comfort Curve}\label{sec:sample-size-setup}
+The aim of the simulation study is to determine how many feedback samples are
+needed before the thermal comfort curve of a room can be estimated, and how long
+the room has to be monitored to collect them. \\
+
+It is done by simulating $R = 200$ datasets, where each dataset is simulated one 30-minute time step at a time from the fitted AR(1)-HMM($\beta$) until it holds $N_{\max} = 300$ feedbacks. For each dataset, the 
+following has been done: 
+
+\begin{enumerate}
+    \item \textbf{State and $\text{CO}_2$.} The state follows the fitted Markov
+    chain. The first state is drawn from $u_0 \Gamma^{(0)}$ with the uniform
+    initial distribution $u_0$, and the following states from
+    $S_t \mid S_{t-1} = i \sim \Gamma^{(t)}(i, \cdot)$. The covariates of the
+    transition matrices are those of an ordinary Monday-to-Sunday week without
+    holidays, repeated for as many weeks as needed. The $\text{CO}_2$ level is
+    drawn from the AR(1) emission of the state, as described in
+    \cref{sec:emission-generation},
+    \begin{equation}
+        y_t = \mu_{S_t} + \phi_{S_t} (y_{t-1} - \mu_{S_t}) + \sigma_{S_t} \varepsilon_t,
+        \qquad \varepsilon_t \sim \mathcal{N}(0, 1).
+    \end{equation}
+    \item \textbf{Feedback.} Whether feedback is given depends only on the
+    state, $f_t \mid S_t = i \sim \operatorname{Bernoulli}(p_i)$, where $p_i$ is
+    the probability of feedback given state $i$ estimated from the room's
+    sampled state paths in \cref{sec:ffbs-setup}.
+    \item \textbf{Temperature.} The indoor temperature is drawn as
+    $T_t \sim \mathcal{U}(15, 25)$\,°C, independently of the state, the
+    $\text{CO}_2$ level and the feedback.
+    \item \textbf{Temperature Vote.} Given a feedback and a temperature of a room, an ordinal logistic model is used to sample a category of the feedback for the occupant. This then makes it possible to determine the number of category votes needed to estimate the true underlying comfort curve. 
+    The true comfort curves are assumed to be 
+    \begin{equation*}
+        \underbrace{(-\infty, 17)}_{\text{opt0}} \;
+        \underbrace{[17, 19)}_{\text{opt1}} \;
+        \underbrace{[19, 21)}_{\text{opt2 (comfortable)}} \;
+        \underbrace{[21, 23)}_{\text{opt3}} \;
+        \underbrace{[23, \infty)}_{\text{opt4}},
+    \end{equation*}
+    with the cutoff temperature points $c = (17, 19, 21, 23)$\,°C. \\
+    The simulation is run with two beta coefficients, namely $\beta = (1, 2)$, to see how the parametrisation affects the uncertainty. 
+    The probability of drawing a category $j$ is then defined as in \cref{eq:ordinal-category-prob}.
+    \item \textbf{Filtering of datasets.} For each number of votes $N$, the ordinal logistic model is fitted to the
+    first $N$ votes of each dataset. A dataset is left out at that $N$ if
+    \begin{itemize}
+        \item one of the five categories has no votes, since every cut-point needs votes on both sides to be estimated, or
+        \item the fit does not converge. This happens when the votes are perfectly separated by temperature, so
+        $\hat{\beta}$ grows without bound.
+    \end{itemize}
+    Fits with an estimated slope $\hat{\beta} \leq 0$ are kept, since they are what the votes give. The cut-points
+    $c_j = \tau_j / \hat{\beta}$ then come out in reverse order, which shows up as outliers in the spread of the
+    estimates.
+    Leaving out datasets mainly happens for small $N$, where a category is easily missed. The estimates at small $N$ are therefore
+    based only on the datasets that got a vote in every category, and the mean and quantiles are only shown where
+    at least half of the datasets are kept.
+\end{enumerate}
+This simulation design makes three simplifying assumptions, which are: \\ 1) the temperature is uniform over the range of the cut-points and it does not depend on the state of the room,\\ 2) the decision to give feedback does not depend on the temperature but only on the state in the Markov chain, and \\ 3) feedback on temperature only depends on the temperature of the room. 
+
+%\paragraph{Estimation.}
+%Each dataset is cut at its $N$'th vote, at time step $t_N$, for
+%$N = 5, 10, \dots, 300$, and the following quantities are estimated from the
+%data up to $t_N$, as an experiment stopped at that point would have to:
+%\begin{itemize}
+%    \item \textbf{Feedback probabilities.} The states are not observed, so each
+%    step's feedback is weighted by the smoothed state probability
+%    $\gamma_t(i) = P(S_t = i \mid y_{1:t_N}, \theta)$, computed under the true
+%    model from the $\text{CO}_2$ observed up to $t_N$,
+%    \begin{equation}
+%        \hat{p}_i = \frac{\sum_{t \leq t_N} f_t\, \gamma_t(i)}{\sum_{t \leq t_N} \gamma_t(i)}.
+%    \end{equation}
+%    The same estimator with $\gamma_t(i)$ replaced by the indicator of the true
+%    state, $\mathds{1}[S_t = i]$, is computed as a best case in which the states
+%    are known.
+%    \item \textbf{Comfort curve.} An ordinal logistic regression is fitted to the
+%    (temperature, vote) pairs of the first $N$ votes by maximum likelihood with
+%    \texttt{OrderedModel} from \texttt{statsmodels}, with the temperatures
+%    centred at 20\,°C. The fitted slope $\hat{\beta}$ and cut-offs
+%    $\hat{\tau}_k$ are converted back to temperatures, giving the cut-points
+%    $\hat{c}_k = 20 + \hat{\tau}_k / \hat{\beta}$ and the scale
+%    $\hat{\kappa} = 1/\hat{\beta}$. The comfort band is the category opt2, with
+%    centre $(\hat{c}_2 + \hat{c}_3)/2$ and width $\hat{c}_3 - \hat{c}_2$. The fit
+%    is only used once every category has received at least one vote, and a fit
+%    that does not converge or has a singular Hessian counts as failed.
+%\end{itemize}
+%
+%\paragraph{Test and power.}
+%The comfort curve can be used when its categories can be told apart, i.e.\
+%when each of the inner bands opt1, opt2 and opt3 has a width that is
+%significantly larger than zero. The width of band $k$ is
+%$w_k = c_{k+1} - c_k$, $k = 1, 2, 3$. \texttt{statsmodels} parameterises the
+%cut-offs by $\tau_1$ and the log-differences $\log(\tau_{k+1} - \tau_k)$, so
+%$\log \hat{w}_k = \log(\hat{\tau}_{k+1} - \hat{\tau}_k) - \log \hat{\beta}$, and
+%its standard error $\operatorname{se}(\log \hat{w}_k)$ follows from the
+%covariance matrix of the parameter estimates by the delta method. Since
+%$\operatorname{se}(\hat{w}_k) \approx \hat{w}_k \operatorname{se}(\log \hat{w}_k)$,
+%the Wald statistic is
+%\begin{equation}
+%    z_k = \frac{\hat{w}_k}{\operatorname{se}(\hat{w}_k)} = \frac{1}{\operatorname{se}(\log \hat{w}_k)},
+%\end{equation}
+%and the one-sided test of $w_k > 0$ rejects at the 5\% level when
+%$z_k > 1.645$. As $\hat{w}_k$ is positive by construction, the test is in
+%practice a requirement on the precision of the band widths: a band is
+%distinguished when its width has a relative standard error below
+%$1/1.645 \approx 0.61$. The bands are all distinguishable when the tests of
+%all three bands reject. A failed fit counts as not rejecting.
+%
+%The power at $N$ is the share of the $R$ datasets in which the test rejects.
+%The number of votes needed is the smallest $N$ from which the power stays at
+%or above 80\% for all larger $N$ on the grid. It is converted to a monitoring
+%time by the mean over the datasets of the time to the $N$'th vote,
+%$(t_N + 1)/336$ weeks, as one week holds 336 time steps of 30 minutes. The
+%power at the number of feedbacks actually observed in the room is also
+%reported.
+%
+%The vote temperatures do not depend on the state, so the comfort curve
+%estimates and the power depend only on the number of votes $N$. The HMM enters
+%through the time it takes to collect $N$ votes, which is set by how much time
+%the room spends in each state and by the feedback probabilities $p_i$, and
+%through the estimation of $\hat{p}_i$, which depends on how well the states can
+%be recovered from the $\text{CO}_2$ level.
+%
+%The simulation is implemented in \texttt{drivers/simulation/sample\_size.py},
+%and the plots are made by \texttt{drivers/simulation/plot\_sample\_size.py}.
+%
+\section{Coding environment}
+This section provides an overview of the coding environment and the libraries used and why they were chosen. \\
+\bigskip
+
+The implementation of the HMM models is in Python 3.11, and uv \parencite{uv} is used as the package manager.
+The exact versions of every library are recorded in a lock file, so the environment can be reproduced with
+a single \texttt{uv sync} command in the terminal, and uv also installs the pinned Python
+version. \\
+The codebase is split into a model library, 
+which contains the HMMs themselves in the directory \texttt{/src}, and a set of
+scripts that clean the data, fit the models and evaluate them in the directory \texttt{/drivers}. The model
+library only depends on a small set of libraries. 
+\begin{itemize}
+    \item \textbf{JAX} (0.9.0) \parencite{jax2018}. All model computations (the emission densities, the transition matrices and the forward algorithm) are written in JAX. JAX provides automatic differentiation, so
     the gradient of the log-likelihood with respect to every model parameter is
-    obtained without deriving it by hand. This is what allows the models to be
-    fitted by direct numerical optimisation of the likelihood instead of the
-    classical Baum-Welch (EM) algorithm, and it makes it cheap to add new
-    emission or transition types, since no new update equations have to be
-    derived. JAX also just-in-time compiles the code, and the recursion over
-    time in the forward algorithm is written with \texttt{jax.lax.scan}, which
-    keeps the fitting fast. Since the likelihood is numerically sensitive, all
+    obtained without deriving it by hand. Since the likelihood is numerically sensitive, all
     computations are done in 64-bit floating point.
     \item \textbf{Equinox} (0.13.7) \parencite{kidger2021equinox}. Equinox lets
     the model classes be written as ordinary Python classes that are at the same
@@ -26,25 +470,20 @@ library only depends on a small numerical stack:
     are used to freeze selected parameters during a fit.
     \item \textbf{Optax} (0.2.8) \parencite{deepmind2020jax}. Optax provides the
     optimisers that minimise the negative log-likelihood. The default is the
-    quasi-Newton method L-BFGS, while first-order gradient methods such as Adam
-    are available as an alternative.
+    quasi-Newton method L-BFGS. 
     \item \textbf{NumPy} (2.2) \parencite{harris2020numpy} for array handling
     outside of the JAX code.
 \end{itemize}
 The scripts around the library additionally use the following libraries:
 \begin{itemize}
     \item \textbf{pandas} (3.0) for loading, cleaning and aggregating the
-    $\text{CO}_2$ time series into 30 minute intervals.
+    $\text{CO}_2$ time series into 30-minute intervals.
     \item \textbf{Matplotlib} (3.10) and \textbf{seaborn} (0.13) for all
     figures.
     \item \textbf{statsmodels} (0.14) for the autocorrelation functions and
     QQ-plots used to evaluate the pseudo-residuals of the fitted models.
     \item \textbf{holidays} (0.105) to mark Danish public holidays when
     constructing the time-of-day and weekday covariates.
-    \item \textbf{Requests} (2.34) and \textbf{pyproj} (3.7) to download outdoor
-    humidity data from the open data API of the Danish Meteorological Institute
-    (DMI), where pyproj converts the coordinates of the building into the
-    coordinate system used by DMI.
     \item \textbf{python-dotenv} (1.2) to read the location of the data from a
     local configuration file, so that the data itself is kept out of the code
     repository.
@@ -55,31 +494,31 @@ a single \texttt{uv sync} command, and uv also installs the pinned Python
 version. This ensures that the results in this report can be reproduced with
 the same versions of the libraries that produced them.
 
-\section{Class Design}
-The class design of the model library is shown in \cref{fig:class_design}.
-An HMM is described by a \texttt{HMMParams} object, which is composed of a
-transition model and an emission model. Both are given as abstract base classes,
-\texttt{BaseTransition} and \texttt{BaseEmission}, with the concrete models
-from the theory chapter implemented as subclasses. Because the HMM is
-assembled from these two parts, a new model is obtained by combining an existing
-transition with an existing emission, e.g.\ a covariate-driven transition with
-an autoregressive emission, without writing any new code for the combination.
-
-The remaining classes act on such a parameter object. The inference package
-contains the forward algorithm, which is used both by the negative
-log-likelihood that the solvers minimise, and by the diagnostics and the
-predictions on a fitted model. The solvers, the inference algorithm and the
-prediction are each given by an abstract base class, so an alternative
-optimiser or inference algorithm can be substituted without changing the model
-classes.
-
-\begin{figure}[H]
-    \centering
-    \input{Pictures/class_design.tex}
-    \caption{Class diagram of the model library, grouped into packages.
-    Arrows with an open triangle denote inheritance (dashed: implementation of
-    an interface), filled diamonds composition, open diamonds aggregation, and
-    dashed arrows a call. Abstract classes are written in italics.}
-    \label{fig:class_design}
-\end{figure}
+%\section{Class Design}
+%The class design of the model library is shown in \cref{fig:class_design}.
+%An HMM is described by an \texttt{HMMParams} object, which is composed of a
+%transition model and an emission model. Both are given as abstract base classes,
+%\texttt{BaseTransition} and \texttt{BaseEmission}, with the concrete models
+%from the theory chapter implemented as subclasses. Because the HMM is
+%assembled from these two parts, a new model is obtained by combining an existing
+%transition with an existing emission, e.g.\ a covariate-driven transition with
+%an autoregressive emission, without writing any new code for the combination.
+%
+%The remaining classes act on such a parameter object. The inference package
+%contains the forward algorithm, which is used both by the negative
+%log-likelihood that the solvers minimise, and by the diagnostics and the
+%predictions on a fitted model. The solvers, the inference algorithm and the
+%prediction are each given by an abstract base class, so an alternative
+%optimiser or inference algorithm can be substituted without changing the model
+%classes.
+%
+%\begin{figure}[H]
+%    \centering
+%    \input{Pictures/class_design.tex}
+%    \caption{Class diagram of the model library, grouped into packages.
+%    Arrows with an open triangle denote inheritance (dashed: implementation of
+%    an interface), filled diamonds composition, open diamonds aggregation, and
+%    dashed arrows a call. Abstract classes are written in italics.}
+%    \label{fig:class_design}
+%\end{figure}
 

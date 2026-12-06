@@ -13,7 +13,7 @@ that load on them are flagged.
 
 Writes `{model}_standard_errors.csv` next to the fit.
 
-    uv run python -m drivers.analysis.standard_errors results/room_015/calibrated_anchor/random_search -K 4
+    uv run python -m drivers.analysis.standard_errors results/room_015/calibrated_anchor -K 4
 """
 import jax
 jax.config.update("jax_enable_x64", True)
@@ -41,11 +41,13 @@ def leaf_names(tree) -> list[str]:
 
 
 def natural_vector(params, ys, xs_settings: dict[str, jnp.ndarray]) -> dict[str, jnp.ndarray]:
-    """The natural parameters as jnp arrays (differentiable): mu, sigma, phi, Gamma per covariate setting, beta."""
+    """The natural parameters as jnp arrays (differentiable): mu, sigma, phi, the marginal SD
+    sigma / sqrt(1 - phi^2), Gamma per covariate setting, beta."""
     em, tr = params.emission, params.transition
     out = {"mu": em.mu_vals(0, ys) if hasattr(em, "mu_vals") else em.mu(0, ys), "sigma": em.sigma(0, ys)}
     if hasattr(em, "phi"):
         out["phi"] = em.phi()[0]
+        out["sigma_marginal"] = out["sigma"] / jnp.sqrt(1 - out["phi"] ** 2)
     if hasattr(tr, "beta"):
         out["Gamma (base)"] = tr.base_transition_matrix()
         out |= {f"Gamma ({name})": tr.transition_matrix(x) for name, x in xs_settings.items()}

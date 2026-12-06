@@ -12,7 +12,7 @@ Standard errors are read from `{model}_standard_errors.csv` next to the fit (wri
 `drivers.analysis.standard_errors`) and shown as 95% Wald intervals estimate +- 1.96 SE, clipped to the
 parameter's range (sigma > 0, -1 < phi < 1, 0 <= gamma <= 1); without that file they are left out.
 
-    uv run python -m drivers.analysis.params_table results/room_015/calibrated_anchor/random_search -K 4
+    uv run python -m drivers.analysis.params_table results/room_015/calibrated_anchor -K 4
 """
 import jax
 jax.config.update("jax_enable_x64", True)
@@ -23,10 +23,25 @@ import os
 import numpy as np
 import pandas as pd
 
-from drivers.analysis.show_params import natural
+from drivers.analysis.common import folder_parts
 from drivers.utils import THESIS_TABLES_DIR, load_model, save_thesis_table
+from src.api.v5 import Params
 
 Z = 1.959964  # two-sided 95% normal quantile
+
+
+def natural(params: Params, ys) -> dict[str, np.ndarray]:
+    em, tr = params.emission, params.transition
+    mu = em.mu_vals(0, ys) if hasattr(em, "mu_vals") else em.mu(0, ys)  # AR: means before the AR correction
+    out = {"mu": mu, "sigma": em.sigma(0, ys)}
+    if hasattr(em, "phi"):
+        out["phi"] = em.phi()
+    if hasattr(tr, "base_transition_matrix"):
+        out["Gamma (base, x = 0)"] = tr.base_transition_matrix()
+        out["beta"] = tr.beta
+    else:
+        out["Gamma"] = tr.transition_matrix()
+    return {k: np.asarray(v) for k, v in out.items()}
 
 
 def load_se(path: str) -> dict[str, float]:
@@ -67,6 +82,8 @@ def emission_table(nat: dict[str, np.ndarray], se: dict[str, float]) -> pd.DataF
                           "$\\sigma$ (ppm)": col("sigma", nat["sigma"], "{:.2f}", (0, np.inf))})
     if "phi" in nat:
         table["$\\phi$"] = col("phi", nat["phi"][0], "{:.4f}", (-1, 1))
+        table["$\\sigma / \\sqrt{1 - \\phi^2}$ (ppm)"] = col(
+            "sigma_marginal", nat["sigma"] / np.sqrt(1 - nat["phi"][0] ** 2), "{:.2f}", (0, np.inf))
     return table
 
 
@@ -110,7 +127,7 @@ def transition_latex(blocks: dict[str, tuple[np.ndarray, np.ndarray, str]], capt
             rows.append(" & " + " & ".join(f"{{\\footnotesize {c}}}" if c else "" for c in cis) + " \\\\")
     col_spec = "l" + "|".join(["c" * k] * len(blocks))
     return "\n".join([
-        "\\begin{table}[ht]", "\\centering", "\\begin{adjustbox}{max width=\\textwidth}",
+        "\\begin{table}[H]", "\\centering", "\\begin{adjustbox}{max width=\\textwidth}",
         f"\\begin{{tabular}}{{{col_spec}}}", "\\hline",
         f" & {header} \\\\", rules,
         "From $\\backslash$ To & " + " & ".join([states] * len(blocks)) + " \\\\", "\\hline",
@@ -119,10 +136,8 @@ def transition_latex(blocks: dict[str, tuple[np.ndarray, np.ndarray, str]], capt
 
 
 def default_name(results_dir: str, model: str, states: int) -> str:
-    """e.g. `room_015_calibrated_anchor_random_search_ar1_hmm_beta_1_K4`."""
-    parts = os.path.normpath(results_dir).split(os.sep)
-    parts = parts[parts.index("results") + 1:] if "results" in parts else parts[-3:]
-    return "_".join([*parts, model, f"K{states}"])
+    """e.g. `room_015_calibrated_anchor_ar1_hmm_beta_1_K4`."""
+    return "_".join([*folder_parts(results_dir), model, f"K{states}"])
 
 
 if __name__ == "__main__":
@@ -158,7 +173,7 @@ if __name__ == "__main__":
         caption=f"{room}: estimated working emission parameters {of}. The state means are $\\mu_1 = \\mu_0$ and "
                 f"$\\mu_k = \\mu_{{k-1}} + \\exp(\\log(\\mu_k - \\mu_{{k-1}}))$, "
                 f"$\\sigma = \\exp(\\log \\sigma)$ and $\\phi = 2\\,\\mathrm{{sigmoid}}(\\tilde{{\\phi}}) - 1$.{with_se}",
-        max_width=True))
+        max_width=True, placement="H"))
 
     raw_covariates = list(saved.get("covariate_cols", ()))
     covariates = [c.replace("_", " ").capitalize() for c in raw_covariates]
@@ -177,9 +192,10 @@ if __name__ == "__main__":
     print(em.to_string(index=False))
     print("wrote", save_thesis_table(
         em, name=f"params_emission_{name}", label=f"tab:params_emission_{name}",
-        caption=f"{room}: estimated state means $\\mu$, standard deviations $\\sigma$ and AR(1) coefficients "
-                f"$\\phi$ {of}.{with_se} Intervals for $\\sigma$ and $\\phi$ are clipped to their ranges.",
-        max_width=True))
+        caption=f"{room}: estimated state means $\\mu$, standard deviations $\\sigma$, AR(1) coefficients "
+                f"$\\phi$ and marginal standard deviations $\\sigma / \\sqrt{{1 - \\phi^2}}$ {of}.{with_se} "
+                f"Intervals for $\\sigma$, $\\phi$ and the marginal standard deviation are clipped to their ranges.",
+        max_width=True, placement="H"))
 
     gamma = nat.get("Gamma (base, x = 0)", nat.get("Gamma"))
     if "beta" in nat:

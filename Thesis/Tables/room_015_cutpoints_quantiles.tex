@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{clccccccccccccccc}
+\hline
+ & & \multicolumn{3}{c}{$N = 10$} & \multicolumn{3}{c}{$N = 40$} & \multicolumn{3}{c}{$N = 100$} & \multicolumn{3}{c}{$N = 200$} & \multicolumn{3}{c}{$N = 300$} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11} \cmidrule(lr){12-14} \cmidrule(lr){15-17}
+$\beta$ & Cut-point [°C] & 2.5\,\% & Mean & 97.5\,\% & 2.5\,\% & Mean & 97.5\,\% & 2.5\,\% & Mean & 97.5\,\% & 2.5\,\% & Mean & 97.5\,\% & 2.5\,\% & Mean & 97.5\,\% \\
+\hline
+0.32 & $c_1$ (17) & -4.62 & 14.79 & 29.35 & 9.65 & 16.55 & 19.17 & 14.15 & 16.82 & 18.57 & 15.40 & 16.93 & 18.14 & 15.81 & 16.96 & 17.88 \\
+ & $c_2$ (19) & 7.61 & 18.41 & 25.00 & 16.10 & 18.97 & 21.72 & 16.91 & 18.92 & 20.31 & 17.94 & 18.94 & 20.02 & 18.17 & 18.98 & 19.79 \\
+ & $c_3$ (21) & 16.62 & 21.86 & 31.08 & 18.85 & 21.27 & 25.07 & 19.63 & 21.03 & 22.57 & 19.99 & 21.00 & 22.19 & 20.21 & 21.04 & 21.92 \\
+ & $c_4$ (23) & 15.54 & 26.03 & 43.38 & 20.97 & 23.69 & 32.68 & 21.37 & 23.20 & 26.25 & 21.97 & 23.06 & 24.69 & 22.15 & 23.06 & 24.37 \\
+\hline
+2.32 & $c_1$ (17) & 15.89 & 17.05 & 18.27 & 16.39 & 16.99 & 17.69 & 16.56 & 16.98 & 17.36 & 16.68 & 16.99 & 17.28 & 16.75 & 16.99 & 17.23 \\
+ & $c_2$ (19) & 17.94 & 19.07 & 20.36 & 18.43 & 19.03 & 19.66 & 18.57 & 19.00 & 19.41 & 18.75 & 19.00 & 19.30 & 18.78 & 19.01 & 19.26 \\
+ & $c_3$ (21) & 19.51 & 20.93 & 22.00 & 20.27 & 21.02 & 21.66 & 20.60 & 21.01 & 21.47 & 20.76 & 21.00 & 21.30 & 20.77 & 21.01 & 21.24 \\
+ & $c_4$ (23) & 21.55 & 23.03 & 24.39 & 22.44 & 23.05 & 23.73 & 22.60 & 23.02 & 23.50 & 22.73 & 22.99 & 23.33 & 22.75 & 23.00 & 23.24 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Room 015: 2.5\,\% quantile, mean and 97.5\,\% quantile over the 200 simulated datasets of the estimated cut-points after $N$ votes, for the AR(1)-HMM($\beta$) with $K=3$ states and votes drawn from the ordinal logistic model with $\beta = 0.32$ and $\beta = 2.32$. The true value is given in parentheses.}
+\label{tab:room_015_cutpoints_quantiles}
+\end{table}
