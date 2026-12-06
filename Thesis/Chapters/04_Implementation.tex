@@ -111,6 +111,23 @@ log-likelihoods of the complex and the simple model, and $p$ is the difference i
 the number of parameters. The simple model is rejected at the 5\% level when
 $W > \chi^2_{p,0.95}$. 
 
+\subsection{Parametric bootstrap}\label{sec:bootstrap-ci}
+The uncertainty of the parameter estimates is found with the parametric bootstrap described in
+\textcite[Sec.~3.6.2]{zucchini2016}. From the fitted model, $B = 500$ series of the same length as the training
+data are simulated, using the covariates of the training data, and each series is refitted with the same
+penalised objective, starting from the estimate $\hat{\theta}$. As the means are ordered, the states cannot
+switch labels between the refits. Refits that have not reached a gradient norm below $10^{-2}$ are left out.
+Each refit $\hat{\theta}^{*}_b$ is transformed to its natural parameters $\hat{\eta}^{*}_b = g(\hat{\theta}^{*}_b)$,
+and the variance-covariance matrices of the working and natural parameters are estimated by the sample
+covariance of the refits,
+\begin{equation}
+    \hat{\Sigma}_{\theta} = \frac{1}{B - 1} \sum_{b=1}^{B}
+    \left(\hat{\theta}^{*}_b - \bar{\theta}^{*}\right)\left(\hat{\theta}^{*}_b - \bar{\theta}^{*}\right)^\top,
+\end{equation}
+and likewise for $\hat{\Sigma}_{\eta}$. The 95\% CI of a parameter is the percentile interval, given by the
+2.5\% and 97.5\% quantiles of its $B$ refitted values. A transition whose probability is at the boundary never
+occurs in the simulated data, so it is never moved by the refits, and these parameters are reported without a CI.
+
 \section{Model Fitting}\label{sec:model-fitting}
 \subsection{Seeding of models}
 The likelihood of an HMM is typically non-concave with multiple local maxima
@@ -209,7 +226,6 @@ rejected. A fitted start is rejected if any of the following holds:
     $\max(\sigma_i, \sigma_j) / \min(\sigma_i, \sigma_j) < 1.5$,
     \item the forecasts on the validation set are not finite.
 \end{enumerate}
-
 
 \section{State Characterisation with FFBS Setup}\label{sec:ffbs-setup}
 The hidden states of a fitted model are not observed and to characterise them,
@@ -550,7 +566,7 @@ The scripts around the library additionally use the following libraries:
 \end{itemize}
 
 \subsection{Drivers}\label{sec:drivers}
-The directory \texttt{/drivers} is split into four subdirectories, where each subdirectory contains one
+The directory \texttt{/drivers} is split into five subdirectories, where each subdirectory contains one
 stage of the analysis. Each subdirectory contains a \texttt{main.py} file, which
 runs every script in that subdirectory used in this thesis. Each subdirectory does the following
 \begin{itemize}
@@ -564,6 +580,9 @@ runs every script in that subdirectory used in this thesis. Each subdirectory do
     \item \texttt{analysis}: reads the saved fits and makes the model-comparison
     and test tables, the parameter estimates with standard errors, the
     residual diagnostics and the thermal comfort curve.
+    \item \texttt{bootstrap}: runs the parametric bootstrap of the fitted
+    models and computes the standard errors used for the confidence intervals
+    of the parameters (\cref{sec:bootstrap-ci}).
     \item \texttt{simulation}: samples state paths with FFBS and computes the
     state characterisation from them (\cref{sec:ffbs-setup}), and runs the
     sample-size simulation (\cref{sec:sample-size-setup}).

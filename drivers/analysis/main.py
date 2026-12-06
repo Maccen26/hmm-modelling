@@ -1,6 +1,6 @@
 """Run every analysis driver for one room's saved fits: the Results-chapter tables and plots and the comfort curve.
 
-Needs the fits from `drivers.models.main`.
+Needs the fits from `drivers.models.main` and, for the parameter intervals, the bootstrap from `drivers.bootstrap.main`.
 
     uv run python -m drivers.analysis.main [--room 15]
 """

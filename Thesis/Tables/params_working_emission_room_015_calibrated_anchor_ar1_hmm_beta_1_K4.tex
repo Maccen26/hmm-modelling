@@ -5,13 +5,13 @@
 \hline
 State & $\mu_0$ / $\log(\mu_k - \mu_{k-1})$ & $\log \sigma$ & $\tilde{\phi}$ \\
 \hline
-1 & 480.29 [453.83, 506.74] & 3.0146 [2.9743, 3.0548] & 3.8200 [3.7354, 3.9046] \\
-2 & 4.7764 [4.2647, 5.2880] & 5.6117 [5.4424, 5.7810] & 2.3439 [1.9297, 2.7581] \\
-3 & -6.4988 [-499.6835, 486.6860] & 3.3383 [3.2659, 3.4106] & 3.3243 [3.2607, 3.3880] \\
-4 & 8.2990 [7.9373, 8.6606] & 5.0133 [4.9025, 5.1240] & 3.5255 [3.0594, 3.9915] \\
+1 & 480.29 [449.60, 504.21] & 3.0146 [2.9729, 3.0441] & 3.8200 [3.7645, 3.8700] \\
+2 & 4.7764 [-4.8597, 5.1430] & 5.6117 [5.3989, 5.7455] & 2.3439 [1.9098, 2.7667] \\
+3 & -6.4988 [-8.9387, 4.9514] & 3.3383 [3.2800, 3.3919] & 3.3243 [3.2558, 3.3889] \\
+4 & 8.2990 [8.0371, 8.6118] & 5.0133 [4.9094, 5.0975] & 3.5255 [3.1548, 3.9567] \\
 \hline
 \end{tabular}
 \end{adjustbox}
-\caption{Room 015: estimated working emission parameters of the AR(1)-HMM($\beta$,1) with $K=4$ states. The state means are $\mu_1 = \mu_0$ and $\mu_k = \mu_{k-1} + \exp(\log(\mu_k - \mu_{k-1}))$, $\sigma = \exp(\log \sigma)$ and $\phi = 2\,\mathrm{sigmoid}(\tilde{\phi}) - 1$. Brackets give 95\% Wald confidence intervals (estimate $\pm 1.96$ SE).}
+\caption{Room 015: estimated working emission parameters of the AR(1)-HMM($\beta$,1) with $K=4$ states. The state means are $\mu_1 = \mu_0$ and $\mu_k = \mu_{k-1} + \exp(\log(\mu_k - \mu_{k-1}))$, $\sigma = \exp(\log \sigma)$ and $\phi = 2\,\mathrm{sigmoid}(\tilde{\phi}) - 1$. Brackets give 95\% percentile confidence intervals from the parametric bootstrap.}
 \label{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}
 \end{table}

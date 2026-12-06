@@ -108,6 +108,8 @@
     cannot, as the ordering does not allow it, and the standard deviation and AR coefficient cannot move with the mean to
     the other state. The optimiser therefore has to find a compromise between the two means, and they end up at the same
     value. This would be a local maximum created by the ordering of the means and not by the data.
+    The bootstrap supports this, as the mean of state 2 is placed at $\mu_1$ instead of at $\mu_3$ in some of the refits,
+    so the data do not determine where it lies between the two (\cref{sec:results-K4}).
     %\item \sugg{\textbf{Online versus offline.} The calibration is online, but the state characterisation and the
     %feedback rates use FFBS over the whole series (smoothing), so they are not available in real time.}
     \item \textbf{RMSE and MAPE as predictive metrics} RMSE and MAPE has been choosen as the predictive metrics to meaure on as they describe differeetn aspects of a predictiveness, but 
@@ -117,10 +119,13 @@
     \item \textbf{Choice of covariates} The choice of covariates is purely based on the observed structure in the data from the plots in sec. [MAKE REFERENCE TO THE DATA SECTION], 
     and a search for the optimixal covairates has not been conducted. It has also been assumed, based on the plots, that type of day doesnt matter and there is no seasonas covaraites to capture, but this 
     problem has already been partly adreeed in at subsection \ref{dis:data}
-    \item \textbf{Wald CI} The way we estimate the 95\% CI's of the parameters is by using the Wald CI from the Fischer Information
-    of the parameters. As one know, the Fisher Information is defined as the negative Hessian of the objective function, meaning our Wald CI is a quandratic 
-    function of the curvature at our maximum. This CI rests on the assumption that our CI is approximatete around the profile likelihood of our parameers, 
-    but as one now, this is not alwayus the case, and maybe even less for a HMM. 
+    \item \textbf{Confidence intervals} The 95\% CIs of the parameters are percentile intervals from the parametric bootstrap
+    (\cref{sec:bootstrap-ci}). The bootstrap simulates from the fitted model, so it treats the fitted model as the true model, and
+    transitions with a probability at the boundary never occur in the simulated data, so no CI can be given for them. For $K=4$, only
+    3 of the 500 refits reached the gradient tolerance of $10^{-6}$, as for the fitted model itself, so the refits with a gradient norm
+    below $10^{-2}$ were used. Compared to the Wald CIs from the Hessian of the objective function, which were used at first, the
+    bootstrap CIs mainly changed the conclusions on the $\beta$ coefficients, where the Hessian-based standard errors were in several
+    cases two to three times larger than the bootstrap standard errors.
 \end{itemize}
 
 \section{Thermal comfort curve}
