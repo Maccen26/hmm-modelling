@@ -1,7 +1,7 @@
 \babel@toc {english}{}\relax 
-\contentsline {section}{Preface}{ii}{Doc-Start}%
-\contentsline {section}{Abstract}{iii}{Doc-Start}%
-\contentsline {section}{Acknowledgements}{iv}{Doc-Start}%
+\contentsline {section}{Approval}{i}{Doc-Start}%
+\contentsline {section}{Abstract}{ii}{Doc-Start}%
+\contentsline {section}{Declarations}{iii}{Doc-Start}%
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.0.1}%
 \contentsline {chapter}{\numberline {2}Data}{3}{chapter.0.2}%
 \contentsline {section}{\numberline {2.1}Data Description}{3}{section.0.2.1}%

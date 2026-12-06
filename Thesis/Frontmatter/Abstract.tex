@@ -1,9 +1,13 @@
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
 
-\textcolor{red}{\b{ABSTRACT IS MISSING}}
-
-
-
-
-
+Space heating is the largest energy end use in commercial buildings, but it only provides comfort when occupants
+are present. This thesis infers the occupancy of a DTU office from indoor CO$_2$ readings by formulating a
+stochastic mass-balance model as a hidden Markov model, whose states describe occupancy and ventilation. After an
+online calibration of the drifting sensor, four nested models were fitted by gradient-based maximum likelihood.
+An AR(1)-HMM with working-hour and off-day covariates in the transitions was preferred both in sample and out of
+sample, and its states describe an empty room, a CO$_2$ build-up during occupancy and a volatile state with
+increased ventilation, following a clear daily cycle on working days. A simulation study with a state-dependent
+feedback rate showed that about 100 to more than 300 thermal comfort votes are needed to estimate the comfort
+curve within $\pm 0.5$\,°C, corresponding to roughly 35 weeks to more than 2 years of monitoring, even for the
+room with the highest feedback rate.
