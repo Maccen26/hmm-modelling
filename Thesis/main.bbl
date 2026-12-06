@@ -124,11 +124,10 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{month}{12}
+      \field{pagetotal}{25}
       \field{title}{2018 Commercial Buildings Energy Consumption Survey: Consumption and Expenditures Highlights}
       \field{type}{techreport}
       \field{year}{2022}
-      \field{pages}{25}
-      \range{pages}{1}
       \verb{urlraw}
       \verb https://www.eia.gov/consumption/commercial/data/2018/pdf/CBECS%202018%20CE%20Release%202%20Flipbook.pdf
       \endverb
@@ -208,7 +207,7 @@
       \field{labeldatesource}{url}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Climify}
+      \field{title}{Climify: Intelligent Building Systems \& {IoT} Platform}
       \field{urlday}{11}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
@@ -237,13 +236,17 @@
       \field{sortinit}{6}
       \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{extradatescope}{labelyear}
-      \field{labeldatesource}{url}
+      \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{{CO2} Sensor Calibration: Ensuring Accuracy and Longevity}
+      \field{day}{9}
+      \field{month}{12}
+      \field{title}{{CO$_2$} Sensor Calibration: Ensuring Accuracy and Longevity}
       \field{urlday}{12}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{dateera}{ce}
       \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.pulse-sensors.com/news/co2-sensor-calibration-ensuring-accuracy-and-longevity.html
@@ -322,11 +325,15 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Indoor and Built Environment}
+      \field{number}{6}
       \field{title}{Experimental Validation of {CO$_2$}-Based Occupancy Detection for Demand-Controlled Ventilation}
       \field{volume}{8}
       \field{year}{1999}
       \field{pages}{377\bibrangedash 391}
       \range{pages}{15}
+      \verb{doi}
+      \verb 10.1177/1420326X9900800605
+      \endverb
     \endentry
     \entry{iacus2008}{book}{}{}
       \name{author}{1}{}{%
@@ -463,10 +470,11 @@
            givenun=0}}%
       }
       \list{location}{1}{%
-        {London}%
+        {Boca Raton}%
       }
-      \list{publisher}{1}{%
-        {Routledge}%
+      \list{publisher}{2}{%
+        {Chapman}%
+        {Hall/CRC}%
       }
       \strng{namehash}{9adcc6db8db856f492fef7def43db1a4}
       \strng{fullhash}{7407f553a68fea652fcd63cab8cab124}
@@ -496,7 +504,7 @@
            givenun=0}}%
       }
       \list{location}{1}{%
-        {Cambridge, Massachusetts}%
+        {Cambridge, MA}%
       }
       \list{publisher}{1}{%
         {The MIT Press}%
@@ -543,15 +551,15 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{Vignette of the {R} package \texttt{ordinal}, version 2023.12-4.1}
+      \field{howpublished}{Vignette of the {R} package \texttt{ordinal}, version 2026.7-26}
       \field{note}{Technical University of Denmark \& Christensen Statistics}
       \field{title}{Cumulative Link Models for Ordinal Regression with the {R} Package \texttt{ordinal}}
-      \field{year}{2023}
+      \field{year}{2026}
       \verb{urlraw}
-      \verb https://CRAN.R-project.org/package=ordinal
+      \verb https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf
       \endverb
       \verb{url}
-      \verb https://CRAN.R-project.org/package=ordinal
+      \verb https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf
       \endverb
     \endentry
     \entry{statsmodels_ordered}{online}{}{}
@@ -578,6 +586,7 @@
       \field{urlday}{27}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
+      \field{version}{0.16.0 (development)}
       \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.statsmodels.org/devel/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
@@ -618,6 +627,9 @@
       \field{isbn}{978-0-19-850765-9}
       \field{title}{In All Likelihood: Statistical Modelling and Inference Using Likelihood}
       \field{year}{2001}
+      \verb{doi}
+      \verb 10.1093/oso/9780198507659.001.0001
+      \endverb
     \endentry
     \entry{uv}{online}{}{}
       \name{author}{1}{}{%
@@ -639,7 +651,7 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{uv: An extremely fast Python package and project manager}
+      \field{title}{uv: An Extremely Fast {Python} Package and Project Manager}
       \field{urlday}{4}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
@@ -735,7 +747,7 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{{JAX}: composable transformations of {Python}+{NumPy} programs}
+      \field{title}{{JAX}: Composable Transformations of {Python}+{NumPy} Programs}
       \field{urlday}{4}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
@@ -748,7 +760,7 @@
       \verb https://github.com/jax-ml/jax
       \endverb
     \endentry
-    \entry{kidger2021equinox}{article}{}{}
+    \entry{kidger2021equinox}{inproceedings}{}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=051731aab4dfad9f49233270e9e83536}{%
            family={Kidger},
@@ -777,9 +789,9 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
+      \field{booktitle}{Differentiable Programming Workshop at Neural Information Processing Systems 2021}
       \field{eprinttype}{arxiv}
-      \field{journaltitle}{Differentiable Programming workshop at Neural Information Processing Systems 2021}
-      \field{title}{{Equinox}: neural networks in {JAX} via callable {PyTrees} and filtered transformations}
+      \field{title}{{Equinox}: Neural Networks in {JAX} via Callable {PyTrees} and Filtered Transformations}
       \field{year}{2021}
       \verb{eprint}
       \verb 2111.00254
@@ -860,7 +872,7 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Nature}
       \field{number}{7825}
-      \field{title}{Array programming with {NumPy}}
+      \field{title}{Array Programming with {NumPy}}
       \field{volume}{585}
       \field{year}{2020}
       \field{pages}{357\bibrangedash 362}
