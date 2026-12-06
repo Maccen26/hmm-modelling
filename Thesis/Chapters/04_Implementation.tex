@@ -111,23 +111,18 @@ The mean absolute percentage error (MAPE) is defined as
 \end{equation}
 and measures the average forecast error relative to the observed level in percent.
 
-\subsection{Parametric bootstrap}\label{sec:bootstrap-ci}
+\subsection{Percentile Confidence Intervals From Parametric Bootstrap}\label{sec:bootstrap-ci}
 The uncertainty of the parameter estimates is found with the parametric bootstrap described in
-\textcite[Sec.~3.6.2]{zucchini2016}. From the fitted model, 500 series of the same length as the training
-data are simulated, using the covariates of the training data, and each series is refitted with the same
-penalised objective, starting from the estimate $\hat{\theta}$. As the means are ordered, the states cannot
-switch labels between the refits. Refits whose gradient norm relative to the objective function, $\lVert \nabla f(\hat{\theta}^{*}_b) \rVert / |f(\hat{\theta}^{*}_b)|$,
+\textcite[Sec.~3.6.2]{zucchini2016}. From the fitted model, 500 series of the same length as the training data
+are simulated, using the covariates of the training data. Each series is refitted with the same penalised
+objective, starting from the estimated working parameters $\hat{\psi}$, which gives the refitted working
+parameters $\hat{\psi}^{*}_b$ and their natural parameters $\hat{\theta}^{*}_b$. As the means are ordered,
+the states cannot switch labels between the refits.
+Refits whose gradient norm relative to the objective function, $\lVert \nabla f(\hat{\psi}^{*}_b) \rVert / |f(\hat{\psi}^{*}_b)|$,
 is not below $10^{-6}$ are left out, which leaves $B = 500$ refits for $K = 3$ and $B = 465$ refits for $K = 4$.
-Each refit $\hat{\theta}^{*}_b$ is transformed to its natural parameters $\hat{\eta}^{*}_b = g(\hat{\theta}^{*}_b)$,
-and the variance-covariance matrices of the working and natural parameters are estimated by the sample
-covariance of the refits,
-\begin{equation}
-    \hat{\Sigma}_{\theta} = \frac{1}{B - 1} \sum_{b=1}^{B}
-    \left(\hat{\theta}^{*}_b - \bar{\theta}^{*}\right)\left(\hat{\theta}^{*}_b - \bar{\theta}^{*}\right)^\top,
-\end{equation}
-and likewise for $\hat{\Sigma}_{\eta}$. The 95\% CI of a parameter is the percentile interval, given by the
-2.5\% and 97.5\% quantiles of its $B$ refitted values. A transition whose probability is at the boundary never
-occurs in the simulated data, so it is never moved by the refits, and these parameters are reported without a CI.
+For each working and natural parameter, the 95\% CI is reported as the 2.5\% and 97.5\% quantiles of its $B$
+refitted values. Transitions whose probability is at the boundary never occur in the simulated data, so the
+refits never move them, and these parameters are reported without a CI.
 
 \section{Model Fitting}\label{sec:model-fitting}
 \subsection{Seeding of models}

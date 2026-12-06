@@ -40,7 +40,7 @@
 \contentsline {subsection}{\numberline {4.1.4}Out-of-sample}{19}{subsection.0.4.1.4}%
 \contentsline {subsubsection}{Root mean square error}{20}{subsubsection*.14}%
 \contentsline {subsubsection}{Mean absolute percentage error}{20}{subsubsection*.15}%
-\contentsline {subsection}{\numberline {4.1.5}Parametric bootstrap}{20}{subsection.0.4.1.5}%
+\contentsline {subsection}{\numberline {4.1.5}Percentile Confidence Intervals From Parametric Bootstrap}{20}{subsection.0.4.1.5}%
 \contentsline {section}{\numberline {4.2}Model Fitting}{20}{section.0.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Seeding of models}{20}{subsection.0.4.2.1}%
 \contentsline {paragraph}{Seeded starts.}{20}{paragraph*.16}%
