@@ -43,7 +43,7 @@
 \contentsline {section}{\numberline {4.2}Model Fitting}{20}{section.0.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Seeding of models}{20}{subsection.0.4.2.1}%
 \contentsline {paragraph}{Seeded starts.}{20}{paragraph*.16}%
-\contentsline {paragraph}{Random starts.}{21}{paragraph*.17}%
+\contentsline {paragraph}{Random starts.}{20}{paragraph*.17}%
 \contentsline {subsection}{\numberline {4.2.2}Decision rules for choosing fitted models on training data}{21}{subsection.0.4.2.2}%
 \contentsline {paragraph}{Selection rules.}{21}{paragraph*.18}%
 \contentsline {section}{\numberline {4.3}State Characterisation with FFBS Setup}{22}{section.0.4.3}%

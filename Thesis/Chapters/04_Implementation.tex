@@ -1,3 +1,4 @@
+% !TEX root = ../main.tex
 \chapter{Methodology}
 This chapter describes the experimental setup used to train, validate and test
 the models. It explains how the models were analysed, and how they were used in
@@ -112,17 +113,18 @@ $W > \chi^2_{p,0.95}$.
 
 \section{Model Fitting}
 \subsection{Seeding of models}
-It is known that the optimisation problem of an HMM is typically non-linear with multiple local maxima \parencite[Sec.~3.4]{zucchini2016}.
-\\
-This means that the initial starting values of our working parameters $\psi$ matter a lot, as, 
-depending on the optimiser, it is random which local maximum the optimiser ends up in. 
-Therefore, it is important to try different initial starting points.
-To find different local maxima, a warm start from the previous model and 10 random initialisations from the data are used. 
-The warm starts are always based on the base model, where the newly introduced parameters are set deterministically or from the data.
-The methods for initialising the models will now be introduced. 
+The likelihood of an HMM is typically non-concave with multiple local maxima
+\parencite[Sec.~3.4]{zucchini2016}, so the local maximum found by the optimiser
+depends on the starting values of the working parameters $\psi$. 
+
+Several starting
+points are therefore used. A warm start from the base model, where the newly
+introduced parameters are set deterministically or from the data, and 10 random
+initialisations based on the data. The initialisation methods are described below.
 \paragraph{Seeded starts.}
-Let $\mathcal{Y}_{\text{train}}$ be the training observations, $s_y$ their sample standard
-deviation, $N_{\text{states}} = |\mathcal{S}|$ be the number of states and $\hat{Q}_y(p)$ their empirical $p$-quantile. The seeded starts for the models are
+Let $\mathcal{Y}_{\text{train}}$ be the training observations of the CO$_2$ data, $s_y$ is the sample standard
+deviation, $N_{\text{states}} = |\mathcal{S}|$ the number of states in the HMM model and $\hat{Q}_y(p)$ the empirical $p$-quantile of $\mathcal{y}_{\text{train}}$. 
+The seeded starts for the models are
 \begin{itemize}
     \item \textbf{HMM:} the means are placed at evenly spaced quantiles,
     $\mu_i = \hat{Q}_y(p_i)$ with $p_i$ running from $0.05$ to $0.95$ in $N_{\text{states}}$
