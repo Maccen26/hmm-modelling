@@ -122,8 +122,8 @@
     \item \textbf{Confidence intervals} The 95\% CIs of the parameters are percentile intervals from the parametric bootstrap
     (\cref{sec:bootstrap-ci}). The bootstrap simulates from the fitted model, so it treats the fitted model as the true model, and
     transitions with a probability at the boundary never occur in the simulated data, so no CI can be given for them. For $K=4$, only
-    3 of the 500 refits reached the gradient tolerance of $10^{-6}$, as for the fitted model itself, so the refits with a gradient norm
-    below $10^{-2}$ were used. Compared to the Wald CIs from the Hessian of the objective function, which were used at first, the
+    3 of the 500 refits reached the gradient tolerance of $10^{-6}$ of the solver, as for the fitted model itself, so the refits with a gradient norm
+    below $10^{-6}$ relative to the objective function were used, which left $B = 465$ refits. Compared to the Wald CIs from the Hessian of the objective function, which were used at first, the
     bootstrap CIs mainly changed the conclusions on the $\beta$ coefficients, where the Hessian-based standard errors were in several
     cases two to three times larger than the bootstrap standard errors.
 \end{itemize}

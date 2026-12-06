@@ -12,48 +12,7 @@ reader can run them.
 The models are structured such that they can learn online, and because it is important for the models to be able to predict future occupancy, it has been chosen to split the data into a training (65\%), validation (15\%) and test set. 
 The split is visualised in \cref{fig:room_015_split}.
 \input{Plots/data/room_015_split.tex}
-In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $\mathcal{Y}_{\text{val}}$ and $\mathcal{Y}_{\text{test}}$, where $\mathcal{Y} = (\mathcal{Y}_{\text{train}},\mathcal{Y}_{\text{val}}, \mathcal{Y}_{\text{test}}$) denotes the whole observed sequence. 
-
-\subsection{Out-of-sample}
-To evaluate the predictive performance of the models, the forecasts $\hat{y}_t$ are compared
-with the observations $y_t$ over $N$ forecasted time points.
-
-\subsubsection{Root mean square error}
-The root mean square error (RMSE) is defined as
-\begin{equation}
-    \mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{t=1}^{N} \left( y_t - \hat{y}_t \right)^2 },
-\end{equation}
-and measures the typical size of the forecast error in the unit of the data (ppm). Because the
-errors are squared, large errors are penalised more heavily than small ones.
-
-\subsubsection{Mean absolute percentage error}
-The mean absolute percentage error (MAPE) is defined as
-\begin{equation}
-    \mathrm{MAPE} = \frac{100}{N} \sum_{t=1}^{N} \left| \frac{y_t - \hat{y}_t}{y_t} \right|,
-\end{equation}
-and measures the average forecast error relative to the observed level in percent.
-
-\subsection{Emission forecasting} \label{sec:emission-forecasting}
-Given the filtered state distribution $\mathbf{u}_{T|T}$ at the last observed time $T$ and a
-forecast horizon $H$ corresponding to $h$ time steps, the state distribution is propagated
-$h$ steps forward through the transition matrices,
-\begin{equation}
-    \mathbf{u}_{T+h|T} = \mathbf{u}_{T|T}\, \Gamma_{T+1} \Gamma_{T+2} \cdots \Gamma_{T+h}.
-\end{equation}
-The forecast is then the mean of the state-dependent emission means, weighted by the
-predicted state probabilities,
-\begin{equation}
-    \hat{y}_{T+h} = \sum_{i=1}^{k} u_{T+h|T}(i)\, \mu_i.
-\end{equation}
-For the autoregressive models, the state-dependent means depend on the previous emission,
-so instead of predicting $h$ steps ahead directly, the forecast is computed one step at a time.
-The first step is forecast from the last observed emission $y_T$; this forecast is then used to
-predict the second step, and so on up to step $h$. Each forecast is thus computed recursively
-from the previous forecast or observed emission,
-\begin{equation}
-    \mu_i(T+s) = \mu_i + \phi_i \left( \hat{y}_{T+s-1} - \mu_i \right), \qquad s = 1, \dots, h, \qquad \hat{y}_T = y_T,
-\end{equation}
-where $\mu_i(T+s)$ replaces $\mu_i$ in the weighted mean at step $s$.
+In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $\mathcal{Y}_{\text{val}}$ and $\mathcal{Y}_{\text{test}}$, where $\mathcal{Y} = (\mathcal{Y}_{\text{train}},\mathcal{Y}_{\text{val}}, \mathcal{Y}_{\text{test}}$) denotes the whole observed sequence.
 
 \subsection{In-sample}
 \subsubsection{Forecast Pseudo-residuals}
@@ -109,14 +68,56 @@ The test statistic is
 where $\ell(\hat{\theta})$ and $\ell(\hat{\theta}_0)$ are the maximised
 log-likelihoods of the complex and the simple model, and $p$ is the difference in
 the number of parameters. The simple model is rejected at the 5\% level when
-$W > \chi^2_{p,0.95}$. 
+$W > \chi^2_{p,0.95}$.
+
+\subsection{Emission forecasting} \label{sec:emission-forecasting}
+Given the filtered state distribution $\mathbf{u}_{T|T}$ at the last observed time $T$ and a
+forecast horizon $H$ corresponding to $h$ time steps, the state distribution is propagated
+$h$ steps forward through the transition matrices,
+\begin{equation}
+    \mathbf{u}_{T+h|T} = \mathbf{u}_{T|T}\, \Gamma_{T+1} \Gamma_{T+2} \cdots \Gamma_{T+h}.
+\end{equation}
+The forecast is then the mean of the state-dependent emission means, weighted by the
+predicted state probabilities,
+\begin{equation}
+    \hat{y}_{T+h} = \sum_{i=1}^{k} u_{T+h|T}(i)\, \mu_i.
+\end{equation}
+For the autoregressive models, the state-dependent means depend on the previous emission,
+so instead of predicting $h$ steps ahead directly, the forecast is computed one step at a time.
+The first step is forecast from the last observed emission $y_T$; this forecast is then used to
+predict the second step, and so on up to step $h$. Each forecast is thus computed recursively
+from the previous forecast or observed emission,
+\begin{equation}
+    \mu_i(T+s) = \mu_i + \phi_i \left( \hat{y}_{T+s-1} - \mu_i \right), \qquad s = 1, \dots, h, \qquad \hat{y}_T = y_T,
+\end{equation}
+where $\mu_i(T+s)$ replaces $\mu_i$ in the weighted mean at step $s$.
+
+\subsection{Out-of-sample}
+To evaluate the predictive performance of the models, the forecasts $\hat{y}_t$ are compared
+with the observations $y_t$ over $N$ forecasted time points.
+
+\subsubsection{Root mean square error}
+The root mean square error (RMSE) is defined as
+\begin{equation}
+    \mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{t=1}^{N} \left( y_t - \hat{y}_t \right)^2 },
+\end{equation}
+and measures the typical size of the forecast error in the unit of the data (ppm). Because the
+errors are squared, large errors are penalised more heavily than small ones.
+
+\subsubsection{Mean absolute percentage error}
+The mean absolute percentage error (MAPE) is defined as
+\begin{equation}
+    \mathrm{MAPE} = \frac{100}{N} \sum_{t=1}^{N} \left| \frac{y_t - \hat{y}_t}{y_t} \right|,
+\end{equation}
+and measures the average forecast error relative to the observed level in percent.
 
 \subsection{Parametric bootstrap}\label{sec:bootstrap-ci}
 The uncertainty of the parameter estimates is found with the parametric bootstrap described in
-\textcite[Sec.~3.6.2]{zucchini2016}. From the fitted model, $B = 500$ series of the same length as the training
+\textcite[Sec.~3.6.2]{zucchini2016}. From the fitted model, 500 series of the same length as the training
 data are simulated, using the covariates of the training data, and each series is refitted with the same
 penalised objective, starting from the estimate $\hat{\theta}$. As the means are ordered, the states cannot
-switch labels between the refits. Refits that have not reached a gradient norm below $10^{-2}$ are left out.
+switch labels between the refits. Refits whose gradient norm relative to the objective function, $\lVert \nabla f(\hat{\theta}^{*}_b) \rVert / |f(\hat{\theta}^{*}_b)|$,
+is not below $10^{-6}$ are left out, which leaves $B = 500$ refits for $K = 3$ and $B = 465$ refits for $K = 4$.
 Each refit $\hat{\theta}^{*}_b$ is transformed to its natural parameters $\hat{\eta}^{*}_b = g(\hat{\theta}^{*}_b)$,
 and the variance-covariance matrices of the working and natural parameters are estimated by the sample
 covariance of the refits,

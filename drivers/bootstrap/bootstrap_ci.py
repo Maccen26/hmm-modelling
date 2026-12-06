@@ -7,7 +7,7 @@ eta*_b = g(theta*_b) (mu, sigma, phi, marginal SD, Gamma per covariate setting, 
     SE   = sqrt(diag(Cov))
     CI   = [2.5%, 97.5%] quantiles of the draws (percentile interval)
 
-Only refits whose gradient norm is below `--grad-tol` are kept. Working parameters that no refit moves (SD < 1e-6:
+Only refits whose relative gradient norm |grad| / |objective| is below `--rel-tol` are kept. Working parameters that no refit moves (SD < 1e-6:
 a logit at the boundary, whose transition never occurs in the simulated data, or the beta of such a transition) are
 marked degenerate and get no interval.
 
@@ -54,7 +54,8 @@ if __name__ == "__main__":
     parser.add_argument("results_dir", help="folder holding the states_{K}/ subfolders")
     parser.add_argument("--states", "-K", type=int, required=True)
     parser.add_argument("--model", default="ar1_hmm_beta_1", help="slug of the saved fit")
-    parser.add_argument("--grad-tol", type=float, default=1e-2, help="keep refits with gradient norm below this")
+    parser.add_argument("--rel-tol", type=float, default=1e-6,
+                        help="keep refits with |gradient| / |objective| below this (default 1e-6)")
     args = parser.parse_args()
     k, fit_dir, boot_dir = args.states, os.path.join(args.results_dir, f"states_{args.states}"), out_dir(
         args.results_dir, args.states)
@@ -72,10 +73,11 @@ if __name__ == "__main__":
     boot = pd.read_csv(os.path.join(boot_dir, f"{args.model}_bootstrap_thetas.csv"))
     names = [c for c in boot.columns if c not in META]
     thetas = boot[names].to_numpy()
-    keep = np.isfinite(thetas).all(axis=1) & (boot["grad_norm"].to_numpy() < args.grad_tol)
+    rel_grad = boot["grad_norm"].to_numpy() / np.abs(boot["loss"].to_numpy())
+    keep = np.isfinite(thetas).all(axis=1) & (rel_grad < args.rel_tol)
     thetas = thetas[keep]
     etas = np.asarray(jax.vmap(nat_fn)(jnp.asarray(thetas)))
-    print(f"K={k}: {len(boot)} refits, {int(keep.sum())} kept (finite, gradient norm < {args.grad_tol:g})")
+    print(f"K={k}: {len(boot)} refits, B = {int(keep.sum())} kept (finite, |gradient| / |objective| < {args.rel_tol:g})")
 
     table = pd.concat([summary("working", names, np.asarray(theta_hat), thetas),
                        summary("natural", nat_names, np.asarray(nat_fn(theta_hat)), etas)], ignore_index=True)
