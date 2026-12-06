@@ -630,3 +630,19 @@ CO$_2$ level from the previous day decays.
 %as the $\text{CO}_2$ values are higher here, so 
 \input{Plots/results/room_015_ar1_hmm_beta_daily_states.tex}
 \section{Chapter Summary}
+In this chapter, the AR(1)-HMM($\beta$) was preferred both in sample and out of
+sample. The AR(1) term improves the forecasts at short horizons, and the
+covariates improve them at horizons of 2--4 hours. Within this model, the
+4-state model has the lowest BIC, while the 3-state model forecasts equally well
+and has a lower RMSE on the test set. Both models leave a negative
+autocorrelation at lag 1 and part of the daily cycle in the residuals, so both
+were carried forward.
+
+The 3-state model describes an empty state, a build-up state and a volatile
+state with increased ventilation. On working days, the room follows the cycle
+$1 \rightarrow 3 \rightarrow 2 \rightarrow 1$, and on off days it mainly stays
+empty. The 4-state model splits the empty state into a steady empty state and a
+slow-decay state after the occupants leave, while its volatile state is
+dominated by decreases. In both models, the CO$_2$ level builds up during
+working hours, and the room passes through the volatile state before it becomes
+empty.
