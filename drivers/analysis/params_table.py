@@ -130,6 +130,33 @@ def full_beta(beta: np.ndarray) -> np.ndarray:
     return out
 
 
+def state_rows(i: int, blocks: list[tuple[np.ndarray, np.ndarray, str]]) -> list[str]:
+    """Row `i` of each `(matrix, intervals, format)` block side by side, followed by a row of the 95%
+    intervals (left out when all are missing); NaN cells print as --."""
+    k = blocks[0][0].shape[0]
+    cells = [("--" if np.isnan(m[i, j]) else fmt.format(m[i, j])) for m, _, fmt in blocks for j in range(k)]
+    rows = [f"{i + 1} & " + " & ".join(cells) + " \\\\"]
+    cis = [ci(s[i, j], fmt.replace("+", "")) for _, s, fmt in blocks for j in range(k)]
+    if any(cis):
+        rows.append(" & " + " & ".join(f"{{\\footnotesize {c}}}" if c else "" for c in cis) + " \\\\")
+    return rows
+
+
+def transition_latex_stacked(blocks: dict[str, tuple[np.ndarray, np.ndarray, str]], caption: str, label: str) -> str:
+    """Like `transition_latex`, but the blocks are stacked top to bottom as titled row groups of one
+    `From x To` table, so it keeps K + 1 columns and needs no shrinking."""
+    k = next(iter(blocks.values()))[0].shape[0]
+    groups = [[f"\\multicolumn{{{k + 1}}}{{l}}{{{title}}} \\\\",
+               *(r for i in range(k) for r in state_rows(i, [block]))] for title, block in blocks.items()]
+    body = [r for n, g in enumerate(groups) for r in (["\\midrule"] if n else []) + g]
+    return "\n".join([
+        "\\begin{table}[H]", "\\centering",
+        f"\\begin{{tabular}}{{l{'c' * k}}}", "\\hline",
+        "From $\\backslash$ To & " + " & ".join(f"{j}" for j in range(1, k + 1)) + " \\\\", "\\hline",
+        *body, "\\hline", "\\end{tabular}",
+        f"\\caption{{{caption}}}", f"\\label{{{label}}}", "\\end{table}", ""])
+
+
 def transition_latex(blocks: dict[str, tuple[np.ndarray, np.ndarray, str]], caption: str, label: str) -> str:
     """One `From x To` block of columns per entry of `{title: (matrix, intervals (K, K, 2), format)}`; NaN cells
     print as --.
@@ -140,13 +167,7 @@ def transition_latex(blocks: dict[str, tuple[np.ndarray, np.ndarray, str]], capt
     states = " & ".join(f"{j}" for j in range(1, k + 1))
     header = " & ".join(f"\\multicolumn{{{k}}}{{c}}{{{title}}}" for title in blocks)
     rules = " ".join(f"\\cmidrule(lr){{{2 + n * k}-{1 + (n + 1) * k}}}" for n in range(len(blocks)))
-    rows = []
-    for i in range(k):
-        cells = [("--" if np.isnan(m[i, j]) else fmt.format(m[i, j])) for m, _, fmt in blocks.values() for j in range(k)]
-        rows.append(f"{i + 1} & " + " & ".join(cells) + " \\\\")
-        cis = [ci(s[i, j], fmt.replace("+", "")) for m, s, fmt in blocks.values() for j in range(k)]
-        if any(cis):
-            rows.append(" & " + " & ".join(f"{{\\footnotesize {c}}}" if c else "" for c in cis) + " \\\\")
+    rows = [r for i in range(k) for r in state_rows(i, list(blocks.values()))]
     col_spec = "l" + "|".join(["c" * k] * len(blocks))
     return "\n".join([
         "\\begin{table}[H]", "\\centering", "\\begin{adjustbox}{max width=\\textwidth}",
@@ -187,10 +208,11 @@ if __name__ == "__main__":
               else "95\\% Wald confidence intervals (estimate $\\pm 1.96$ SE, SE from the Hessian)")
     with_se = f" Brackets give {method}." if iv else ""
 
-    def write_transition(kind: str, blocks: dict, caption: str):
+    def write_transition(kind: str, blocks: dict, caption: str, stacked: bool = False):
         path = str(THESIS_TABLES_DIR / f"params_{kind}_{name}.tex")
+        latex = transition_latex_stacked if stacked else transition_latex
         with open(path, "w") as f:
-            f.write(transition_latex(blocks, caption=caption, label=f"tab:params_{kind}_{name}"))
+            f.write(latex(blocks, caption=caption, label=f"tab:params_{kind}_{name}"))
         print("wrote", path)
 
     em_working = working_emission_table(params.emission, iv)
@@ -240,5 +262,5 @@ if __name__ == "__main__":
         blocks = {"$\\Gamma$": (gamma, iv_array(iv, "Gamma", (k, k), offset=1), "{:.4f}")}
     write_transition(
         "transition", blocks,
-        f"{room}: estimated transition matrix $\\Gamma$ {of}, at the base ($x_t = 0$) and with each covariate "
-        f"set to 1 while the others are 0. {rows_cols}.{with_se}")
+        f"{room}: estimated transition matrix $\\Gamma$ {of}, shown from top to bottom at the base ($x_t = 0$) "
+        f"and with each covariate set to 1 while the others are 0. {rows_cols}.{with_se}", stacked=True)
