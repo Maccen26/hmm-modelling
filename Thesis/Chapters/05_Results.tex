@@ -546,47 +546,87 @@ low state from which the build-up starts.
 %before the chain ends up in $s_4$. 
 
 
-\subsection{State dynamics}
-This subsection presents the summary state statistics for the 4-state model. 
-Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} 
-presents the summary statistics from 
-the simulated paths. Here, the mean $\text{CO}_2$ of the states is higher 
-for states $1$, $2$ and $3$ compared to the natural parameters of the model, 
-as shown in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}. 
-State 1 has a small mean drift, and the quantiles for the drift are not extreme, 
-so the interpretation of state 1 would be an empty room with a door closed.
- State 2 is the volatile state, which also shows in the mean drift and the quantiles. 
- This state seems to be entered from higher $\text{CO}_2$ states, and seems to capture 
- negative large drifts in the $\text{CO}_2$. This state would be interpreted as an open window 
- or door state. State 3 has a smaller mean observed $\text{CO}_2$ value than state 2, 
- even though they had the same $\mu$ values, and the quantiles of the drift are both 
- negative, and the mean drift is also negative and around -38 ppm. 
- The phi value in state 3 was high, 
- as in the other states, so this state could be interpreted as someone having just 
- left the room with a door closed and suggest from the mean co2 and it quantiles, that its entered 
- from state 2 or 4 as a intermedia state to state 1. State 4 is again a build-up state with the highest 
- $\text{CO}_2$ mean and only positive drifts, so this means that someone has entered 
- the room. 
-\input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 
-Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states} shows the average state count 
-over the simulations, where Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} 
-is for the working days in the data and 
-Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_off} is for the off days. 
-Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} confirms the interpreted 
-states from the parameters. State 4 rises quickly during the morning, and there is an 
-increase in the decrease in the slope around 16. State 2, which was the volatile state, 
-seems to follow the same pattern as for the 3 states, where it increases during the day. 
-The interpretation of state 2 was, however, not a steady room, as it had a large drift. 
-And due to state 4 having a higher probability, this effectively means that the chain 
-jumps back to state 4 after there has been a period of higher air change in the room 
-(open door/open window). State 2 seems to act as an intermediate state between the 
-volatile and build-up states, where it rises when the day is over. 
-This could be explained by the room using it as a state before entering state 1. 
-As presented in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, 
-state 3's mean was $\mu_3 = 598$ with $\sigma_3 = 28$, 
-whereas the Gaussian parameters of state 1 were $\mu_1 = 480$ with $\sigma_1 = 20$. 
-Both states had the same phi values, and a higher drift would be expected in state 3, 
-as the $\text{CO}_2$ values are higher here, so 
+\subsection{State dynamics}
+\cref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} shows the
+observed CO$_2$ level and the drift $y_t - y_{t-1}$ in each state, computed from
+state paths sampled as described in \cref{sec:ffbs-setup}. For states 1, 2 and
+3, the mean CO$_2$ level is higher than the estimated $\mu$ in
+\cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, as
+these states are mainly visited while the CO$_2$ level decreases from a higher
+level.
+
+State 1 has a small mean drift with quartiles close to zero, so the CO$_2$
+level is nearly steady, and the state is interpreted as an empty room with a
+low air change rate. State 2 mainly captures large decreases in the CO$_2$
+level, with a mean drift of $-194$ ppm per 30 minutes, but also some increases.
+Together with its high air change rate, this indicates periods of increased
+ventilation, for example from an open window or door, entered from the higher
+CO$_2$ levels of state 4. Unlike in the 3-state model, the volatile state is
+therefore dominated by decreases. State 3 has a lower mean CO$_2$ level than
+state 2, and both quartiles of its drift are negative, with a mean drift of
+$-38$ ppm per 30 minutes. With its high $\phi_3$, unlike state 2, the state
+dynamics suggest that state 3 mainly captures a slow decay after the occupants
+have left with a low air change rate, acting as an intermediate state between
+the higher states and state 1. This refines the interpretation from the
+transition probabilities, where state 3 appeared as a low state from which the
+build-up starts. State 4 is again a build-up state, with the highest mean
+CO$_2$ level and only positive drift quartiles, consistent with occupancy.
+
+The daily state profiles in \cref{fig:room_015_ar1_hmm_beta_daily_states}
+support this interpretation. On working days
+(\cref{fig:room_015_ar1_hmm_beta_daily_states_working}), the build-up state 4
+takes over around 08:00 and dominates during working hours, while the volatile
+state 2 increases during the afternoon. After working hours, the chain
+transitions to the slow-decay state 3, which dominates through the evening and
+night together with state 1. As the room is often still in state 3 when the
+occupants arrive, this also explains the transition from state 3 to 4 during
+working hours. On off days
+(\cref{fig:room_015_ar1_hmm_beta_daily_states_off}), the chain mainly remains in
+state 1, and the probability of state 3 decreases during the morning, as the
+CO$_2$ level from the previous day decays.
+
+\input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+%This subsection presents the summary state statistics for the 4-state model. 
+%Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} 
+%presents the summary statistics from 
+%the simulated paths. Here, the mean $\text{CO}_2$ of the states is higher 
+%for states $1$, $2$ and $3$ compared to the natural parameters of the model, 
+%as shown in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}. 
+%State 1 has a small mean drift, and the quantiles for the drift are not extreme, 
+%so the interpretation of state 1 would be an empty room with a door closed.
+% State 2 is the volatile state, which also shows in the mean drift and the quantiles. 
+% This state seems to be entered from higher $\text{CO}_2$ states, and seems to capture 
+% negative large drifts in the $\text{CO}_2$. This state would be interpreted as an open window 
+% or door state. State 3 has a smaller mean observed $\text{CO}_2$ value than state 2, 
+% even though they had the same $\mu$ values, and the quantiles of the drift are both 
+% negative, and the mean drift is also negative and around -38 ppm. 
+% The phi value in state 3 was high, 
+% as in the other states, so this state could be interpreted as someone having just 
+% left the room with a door closed and suggest from the mean co2 and it quantiles, that its entered 
+% from state 2 or 4 as a intermedia state to state 1. State 4 is again a build-up state with the highest 
+% $\text{CO}_2$ mean and only positive drifts, so this means that someone has entered 
+% the room. 
+%\input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+%
+%Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states} shows the average state count 
+%over the simulations, where Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} 
+%is for the working days in the data and 
+%Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_off} is for the off days. 
+%Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_working} confirms the interpreted 
+%states from the parameters. State 4 rises quickly during the morning, and there is an 
+%increase in the decrease in the slope around 16. State 2, which was the volatile state, 
+%seems to follow the same pattern as for the 3 states, where it increases during the day. 
+%The interpretation of state 2 was, however, not a steady room, as it had a large drift. 
+%And due to state 4 having a higher probability, this effectively means that the chain 
+%jumps back to state 4 after there has been a period of higher air change in the room 
+%(open door/open window). State 2 seems to act as an intermediate state between the 
+%volatile and build-up states, where it rises when the day is over. 
+%This could be explained by the room using it as a state before entering state 1. 
+%As presented in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, 
+%state 3's mean was $\mu_3 = 598$ with $\sigma_3 = 28$, 
+%whereas the Gaussian parameters of state 1 were $\mu_1 = 480$ with $\sigma_1 = 20$. 
+%Both states had the same phi values, and a higher drift would be expected in state 3, 
+%as the $\text{CO}_2$ values are higher here, so 
 \input{Plots/results/room_015_ar1_hmm_beta_daily_states.tex}
 \section{Chapter Summary}
