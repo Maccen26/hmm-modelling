@@ -334,24 +334,57 @@ intervals, so no change in its transition probabilities can be concluded.
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
 \subsection{State dynamics}
-Through the Monte Carlo simulation described in Section~\ref{sec:ffbs-setup}, some summary statistics have been computed to analyse the observed $\text{CO}_2$ values associated with each state. \\
-Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} shows the observed $\text{CO}_2$ mean through the process and the mean drift with quantiles in the states. As Table~\ref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} is computed from the posterior distribution, it describes the emission sequence and its underlying paths. For state 1, the mean $\text{CO}_2$ is actually much higher than the estimated $\mu$ value, and the mean drift is negative, with a very small positive drift at the $Q_{0.75}$ quantile. This shows that state 1 is mainly an empty and steady room, which is entered from a higher $\text{CO}_2$ state. From the drift, it is also seen that most of the change in $\text{CO}_2$ is slightly negative, which again advocates for an empty room with a closed door. This state also sometimes seems to contain a little occupancy, as there is production of $\text{CO}_2$ that is higher than the air change in the room. \\
-The mean observed $\text{CO}_2$ values in states 2 and 3 are very interesting, as they are almost the same, even though state 3 had a much higher estimated mean in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}.
-The range of the observed $\text{CO}_2$ values is almost the same, so what differentiates them is in which way they place the distribution of the state.
-As seen in Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the mean $\text{CO}_2$ sits close to the estimated mean $\mu_2 \approx 1870$. 
-With a phi value of $\phi_2 = 0.86$, this gives a mean value in the distribution of 
-$$
-\mu_2 + \phi_2(\hat{y} - \mu_2) = 1764.22
-$$
+\cref{tab:state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} shows the
+observed CO$_2$ level and the drift $y_t - y_{t-1}$ in each state, computed from
+state paths sampled as described in \cref{sec:ffbs-setup}.
 
-As this is almost the same as the mean $\text{CO}_2$, this indicates that the room has found an equilibrium state here, where there is perhaps some open door that compensates for the production. This would also explain the drops and rises in state 2, as
-this would mean that the person just left the room or just closed the door. State 3 mainly contains positive drifts in $\text{CO}_2$, meaning this is a build-up state for the $\text{CO}_2$ in the room. The range here would then indicate that state 3 definitely has occupancy, given that the model assumptions are true.
+For state 1, the mean CO$_2$ level of 787 ppm is much higher than the estimated
+$\mu_1 = 515$ ppm, and the mean drift is negative. As the CO$_2$ level decays
+slowly in state 1, the room spends a long time in the state while the CO$_2$
+level decreases after a period of occupancy, which places the observed mean above
+$\mu_1$. This supports the interpretation of state 1 as an empty room with a low
+air change rate, entered from a higher CO$_2$ level. 
+
+States 2 and 3 have almost the same mean CO$_2$ level and range, even though
+state 3 has a much higher estimated mean in
+\cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}. What
+separates them is the drift. In state 2, the drift is both strongly negative and
+strongly positive, with quartiles of $-121$ and $185$ ppm per 30 minutes, so the
+state covers both periods where the CO$_2$ level decreases, as with an open door,
+and periods where it increases, as with a closed door. State 2 is therefore a
+volatile state, in which it is difficult to be certain that the room is occupied.
+In state 3, both quartiles of the drift are positive, with a mean drift of
+186 ppm per 30 minutes, which makes state 3 a build-up state in which occupancy
+is more likely. 
+
+The daily state profiles in \cref{fig:room_015_ar1_hmm_beta_daily_states_K3}
+support this interpretation. On working days
+(\cref{fig:room_015_ar1_hmm_beta_daily_states_K3_working}), the room follows the
+cycle $1 \rightarrow 3 \rightarrow 2 \rightarrow 1$. From around 08:00, the
+build-up state 3 takes over from state 1, followed by the volatile state 2 later
+in the day, and around 17:00 the room returns to the empty state 1. On off days
+(\cref{fig:room_015_ar1_hmm_beta_daily_states_K3_off}), the chain mainly stays
+in state 1, with a small probability of state 2 during the day and no build-up
+in state 3, which could be explained by short visits to the room.
 \input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
-
-In Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3}, both the off days and working hours are presented as mean probabilities over the sampled paths. In Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_working}, the probability of being in state 1 drops around the start of the day and rises quickly at around 16. Close to 18, the probability is already over 0.8. For state 3, the probability rises in the morning until around 10 and slowly declines after this, whereas the state 2 probability rises. This could be explained by the fact that over a period of time where the room's $\text{CO}_2$ has risen, the probability of it entering a steady state or people leaving the room or having an open door is higher. Looking at Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_off}, it is pretty clear that the chain mainly just stays in state 1. There is a small increase in state 3 around working hours, and this could be explained by someone having actually worked at the weekend or been there for a short amount of time. 
-
-
-
+%\input{Tables/state_summary_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+%
+%In Figure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3}, 
+%both the off days and working hours are presented as mean probabilities over the sampled paths. 
+%In Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_working}, 
+%the probability of being in state 1 drops around the start of the day and rises quickly at around 16.
+% Close to 18, the probability is already over 0.8.
+%  For state 3, the probability rises in the morning until around 10 and slowly declines after this, 
+%  whereas the state 2 probability rises. 
+%  This could be explained by the fact that over a period of time where the room's $\text{CO}_2$ has 
+%  risen, the probability of it entering a steady state or people leaving the room or having 
+%  an open door is higher. Looking at Subfigure~\ref{fig:room_015_ar1_hmm_beta_daily_states_K3_off}, 
+%  it is pretty clear that the chain mainly just stays in state 1. 
+%  There is a small increase in state 3 around working hours, and this could be explained by s
+%  omeone having actually worked at the weekend or been there for a short amount of time. 
+%
+%
+%
 \input{Plots/results/room_015_ar1_hmm_beta_daily_states_K3.tex}
 
 
