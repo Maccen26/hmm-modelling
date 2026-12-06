@@ -13,56 +13,184 @@ Each increase adds a new layer to the structure of the models and captures a new
 \label{sec:results-in-sample}
 The following table presents the in-sample fits of the fitted models for $2$ to $6$ states. 
 \input{Tables/model_comparison_room_015_calibrated_anchor.tex}
-In Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, it is shown that across all states, 
-the test statistics always favour the more complex models for states 3 and 4.
-For 6 states, there is no statistically significant evidence that HMM($\beta$) is better than the Ordinary HMM model. For 5 and 6 states, the AIC and BIC do not always improve as well when the model complexity is increased, which is an indication that there are too many states in the models. Given the likelihood ratio test, it is concluded that the complexity of the model should be the AR(1)-HMM($\beta$) model, as this is true across all numbers of states in sample. \\ 
-Within this model hierarchy, it can be seen from the BIC that the 4-state model is the best. 
-The AIC, as described in Section~\ref{sec:aic}, does not account for the increase of parameters in the model, which can lead to overfitting. The 6-state model has a worse AIC than the 5-state model, which also leads to the conclusion that 6 states is just worse. \\
-It is seen from the BIC that the two closest models when increasing and decreasing the number of states are the 3- and 5-state models. 
-\bigskip
+%In \Cref{tab:model_comparison_room_015_calibrated_anchor}, it is shown that across all states, 
+%the test statistics always favour the more complex models for states 3 and 4.
+%For 6 states, there is no statistically significant evidence that HMM($\beta$) is better than the Ordinary HMM model. 
+%For 5 and 6 states, the AIC and BIC do not always improve as well when the model complexity is increased, 
+%which is an indication that there are too many states in the models. 
+%Given the likelihood ratio test, it is concluded that the complexity of the model should be the AR(1)-HMM($\beta$) model, 
+%as this is true across all numbers of states in sample. \\ 
+%Within this model hierarchy, it can be seen from the BIC that the 4-state model is the best. 
+%The AIC, as described in Section~\ref{sec:aic}, does not account for the increase of parameters in the model, which can lead to 
+%overfitting. The 6-state model has a worse AIC than the 5-state model, which also leads to the conclusion that 6 states is just worse. \\
+%It is seen from the BIC that the two closest models when increasing and decreasing the number of states are the 3- and 5-state models. 
+\Cref{tab:model_comparison_room_015_calibrated_anchor} shows that the likelihood
+ratio tests favour the more complex model for every number of states, except for the 6 states
+For the 6 states, there is no significant evidence that HMM($\beta$) is
+better than the ordinary HMM. And for the the 6-state AR(1)-HMM, the model has a lower
+log-likelihood than the 5-state AR(1)-HMM, showing that the optimiser has
+converged to a local maximum despite the multiple initialisations, which is a known challenge that has already been adressed. 
+For 5 and 6 states, AIC and BIC do not always
+improve when the model complexity is increased, indicating that the extra
+parameters are not justified for these numbers of states. Based on the likelihood
+ratio tests, the AR(1)-HMM($\beta$) is chosen, as it is preferred for all numbers
+of states.
+
+Within this model, BIC is lowest for the 4-state model, followed by the 5- and
+3-state models. AIC, as described in \cref{sec:aic}, penalises the number of
+parameters less than BIC, and therefore tends to favour larger models. The AIC
+of the 6-state model is almost the same as that of the 5-state model, so the
+extra state does not improve the fit enough to justify its parameters, and BIC
+is clearly worse for 6 states. The 4-state AR(1)-HMM($\beta$) is therefore
+selected, with the 3- and 5-state models as its closest alternatives.
 
 \subsection{Out-of-sample comparison}
 \label{sec:results-out-of-sample}
-Because in-sample fits also denote how well the model explains the data, an out-of-sample fit is also needed to make sure the model has not just ``remembered'' outliers with its states. \\
-This can very well be done by assigning a state that captures these outliers. 
+In-sample fits show how well a model explains the data it was fitted to, but an
+HMM can improve its in-sample fit by assigning a state that only captures a few
+outlying observations, which does not generalise to new data. An out-of-sample
+comparison is therefore needed to assess whether the states capture actual
+dynamics of the room.
 \input{Tables/forecast_comparison_room_015_calibrated_anchor_val.tex}
-Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} presents the forecast metrics for the
-horizons $h=1,2,4,6,8$ steps, which correspond to a range of $30$ minutes to $4$ hours. This range is presented
-as it shows what complexities of the models capture what horizons and that the model should be able to predict around $3-4$
-hours ahead if it should be used to predict occupancy. \\
-In general, across the horizons, when increasing the model complexity, the predictive metrics always become better. 
-Adding the autoregressive term drastically improves the predictive metrics across all horizons compared to the HMM($\beta$) and Ordinary HMM models. This is an indication that the data is indeed modelled by an AR(1) process. \\
-Comparing AR(1)-HMM and AR(1)-HMM($\beta$) across the horizons, the predictive metrics are almost the same up to horizon 2. This shows that so far, the change in $\text{CO}_2$ is only modelled by the AR(1) process, which makes sense, as this captures the current dynamics and occupant behaviour, and this weighs more than the covariates. However, from $h=4$ to $h=8$, the AR(1)-HMM($\beta$) starts outperforming the AR(1)-HMM model. This shows that on a longer forecast horizon, the covariates model the room dynamics. This also makes sense, as in general, on longer forecast horizons, the occupant behaviour of the room has shifted. The predictive metrics therefore indicate that the best model is again AR(1)-HMM($\beta$), as it performs the same on shorter horizons as HMM($\beta$), but better than all the other models on the longer horizons. \\
-\\
-Within the model AR(1)-HMM($\beta$), the $2$, $3$ and $4$ states perform the best on the predictive metrics. For $s=5$ states, at $h=8$, the model actually has the worst MAPE score, by about $4\%$ points. Looking at the RMSE, the 2 states perform almost the same on the predictive metrics as the 3 and 4 states. It is a bit worse on the RMSE score, but relatively, it is very little. The 3 states perform the best on $h=6$ compared to the 4 states, but the 4 states perform better on $h=8$. \\
-\\
-Because the 4-state model best explains the training data and is one of the best performing models on the horizons, this model is chosen as a candidate for explaining the room's dynamics. The second model chosen as a candidate is the 3-state model, as it explained the training data almost as well as the 5-state model, but performed the same as the 4-state model on the predictive metrics. 
-\bigskip
+\cref{tab:forecast_comparison_room_015_calibrated_anchor_val} presents the
+forecast metrics for the horizons $h = 1, 2, 4, 6, 8$ steps, which corresponds to
+30 minutes to 4 hours. This range covers both the short horizons, where the
+forecast is dominated by the current CO$_2$ level, and the longer horizons,
+where the occupancy patterns described by the covariates become important.
 
+Adding the autoregressive term substantially improves the forecasts at short
+horizons. For $h = 1$, the RMSE drops by about 52--363 ppm and the MAPE by about
+4--33 percentage points, and for $h = 2$, the RMSE drops by about 31--297 ppm and
+the MAPE by about 4--30 percentage points. This indicates that the data has a strong short-term
+persistence, which the AR(1) term captures. 
+At longer horizons, the
+covariates start to matter. For $h = 6$, the HMM($\beta$) has a lower RMSE
+than the AR(1)-HMM for state 5 and 6, and the MAPE is only lower in the 6 state. 
+But for $h = 8$, HMM($\beta$) has a lower RMSE
+than the AR(1)-HMM for state 3,4,5 and 6. Comparing the MAPE between HMM($\beta$) and AR(1)-HMM for 
+state 3,4 and 5, the difference between them is small and they are are almost the same. State 6 of AR(1)-HMM
+has a 
+much higher MAPE compared against HMM($\beta$) for $h=8$. 
+
+Comparing AR(1)-HMM and
+AR(1)-HMM($\beta$), the metrics are almost the same up to $h = 2$. This indicates that the 
+forecast is dominated by the current CO$_2$ level.
+From $h = 4$ to $h = 8$, the AR(1)-HMM($\beta$) outperforms the AR(1)-HMM, as
+the forecast on longer horizons depends more on when the state is likely to
+change, which the covariates describe. 
+The AR(1)-HMM($\beta$) therefore performs
+as well as the AR(1)-HMM on short horizons and generally better than all other
+models on long horizons, and is again preferred.
+
+Within the AR(1)-HMM($\beta$), the differences between the numbers of states are
+small, and RMSE and MAPE do not always agree. The 5-state model has the lowest
+RMSE for $h = 2$, $4$ and $6$, but the highest MAPE on the $h = 4$ horizon. 
+The 2-state model performs
+almost as well as the 3- and 4-state models, with a slightly higher RMSE on horizons $h=6,8$. The
+3- and 4-state models perform almost identically, where the 3-state model is slightly
+better at $h = 6$, and the 4-state model slightly better at $h = 8$.
+
+As the 4-state model has the lowest BIC and is among the best performing models
+out of sample, it is chosen as a candidate for explaining the dynamics of the
+room. The 3-state model is chosen as the second candidate, as its BIC is close
+to that of the 5-state model and it forecasts as well as the 4-state model.
+%Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} presents the forecast metrics for the
+%horizons $h=1,2,4,6,8$ steps, which correspond to a range of $30$ minutes to $4$ hours. This range is presented
+%as it shows what complexities of the models capture what horizons and that the model should be able to predict around $3-4$
+%hours ahead if it should be used to predict occupancy. \\
+%In general, across the horizons, when increasing the model complexity, the predictive metrics always become better. 
+%Adding the autoregressive term drastically improves the predictive metrics across all horizons compared to the HMM($\beta$) 
+%and Ordinary HMM models. This is an indication that the data is indeed modelled by an AR(1) process. \\
+%Comparing AR(1)-HMM and AR(1)-HMM($\beta$) across the horizons, the predictive metrics are almost the same up to horizon 2. 
+%This shows that so far, the change in $\text{CO}_2$ is only modelled by the AR(1) process, which makes sense, as this captures 
+%the current dynamics and occupant behaviour, and this weighs more than the covariates. However, from $h=4$ to $h=8$, 
+%the AR(1)-HMM($\beta$) starts outperforming the AR(1)-HMM model. This shows that on a longer forecast horizon, 
+%the covariates model the room dynamics. This also makes sense, as in general, on longer forecast horizons, 
+%the occupant behaviour of the room has shifted. The predictive metrics therefore indicate that the best model is 
+%again AR(1)-HMM($\beta$), as it performs the same on shorter horizons as HMM($\beta$), but better than all the other models on 
+%the longer horizons. \\
+%\\
+%Within the model AR(1)-HMM($\beta$), the $2$, $3$ and $4$ states perform the best on the predictive metrics. For $s=5$ states, at $h=8$, the model actually has the worst MAPE score, by about $4\%$ points. Looking at the RMSE, the 2 states perform almost the same on the predictive metrics as the 3 and 4 states. It is a bit worse on the RMSE score, but relatively, it is very little. The 3 states perform the best on $h=6$ compared to the 4 states, but the 4 states perform better on $h=8$. \\
+%\\
+%Because the 4-state model best explains the training data and is one of the best performing models on the horizons, 
+%this model is chosen as a candidate for explaining the room's dynamics. The second model chosen as a candidate is the 3-state model, 
+%as it explained the training data almost as well as the 5-state model, 
+%but performed the same as the 4-state model on the predictive metrics. 
+%\bigskip
+%
 \subsection{Comparing 3 and 4 states for the AR(1)-HMM($\beta$)}
 \label{sec:results-3-vs-4-states}
-The residuals of the models on the training data and the validation data are now examined. 
-
+The forecast pseudo-residuals of the two models are now examined on the training
+and validation data.
+\cref{fig:room_015_ar1_hmm_beta_residuals_qq} shows QQ-plots of the forecast
+pseudo-residuals on the training and validation data. On the training data, the
+4-state model follows the normal distribution closely, while the 3-state model
+has a heavier lower tail, which can be due to sudden drops in the CO$_2$ level.
+On the validation data, both models deviate in the upper tail, indicating sudden
+rises in the CO$_2$ level that are not captured, and the 3-state model again has
+a clearly heavier lower tail. The 4-state model also deviates slightly in the
+lower tail, and its residuals lie slightly below the line. 
+Overall, the 4-state model is closer to normality on both
+datasets.
 \input{Plots/results/room_015_ar1_hmm_beta_residuals_qq.tex}
-Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_qq} shows the forecast pseudo-residuals on both the training and validation data, to see how well the models explain an in-sample dataset and an out-of-sample dataset. 
-The 4-state model explains the dataset best in sample and out of sample. The 3-state model seems to miss capturing the more extreme values compared to the 4-state model, which only seems to miss capturing the higher extreme values. This shows that the 4-state model explains both in-sample and out-of-sample data best. 
+
+\cref{fig:room_015_ar1_hmm_beta_residuals_acf} shows the autocorrelation of the
+forecast pseudo-residuals. For both models, the most noticeable feature is a
+negative autocorrelation at lag 1, of about $-0.12$ to $-0.14$ for $K = 3$ and
+$-0.17$ to $-0.19$ for $K = 4$, which is discussed further in
+\cref{sec:discussion_arma}. For $K = 3$, lags 2--5 also lie slightly above the
+band on the training data, while for $K = 4$ only a few lags beyond lag 1 lie
+outside. With a pointwise 95\% band over 48 lags, 2--3 lags outside the band are
+expected by chance. However, lag 47, corresponding to about 24 hours, lies
+outside the band in all four plots, and the validation ACFs show a wave over the
+day for both models, indicating that part of the daily cycle is not captured.
+
 
 \input{Plots/results/room_015_ar1_hmm_beta_residuals_acf.tex}
-Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows the autocorrelation in the forecast pseudo-residuals for both the training and validation datasets. 
-In both ACFs the most noticeable feature is a negative autocorrelation at lag 1, about $-0.12$ for $K=3$ and
-$-0.19$ for $K=4$. For $K=3$, lags 2--5 also lie slightly above the band, while for $K=4$ nearly all lags
-beyond lag 1 are inside or at the edge of the band. With a pointwise 95\% band over 48 lags, 2--3 lags
-outside the band are expected by chance, so apart from lag 1 the residuals are close to uncorrelated, but there seems to be some cycle left in the residuals, as for all 4 subplots, the ACF at lag 47 is outside its confidence band. The autocorrelation in the training data is the same as in the validation data. \\
-\bigskip
+%Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows the autocorrelation in the 
+%forecast pseudo-residuals for both the training and validation datasets. 
+%In both ACFs the most noticeable feature is a negative autocorrelation at lag 1, 
+%about $-0.12$ for $K=3$ and
+%$-0.19$ for $K=4$. For $K=3$, lags 2--5 also lie slightly above the band, 
+%while for $K=4$ nearly all lags
+%beyond lag 1 are inside or at the edge of the band. With a pointwise 95\% band over 48 lags, 
+%2--3 lags
+%outside the band are expected by chance, so apart from lag 1 the residuals are close to uncorrelated, but there seems to be some cycle left in the residuals, as for all 4 subplots, the ACF at lag 47 is outside its confidence band. The autocorrelation in the training data is the same as in the validation data. \\
+%\bigskip
+%
+%Both models perform the same on the predictive metrics in 
+%Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} 
+%for the AR(1)-HMM($\beta$) models with 3 and 4 states. In 
+%Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, 
+%it is seen that the test statistics almost always favour the more complex model, 
+%and that within the AR(1)-HMM($\beta$) models, the 4-state model is the best in 
+%the BIC statistic, which also penalises the number of parameters. 
+%The 3-state model is the second closest to the best explaining model. 
+%In the QQ-plots of the forecast pseudo-residuals in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_qq}, 
+%it is seen that the 4-state model explains the training data very well, 
+%and that the 3-state model misses some lower outliers, 
+%which can be due to sudden drops in the $\text{CO}_2$ levels. 
+%In the validation QQ-plot, it is shown that the 4-state model again captures the data a 
+%bit better compared to the 3-state model, but both seem to miss sudden rises in the $\text{CO}_2$ levels.
+% The autocorrelation plot in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows that 
+% the models capture the same temporal dynamics in the data, but seem not to capture all of them, 
+% as there are more than the expected number of lags outside the confidence band, 
+% and there seems to be a pattern around every 24 hours, where the lag becomes significant again. \\
+%Because the 3- and 4-state models perform the same on the predictive metrics 
+%and both capture the same amount of temporal dynamics in the data, 
+%both models are carried forward, and the working and natural parameters of both are inspected. \\
+%\bigskip
 
-Both models perform the same on the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val} for the AR(1)-HMM($\beta$) models with 3 and 4 states. In Table~\ref{tab:model_comparison_room_015_calibrated_anchor}, it is seen that the test statistics almost always favour the more complex model, and that within the AR(1)-HMM($\beta$) models, the 4-state model is the best in the BIC statistic, which also penalises the number of parameters. The 3-state model is the second closest to the best explaining model. In the QQ-plots of the forecast pseudo-residuals in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_qq}, it is seen that the 4-state model explains the training data very well, and that the 3-state model misses some lower outliers, which can be due to sudden drops in the $\text{CO}_2$ levels. In the validation QQ-plot, it is shown that the 4-state model again captures the data a bit better compared to the 3-state model, but both seem to miss sudden rises in the $\text{CO}_2$ levels. The autocorrelation plot in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf} shows that the models capture the same temporal dynamics in the data, but seem not to capture all of them, as there are more than the expected number of lags outside the confidence band, and there seems to be a pattern around every 24 hours, where the lag becomes significant again. \\
-Because the 3- and 4-state models perform the same on the predictive metrics and both capture the same amount of temporal dynamics in the data, both models are carried forward, and the working and natural parameters of both are inspected. \\
-\bigskip
-
-To make a final comparison of the models, the predictive metrics on the test set are examined to check that the models can indeed be compared. \\
+To make a final comparison of the models, 
+the predictive metrics on the test set are examined to check that the models can indeed be compared. \\
 \input{Tables/test_metrics_room_015_calibrated_anchor.tex}
-In Table~\ref{tab:test_metrics_room_015_calibrated_anchor}, the horizon predictions are shown on the test set for the model AR(1)-HMM($\beta$) with 3 and 4 states. It can be seen that the 3 states mainly perform better on the predictive metrics. They are tied in MAPE at $h=8$, and the 3-state model is slightly better at the $h=6$ horizon.
-Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, the models seem to perform worse on the MAPE metric, but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
+In Table~\ref{tab:test_metrics_room_015_calibrated_anchor}, 
+the horizon predictions are shown on the test set for the model AR(1)-HMM($\beta$) with 3 and 4 states. 
+It can be seen that the 3 states mainly perform better on the predictive metrics. 
+They are tied in MAPE at $h=8$, and the 3-state model is slightly better at the $h=6$ horizon.
+Compared to the predictive metrics in Table~\ref{tab:forecast_comparison_room_015_calibrated_anchor_val}, 
+the models seem to perform worse on the MAPE metric, 
+but better on the RMSE metric (WHY IS THAT??? / WHAT DOES THAT TELLS US)
 
 \section{AR(1)-HMM($\beta$) with 3 states}
 \label{sec:results-K3}

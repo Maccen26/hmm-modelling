@@ -262,9 +262,10 @@ state. The feedback is binned onto the 30-minute time steps, such that $f_t = 1$
 if at least one feedback was given in step $t$ and $f_t = 0$ otherwise. For each
 path, the rate of feedback in state $i$ is the share of the time steps in
 state $i$ with feedback,
-\begin{equation}
+\begin{equation} 
     q^{(p)}_i = \frac{\sum_{t=1}^{T} f_t\, \mathds{1}^{(p)}_t(i)}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)},
-\end{equation}
+    \label{eq:feedback-rate-estimation}
+\end{equation} 
 where $\mathds{1}^{(p)}_t(i)$ indicates whether path $p$ is in state $i$ at time
 $t$. The mean of $q^{(p)}_i$ over the paths is used as the true feedback
 rate of each state in the sample size simulation in
@@ -337,89 +338,110 @@ rate of each state in the sample size simulation in
 %feedback probabilities by \texttt{drivers/simulation/feedback\_states.py}.
 %
 
-\section{Simulation Setup}
-\section{Generating Paths \& Emission Sequences}\label{sec:emission-generation}
-This section describes how synthetic data can be generated from a fitted HMM. First, a path
-$\mathcal{S} = (S_1, \dots, S_T)$ is sampled from the Markov chain, by drawing the first state
-from the initial distribution and each following state from the row of the transition matrix
-belonging to the previous state,
-\begin{equation}
-    S_1 \sim \pi, \qquad S_t \mid S_{t-1} = i \sim \Gamma_t(i, \cdot), \quad t = 2, \dots, T.
-\end{equation}
-Then, for each state in the path, an emission is sampled from the emission density of that state,
-\begin{equation}
-    Y_t \mid S_t = i \sim p_i, \quad t = 1, \dots, T.
-\end{equation}
-In this project, $p_i$ is the Gaussian density $\mathcal{N}(\mu_i, \sigma_i^2)$ with the fitted
-mean $\mu_i$ and standard deviation $\sigma_i$ of state $i$.
-Repeating this gives any number of independent paths with corresponding emission sequences.
+%\section{Generating Paths \& Emission Sequences}\label{sec:emission-generation}
+%This section describes how synthetic data can be generated from a fitted HMM. First, a path
+%$\mathcal{S} = (S_1, \dots, S_T)$ is sampled from the Markov chain, by drawing the first state
+%from the initial distribution and each following state from the row of the transition matrix
+%belonging to the previous state,
+%\begin{equation}
+%    S_1 \sim \pi, \qquad S_t \mid S_{t-1} = i \sim \Gamma_t(i, \cdot), \quad t = 2, \dots, T.
+%\end{equation}
+%Then, for each state in the path, an emission is sampled from the emission density of that state,
+%\begin{equation}
+%    Y_t \mid S_t = i \sim p_i, \quad t = 1, \dots, T.
+%\end{equation}
+%In this project, $p_i$ is the Gaussian density $\mathcal{N}(\mu_i, \sigma_i^2)$ with the fitted
+%mean $\mu_i$ and standard deviation $\sigma_i$ of state $i$.
+%Repeating this gives any number of independent paths with corresponding emission sequences.
+%
+%For the autoregressive models, the emission density depends on the previous emission. At
+%$t = 1$ there is no previous emission, so the state mean is used in its place,
+%$y_0 = \mu_{S_1}$, and the following emissions are sampled forward using the previously
+%sampled emission,
+%\begin{equation}
+%    Y_t \mid S_t = i,\, Y_{t-1} = y_{t-1} \sim
+%    \mathcal{N}\!\left( \mu_i + \phi_i \left( y_{t-1} - \mu_i \right),\, \sigma_i^2 \right),
+%    \quad t = 1, \dots, T.
+%\end{equation}
 
-For the autoregressive models, the emission density depends on the previous emission. At
-$t = 1$ there is no previous emission, so the state mean is used in its place,
-$y_0 = \mu_{S_1}$, and the following emissions are sampled forward using the previously
-sampled emission,
-\begin{equation}
-    Y_t \mid S_t = i,\, Y_{t-1} = y_{t-1} \sim
-    \mathcal{N}\!\left( \mu_i + \phi_i \left( y_{t-1} - \mu_i \right),\, \sigma_i^2 \right),
-    \quad t = 1, \dots, T.
-\end{equation}
-
-\subsection{Sample Size Determination for the Thermal Comfort Curve}\label{sec:sample-size-setup}
+\section{Sample Size Determination for the Thermal Comfort Curve}\label{sec:sample-size-setup}
 The aim of the simulation study is to determine how many feedback samples are
 needed before the thermal comfort curve of a room can be estimated, and how long
 the room has to be monitored to collect them. \\
 
-It is done by simulating $R = 200$ datasets, where each dataset is simulated one 30-minute time step at a time from the fitted AR(1)-HMM($\beta$) until it holds $N_{\max} = 300$ feedbacks. For each dataset, the 
+It is done by simulating $R = 200$ datasets, where each dataset is simulated one 30-minute time step at a time from the fitted AR(1)-HMM($\beta$) until it holds $N_{\max} = 300$ feedbacks. 
+For each dataset, the 
 following has been done: 
 
 \begin{enumerate}
-    \item \textbf{State and $\text{CO}_2$.} The state follows the fitted Markov
-    chain. The first state is drawn from $u_0 \Gamma^{(0)}$ with the uniform
-    initial distribution $u_0$, and the following states from
-    $S_t \mid S_{t-1} = i \sim \Gamma^{(t)}(i, \cdot)$. The covariates of the
-    transition matrices are those of an ordinary Monday-to-Sunday week without
-    holidays, repeated for as many weeks as needed. The $\text{CO}_2$ level is
-    drawn from the AR(1) emission of the state, as described in
-    \cref{sec:emission-generation},
+    \item \textbf{State and CO$_2$.} A state path is sampled from the fitted
+    Markov chain. The first state is drawn from $u_0 \Gamma^{(0)}$ with the uniform
+    initial distribution $u_0$, and each following state from the row of the
+    previous state, $S_t \mid S_{t-1} = i \sim \Gamma^{(t)}(i, \cdot)$. The
+    covariates of the transition matrices are those of an ordinary
+    Monday-to-Sunday week without holidays and this is repeated until the simulation ends. 
+    For each state, the CO$_2$ level is drawn from the AR(1) emission of that
+    state,
     \begin{equation}
         y_t = \mu_{S_t} + \phi_{S_t} (y_{t-1} - \mu_{S_t}) + \sigma_{S_t} \varepsilon_t,
-        \qquad \varepsilon_t \sim \mathcal{N}(0, 1).
+        \qquad \varepsilon_t \sim \mathcal{N}(0, 1),
     \end{equation}
+    starting from $y_0 = \mu_{S_1}$. 
+    %\item \textbf{State and $\text{CO}_2$.} The state follows the fitted Markov
+    %chain. The first state is drawn from $u_0 \Gamma^{(0)}$ with the uniform
+    %initial distribution $u_0$, and the following states from
+    %$S_t \mid S_{t-1} = i \sim \Gamma^{(t)}(i, \cdot)$. The covariates of the
+    %transition matrices are those of an ordinary Monday-to-Sunday week without
+    %holidays, repeated for as many weeks as needed. The $\text{CO}_2$ level is
+    %drawn from the AR(1) emission of the state, as described in
+    %\cref{sec:emission-generation},
+    %\begin{equation}
+    %    y_t = \mu_{S_t} + \phi_{S_t} (y_{t-1} - \mu_{S_t}) + \sigma_{S_t} \varepsilon_t,
+    %    \qquad \varepsilon_t \sim \mathcal{N}(0, 1).
+    %\end{equation}
     \item \textbf{Feedback.} Whether feedback is given depends only on the
     state, $f_t \mid S_t = i \sim \operatorname{Bernoulli}(p_i)$, where $p_i$ is
     the probability of feedback given state $i$ estimated from the room's
-    sampled state paths in \cref{sec:ffbs-setup}.
+    sampled state paths in \cref{eq:feedback-rate-estimation}.
     \item \textbf{Temperature.} The indoor temperature is drawn as
     $T_t \sim \mathcal{U}(15, 25)$\,°C, independently of the state, the
     $\text{CO}_2$ level and the feedback.
-    \item \textbf{Temperature Vote.} Given a feedback and a temperature of a room, an ordinal logistic model is used to sample a category of the feedback for the occupant. This then makes it possible to determine the number of category votes needed to estimate the true underlying comfort curve. 
+    \item \textbf{Thermal Vote.} Given a feedback and a temperature of a room, an ordinal logistic model is used to sample a category of the feedback for the occupant. This then makes it possible to determine the number of category votes needed to estimate the true underlying comfort curve. 
     The true comfort curves are assumed to be 
     \begin{equation*}
-        \underbrace{(-\infty, 17)}_{\text{opt0}} \;
-        \underbrace{[17, 19)}_{\text{opt1}} \;
-        \underbrace{[19, 21)}_{\text{opt2 (comfortable)}} \;
-        \underbrace{[21, 23)}_{\text{opt3}} \;
-        \underbrace{[23, \infty)}_{\text{opt4}},
+        \underbrace{\mathopen{]}-\infty, 17\mathclose{[}}_{\text{Cold}} \;
+        \underbrace{[17, 19\mathclose{[}}_{\text{Little Cold}} \;
+        \underbrace{[19, 21\mathclose{[}}_{\text{Comfortable}} \;
+        \underbrace{[21, 23\mathclose{[}}_{\text{Little Hot}} \;
+        \underbrace{[23, \infty \mathclose{[}}_{\text{Hot}},
     \end{equation*}
     with the cutoff temperature points $c = (17, 19, 21, 23)$\,°C. \\
-    The simulation is run with two beta coefficients, namely $\beta = (1, 2)$, to see how the parametrisation affects the uncertainty. 
+    The simulation is run with two beta coefficients $\beta = (0.32, 2.32)$, which is the the lower and upper limits of the 95\% confidence interval 
+    of the estimated slope for Room 15.  
     The probability of drawing a category $j$ is then defined as in \cref{eq:ordinal-category-prob}.
     \item \textbf{Filtering of datasets.} For each number of votes $N$, the ordinal logistic model is fitted to the
     first $N$ votes of each dataset. A dataset is left out at that $N$ if
     \begin{itemize}
         \item one of the five categories has no votes, since every cut-point needs votes on both sides to be estimated, or
-        \item the fit does not converge. This happens when the votes are perfectly separated by temperature, so
-        $\hat{\beta}$ grows without bound.
+        \item the optimiser does not converge.
     \end{itemize}
-    Fits with an estimated slope $\hat{\beta} \leq 0$ are kept, since they are what the votes give. The cut-points
-    $c_j = \tau_j / \hat{\beta}$ then come out in reverse order, which shows up as outliers in the spread of the
-    estimates.
     Leaving out datasets mainly happens for small $N$, where a category is easily missed. The estimates at small $N$ are therefore
     based only on the datasets that got a vote in every category, and the mean and quantiles are only shown where
     at least half of the datasets are kept.
 \end{enumerate}
-This simulation design makes three simplifying assumptions, which are: \\ 1) the temperature is uniform over the range of the cut-points and it does not depend on the state of the room,\\ 2) the decision to give feedback does not depend on the temperature but only on the state in the Markov chain, and \\ 3) feedback on temperature only depends on the temperature of the room. 
-
+The simulation design makes five simplifying assumptions:
+\begin{enumerate}
+    \item The indoor temperature is uniformly distributed over a range that
+    covers all the cut-points, and it does not depend on the state of the room.
+    \item Whether feedback is given depends only on the state of the Markov
+    chain.
+    \item The category of a vote depends only on the indoor temperature, through
+    the ordinal logistic model, and not on the state of the room.
+    \item The comfort curve is constant over time, such that the cut-points and
+    $\beta$ do not change during the simulation.
+    \item The votes are independent given the temperature, such that a vote does
+    not depend on the previous votes.
+\end{enumerate}
 %\paragraph{Estimation.}
 %Each dataset is cut at its $N$'th vote, at time step $t_N$, for
 %$N = 5, 10, \dots, 300$, and the following quantities are estimated from the
