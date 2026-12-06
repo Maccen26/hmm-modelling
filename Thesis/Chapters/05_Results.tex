@@ -243,8 +243,9 @@ that occupants are present and that the ventilation is increased, for example
 from an open door or window.
 
 State 3 has a mean of $\mu_3 = 5820$ ppm with a very wide confidence interval.
-Within two stationary standard deviations, about 95\% of the probability mass
-lies in the range $(4994; 6647)$ ppm. However, combined with the high
+Within two stationary standard deviations, and about 95\% of the probability mass
+lies in the range $(4994; 6647)$ ppm. However, it would not be expected to observe such a high CO$_2$ ppm reading
+and combined with the high
 $\phi_3 = 0.96$, this indicates that the process rarely approaches the mean
 during a visit to the state, so the mean and the stationary standard deviation
 do not describe the observed CO$_2$ levels. Instead, the state is interpreted as
@@ -389,36 +390,160 @@ in state 3, which could be explained by short visits to the room.
 
 
 \section{AR(1)-HMM($\beta$) with 4 states}
-
-This section presents the parameters and state dynamics of the same model, but with 4 states. 
 \label{sec:results-K4}
+This section presents the parameters and state dynamics of the AR(1)-HMM($\beta$)
+with 4 states. The working emission parameters and transition logits are given in
+\cref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}
+and
+\cref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}
+in the appendix.
+
 \subsection{Emission parameters}
-In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, the working parameters are presented. Here, the log difference between the means of states 2 and 3 sits at the boundary, and the log difference between the means of states 1 and 2 has a very wide CI. The parameters of the mean are increasing again, besides in state 3, and the working phi values are again different, besides for states 3 and 4. \\
-Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the natural parameters of the room. 
-The weird states 2 and 3 are quickly noticed. Both have the same estimated mean, but the CI of $\mu_2$ is very wide. In some of the bootstrap refits, $\mu_2$ is placed at $\mu_1$ instead of at $\mu_3$, and its CI overlaps with the CI of $\mu_1$. The data therefore cannot determine where the mean of state 2 lies between $\mu_1$ and $\mu_3$, and the equal means are a result of the ordering of the means and not of the data. State 2 is therefore characterised by its standard deviation and phi value rather than its mean. The CI of $\mu_3$ is narrow and does not overlap with $\mu_1$. State 2 has a very large marginal standard deviation compared to its mean. Within a range of 2 standard deviations, most of the probability mass lies in the range of $(-369;1567)$, which seems to be an all-observing state. State 3 has the same mean, but a much smaller marginal standard deviation, so the emission distribution would be expected to have a denser mass around the mean here. Looking at state 4, the mean is very high, much higher than the room would be expected to be in, and most of its mass lies in the range of $(3716;5520)$, which is of course also very high. It is seen that state 2, which is the volatile state, has a lower phi value and a CI
-outside the range of the others. This indicates that the volatile state again captures open windows or open doors to the room, as there is
-a higher air change. 
+\cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents
+the natural emission parameters. Compared with the 3-state model, the low CO$_2$
+levels are now split into two states. State 1 has a mean of $\mu_1 = 480$ ppm, a
+small standard deviation and about 95\% of its probability mass within
+$(340; 621)$ ppm, and with $\phi_1 = 0.96$, it has an air change rate of
+$\alpha_1 \approx 0.09$ per hour and a production rate of $P_1 \approx 5$ ppm per
+hour. State 3 has a slightly higher mean of $\mu_3 = 599$ ppm, a small standard
+deviation and about 95\% of its probability mass within $(445; 753)$ ppm, with
+an air change rate of $\alpha_3 \approx 0.14$ per hour and a production rate of
+$P_3 \approx 26$ ppm per hour. Both states therefore correspond to the empty
+state of the 3-state model, where state 3 captures a slightly higher CO$_2$
+level and air change rate.
+
+State 2 has the same estimated mean as state 3, but its confidence interval is
+very wide and overlaps with those of both $\mu_1$ and $\mu_3$, so the data cannot
+determine where $\mu_2$ lies. State 2 is therefore characterised by its standard
+deviation and $\phi$ rather than its mean. It has by far the largest standard
+deviation, $\sigma_2 = 274$ ppm, and its stationary standard deviation of 484 ppm
+is close to its mean of $\mu_2 = 599$ ppm. About 95\% of its probability mass
+lies within $(-369; 1567)$ ppm, which covers most of the observed CO$_2$ levels,
+so state 2 acts as a capture-all state. Its $\phi_2 = 0.82$ is the lowest, with a
+confidence interval that does not overlap with those of the other states. This
+corresponds to an air change rate of $\alpha_2 \approx 0.39$ per hour, the
+highest of the states. State 2 is therefore a volatile state with increased
+ventilation, corresponding to state 2 of the 3-state model.
+
+State 4 has a mean of $\mu_4 = 4619$ ppm with a confidence interval of
+$(3699; 6102)$ ppm, and about 95\% of its probability mass lies within
+$(3716; 5521)$ ppm. As in the 3 state model, such high CO$_2$ levels are not expected 
+to be observed in
+the room and given $\phi_4 = 0.94$, the state is interpreted as a build-up state.
+Its air change
+rate of $\alpha_4 \approx 0.12$ per hour gives a production rate of
+$P_4 \approx 495$ ppm per hour, almost the same as for the build-up state of the
+3-state model.
 \input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+%
+%This section presents the parameters and state dynamics of the same model, but with 4 states. 
+%\label{sec:results-K4}
+%\subsection{Emission parameters}
+%In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, 
+%the working parameters are presented. Here, the log difference between the means of states 2 and 3 
+%sits at the boundary, and the log difference between the means of states 1 and 2 has a very wide CI. 
+%The parameters of the mean are increasing again, besides in state 3, and the working phi values are 
+%again different, besides for states 3 and 4. \\
+%Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the natural 
+%parameters of the room. 
+%The weird states 2 and 3 are quickly noticed. Both have the same estimated mean, but the CI of 
+%$\mu_2$ is very wide. In some of the bootstrap refits, $\mu_2$ is placed at $\mu_1$ instead of 
+%at $\mu_3$, and its CI overlaps with the CI of $\mu_1$. The data therefore cannot determine where 
+%the mean of state 2 lies between $\mu_1$ and $\mu_3$, and the equal means are a result of the 
+%ordering of the means and not of the data. State 2 is therefore characterised by its standard 
+%deviation and phi value rather than its mean. The CI of $\mu_3$ is narrow and does not overlap 
+%with $\mu_1$. State 2 has a very large marginal standard deviation compared to its mean. 
+%Within a range of 2 standard deviations, most of the probability mass lies in the range of 
+%$(-369;1567)$, which seems to be an all-observing state. State 3 has the same mean, 
+%but a much smaller marginal standard deviation, so the emission distribution would be expected 
+%to have a denser mass around the mean here. Looking at state 4, the mean is very high, 
+%much higher than the room would be expected to be in, and most of its mass lies in the range 
+%of $(3716;5520)$, which is of course also very high. It is seen that state 2, which is the 
+%volatile state, has a lower phi value and a CI
+%outside the range of the others. This indicates that the volatile state again 
+%captures open windows or open doors to the room, as there is
+%a higher air change. 
+%
+%\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
 \subsection{Transition parameters}
-In Table~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, it is seen that most of the CIs, as for the transition parameters for $K=3$, contain 0 in the 95\% CIs. For the off days, the transitions $s_3 \rightarrow s_1$ and $s_1 \rightarrow s_3$ do not contain 0. $s_3 \rightarrow s_1$ is positive, and $s_1 \rightarrow s_3$ is negative, as for $K=3$. \\
-For working hours, $s_3 \rightarrow s_4$, $s_2 \rightarrow s_1$, $s_4 \rightarrow s_1$ and $s_4 \rightarrow s_3$ do not have 0 in their CIs. The transition from $s_3$ to $s_4$ is positive, and the three others are negative.
+\cref{tab:params_beta_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}
+presents the covariate effects on the log-odds of moving to state $j$ relative
+to staying in state $i$. As for $K=3$, most of the confidence intervals contain
+zero. On off days, the log-odds of moving from state 3 to 1 increase, and those
+of moving from state 1 to 3 decrease, as for $K=3$. During working hours, the
+log-odds of moving from state 3 to 4 increase, while those of moving from
+state 2 to 1, from state 4 to 1 and from state 4 to 3 decrease.
 \input{Tables/params_beta_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the transition parameters of the room in natural
-parameters.
+
+\cref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}
+presents the transition probabilities. In the base case, the low states 1 and 3
+have high self-transition probabilities ($\gamma_{11} = 0.97$,
+$\gamma_{33} = 0.99$), while states 2 and 4 have low self-transition
+probabilities and are left within a few steps. From state 1, the chain almost
+only transitions to state 3, and it never goes directly to state 2
+($\gamma_{12} = 0$). The transitions out of state 2 are poorly determined, as
+their confidence intervals are wide.
+
+On off days, the transition from state 3 to state 1 becomes more likely
+($\gamma_{31}$: $0.006 \rightarrow 0.16$), so the self-transition probability of
+state 3 decreases ($\gamma_{33}$: $0.99 \rightarrow 0.79$), and the transition
+from state 1 to state 3 becomes rare ($\gamma_{13}$: $0.033 \rightarrow 0.0007$).
+The self-transition probability of state 1 is high ($\gamma_{11} = 0.99$).
+Excluding self-transitions, the most likely transitions form the path
+$1 \rightarrow 4 \rightarrow 2 \rightarrow 3 \rightarrow 1$, and as states 2, 3
+and 4 have low self-transition probabilities ($\gamma_{22} = 0.50$,
+$\gamma_{33} = 0.79$, $\gamma_{44} = 0.55$), the chain transitions back to
+state 1 within a few steps once it leaves.
+
+During working hours, the transition from state 3 to state 4 becomes about as
+likely as staying ($\gamma_{34}$: $0.003 \rightarrow 0.49$), and the
+transitions from state 4 to states 3 and 1 become rare ($\gamma_{43}$:
+$0.10 \rightarrow 0.002$, $\gamma_{41}$: $0.09 \rightarrow 0.01$), increasing the
+self-transition probability of state 4 ($\gamma_{44}$: $0.71 \rightarrow 0.86$).
+The transition from the volatile state 2 to state 1 also becomes rare
+($\gamma_{21}$: $0.22 \rightarrow 0.002$), and state 2 instead transitions to
+state 3 or 4 with about equal probability. During working hours, the chain
+therefore follows the path $1 \rightarrow 3 \rightarrow 4 \rightarrow 2$, and
+transitions back to state 1 after working hours, mainly from states 2 and 4. As
+for $K=3$, the CO$_2$ level builds up in state 4 and the room passes through the
+volatile state 2 before it becomes empty, where state 3 acts as an additional
+low state from which the build-up starts.
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
-In the base case, states 1 and 3 are very persistent ($\gamma_{11} = 0.97$, $\gamma_{33} = 0.99$), while states 2 and 4
-are left within a few steps. State 1 is almost only left to state 3, and $\gamma_{12}$ sits at the boundary, so state 2
-cannot be entered directly from state 1. The row of state 2 is poorly determined, as the CIs of its base logits are wide and reach 0. \\
-On off days, the chain goes back from state 3 to state 1 more often ($\gamma_{31}$: $0.006 \rightarrow 0.16$), which lowers
-the persistence of state 3 from $0.99$ to $0.79$, and state 1 is rarely left to state 3 ($\gamma_{13}$: $0.033 \rightarrow 0.0007$).
-Both fit an empty room on off days. \\
-In working hours, state 3 is left to state 4 with almost equal probability as staying ($\gamma_{34}$: $0.003 \rightarrow 0.49$),
-and state 4 rarely drops to state 3 ($\gamma_{43}$: $0.10 \rightarrow 0.002$), making state 4 more persistent
-($\gamma_{44}$: $0.71 \rightarrow 0.86$). The drop from state 4 to state 1 also decreases ($\gamma_{41}$: $0.09 \rightarrow 0.01$).
-The volatile state 2 is also rarely left directly to state 1 ($\gamma_{21}$: $0.22 \rightarrow 0.002$). This gives a working day path of $s_1 \rightarrow s_3 \rightarrow s_4 \rightarrow s_2$,
-where the CO$_2$ builds up in state 4 and decays through the volatile state 2, as also seen for $K=3$. The chain seems to be indifferent between 
-going to $s_3$ or $s_4$ from $s_2$ on working days, and $s_2$ and $s_3$ are likely to be visited for a few steps 
-before the chain ends up in $s_4$. 
+%In Table~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, it is 
+%seen that most of the CIs, as for the transition parameters for $K=3$, contain 0 in the 95\% CIs. 
+%For the off days, the transitions $s_3 \rightarrow s_1$ and $s_1 \rightarrow s_3$ do not contain 0. 
+%$s_3 \rightarrow s_1$ is positive, and $s_1 \rightarrow s_3$ is negative, as for $K=3$. \\
+%For working hours, $s_3 \rightarrow s_4$, $s_2 \rightarrow s_1$, $s_4 \rightarrow s_1$ and $s_4 \rightarrow s_3$ 
+%do not have 0 in their CIs. The transition from $s_3$ to $s_4$ is positive, 
+%and the three others are negative.
+%\input{Tables/params_beta_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+%Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4} presents the transition parameters of the room in natural
+%parameters.
+%\input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+%In the base case, states 1 and 3 are very persistent ($\gamma_{11} = 0.97$, $\gamma_{33} = 0.99$), 
+%while states 2 and 4
+%are left within a few steps. State 1 is almost only left to state 3, and $\gamma_{12}$ sits 
+%at the boundary, so state 2
+%cannot be entered directly from state 1. The row of state 2 is poorly determined, as the CIs 
+%of its base logits are wide and reach 0. \\
+%On off days, the chain goes back from state 3 to state 1 more often 
+%($\gamma_{31}$: $0.006 \rightarrow 0.16$), which lowers
+%the persistence of state 3 from $0.99$ to $0.79$, and state 1 is rarely left to 
+%state 3 ($\gamma_{13}$: $0.033 \rightarrow 0.0007$).
+%Both fit an empty room on off days. \\
+%In working hours, state 3 is left to state 4 with almost equal probability as staying 
+%($\gamma_{34}$: $0.003 \rightarrow 0.49$),
+%and state 4 rarely drops to state 3 ($\gamma_{43}$: $0.10 \rightarrow 0.002$), making state 
+%4 more persistent
+%($\gamma_{44}$: $0.71 \rightarrow 0.86$). The drop from state 4 to state 1 also decreases 
+%($\gamma_{41}$: $0.09 \rightarrow 0.01$).
+%The volatile state 2 is also rarely left directly to state 1 ($\gamma_{21}$: $0.22 \rightarrow 0.002$)
+%. This gives a working day path of $s_1 \rightarrow s_3 \rightarrow s_4 \rightarrow s_2$,
+%where the CO$_2$ builds up in state 4 and decays through the volatile state 2, as also seen for 
+%$K=3$. The chain seems to be indifferent between 
+%going to $s_3$ or $s_4$ from $s_2$ on working days, and $s_2$ and $s_3$ 
+%are likely to be visited for a few steps 
+%before the chain ends up in $s_4$. 
 
 
 \subsection{State dynamics}
