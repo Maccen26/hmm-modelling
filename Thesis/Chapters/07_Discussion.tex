@@ -90,7 +90,7 @@
     %\cref{sec:results-3-vs-4-states} also belongs here.}
     \item \textbf{How do we find the global maximum?} The models are fitted by maximising the likelihood with a
     gradient-based optimiser, and it is known that the likelihood of an HMM typically has multiple local maxima
-    \parencite[Sec.~3.3]{zucchini2016}. Which maximum the optimiser ends up in therefore depends on the starting values.
+    \parencite[Sec.~3.4]{zucchini2016}. Which maximum the optimiser ends up in therefore depends on the starting values.
     This thesis has not put much emphasis on how to properly search the parameter space. Each model is fitted from only
     one seeded start and 10 random starts, while the AR(1)-HMM($\beta$) has 27 parameters for $K=3$ and 48 parameters
     for $K=4$ (\cref{tab:model_comparison_room_015_calibrated_anchor}). It is questionable whether 11 starts are enough

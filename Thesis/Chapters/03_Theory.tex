@@ -150,8 +150,7 @@ the mass-balance ODE can be written as a stochastic differential equation (SDE) 
     \label{eq:sde}
 \end{equation}
 where $W(t)$ is the Wiener process (also called standard Brownian motion). Some properties of a Wiener process
-\parencite[Sec.~1.6]{iacus2008} 
-$W(t)$ are:
+$W(t)$ are \parencite[Sec.~1.6]{iacus2008}:
 \begin{itemize}
     \item $W(t) \sim \mathcal{N}(0, t)$
     \item For $a > b$, $W(a) - W(b) \sim \mathcal{N}(0, a-b)$ 
@@ -200,7 +199,7 @@ The noise term is defined as
 where the $\varepsilon_k$ have mean zero and constant variance, and are uncorrelated over time.
 \Cref{eq:ar1} is therefore an AR(1) process with autoregressive coefficient
 $\phi = \exp(-\alpha \Delta t)$. \\
-The full derivation is given in Appendix~\ref{app:ar1-proof}.
+The full derivation is given in \cref{app:ar1-proof}.
 
 Since $\tilde{C}_k$ is an AR(1) process with Gaussian errors, which follows from the
 discretisation of the SDE in \cref{eq:sde}, its distributions are Gaussian as well.
@@ -425,7 +424,7 @@ the likelihood and to sample paths given a model and an emission sequence.
 The method used to compute the likelihood of a hidden Markov model is called 
 the forward algorithm. 
 The forward algorithm implemented is called recursive filtering
-\parencite{moller2024}, as it constructs the current state distribution
+\parencite[Sec.~11.1]{moller2024}, as it constructs the current state distribution
 $p(X_t \mid Y_{1:t})$ recursively from the previous state distribution
 $p(X_t \mid Y_{1:t-1})$.
 
@@ -499,7 +498,7 @@ where $\beta$ contains the coefficients $\beta_{ij}$ for all $i \neq j$. This is
 equivalent to placing independent Gaussian priors with mean
 $\mu_{\text{prior}} = 0$ and variance $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$
 on the coefficients, such that $\hat{\psi}$ is the maximum a posteriori (MAP)
-estimate rather than the maximum likelihood estimate (\cite{murphy2022}, Ch. 11.3). 
+estimate rather than the maximum likelihood estimate \parencite[Sec.~11.3]{murphy2022}.
 
 %\subsection{Smoothed state probabilities} \label{sec:theory-smoothing}
 %The smoothed state probability is the probability of being in state $i$ at time $t$ given the
@@ -590,7 +589,7 @@ motivates a cumulative link model, which models how the probability of each
 category depends on the indoor temperature and thereby estimates the
 temperatures that separate the categories. In this thesis, a cumulative link
 model with a logit link, also known as an ordinal logistic regression model,
-is used.
+is used \parencite{christensen_clm}.
 
 Let $V \in \{1, \dots, J\}$ be an ordered categorical response with covariate $x$. The
 ordinal logistic regression (proportional odds) model assumes a continuous latent variable
@@ -609,8 +608,9 @@ of being in category $j$ or below is then
 The category probabilities are
 \begin{equation}
     P(V = j \mid x) = s(\tau_j - \beta x) - s(\tau_{j-1} - \beta x),
-\end{equation} \label{eq:ordinal-categori-prob}
-where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}  \parencite{christensen_clm}.
+    \label{eq:ordinal-category-prob}
+\end{equation}
+where $s(\cdot)$ is the logistic sigmoid from \cref{eq:phi-reparam}.
 
 %The cut-offs $\tau_j$ live on the scale of the latent variable. To express them on the scale
 %of the covariate, the event $V \leq j$ is rewritten in terms of $x$. For $\beta > 0$,

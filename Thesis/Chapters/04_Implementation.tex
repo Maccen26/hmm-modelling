@@ -9,7 +9,7 @@ reader can run them.
 \section{Evaluation of Fit}
 \subsection{Train-Validation-Test split} 
 The models are structured such that they can learn online, and because it is important for the models to be able to predict future occupancy, it has been chosen to split the data into a training (65\%), validation (15\%) and test set. 
-The split is visualised in Figure~\ref{fig:room_015_split}. 
+The split is visualised in \cref{fig:room_015_split}.
 \input{Plots/data/room_015_split.tex}
 In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $\mathcal{Y}_{\text{val}}$ and $\mathcal{Y}_{\text{test}}$, where $\mathcal{Y} = (\mathcal{Y}_{\text{train}},\mathcal{Y}_{\text{val}}, \mathcal{Y}_{\text{test}}$) denotes the whole observed sequence. 
 
@@ -57,7 +57,7 @@ where $\mu_i(T+s)$ replaces $\mu_i$ in the weighted mean at step $s$.
 \subsection{In-sample}
 \subsubsection{Forecast Pseudo-residuals}
 To assess the goodness-of-fit, the pseudo-residuals
-(\textcite[Ch.~7.3]{zucchini2016}) are used. The pseudo-residuals are defined as
+\parencite[Sec.~6.2]{zucchini2016} are used. The pseudo-residuals are defined as
 \begin{equation}
     r_t = \Phi^{-1}\left(F_{t|t-1}(y_t \mid y_{1:t-1})\right),
 \end{equation}
@@ -112,9 +112,11 @@ $W > \chi^2_{p,0.95}$.
 
 \section{Model Fitting}
 \subsection{Seeding of models}
-It is known that the optimisation problem of an HMM is typically non-linear with multiple local maxima. [REFERENCE TO ZUCCHINE]
+It is known that the optimisation problem of an HMM is typically non-linear with multiple local maxima \parencite[Sec.~3.4]{zucchini2016}.
 \\
-This means that the initial starting values matter a lot, as, depending on the optimiser, it is random which local minimum the optimiser ends up in. Therefore, it is important to try different initial starting points.
+This means that the initial starting values of our working parameters $\psi$ matter a lot, as, 
+depending on the optimiser, it is random which local maximum the optimiser ends up in. 
+Therefore, it is important to try different initial starting points.
 To find different local maxima, a warm start from the previous model and 10 random initialisations from the data are used. 
 The warm starts are always based on the base model, where the newly introduced parameters are set deterministically or from the data.
 The methods for initialising the models will now be introduced. 
@@ -173,7 +175,7 @@ reproducible and differ between models and between numbers of states.
 When fitting the models, some selection rules have been applied to rule out models that reach a degenerate parameter fit. The models are then selected on a scoring rule that focuses on the average RMSE performance across 8 steps on the validation set. For each horizon
 $h \in H=\{1, 2, 4, 6, 8\}$ (from 30 minutes to 4 hours
 ahead), the fitted model makes the rolling $h$-step-ahead forecasts over the
-validation set as described in Section~\ref{sec:emission-forecasting}. 
+validation set as described in \cref{sec:emission-forecasting}. 
 The score of a start is the mean
 RMSE over the horizons,
 \begin{equation}
@@ -207,7 +209,7 @@ rejected. A fitted start is rejected if any of the following holds:
 
 \section{State Characterisation with FFBS Setup}\label{sec:ffbs-setup}
 The hidden states of a fitted model are not observed, so they are characterised
-by sampling state paths from their posterior distribution with FFBS, as described in Section~\ref{sec:theory-ffbs}. This makes it possible to analyse how the values behave based on the uncertainty associated with the underlying state. The analysis is done for the fitted
+by sampling state paths from their posterior distribution with FFBS, as described in \cref{sec:theory-ffbs}. This makes it possible to analyse how the values behave based on the uncertainty associated with the underlying state. The analysis is done for the fitted
 AR(1)-HMM($\beta$) with 3 and 4 states and uses the parameters from the training fit without
 refitting. The forward algorithm is run over the whole observed series $\mathcal{Y}$.
 %The setup simulated a $100{,}000$ state paths
@@ -361,7 +363,7 @@ following has been done:
     \end{equation*}
     with the cutoff temperature points $c = (17, 19, 21, 23)$\,°C. \\
     The simulation is run with two beta coefficients, namely $\beta = (1, 2)$, to see how the parametrisation affects the uncertainty. 
-    The probability of drawing a category $j$ is then defined as in \cref{eq:ordinal-categori-prob}.
+    The probability of drawing a category $j$ is then defined as in \cref{eq:ordinal-category-prob}.
     \item \textbf{Filtering of datasets.} For each number of votes $N$, the ordinal logistic model is fitted to the
     first $N$ votes of each dataset. A dataset is left out at that $N$ if
     \begin{itemize}
