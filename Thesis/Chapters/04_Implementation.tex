@@ -111,7 +111,7 @@ log-likelihoods of the complex and the simple model, and $p$ is the difference i
 the number of parameters. The simple model is rejected at the 5\% level when
 $W > \chi^2_{p,0.95}$. 
 
-\section{Model Fitting}
+\section{Model Fitting}\label{sec:model-fitting}
 \subsection{Seeding of models}
 The likelihood of an HMM is typically non-concave with multiple local maxima
 \parencite[Sec.~3.4]{zucchini2016}, so the local maximum found by the optimiser
@@ -490,7 +490,7 @@ This simulation design makes three simplifying assumptions, which are: \\ 1) the
 \subsection{Coding Environment}
 The implementation of the HMM models is in Python 3.11, and uv \parencite{uv} is used as the package manager.
 The exact versions of every library are recorded in a lock file, so the environment can be reproduced with
-a single \texttt{uv sync} command in the terminal, and uv also installs the pinned Python
+a single \texttt{uv sync} command in the terminal, where uv also installs the pinned Python
 version. \\
 The codebase is split into a model library, 
 which contains the HMMs themselves in the directory \texttt{/src}, and a set of
@@ -526,11 +526,45 @@ The scripts around the library additionally use the following libraries:
     local configuration file, so that the data itself is kept out of the code
     repository.
 \end{itemize}
-The package manager used is uv \parencite{uv}. The exact versions of every
-library are recorded in a lock file, so the environment can be reproduced with
-a single \texttt{uv sync} command, and uv also installs the pinned Python
-version. This ensures that the results in this report can be reproduced with
-the same versions of the libraries that produced them.
+
+\subsection{Drivers}\label{sec:drivers}
+The directory \texttt{/drivers} is split into four subdirectories, where each subdirectory contains one
+stage of the analysis. Each subdirectory contains a \texttt{main.py} file, which
+runs every script in that subdirectory used in this thesis. Each subdirectory does the following
+\begin{itemize}
+    \item \texttt{data}: calibrates the raw $\text{CO}_2$ readings
+    (\cref{sec:calibration}), cleans the thermal feedback, bins the data into
+    30-minute intervals, splits it into training, validation and test sets, and
+    makes the figures and tables of the Data chapter.
+    \item \texttt{models}: fits the four models for $K = 2, \dots, 6$ states
+    using the seeded and random starts from \cref{sec:model-fitting}, and saves
+    the chosen fits along with their validation and test metrics.
+    \item \texttt{analysis}: reads the saved fits and makes the model-comparison
+    and test tables, the parameter estimates with standard errors, the
+    residual diagnostics and the thermal comfort curve.
+    \item \texttt{simulation}: samples state paths with FFBS and computes the
+    state characterisation from them (\cref{sec:ffbs-setup}), and runs the
+    sample-size simulation (\cref{sec:sample-size-setup}).
+\end{itemize}
+Each folder needs the outputs of the one before it, so the results of this
+thesis are reproduced by running the following commands from the root of the
+repository, in this order:
+\begin{lstlisting}[numbers=none]
+uv sync
+uv run python -m drivers.data.main
+uv run python -m drivers.models.main
+uv run python -m drivers.analysis.main
+uv run python -m drivers.simulation.main
+\end{lstlisting}
+Note that the drivers only work if the raw data is stored in the same layout as
+used in this project. The variable \texttt{DATA\_PATH} in the local
+\texttt{.env} file must point to the data directoryl, which must contain the 
+relative path 
+\path{raw/dtu/timeseries/Room 015.csv} (columns \texttt{datetime},
+\texttt{co2}, \texttt{temperature}) for the CO$_2$ and indoor temperature and the thermal feedback in
+\path{raw/dtu/feedback/Room 015.csv} (columns \texttt{datetime},
+\texttt{userId}, \texttt{value}). The data itself is not part of the
+repository.
 
 %\section{Class Design}
 %The class design of the model library is shown in \cref{fig:class_design}.

@@ -1,15 +1,15 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
 [0] Config.pm:311> INFO - Logfile is 'main.blg'
-[99] biber-darwin:340> INFO - === Sun Dec  6, 2026, 08:59:14
-[112] Biber.pm:420> INFO - Reading 'main.bcf'
-[165] Biber.pm:994> INFO - Found 22 citekeys in bib section 0
-[178] Biber.pm:4463> INFO - Processing section 0
-[184] Biber.pm:4654> INFO - Looking for bibtex file 'bibliography.bib' for section 0
-[185] bibtex.pm:1713> INFO - LaTeX decoding ...
-[199] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
-[290] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[294] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[294] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[294] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
-[303] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[309] bbl.pm:779> INFO - Output to main.bbl
+[31] biber-darwin:340> INFO - === Sun Dec  6, 2026, 10:10:33
+[38] Biber.pm:420> INFO - Reading 'main.bcf'
+[70] Biber.pm:994> INFO - Found 22 citekeys in bib section 0
+[76] Biber.pm:4463> INFO - Processing section 0
+[80] Biber.pm:4654> INFO - Looking for bibtex file 'bibliography.bib' for section 0
+[81] bibtex.pm:1713> INFO - LaTeX decoding ...
+[90] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
+[170] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[170] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[170] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[170] Biber.pm:4289> INFO - No sort tailoring available for locale 'en-US'
+[179] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[185] bbl.pm:779> INFO - Output to main.bbl

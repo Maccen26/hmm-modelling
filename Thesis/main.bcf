@@ -2402,13 +2402,12 @@
     <bcf:citekey order="26" intorder="1">kidger2021equinox</bcf:citekey>
     <bcf:citekey order="27" intorder="1">deepmind2020jax</bcf:citekey>
     <bcf:citekey order="28" intorder="1">harris2020numpy</bcf:citekey>
-    <bcf:citekey order="29" intorder="1">uv</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">yang2020</bcf:citekey>
-    <bcf:citekey order="31" intorder="1">zucchini2016</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">ji2022</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">yang2020</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">zucchini2016</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">ji2022</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">iacus2008</bcf:citekey>
     <bcf:citekey order="33" intorder="1">iacus2008</bcf:citekey>
     <bcf:citekey order="34" intorder="1">iacus2008</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">iacus2008</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
