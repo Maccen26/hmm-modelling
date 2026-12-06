@@ -207,32 +207,130 @@ the residuals do not clearly favour either model, both models are carried
 forward, and their parameters are inspected.
 \section{AR(1)-HMM($\beta$) with 3 states}
 \label{sec:results-K3}
-This section presents the natural parameters of the chosen models and their interpretability. 
+The model is estimated in the working parameters. The working emission
+parameters are given in
+\cref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}
+and the working transition logits in
+\cref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}
+in the appendix. The interpretation below is based on the natural parameters and
+the covariate coefficients of the transition probabilities.
 \subsection{Emission parameters}
-Due to the constraints on the probability transition matrix and label switching in the optimiser, the working parameters have been transformed such that label switching is avoided and the constraints are removed.\\
-\bigskip
+\cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} presents
+the natural emission parameters and the 
+the stationary standard deviation $\sigma/\sqrt{1-\phi^2}$ of each state with 95\% confidence intervals. Since
+%$\mu$ is the level that the process reverts towards in a state, it is only
+%reached if the room stays in the state long enough. 
+None of the parameters lie
+close to their constraints.
 
-In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the emission working parameters 
-are presented for 3 states. 
-In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, none of the log differences in the $\mu$ values is negative, meaning that there is a difference in the means of the states. It is also clear that there is a difference in the distance between the means, as the distance between the means from state 2 to 3 is larger. The state 1 mean sits close to the outside $\text{CO}_2$ level, with a difference of around 100 ppm. It is seen that none of the working parameters sit close to a boundary. \\
-\\
-In Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters are presented with CIs and the marginal standard deviation of the state-dependent emission distributions.  \\
-When looking at the natural parameters, state 1 is interpreted as a steady state. The CI around the mean
-is narrow, and the estimated standard deviation is also very small. The marginal standard deviation is also small compared to the mean, and with 2 standard deviations, most of the probability mass lies in the range of $(376\text{;}652)$. The state is concentrated on the lower $\text{CO}_2$ levels captured when the room is more steady. This also shows in the high phi value, meaning this can be interpreted as a closed-door state. State 2 has a much higher mean, but also a much higher marginal standard deviation. Most of its probability mass lies in the range of $(819;2919)$, which makes it a very volatile state. The lower phi value is 0.86, and its CI does not overlap with those of any of the other states, which is an indication of an increase in air change for this room. This state can then be interpreted as a state which contains an open door or window for some period of time. The last state, state 3, contains a very high $\text{CO}_2$ level, which is a bit odd. Looking at the marginal standard deviation also, most of the probability mass would lie in the range of $(4994;6646)$, which again is very high. The standard deviation is much lower in the last state, even though more erratic readings would be expected in a state with higher $\text{CO}_2$, and especially in a state with such a high $\text{CO}_2$ mean, as this indicates that there are several people present in the room and that the production rate is high. 
+State 1 is a low, stable state. Its mean of 515 ppm lies about 95 ppm above the
+outdoor level, and both the confidence interval of the mean and the standard
+deviation are small. Within two stationary standard deviations of the mean,
+about 95\% of the probability mass lies in the range $(376; 653)$ ppm. The high
+$\phi_1 = 0.94$ corresponds to an air change rate of
+$\alpha_1 = -\ln(\phi_1)/\Delta t \approx 0.12$ per hour, with $\Delta t = 0.5$
+hours, which gives a production rate of $P_1 = \alpha_1(\mu_1 - 420) \approx 11$
+ppm per hour. The state is therefore interpreted as an empty room with a low
+air change rate.
+
+State 2 has a much higher mean and a much larger stationary standard deviation,
+with about 95\% of the probability mass in the range $(819; 2919)$ ppm, which
+makes it a volatile state. Its $\phi_2 = 0.86$ is the lowest, and its confidence
+interval does not overlap with those of the other states. This corresponds to an
+air change rate of $\alpha_2 \approx 0.30$ per hour, and with $\mu_2 = 1870$ ppm,
+this gives a production rate of $P_2 \approx 429$ ppm per hour. This indicates
+that occupants are present and that the ventilation is increased, for example
+from an open door or window.
+
+State 3 has a mean of $\mu_3 = 5820$ ppm with a very wide confidence interval.
+Within two stationary standard deviations, about 95\% of the probability mass
+lies in the range $(4994; 6647)$ ppm. However, combined with the high
+$\phi_3 = 0.96$, this indicates that the process rarely approaches the mean
+during a visit to the state, so the mean and the stationary standard deviation
+do not describe the observed CO$_2$ levels. Instead, the state is interpreted as
+a phase in which the CO$_2$ level rises steadily towards a high equilibrium, as
+when the room is occupied with low ventilation. The small $\sigma$ supports
+this, as a steady accumulation gives small changes from one step to the next.
+The air change rate is $\alpha_3 \approx 0.09$ per hour, and as the confidence
+intervals of $\phi$ overlap for states 1 and 3, there is no clear evidence of a
+difference in their air change rates. Given $\alpha_3$, the production rate is
+$P_3 \approx 496$ ppm per hour, which is close to $P_2$. The state can therefore
+be interpreted as occupants being present with closed windows and doors.
+
 \input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+%In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, 
+%the emission working parameters 
+%are presented for 3 states. 
+%In Table~\ref{tab:params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, 
+%none of the log differences in the $\mu$ values is negative, 
+%meaning that there is a difference in the means of the states. 
+%It is also clear that there is a difference in the distance between the means, 
+%as the distance between the means from state 2 to 3 is larger. 
+%The state 1 mean sits close to the outside $\text{CO}_2$ level, 
+%with a difference of around 100 ppm. It is seen that none of the working parameters sit close to a 
+%boundary. \\
+%\\
+%In Table~\ref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, 
+%the natural parameters are presented with CIs and the marginal standard deviation 
+%of the state-dependent emission distributions.  \\
+%When looking at the natural parameters, state 1 is interpreted as a steady state. 
+%The CI around the mean
+%is narrow, and the estimated standard deviation is also very small. 
+%The marginal standard deviation is also small compared to the mean, and with 2 standard deviations, 
+%most of the probability mass lies in the range of $(376\text{;}652)$. 
+%The state is concentrated on the lower $\text{CO}_2$ levels captured when the room is more steady. 
+%This also shows in the high phi value, meaning this can be interpreted as a closed-door state. 
+%State 2 has a much higher mean, but also a much higher marginal standard deviation. 
+%Most of its probability mass lies in the range of $(819;2919)$, which makes it a very volatile 
+%state. The lower phi value is 0.86, and its CI does not overlap with those of any of 
+%the other states, which is an indication of an increase in air change for this room. 
+%This state can then be interpreted as a state which contains an open door or window for 
+%some period of time. The last state, state 3, contains a very high $\text{CO}_2$ level, 
+%which is a bit odd. Looking at the marginal standard deviation also, 
+%most of the probability mass would lie in the range of $(4994;6646)$, 
+%which again is very high. The standard deviation is much lower in the last state, 
+%even though more erratic readings would be expected in a state with higher $\text{CO}_2$, 
+%and especially in a state with such a high $\text{CO}_2$ mean, as this indicates 
+%that there are several people present in the room and that the production rate is high. 
+%\input{Tables/params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
 \subsection{Transition parameters}
-In Table~\ref{tab:params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the working parameters of the transition matrix are presented. What is quickly noticed is that the transition from state 3 to 1 sits at the boundary of the constraint, and it has no CI, as the transition never occurs in data simulated from the model, so the bootstrap refits never move it. This also applies to state 2 to 3, as this has a negative logit of $-53$.  \\
-Most of the beta parameters contain zero in their CI. For the off days, the only transition that does not contain 0 is state 1 to 3, which is negative. This means that on off days, the chain is much less likely to go from the steady state 1 to the high state 3. For the working hours, the transitions that do not contain 0 in their CIs are state 1 to 3 and 2 to 1. Here, the log-odds increase for going out of state 1 to state 3, and decrease for going out of state 2 to 1. This shows that the chain wants to move to state 2 and is more likely to stay in state 2 during working hours.
-
-
+\cref{tab:params_beta_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}
+presents the covariate effects $\beta$ on the log-odds of moving to state $j$
+relative to staying in state $i$. For the transitions from state 2 to 3 and from
+state 3 to 1, the intercept logits tend towards $-\infty$, corresponding to
+transition probabilities on the boundary at zero, and the covariate effects do
+not change this, so the transitions keep a probability of zero. Most of the
+remaining confidence intervals contain zero. On off days, the log-odds of moving
+from state 1 to 3 decrease, while during working hours, they increase, and the
+log-odds of moving from state 2 to 1 decrease. During working hours, the empty
+room is therefore more likely to become occupied, and once in state 2, less
+likely to become empty again. 
 \input{Tables/params_beta_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
-In Table~\ref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the natural parameters of the transition matrix are shown for $K=3$ states. Starting off with the base logits, the chain almost certainly stays in state 1. 
-If it moves to state 2 or 3, it quickly, within a few steps, moves 1 state down. The probability of moving from state 2 to 3 is zero, and from state 3 to 1 is also zero, meaning that state 3 can only be entered from state 1, and the chain can only move from state 3 to 1 through state 2. As presented in (REF TO EMISSION PARAMETER SECTION), state 2 is volatile, meaning it must go to a more volatile state 
-before it can pass on to a steady state. On off days, the only change is that going from state 1 to 3 becomes very unlikely ($\gamma_{13}$: $0.0019 \rightarrow 0.00002$), so the chain stays in state 1. Looking at the working hours, there is a shift in the probability of transitioning. \\
-It becomes much more likely to go from state 1 to 3, and there is an increase in the probability of staying in state 3 compared to the base transition. 
-There is also an increase in the probability of staying in state 2, as there is a decrease in going from state 2 to state 1. This shows that there is a higher chance of going to state 3 from 1. In state 3, it cannot be said whether there is a change in the transition probabilities, as those beta coefficients contained 0 in their CI, but there is an increase in staying in state 2 and a lower probability of going to state 1. 
+
+%\input{Tables/params_beta_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+
+In \cref{tab:params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3},
+the natural parameters of the transition matrix are shown for $K=3$ states. The
+base corresponds to a working day outside working hours. Here, the chain almost
+certainly stays in state 1. If it moves to state 2 or 3, it moves one state down
+within a few steps. The probabilities of moving from state 2 to 3 and from
+state 3 to 1 are zero, meaning that state 3 can only be entered from state 1,
+and the chain can only move from state 3 to 1 through state 2. With the
+interpretation of the emission parameters in \cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3}, the room
+therefore passes through the occupied state with increased ventilation before
+it becomes empty.
+
+On off days, the only clear change is that moving from state 1 to 3 or 
+state 2 to 3 does not
+happen, so the chain is most likely to stay in
+state 1, or go to state 1 from 2 in a few steps. 
+During working hours, moving from state 1 to 3 becomes much more likely
+($\gamma_{13}$: $0.0019 \rightarrow 0.127$), and the probability of staying in
+state 2 increases from 0.70 to 0.97, as moving from state 2 to 1 becomes less
+likely. For state 3, the covariate effects contain zero in their confidence
+intervals, so no change in its transition probabilities can be concluded.
 \input{Tables/params_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
 \subsection{State dynamics}
