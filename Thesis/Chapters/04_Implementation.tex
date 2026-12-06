@@ -123,21 +123,22 @@ introduced parameters are set deterministically or from the data, and 10 random
 initialisations based on the data. The initialisation methods are described below.
 \paragraph{Seeded starts.}
 Let $\mathcal{Y}_{\text{train}}$ be the training observations of the CO$_2$ data, $s_y$ is the sample standard
-deviation, $N_{\text{states}} = |\mathcal{S}|$ the number of states in the HMM model and $\hat{Q}_y(p)$ the empirical $p$-quantile of $\mathcal{y}_{\text{train}}$. 
+deviation, $N_{\text{states}} = |\mathcal{S}|$ the number of states in the HMM model and $\hat{Q}_y(p)$ the empirical $p$-quantile of 
+$\mathcal{Y}_{\text{train}}$
 The seeded starts for the models are
 \begin{itemize}
-    \item \textbf{HMM:} the means are placed at evenly spaced quantiles,
+    \item \textbf{Ordinary HMM:} the means are placed at evenly spaced quantiles,
     $\mu_i = \hat{Q}_y(p_i)$ with $p_i$ running from $0.05$ to $0.95$ in $N_{\text{states}}$
     equal steps, every state gets the standard deviation $\sigma_i = s_y$, and
     the transition matrix is $\Gamma = 0.7\, I + \frac{0.3}{N_{\text{states}}} \mathbf{1}\mathbf{1}^{T}$.
     \item \textbf{HMM($\beta$):} the emission and the transition matrix of the
-    selected HMM, with the transition matrix used as the intercepts
+    selected Ordinary HMM, with the transition matrix used as the intercepts
     $\tilde{\xi}_{ij}$ and every covariate effect set to $\beta_{ij} = 0.05$.
     Before the transition matrix is converted to logits, its entries are
     floored at $10^{-8}$ and the rows renormalised, since an entry that has
     underflowed to zero would give an infinite logit.
     \item \textbf{AR(1)-HMM:} the means, standard deviations and transition
-    matrix of the selected HMM, with every AR coefficient set to $\phi_i = 0.05$.
+    matrix of the selected Ordinary HMM, with every AR coefficient set to $\phi_i = 0.05$.
     \item \textbf{AR(1)-HMM($\beta, 1$):} the emission of the selected AR(1)-HMM
     combined with the transition (intercepts and $\beta$) of the selected
     HMM($\beta, 1$).
@@ -167,7 +168,7 @@ The random starts draw every parameter independently:
 \end{itemize}
 The models are fitted in a chain of 
 $$
-\text{HMM} \rightarrow \text{HMM}(\beta) \rightarrow \text{AR(1)-HMM} \rightarrow \text{AR(1)-HMM}(\beta) 
+\text{Ordinary HMM} \rightarrow \text{HMM}(\beta) \rightarrow \text{AR(1)-HMM} \rightarrow \text{AR(1)-HMM}(\beta) 
 $$
 Given that the chain is fitted for the $k$'th time and that the model is the $m$'th model in the chain with $N_{\text{states}}$ states, the random number generator is seeded with $(N_{\text{states}}, m, k)$. 
 The random starts are therefore

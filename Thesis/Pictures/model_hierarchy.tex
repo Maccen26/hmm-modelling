@@ -12,7 +12,7 @@
     lbl/.style={text=black, inner sep=2pt},
     node distance=1.2cm and 1.0cm,
 ]
-\node[model] (hmm) {HMM(1)};
+\node[model] (hmm) {Ordinary HMM(1)};
 \node[model, below left=of hmm] (ar) {AR(1)-HMM(1)};
 \node[model, below right=of hmm] (beta) {HMM($\beta, 1$)};
 \node[model, below right=of ar] (arbeta) {AR(1)-HMM($\beta, 1$)};

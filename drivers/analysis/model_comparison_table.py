@@ -27,7 +27,7 @@ from drivers.utils import THESIS_TABLES_DIR, load_model
 
 # slug -> row label, in table order
 MODELS = {
-    "hmm_1": "HMM",
+    "hmm_1": "Ordinary HMM",
     "hmm_beta_1": "HMM($\\beta$)",
     "ar1_hmm_1": "AR(1)-HMM",
     "ar1_hmm_beta_1": "AR(1)-HMM($\\beta$)",
@@ -123,8 +123,8 @@ def in_sample_latex(df: pd.DataFrame, lrt: pd.DataFrame, name: str) -> str:
                f"$\\ell$ is the log-likelihood on the training set ($n = {n}$; for the covariate models without the "
                f"ridge penalty), AIC $= 2p - 2\\ell$ and BIC $= p\\ln n - 2\\ell$. "
                f"LRT gives $2(\\ell_{{\\mathrm{{full}}}} - \\ell_{{\\mathrm{{reduced}}}})$ "
-               f"with its $\\chi^2$ $p$-value: HMM($\\beta$) and AR(1)-HMM against the HMM "
-               f"($2K(K-1)$ and $K$ degrees of freedom), and the AR(1)-Covariates HMM against the AR(1)-HMM / "
+               f"with its $\\chi^2$ $p$-value: HMM($\\beta$) and AR(1)-HMM against the Ordinary HMM "
+               f"($2K(K-1)$ and $K$ degrees of freedom), and the AR(1)-HMM($\\beta$) against the AR(1)-HMM / "
                f"HMM($\\beta$) ($2K(K-1)$ / $K$ degrees of freedom).")
     return table_env("llrrrrcc", header, blocks, caption, name)
 

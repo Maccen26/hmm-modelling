@@ -293,8 +293,8 @@ the transition matrix and the emission matrix at each time step \parencite[Sec.~
 \end{equation}
 where $\mathbf{1}$ is a row vector of ones of length $k$.
 
-\subsection{Homogeneous HMM: HMM} \label{sec:hmm-theory}
-The ordinary HMM is the simplest model implemented in this project and the one most
+\subsection{Homogeneous HMM: Ordinary HMM} \label{sec:hmm-theory}
+The Ordinary HMM is the simplest model implemented in this project and the one most
 commonly used in the literature. The transition probabilities are constant and do not
 depend on time, the observations or any covariates, and neither does the emission density.\\
 \\
@@ -303,7 +303,7 @@ $\Gamma \in \mathbb{R}^{n \times n}$ is the constant transition matrix, $\mu \in
 mean vector of the Gaussian emission density and $\sigma \in \mathbb{R}^{n}$ is the standard
 deviation vector of the Gaussian emission density. 
 
-Since the parameters $\theta$ of the HMM are subject to constraints, such as
+Since the parameters $\theta$ of the Ordinary HMM are subject to constraints, such as
 positive variances and transition probabilities that sum to one, finding the
 maximum likelihood estimate is a constrained optimisation problem. To make the
 problem unconstrained, $\theta$ is reparametrised as $\psi = g(\theta)$, where
@@ -386,7 +386,7 @@ $\Gamma_{ij}(t) = P(S_t = j \mid S_{t-1} = i, x_t)$.
 
 
 \subsection{Autoregressive emissions: AR(1)-HMM}\label{sec:ar-hmm-theory}
-The autoregressive HMM extends the ordinary HMM by letting the emission
+The autoregressive HMM extends the Ordinary HMM by letting the emission
 distribution depend on the previous observation. Conditional on being in state $i$ at time
 $t$, the observation is modelled as
 \begin{equation}
@@ -398,7 +398,7 @@ Each state therefore has its own AR(1) coefficient $\phi_i \in (-1, 1)$ in addit
 mean and a standard deviation.
 
 The transition matrix $\Gamma$, the means $\mu$ and the standard deviations $\sigma$ are reparametrised
-exactly as in the HMM (\cref{sec:hmm-theory}), and the AR coefficients are reparametrised as
+exactly as in the Ordinary HMM (\cref{sec:hmm-theory}), and the AR coefficients are reparametrised as
 \begin{equation}
     \phi_i = 2\, s(\kappa_i) - 1, \qquad s(z) = \frac{1}{1 + e^{-z}},
     \label{eq:phi-reparam}
