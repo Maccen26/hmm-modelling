@@ -22,12 +22,12 @@
     and it has not been researched if there is any seasonal effects in the working days 
     in the data. Given a hot day in may, 
     it would be expected that the time a window is open is much higher compared 
-    to a cold day in december. A look at seasonal effects in the 
-    data would be needed 
+    to a cold day in december. A longer data series spanning several seasons would be needed to investigate
+whether there are seasonal trends.
 
     \item \textbf{Is useful feedback filtered out?} In
     \cref{sec:thermal-feedback-and-temp}, repeated feedback in the same category within
-    30 minutes was removed, assuming that it contains no additional information. However,
+    30 minutes was removed, as it was assumed that it contains no additional information. However,
     repeated feedback may say something about how strongly the occupant perceives the
     temperature, especially as most of the removed responses were in the coldest category.
     If the repetitions are not errors, they carry information about the thermal comfort
@@ -150,9 +150,9 @@
 
     \item \textbf{Is the indoor temperature distribution in the simulation realistic?}
     In the simulation, the indoor temperature is uniformly distributed, which results in
-    approximately the same number of votes in each category. This cannot be assumed for
+    approximately the same number of feedbacks in each category. This cannot be assumed for
     a real office. As seen in \cref{fig:room_015_feedback_temperature}, most of the
-    feedback in Room 15 lies in the middle categories, and fewer votes are given in the
+    feedback in Room 15 lies in the middle categories, and fewer feedbacks are given in the
     outer categories. This can be explained by the occupant spending most of the time at
     temperatures within the comfortable range, so that most opportunities to give
     feedback occur there. To obtain votes from the whole temperature range, the occupants

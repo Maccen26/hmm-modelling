@@ -30,13 +30,13 @@ determinations in the following section.
 \section{Sample Size Determination of Comfort Curve}
 This section determines how many votes are needed to estimate the thermal
 comfort curve, using the simulation described in \cref{sec:sample-size-setup}.
-The feedback probabilities of the 3-state AR(1)-HMM($\beta$) were estimated from
+The feedback rates of the 3-state AR(1)-HMM($\beta$) were estimated from
 the sampled state paths as described in \cref{sec:ffbs-setup}, giving
 $p = (0.0016, 0.0451, 0.0119)$ for states 1, 2 and 3, and these are regarded as
-the true feedback probabilities in the simulation. A cut-point is regarded as
+the true feedback rates in the simulation. A cut-point is regarded as
 well determined when the 95\% quantile range of its estimate lies within
 $\pm 0.5$\,°C of the true value. This threshold was set together with the
-supervisors as a reference point for the number of votes needed and is not as a
+supervisors as a reference point for the number of feedbacks needed and is not as a
 strict requirement. As the slope $\beta$ of the ordinal logistic model controls
 how much the votes scatter around the cut-points, the simulation is run with
 the bounds of the 95\% confidence interval of $|\beta|$ estimated for Room 15
@@ -62,10 +62,10 @@ $N = 300$, so the reference of $\pm 0.5$\,°C is not reached within 300 votes.
 \input{Tables/room_015_cutpoints_quantiles.tex}
 
 \cref{fig:room_015_weeks_vs_N_K3} shows the number of weeks of monitoring needed
-to collect $N$ votes. As the simulation only generates ordinary weeks without
+to collect $N$ feedbakcs. As the simulation only generates ordinary weeks without
 holidays (\cref{sec:sample-size-setup}), holiday weeks are assumed to produce no
 votes, and with 6 weeks of holiday per year, one year of monitoring corresponds
-to 46 weeks and marked by the red line on the plot. On average, 100 votes are collected after
+to 46 weeks and is marked by the red line on the plot. On average, 100 votes are collected after
 about 35 weeks, one year of monitoring gives about 130 votes, and 300 votes take
 about 106 weeks, or about 2.3 years with 6 weeks of holidays per year. 
 
