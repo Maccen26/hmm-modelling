@@ -18,241 +18,38 @@
 
 
 \refsection{0}
-  \datalist[entry]{none/global//global/global/global}
-    \entry{wmo2026climate}{report}{}{}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{uv}{online}{}{}
       \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=a0976dd5c26a3096c852635be8d95c80}{%
-           family={{World Meteorological Organization}},
-           familyi={W\bibinitperiod}}}%
+        {{un=0,uniquepart=base,hash=82d37d790055d7f66f39aee86d2b8749}{%
+           family={{Astral}},
+           familyi={A\bibinitperiod}}}%
       }
-      \list{institution}{1}{%
-        {World Meteorological Organization}%
-      }
-      \list{location}{1}{%
-        {Geneva}%
-      }
-      \strng{namehash}{a0976dd5c26a3096c852635be8d95c80}
-      \strng{fullhash}{a0976dd5c26a3096c852635be8d95c80}
-      \strng{fullhashraw}{a0976dd5c26a3096c852635be8d95c80}
-      \strng{bibnamehash}{a0976dd5c26a3096c852635be8d95c80}
-      \strng{authorbibnamehash}{a0976dd5c26a3096c852635be8d95c80}
-      \strng{authornamehash}{a0976dd5c26a3096c852635be8d95c80}
-      \strng{authorfullhash}{a0976dd5c26a3096c852635be8d95c80}
-      \strng{authorfullhashraw}{a0976dd5c26a3096c852635be8d95c80}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \strng{namehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{fullhash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{fullhashraw}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{bibnamehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authorbibnamehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authornamehash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authorfullhash}{82d37d790055d7f66f39aee86d2b8749}
+      \strng{authorfullhashraw}{82d37d790055d7f66f39aee86d2b8749}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{isbn}{978-92-63-11391-7}
-      \field{number}{1391}
-      \field{title}{State of the Global Climate 2025}
-      \field{type}{WMO-No.}
+      \field{title}{uv: An Extremely Fast {Python} Package and Project Manager}
+      \field{urlday}{4}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
       \field{year}{2026}
-      \verb{doi}
-      \verb 10.59327/WMO/S/CRI/SOC/1
-      \endverb
-      \verb{urlraw}
-      \verb https://library.wmo.int/idurl/4/69807
-      \endverb
-      \verb{url}
-      \verb https://library.wmo.int/idurl/4/69807
-      \endverb
-    \endentry
-    \entry{iea2025efficiency}{report}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=18fdbec513c87989c7580f31bb7f03ab}{%
-           family={{IEA}},
-           familyi={I\bibinitperiod}}}%
-      }
-      \list{institution}{1}{%
-        {International Energy Agency}%
-      }
-      \list{location}{1}{%
-        {Paris}%
-      }
-      \strng{namehash}{18fdbec513c87989c7580f31bb7f03ab}
-      \strng{fullhash}{18fdbec513c87989c7580f31bb7f03ab}
-      \strng{fullhashraw}{18fdbec513c87989c7580f31bb7f03ab}
-      \strng{bibnamehash}{18fdbec513c87989c7580f31bb7f03ab}
-      \strng{authorbibnamehash}{18fdbec513c87989c7580f31bb7f03ab}
-      \strng{authornamehash}{18fdbec513c87989c7580f31bb7f03ab}
-      \strng{authorfullhash}{18fdbec513c87989c7580f31bb7f03ab}
-      \strng{authorfullhashraw}{18fdbec513c87989c7580f31bb7f03ab}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{note}{Licence: CC BY 4.0}
-      \field{title}{Energy Efficiency 2025}
-      \field{type}{techreport}
-      \field{year}{2025}
-      \verb{urlraw}
-      \verb https://www.iea.org/reports/energy-efficiency-2025
-      \endverb
-      \verb{url}
-      \verb https://www.iea.org/reports/energy-efficiency-2025
-      \endverb
-    \endentry
-    \entry{eia2022cbecs}{report}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=9e2e11e29f64a338e6cdb702b7241e70}{%
-           family={{U.S. Energy Information Administration}},
-           familyi={U\bibinitperiod}}}%
-      }
-      \list{institution}{1}{%
-        {U.S. Energy Information Administration}%
-      }
-      \list{location}{1}{%
-        {Washington, DC}%
-      }
-      \strng{namehash}{9e2e11e29f64a338e6cdb702b7241e70}
-      \strng{fullhash}{9e2e11e29f64a338e6cdb702b7241e70}
-      \strng{fullhashraw}{9e2e11e29f64a338e6cdb702b7241e70}
-      \strng{bibnamehash}{9e2e11e29f64a338e6cdb702b7241e70}
-      \strng{authorbibnamehash}{9e2e11e29f64a338e6cdb702b7241e70}
-      \strng{authornamehash}{9e2e11e29f64a338e6cdb702b7241e70}
-      \strng{authorfullhash}{9e2e11e29f64a338e6cdb702b7241e70}
-      \strng{authorfullhashraw}{9e2e11e29f64a338e6cdb702b7241e70}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{month}{12}
-      \field{pagetotal}{25}
-      \field{title}{2018 Commercial Buildings Energy Consumption Survey: Consumption and Expenditures Highlights}
-      \field{type}{techreport}
-      \field{year}{2022}
-      \verb{urlraw}
-      \verb https://www.eia.gov/consumption/commercial/data/2018/pdf/CBECS%202018%20CE%20Release%202%20Flipbook.pdf
-      \endverb
-      \verb{url}
-      \verb https://www.eia.gov/consumption/commercial/data/2018/pdf/CBECS%202018%20CE%20Release%202%20Flipbook.pdf
-      \endverb
-    \endentry
-    \entry{zhang2018}{article}{}{}
-      \name{author}{4}{}{%
-        {{un=0,uniquepart=base,hash=28f91f3a4b62ce57b7a533e742e8aae1}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Yan},
-           giveni={Y\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=4bb17161182e806cf307a163450b094f}{%
-           family={Bai},
-           familyi={B\bibinitperiod},
-           given={Xuemei},
-           giveni={X\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=1552c9b5927002f1fb1c4915e495bfc6}{%
-           family={Mills},
-           familyi={M\bibinitperiod},
-           given={Franklin\bibnamedelima P.},
-           giveni={F\bibinitperiod\bibinitdelim P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=cd20fd8c749ac106b5f1f1edc28df6bd}{%
-           family={Pezzey},
-           familyi={P\bibinitperiod},
-           given={John\bibnamedelimb C.\bibnamedelimi V.},
-           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim V\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{37b129e5ba18129997157b8fc224c8d9}
-      \strng{fullhash}{a48263459e94f5c8be66a5bf181061d0}
-      \strng{fullhashraw}{a48263459e94f5c8be66a5bf181061d0}
-      \strng{bibnamehash}{37b129e5ba18129997157b8fc224c8d9}
-      \strng{authorbibnamehash}{37b129e5ba18129997157b8fc224c8d9}
-      \strng{authornamehash}{37b129e5ba18129997157b8fc224c8d9}
-      \strng{authorfullhash}{a48263459e94f5c8be66a5bf181061d0}
-      \strng{authorfullhashraw}{a48263459e94f5c8be66a5bf181061d0}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{issn}{0378-7788}
-      \field{journaltitle}{Energy and Buildings}
-      \field{title}{Rethinking the Role of Occupant Behavior in Building Energy Performance: A Review}
-      \field{volume}{172}
-      \field{year}{2018}
-      \field{pages}{279\bibrangedash 294}
-      \range{pages}{16}
-      \verb{doi}
-      \verb 10.1016/j.enbuild.2018.05.017
-      \endverb
-    \endentry
-    \entry{climify}{online}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=9b0e17276ff76b78e0e7040cafcce56d}{%
-           family={{Climify}},
-           familyi={C\bibinitperiod}}}%
-      }
-      \strng{namehash}{9b0e17276ff76b78e0e7040cafcce56d}
-      \strng{fullhash}{9b0e17276ff76b78e0e7040cafcce56d}
-      \strng{fullhashraw}{9b0e17276ff76b78e0e7040cafcce56d}
-      \strng{bibnamehash}{9b0e17276ff76b78e0e7040cafcce56d}
-      \strng{authorbibnamehash}{9b0e17276ff76b78e0e7040cafcce56d}
-      \strng{authornamehash}{9b0e17276ff76b78e0e7040cafcce56d}
-      \strng{authorfullhash}{9b0e17276ff76b78e0e7040cafcce56d}
-      \strng{authorfullhashraw}{9b0e17276ff76b78e0e7040cafcce56d}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{url}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Climify: Intelligent Building Systems \& {IoT} Platform}
-      \field{urlday}{11}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
       \field{urldateera}{ce}
       \verb{urlraw}
-      \verb https://www.climify.com
+      \verb https://docs.astral.sh/uv/
       \endverb
       \verb{url}
-      \verb https://www.climify.com
-      \endverb
-    \endentry
-    \entry{pulse2025co2calibration}{online}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=25b1804c9c4a9038811333c5d6b5de24}{%
-           family={{Pulse Sensors}},
-           familyi={P\bibinitperiod}}}%
-      }
-      \strng{namehash}{25b1804c9c4a9038811333c5d6b5de24}
-      \strng{fullhash}{25b1804c9c4a9038811333c5d6b5de24}
-      \strng{fullhashraw}{25b1804c9c4a9038811333c5d6b5de24}
-      \strng{bibnamehash}{25b1804c9c4a9038811333c5d6b5de24}
-      \strng{authorbibnamehash}{25b1804c9c4a9038811333c5d6b5de24}
-      \strng{authornamehash}{25b1804c9c4a9038811333c5d6b5de24}
-      \strng{authorfullhash}{25b1804c9c4a9038811333c5d6b5de24}
-      \strng{authorfullhashraw}{25b1804c9c4a9038811333c5d6b5de24}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{day}{9}
-      \field{month}{12}
-      \field{title}{{CO$_2$} Sensor Calibration: Ensuring Accuracy and Longevity}
-      \field{urlday}{12}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{year}{2024}
-      \field{dateera}{ce}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.pulse-sensors.com/news/co2-sensor-calibration-ensuring-accuracy-and-longevity.html
-      \endverb
-      \verb{url}
-      \verb https://www.pulse-sensors.com/news/co2-sensor-calibration-ensuring-accuracy-and-longevity.html
+      \verb https://docs.astral.sh/uv/
       \endverb
     \endentry
     \entry{batterman2017}{article}{}{}
@@ -272,8 +69,8 @@
       \strng{authornamehash}{7e0b7ece22bb70a28eaba61227323a16}
       \strng{authorfullhash}{7e0b7ece22bb70a28eaba61227323a16}
       \strng{authorfullhashraw}{7e0b7ece22bb70a28eaba61227323a16}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
@@ -287,381 +84,6 @@
       \range{pages}{1}
       \verb{doi}
       \verb 10.3390/ijerph14020145
-      \endverb
-    \endentry
-    \entry{wang1999}{article}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=82bd74adc141e71aa2d08ba62b989cd9}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Shengwei},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=10ccc4f1cf860327f36543c2b71591a0}{%
-           family={Burnett},
-           familyi={B\bibinitperiod},
-           given={John},
-           giveni={J\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=54cae6ebc9f18d1a3ebdf794cb0da387}{%
-           family={Chong},
-           familyi={C\bibinitperiod},
-           given={Hoishing},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \strng{fullhash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \strng{fullhashraw}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \strng{bibnamehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \strng{authorbibnamehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \strng{authornamehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \strng{authorfullhash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \strng{authorfullhashraw}{b44dbf7bf7e0826e5fc15382a99cd1a1}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Indoor and Built Environment}
-      \field{number}{6}
-      \field{title}{Experimental Validation of {CO$_2$}-Based Occupancy Detection for Demand-Controlled Ventilation}
-      \field{volume}{8}
-      \field{year}{1999}
-      \field{pages}{377\bibrangedash 391}
-      \range{pages}{15}
-      \verb{doi}
-      \verb 10.1177/1420326X9900800605
-      \endverb
-    \endentry
-    \entry{iacus2008}{book}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=4214d8cc13872588bf25bbada2844597}{%
-           family={Iacus},
-           familyi={I\bibinitperiod},
-           given={Stefano\bibnamedelima M.},
-           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {New York}%
-      }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{4214d8cc13872588bf25bbada2844597}
-      \strng{fullhash}{4214d8cc13872588bf25bbada2844597}
-      \strng{fullhashraw}{4214d8cc13872588bf25bbada2844597}
-      \strng{bibnamehash}{4214d8cc13872588bf25bbada2844597}
-      \strng{authorbibnamehash}{4214d8cc13872588bf25bbada2844597}
-      \strng{authornamehash}{4214d8cc13872588bf25bbada2844597}
-      \strng{authorfullhash}{4214d8cc13872588bf25bbada2844597}
-      \strng{authorfullhashraw}{4214d8cc13872588bf25bbada2844597}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{978-0-387-75838-1}
-      \field{series}{Springer Series in Statistics}
-      \field{title}{Simulation and Inference for Stochastic Differential Equations: With {R} Examples}
-      \field{year}{2008}
-      \verb{doi}
-      \verb 10.1007/978-0-387-75839-8
-      \endverb
-    \endentry
-    \entry{zucchini2016}{book}{}{}
-      \name{author}{3}{}{%
-        {{un=0,uniquepart=base,hash=f8328b9f7e5278aa0101bfc863f7bd17}{%
-           family={Zucchini},
-           familyi={Z\bibinitperiod},
-           given={Walter},
-           giveni={W\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=adfa66e4ce19b6784c6032d8668c823f}{%
-           family={MacDonald},
-           familyi={M\bibinitperiod},
-           given={Iain\bibnamedelima L.},
-           giveni={I\bibinitperiod\bibinitdelim L\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=34be512d9e230f658c3f8032621ea10f}{%
-           family={Langrock},
-           familyi={L\bibinitperiod},
-           given={Roland},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {Boca Raton}%
-      }
-      \list{publisher}{2}{%
-        {Chapman}%
-        {Hall/CRC}%
-      }
-      \strng{namehash}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \strng{fullhash}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \strng{fullhashraw}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \strng{bibnamehash}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \strng{authorbibnamehash}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \strng{authornamehash}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \strng{authorfullhash}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \strng{authorfullhashraw}{0b8d54ddc4e035214ca5114f676e2dd5}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{edition}{2}
-      \field{isbn}{978-1-4822-5383-2}
-      \field{number}{150}
-      \field{series}{Monographs on Statistics and Applied Probability}
-      \field{title}{Hidden {M}arkov Models for Time Series: An Introduction Using {R}}
-      \field{year}{2016}
-      \verb{doi}
-      \verb 10.1201/b20790
-      \endverb
-    \endentry
-    \entry{moller2024}{book}{}{}
-      \name{author}{7}{}{%
-        {{un=0,uniquepart=base,hash=de341522d92c0810968059270c804930}{%
-           family={M{ø}ller},
-           familyi={M\bibinitperiod},
-           given={Jan\bibnamedelima Kloppenborg},
-           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=b63029d0db2ee3cca1ea2bfde4bc3088}{%
-           family={Schweiker},
-           familyi={S\bibinitperiod},
-           given={Marcel},
-           giveni={M\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=bdcba18148333ae1701384d1aa49a87f}{%
-           family={Andersen},
-           familyi={A\bibinitperiod},
-           given={Rune\bibnamedelima Korsholm},
-           giveni={R\bibinitperiod\bibinitdelim K\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=665d9fbcf4cd7f8ec758adaae9f37ae8}{%
-           family={Gunay},
-           familyi={G\bibinitperiod},
-           given={Burak},
-           giveni={B\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=bf7a8d90acdc6d3ec1ebe72ba52ba788}{%
-           family={Yilmaz},
-           familyi={Y\bibinitperiod},
-           given={Selin},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=4a823f26fce112dd140d3c6392f319d9}{%
-           family={Barthelmes},
-           familyi={B\bibinitperiod},
-           given={Verena\bibnamedelima Marie},
-           giveni={V\bibinitperiod\bibinitdelim M\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=ac5d1263fca18a1f2d85317607e7d734}{%
-           family={Madsen},
-           familyi={M\bibinitperiod},
-           given={Henrik},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {Boca Raton}%
-      }
-      \list{publisher}{2}{%
-        {Chapman}%
-        {Hall/CRC}%
-      }
-      \strng{namehash}{9adcc6db8db856f492fef7def43db1a4}
-      \strng{fullhash}{7407f553a68fea652fcd63cab8cab124}
-      \strng{fullhashraw}{7407f553a68fea652fcd63cab8cab124}
-      \strng{bibnamehash}{9adcc6db8db856f492fef7def43db1a4}
-      \strng{authorbibnamehash}{9adcc6db8db856f492fef7def43db1a4}
-      \strng{authornamehash}{9adcc6db8db856f492fef7def43db1a4}
-      \strng{authorfullhash}{7407f553a68fea652fcd63cab8cab124}
-      \strng{authorfullhashraw}{7407f553a68fea652fcd63cab8cab124}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{978-1-032-33460-8}
-      \field{title}{Statistical Modelling of Occupant Behaviour}
-      \field{year}{2024}
-    \endentry
-    \entry{murphy2022}{book}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=99413be56c82adf72b6474dcdf8d3023}{%
-           family={Murphy},
-           familyi={M\bibinitperiod},
-           given={Kevin\bibnamedelima P.},
-           giveni={K\bibinitperiod\bibinitdelim P\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {Cambridge, MA}%
-      }
-      \list{publisher}{1}{%
-        {The MIT Press}%
-      }
-      \strng{namehash}{99413be56c82adf72b6474dcdf8d3023}
-      \strng{fullhash}{99413be56c82adf72b6474dcdf8d3023}
-      \strng{fullhashraw}{99413be56c82adf72b6474dcdf8d3023}
-      \strng{bibnamehash}{99413be56c82adf72b6474dcdf8d3023}
-      \strng{authorbibnamehash}{99413be56c82adf72b6474dcdf8d3023}
-      \strng{authornamehash}{99413be56c82adf72b6474dcdf8d3023}
-      \strng{authorfullhash}{99413be56c82adf72b6474dcdf8d3023}
-      \strng{authorfullhashraw}{99413be56c82adf72b6474dcdf8d3023}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{978-0-262-04682-4}
-      \field{series}{Adaptive Computation and Machine Learning Series}
-      \field{title}{Probabilistic Machine Learning: An Introduction}
-      \field{year}{2022}
-    \endentry
-    \entry{christensen_clm}{misc}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=800561e57c1a80a984e3356752b83bd3}{%
-           family={Christensen},
-           familyi={C\bibinitperiod},
-           given={Rune\bibnamedelimb Haubo\bibnamedelima B.},
-           giveni={R\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim B\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{800561e57c1a80a984e3356752b83bd3}
-      \strng{fullhash}{800561e57c1a80a984e3356752b83bd3}
-      \strng{fullhashraw}{800561e57c1a80a984e3356752b83bd3}
-      \strng{bibnamehash}{800561e57c1a80a984e3356752b83bd3}
-      \strng{authorbibnamehash}{800561e57c1a80a984e3356752b83bd3}
-      \strng{authornamehash}{800561e57c1a80a984e3356752b83bd3}
-      \strng{authorfullhash}{800561e57c1a80a984e3356752b83bd3}
-      \strng{authorfullhashraw}{800561e57c1a80a984e3356752b83bd3}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{Vignette of the {R} package \texttt{ordinal}, version 2026.7-26}
-      \field{note}{Technical University of Denmark \& Christensen Statistics}
-      \field{title}{Cumulative Link Models for Ordinal Regression with the {R} Package \texttt{ordinal}}
-      \field{year}{2026}
-      \verb{urlraw}
-      \verb https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf
-      \endverb
-      \verb{url}
-      \verb https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf
-      \endverb
-    \endentry
-    \entry{statsmodels_ordered}{online}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=36c3008b6f34e1cb3e309324b2305e3b}{%
-           family={{statsmodels}},
-           familyi={s\bibinitperiod}}}%
-      }
-      \strng{namehash}{36c3008b6f34e1cb3e309324b2305e3b}
-      \strng{fullhash}{36c3008b6f34e1cb3e309324b2305e3b}
-      \strng{fullhashraw}{36c3008b6f34e1cb3e309324b2305e3b}
-      \strng{bibnamehash}{36c3008b6f34e1cb3e309324b2305e3b}
-      \strng{authorbibnamehash}{36c3008b6f34e1cb3e309324b2305e3b}
-      \strng{authornamehash}{36c3008b6f34e1cb3e309324b2305e3b}
-      \strng{authorfullhash}{36c3008b6f34e1cb3e309324b2305e3b}
-      \strng{authorfullhashraw}{36c3008b6f34e1cb3e309324b2305e3b}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{url}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{statsmodels.miscmodels.ordinal\_model.{OrderedModel}}
-      \field{urlday}{27}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{version}{0.16.0 (development)}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://www.statsmodels.org/devel/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
-      \endverb
-      \verb{url}
-      \verb https://www.statsmodels.org/devel/generated/statsmodels.miscmodels.ordinal_model.OrderedModel.html
-      \endverb
-    \endentry
-    \entry{pawitan2001}{book}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=2f754b8386eaccd215c5ae87adce5fa1}{%
-           family={Pawitan},
-           familyi={P\bibinitperiod},
-           given={Yudi},
-           giveni={Y\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {Oxford}%
-      }
-      \list{publisher}{1}{%
-        {Oxford University Press}%
-      }
-      \strng{namehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{fullhash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{fullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{bibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authorbibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authornamehash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authorfullhash}{2f754b8386eaccd215c5ae87adce5fa1}
-      \strng{authorfullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{978-0-19-850765-9}
-      \field{title}{In All Likelihood: Statistical Modelling and Inference Using Likelihood}
-      \field{year}{2001}
-      \verb{doi}
-      \verb 10.1093/oso/9780198507659.001.0001
-      \endverb
-    \endentry
-    \entry{uv}{online}{}{}
-      \name{author}{1}{}{%
-        {{un=0,uniquepart=base,hash=82d37d790055d7f66f39aee86d2b8749}{%
-           family={{Astral}},
-           familyi={A\bibinitperiod}}}%
-      }
-      \strng{namehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{fullhash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{fullhashraw}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{bibnamehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authorbibnamehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authornamehash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authorfullhash}{82d37d790055d7f66f39aee86d2b8749}
-      \strng{authorfullhashraw}{82d37d790055d7f66f39aee86d2b8749}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{uv: An Extremely Fast {Python} Package and Project Manager}
-      \field{urlday}{4}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{year}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://docs.astral.sh/uv/
-      \endverb
-      \verb{url}
-      \verb https://docs.astral.sh/uv/
       \endverb
     \endentry
     \entry{jax2018}{online}{}{}
@@ -741,8 +163,8 @@
       \strng{authornamehash}{be9c2f36b976223518e841214253df92}
       \strng{authorfullhash}{12f83c04441cfb40a3c9b086929c12bf}
       \strng{authorfullhashraw}{12f83c04441cfb40a3c9b086929c12bf}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
@@ -760,41 +182,70 @@
       \verb https://github.com/jax-ml/jax
       \endverb
     \endentry
-    \entry{kidger2021equinox}{inproceedings}{}{}
-      \name{author}{2}{}{%
-        {{un=0,uniquepart=base,hash=051731aab4dfad9f49233270e9e83536}{%
-           family={Kidger},
-           familyi={K\bibinitperiod},
-           given={Patrick},
-           giveni={P\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=d20d588b22dcd2f75514ff84d16bd100}{%
-           family={Garcia},
-           familyi={G\bibinitperiod},
-           given={Cristian},
-           giveni={C\bibinitperiod},
+    \entry{christensen_clm}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=800561e57c1a80a984e3356752b83bd3}{%
+           family={Christensen},
+           familyi={C\bibinitperiod},
+           given={Rune\bibnamedelimb Haubo\bibnamedelima B.},
+           giveni={R\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim B\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \strng{fullhash}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \strng{fullhashraw}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \strng{bibnamehash}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \strng{authorbibnamehash}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \strng{authornamehash}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \strng{authorfullhash}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \strng{authorfullhashraw}{ebd1e32c3250f90b52e3a6d1386561ff}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{namehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{fullhash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{fullhashraw}{800561e57c1a80a984e3356752b83bd3}
+      \strng{bibnamehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authorbibnamehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authornamehash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authorfullhash}{800561e57c1a80a984e3356752b83bd3}
+      \strng{authorfullhashraw}{800561e57c1a80a984e3356752b83bd3}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{Differentiable Programming Workshop at Neural Information Processing Systems 2021}
-      \field{eprinttype}{arxiv}
-      \field{title}{{Equinox}: Neural Networks in {JAX} via Callable {PyTrees} and Filtered Transformations}
-      \field{year}{2021}
-      \verb{eprint}
-      \verb 2111.00254
+      \field{howpublished}{Vignette of the {R} package \texttt{ordinal}, version 2026.7-26}
+      \field{note}{Technical University of Denmark \& Christensen Statistics}
+      \field{title}{Cumulative Link Models for Ordinal Regression with the {R} Package \texttt{ordinal}}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf
+      \endverb
+      \verb{url}
+      \verb https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf
+      \endverb
+    \endentry
+    \entry{climify}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9b0e17276ff76b78e0e7040cafcce56d}{%
+           family={{Climify}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{9b0e17276ff76b78e0e7040cafcce56d}
+      \strng{fullhash}{9b0e17276ff76b78e0e7040cafcce56d}
+      \strng{fullhashraw}{9b0e17276ff76b78e0e7040cafcce56d}
+      \strng{bibnamehash}{9b0e17276ff76b78e0e7040cafcce56d}
+      \strng{authorbibnamehash}{9b0e17276ff76b78e0e7040cafcce56d}
+      \strng{authornamehash}{9b0e17276ff76b78e0e7040cafcce56d}
+      \strng{authorfullhash}{9b0e17276ff76b78e0e7040cafcce56d}
+      \strng{authorfullhashraw}{9b0e17276ff76b78e0e7040cafcce56d}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Climify: Intelligent Building Systems \& {IoT} Platform}
+      \field{urlday}{11}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.climify.com
+      \endverb
+      \verb{url}
+      \verb https://www.climify.com
       \endverb
     \endentry
     \entry{deepmind2020jax}{online}{}{}
@@ -811,8 +262,8 @@
       \strng{authornamehash}{0831beb3084156aee5b3646a045a1151}
       \strng{authorfullhash}{0831beb3084156aee5b3646a045a1151}
       \strng{authorfullhashraw}{0831beb3084156aee5b3646a045a1151}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
@@ -864,8 +315,8 @@
       \strng{authornamehash}{6689ecc3c9e295b778f29b8693fbf88e}
       \strng{authorfullhash}{6689ecc3c9e295b778f29b8693fbf88e}
       \strng{authorfullhashraw}{6689ecc3c9e295b778f29b8693fbf88e}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
@@ -879,6 +330,795 @@
       \range{pages}{6}
       \verb{doi}
       \verb 10.1038/s41586-020-2649-2
+      \endverb
+    \endentry
+    \entry{hunter2007matplotlib}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a2f53dcc6bb05a06b8ad94176f80fe26}{%
+           family={Hunter},
+           familyi={H\bibinitperiod},
+           given={John\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \strng{fullhash}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \strng{fullhashraw}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \strng{bibnamehash}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \strng{authorbibnamehash}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \strng{authornamehash}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \strng{authorfullhash}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \strng{authorfullhashraw}{a2f53dcc6bb05a06b8ad94176f80fe26}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computing in Science \& Engineering}
+      \field{number}{3}
+      \field{title}{{Matplotlib}: A {2D} Graphics Environment}
+      \field{volume}{9}
+      \field{year}{2007}
+      \field{pages}{90\bibrangedash 95}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/MCSE.2007.55
+      \endverb
+    \endentry
+    \entry{iacus2008}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=4214d8cc13872588bf25bbada2844597}{%
+           family={Iacus},
+           familyi={I\bibinitperiod},
+           given={Stefano\bibnamedelima M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{4214d8cc13872588bf25bbada2844597}
+      \strng{fullhash}{4214d8cc13872588bf25bbada2844597}
+      \strng{fullhashraw}{4214d8cc13872588bf25bbada2844597}
+      \strng{bibnamehash}{4214d8cc13872588bf25bbada2844597}
+      \strng{authorbibnamehash}{4214d8cc13872588bf25bbada2844597}
+      \strng{authornamehash}{4214d8cc13872588bf25bbada2844597}
+      \strng{authorfullhash}{4214d8cc13872588bf25bbada2844597}
+      \strng{authorfullhashraw}{4214d8cc13872588bf25bbada2844597}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-387-75838-1}
+      \field{series}{Springer Series in Statistics}
+      \field{title}{Simulation and Inference for Stochastic Differential Equations: With {R} Examples}
+      \field{year}{2008}
+      \verb{doi}
+      \verb 10.1007/978-0-387-75839-8
+      \endverb
+    \endentry
+    \entry{iea2025efficiency}{report}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=18fdbec513c87989c7580f31bb7f03ab}{%
+           family={{IEA}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {International Energy Agency}%
+      }
+      \list{location}{1}{%
+        {Paris}%
+      }
+      \strng{namehash}{18fdbec513c87989c7580f31bb7f03ab}
+      \strng{fullhash}{18fdbec513c87989c7580f31bb7f03ab}
+      \strng{fullhashraw}{18fdbec513c87989c7580f31bb7f03ab}
+      \strng{bibnamehash}{18fdbec513c87989c7580f31bb7f03ab}
+      \strng{authorbibnamehash}{18fdbec513c87989c7580f31bb7f03ab}
+      \strng{authornamehash}{18fdbec513c87989c7580f31bb7f03ab}
+      \strng{authorfullhash}{18fdbec513c87989c7580f31bb7f03ab}
+      \strng{authorfullhashraw}{18fdbec513c87989c7580f31bb7f03ab}
+      \field{sortinit}{I}
+      \field{sortinithash}{8d291c51ee89b6cd86bf5379f0b151d8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Licence: CC BY 4.0}
+      \field{title}{Energy Efficiency 2025}
+      \field{type}{techreport}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://www.iea.org/reports/energy-efficiency-2025
+      \endverb
+      \verb{url}
+      \verb https://www.iea.org/reports/energy-efficiency-2025
+      \endverb
+    \endentry
+    \entry{ji2022}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=e837243957ebed8b3b58f083ef434fe0}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Wenjie},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=359700994438fb0bae7a4d2751305d5b}{%
+           family={Dear},
+           familyi={D\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod},
+           givenun=0,
+           prefix={de},
+           prefixi={d\bibinitperiod},
+           prefixun=0}}%
+        {{un=0,uniquepart=base,hash=380d481f5b69f7489442ff08127d8574}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Jungsoo},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c476e03ca972346d1874bc5b37afd929}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Yingxin},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2e3fd72270bd050d3e558ce291841caf}{%
+           family={Cao},
+           familyi={C\bibinitperiod},
+           given={Bin},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f8203e3cd719529c275f5ee6fd3f7347}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Shuli},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d2561a857304835bcda92c2204223073}
+      \strng{fullhash}{1d649a0a799ccd9037b0ec7131325ebc}
+      \strng{fullhashraw}{1d649a0a799ccd9037b0ec7131325ebc}
+      \strng{bibnamehash}{d2561a857304835bcda92c2204223073}
+      \strng{authorbibnamehash}{d2561a857304835bcda92c2204223073}
+      \strng{authornamehash}{d2561a857304835bcda92c2204223073}
+      \strng{authorfullhash}{1d649a0a799ccd9037b0ec7131325ebc}
+      \strng{authorfullhashraw}{1d649a0a799ccd9037b0ec7131325ebc}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0360-1323}
+      \field{journaltitle}{Building and Environment}
+      \field{number}{Part A}
+      \field{title}{Study on the Influence of Climatic Thermal Exposure Environment Changed from Cold to Hot on Human Thermal Preference}
+      \field{volume}{207}
+      \field{year}{2022}
+      \field{pages}{108430}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.buildenv.2021.108430
+      \endverb
+    \endentry
+    \entry{kidger2021equinox}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=051731aab4dfad9f49233270e9e83536}{%
+           family={Kidger},
+           familyi={K\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d20d588b22dcd2f75514ff84d16bd100}{%
+           family={Garcia},
+           familyi={G\bibinitperiod},
+           given={Cristian},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \strng{fullhash}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \strng{fullhashraw}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \strng{bibnamehash}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \strng{authorbibnamehash}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \strng{authornamehash}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \strng{authorfullhash}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \strng{authorfullhashraw}{ebd1e32c3250f90b52e3a6d1386561ff}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Differentiable Programming Workshop at Neural Information Processing Systems 2021}
+      \field{eprinttype}{arxiv}
+      \field{title}{{Equinox}: Neural Networks in {JAX} via Callable {PyTrees} and Filtered Transformations}
+      \field{year}{2021}
+      \verb{eprint}
+      \verb 2111.00254
+      \endverb
+    \endentry
+    \entry{pythondotenv}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=c3ac9e7dae03c093a86970853c449196}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Saurabh},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c3ac9e7dae03c093a86970853c449196}
+      \strng{fullhash}{c3ac9e7dae03c093a86970853c449196}
+      \strng{fullhashraw}{c3ac9e7dae03c093a86970853c449196}
+      \strng{bibnamehash}{c3ac9e7dae03c093a86970853c449196}
+      \strng{authorbibnamehash}{c3ac9e7dae03c093a86970853c449196}
+      \strng{authornamehash}{c3ac9e7dae03c093a86970853c449196}
+      \strng{authorfullhash}{c3ac9e7dae03c093a86970853c449196}
+      \strng{authorfullhashraw}{c3ac9e7dae03c093a86970853c449196}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{python-dotenv}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{version}{1.2}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/theskumar/python-dotenv
+      \endverb
+      \verb{url}
+      \verb https://github.com/theskumar/python-dotenv
+      \endverb
+    \endentry
+    \entry{mckinney2010pandas}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=27ca77940a5e8c07c5d89d0f3fb11d75}{%
+           family={McKinney},
+           familyi={M\bibinitperiod},
+           given={Wes},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=761c92228af626556dc841a203fcd005}{%
+           family={Walt},
+           familyi={W\bibinitperiod},
+           given={Stéfan},
+           giveni={S\bibinitperiod},
+           prefix={van\bibnamedelima der},
+           prefixi={v\bibinitperiod\bibinitdelim d\bibinitperiod}}}%
+        {{hash=eca9aeefdc8563b0e153fbedf08bc1a1}{%
+           family={Millman},
+           familyi={M\bibinitperiod},
+           given={Jarrod},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{fullhash}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{fullhashraw}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{bibnamehash}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{authorbibnamehash}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{authornamehash}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{authorfullhash}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{authorfullhashraw}{27ca77940a5e8c07c5d89d0f3fb11d75}
+      \strng{editorbibnamehash}{07817129a96c7184fd96e5b40e4ff059}
+      \strng{editornamehash}{07817129a96c7184fd96e5b40e4ff059}
+      \strng{editorfullhash}{07817129a96c7184fd96e5b40e4ff059}
+      \strng{editorfullhashraw}{07817129a96c7184fd96e5b40e4ff059}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 9th {Python} in Science Conference}
+      \field{title}{Data Structures for Statistical Computing in {Python}}
+      \field{year}{2010}
+      \field{pages}{56\bibrangedash 61}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.25080/Majora-92bf1922-00a
+      \endverb
+    \endentry
+    \entry{moller2024}{book}{}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=de341522d92c0810968059270c804930}{%
+           family={M{ø}ller},
+           familyi={M\bibinitperiod},
+           given={Jan\bibnamedelima Kloppenborg},
+           giveni={J\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b63029d0db2ee3cca1ea2bfde4bc3088}{%
+           family={Schweiker},
+           familyi={S\bibinitperiod},
+           given={Marcel},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bdcba18148333ae1701384d1aa49a87f}{%
+           family={Andersen},
+           familyi={A\bibinitperiod},
+           given={Rune\bibnamedelima Korsholm},
+           giveni={R\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=665d9fbcf4cd7f8ec758adaae9f37ae8}{%
+           family={Gunay},
+           familyi={G\bibinitperiod},
+           given={Burak},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bf7a8d90acdc6d3ec1ebe72ba52ba788}{%
+           family={Yilmaz},
+           familyi={Y\bibinitperiod},
+           given={Selin},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4a823f26fce112dd140d3c6392f319d9}{%
+           family={Barthelmes},
+           familyi={B\bibinitperiod},
+           given={Verena\bibnamedelima Marie},
+           giveni={V\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ac5d1263fca18a1f2d85317607e7d734}{%
+           family={Madsen},
+           familyi={M\bibinitperiod},
+           given={Henrik},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Boca Raton}%
+      }
+      \list{publisher}{2}{%
+        {Chapman}%
+        {Hall/CRC}%
+      }
+      \strng{namehash}{9adcc6db8db856f492fef7def43db1a4}
+      \strng{fullhash}{7407f553a68fea652fcd63cab8cab124}
+      \strng{fullhashraw}{7407f553a68fea652fcd63cab8cab124}
+      \strng{bibnamehash}{9adcc6db8db856f492fef7def43db1a4}
+      \strng{authorbibnamehash}{9adcc6db8db856f492fef7def43db1a4}
+      \strng{authornamehash}{9adcc6db8db856f492fef7def43db1a4}
+      \strng{authorfullhash}{7407f553a68fea652fcd63cab8cab124}
+      \strng{authorfullhashraw}{7407f553a68fea652fcd63cab8cab124}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-1-032-33460-8}
+      \field{title}{Statistical Modelling of Occupant Behaviour}
+      \field{year}{2024}
+    \endentry
+    \entry{murphy2022}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=99413be56c82adf72b6474dcdf8d3023}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Kevin\bibnamedelima P.},
+           giveni={K\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Cambridge, MA}%
+      }
+      \list{publisher}{1}{%
+        {The MIT Press}%
+      }
+      \strng{namehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{fullhash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{fullhashraw}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{bibnamehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authorbibnamehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authornamehash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authorfullhash}{99413be56c82adf72b6474dcdf8d3023}
+      \strng{authorfullhashraw}{99413be56c82adf72b6474dcdf8d3023}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-262-04682-4}
+      \field{series}{Adaptive Computation and Machine Learning Series}
+      \field{title}{Probabilistic Machine Learning: An Introduction}
+      \field{year}{2022}
+    \endentry
+    \entry{pawitan2001}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2f754b8386eaccd215c5ae87adce5fa1}{%
+           family={Pawitan},
+           familyi={P\bibinitperiod},
+           given={Yudi},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Oxford}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{fullhash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{fullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{bibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authorbibnamehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authornamehash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authorfullhash}{2f754b8386eaccd215c5ae87adce5fa1}
+      \strng{authorfullhashraw}{2f754b8386eaccd215c5ae87adce5fa1}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-19-850765-9}
+      \field{title}{In All Likelihood: Statistical Modelling and Inference Using Likelihood}
+      \field{year}{2001}
+      \verb{doi}
+      \verb 10.1093/oso/9780198507659.001.0001
+      \endverb
+    \endentry
+    \entry{pulse2025co2calibration}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=25b1804c9c4a9038811333c5d6b5de24}{%
+           family={{Pulse Sensors}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{25b1804c9c4a9038811333c5d6b5de24}
+      \strng{fullhash}{25b1804c9c4a9038811333c5d6b5de24}
+      \strng{fullhashraw}{25b1804c9c4a9038811333c5d6b5de24}
+      \strng{bibnamehash}{25b1804c9c4a9038811333c5d6b5de24}
+      \strng{authorbibnamehash}{25b1804c9c4a9038811333c5d6b5de24}
+      \strng{authornamehash}{25b1804c9c4a9038811333c5d6b5de24}
+      \strng{authorfullhash}{25b1804c9c4a9038811333c5d6b5de24}
+      \strng{authorfullhashraw}{25b1804c9c4a9038811333c5d6b5de24}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{9}
+      \field{month}{12}
+      \field{title}{{CO$_2$} Sensor Calibration: Ensuring Accuracy and Longevity}
+      \field{urlday}{12}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.pulse-sensors.com/news/co2-sensor-calibration-ensuring-accuracy-and-longevity.html
+      \endverb
+      \verb{url}
+      \verb https://www.pulse-sensors.com/news/co2-sensor-calibration-ensuring-accuracy-and-longevity.html
+      \endverb
+    \endentry
+    \entry{seabold2010statsmodels}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d1d252dd6b4a79206fc21966d6b35923}{%
+           family={Seabold},
+           familyi={S\bibinitperiod},
+           given={Skipper},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=85242652d69220e83cf71ceb8d90a8cb}{%
+           family={Perktold},
+           familyi={P\bibinitperiod},
+           given={Josef},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=761c92228af626556dc841a203fcd005}{%
+           family={Walt},
+           familyi={W\bibinitperiod},
+           given={Stéfan},
+           giveni={S\bibinitperiod},
+           prefix={van\bibnamedelima der},
+           prefixi={v\bibinitperiod\bibinitdelim d\bibinitperiod}}}%
+        {{hash=eca9aeefdc8563b0e153fbedf08bc1a1}{%
+           family={Millman},
+           familyi={M\bibinitperiod},
+           given={Jarrod},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{fullhash}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{fullhashraw}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{bibnamehash}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{authorbibnamehash}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{authornamehash}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{authorfullhash}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{authorfullhashraw}{19d153e6550396b93fff809b2f89d7e6}
+      \strng{editorbibnamehash}{07817129a96c7184fd96e5b40e4ff059}
+      \strng{editornamehash}{07817129a96c7184fd96e5b40e4ff059}
+      \strng{editorfullhash}{07817129a96c7184fd96e5b40e4ff059}
+      \strng{editorfullhashraw}{07817129a96c7184fd96e5b40e4ff059}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 9th {Python} in Science Conference}
+      \field{title}{statsmodels: Econometric and Statistical Modeling with {Python}}
+      \field{year}{2010}
+      \field{pages}{92\bibrangedash 96}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.25080/Majora-92bf1922-011
+      \endverb
+    \endentry
+    \entry{senseair_abc}{online}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=94a35ff8b379b23787b87bb221cf7adb}{%
+           family={{Senseair}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{94a35ff8b379b23787b87bb221cf7adb}
+      \strng{fullhash}{94a35ff8b379b23787b87bb221cf7adb}
+      \strng{fullhashraw}{94a35ff8b379b23787b87bb221cf7adb}
+      \strng{bibnamehash}{94a35ff8b379b23787b87bb221cf7adb}
+      \strng{authorbibnamehash}{94a35ff8b379b23787b87bb221cf7adb}
+      \strng{authornamehash}{94a35ff8b379b23787b87bb221cf7adb}
+      \strng{authorfullhash}{94a35ff8b379b23787b87bb221cf7adb}
+      \strng{authorfullhashraw}{94a35ff8b379b23787b87bb221cf7adb}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{4}
+      \field{month}{1}
+      \field{title}{The {Senseair} {ABC} Algorithm}
+      \field{urlday}{25}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://senseair.com/the-senseair-abc-algorithm/
+      \endverb
+      \verb{url}
+      \verb https://senseair.com/the-senseair-abc-algorithm/
+      \endverb
+    \endentry
+    \entry{reback2020pandas}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a70a34e027eec45fe025cb823facb0d8}{%
+           family={{The pandas development team}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Zenodo}%
+      }
+      \strng{namehash}{a70a34e027eec45fe025cb823facb0d8}
+      \strng{fullhash}{a70a34e027eec45fe025cb823facb0d8}
+      \strng{fullhashraw}{a70a34e027eec45fe025cb823facb0d8}
+      \strng{bibnamehash}{a70a34e027eec45fe025cb823facb0d8}
+      \strng{authorbibnamehash}{a70a34e027eec45fe025cb823facb0d8}
+      \strng{authornamehash}{a70a34e027eec45fe025cb823facb0d8}
+      \strng{authorfullhash}{a70a34e027eec45fe025cb823facb0d8}
+      \strng{authorfullhashraw}{a70a34e027eec45fe025cb823facb0d8}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{pandas-dev/pandas: Pandas}
+      \field{version}{3.0}
+      \field{year}{2020}
+      \verb{doi}
+      \verb 10.5281/zenodo.3509134
+      \endverb
+    \endentry
+    \entry{eia2022cbecs}{report}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=9e2e11e29f64a338e6cdb702b7241e70}{%
+           family={{U.S. Energy Information Administration}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {U.S. Energy Information Administration}%
+      }
+      \list{location}{1}{%
+        {Washington, DC}%
+      }
+      \strng{namehash}{9e2e11e29f64a338e6cdb702b7241e70}
+      \strng{fullhash}{9e2e11e29f64a338e6cdb702b7241e70}
+      \strng{fullhashraw}{9e2e11e29f64a338e6cdb702b7241e70}
+      \strng{bibnamehash}{9e2e11e29f64a338e6cdb702b7241e70}
+      \strng{authorbibnamehash}{9e2e11e29f64a338e6cdb702b7241e70}
+      \strng{authornamehash}{9e2e11e29f64a338e6cdb702b7241e70}
+      \strng{authorfullhash}{9e2e11e29f64a338e6cdb702b7241e70}
+      \strng{authorfullhashraw}{9e2e11e29f64a338e6cdb702b7241e70}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{12}
+      \field{pagetotal}{25}
+      \field{title}{2018 Commercial Buildings Energy Consumption Survey: Consumption and Expenditures Highlights}
+      \field{type}{techreport}
+      \field{year}{2022}
+      \verb{urlraw}
+      \verb https://www.eia.gov/consumption/commercial/data/2018/pdf/CBECS%202018%20CE%20Release%202%20Flipbook.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.eia.gov/consumption/commercial/data/2018/pdf/CBECS%202018%20CE%20Release%202%20Flipbook.pdf
+      \endverb
+    \endentry
+    \entry{holidays}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=4b4bb5d337e356c4f880d19ab649f02c}{%
+           family={{Vacanza Team}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{4b4bb5d337e356c4f880d19ab649f02c}
+      \strng{fullhash}{4b4bb5d337e356c4f880d19ab649f02c}
+      \strng{fullhashraw}{4b4bb5d337e356c4f880d19ab649f02c}
+      \strng{bibnamehash}{4b4bb5d337e356c4f880d19ab649f02c}
+      \strng{authorbibnamehash}{4b4bb5d337e356c4f880d19ab649f02c}
+      \strng{authornamehash}{4b4bb5d337e356c4f880d19ab649f02c}
+      \strng{authorfullhash}{4b4bb5d337e356c4f880d19ab649f02c}
+      \strng{authorfullhashraw}{4b4bb5d337e356c4f880d19ab649f02c}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{holidays: A Python Library for Generating Country-Specific Holiday Dates}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{version}{0.105}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/vacanza/holidays
+      \endverb
+      \verb{url}
+      \verb https://github.com/vacanza/holidays
+      \endverb
+    \endentry
+    \entry{wang1999}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=82bd74adc141e71aa2d08ba62b989cd9}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shengwei},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=10ccc4f1cf860327f36543c2b71591a0}{%
+           family={Burnett},
+           familyi={B\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=54cae6ebc9f18d1a3ebdf794cb0da387}{%
+           family={Chong},
+           familyi={C\bibinitperiod},
+           given={Hoishing},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \strng{fullhash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \strng{fullhashraw}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \strng{bibnamehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \strng{authorbibnamehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \strng{authornamehash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \strng{authorfullhash}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \strng{authorfullhashraw}{b44dbf7bf7e0826e5fc15382a99cd1a1}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Indoor and Built Environment}
+      \field{number}{6}
+      \field{title}{Experimental Validation of {CO$_2$}-Based Occupancy Detection for Demand-Controlled Ventilation}
+      \field{volume}{8}
+      \field{year}{1999}
+      \field{pages}{377\bibrangedash 391}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1177/1420326X9900800605
+      \endverb
+    \endentry
+    \entry{waskom2021seaborn}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0c809239417dcb9aef9b906eff53933d}{%
+           family={Waskom},
+           familyi={W\bibinitperiod},
+           given={Michael\bibnamedelima L.},
+           giveni={M\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0c809239417dcb9aef9b906eff53933d}
+      \strng{fullhash}{0c809239417dcb9aef9b906eff53933d}
+      \strng{fullhashraw}{0c809239417dcb9aef9b906eff53933d}
+      \strng{bibnamehash}{0c809239417dcb9aef9b906eff53933d}
+      \strng{authorbibnamehash}{0c809239417dcb9aef9b906eff53933d}
+      \strng{authornamehash}{0c809239417dcb9aef9b906eff53933d}
+      \strng{authorfullhash}{0c809239417dcb9aef9b906eff53933d}
+      \strng{authorfullhashraw}{0c809239417dcb9aef9b906eff53933d}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Open Source Software}
+      \field{number}{60}
+      \field{title}{seaborn: Statistical Data Visualization}
+      \field{volume}{6}
+      \field{year}{2021}
+      \field{pages}{3021}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.21105/joss.03021
+      \endverb
+    \endentry
+    \entry{wmo2026climate}{report}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a0976dd5c26a3096c852635be8d95c80}{%
+           family={{World Meteorological Organization}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {World Meteorological Organization}%
+      }
+      \list{location}{1}{%
+        {Geneva}%
+      }
+      \strng{namehash}{a0976dd5c26a3096c852635be8d95c80}
+      \strng{fullhash}{a0976dd5c26a3096c852635be8d95c80}
+      \strng{fullhashraw}{a0976dd5c26a3096c852635be8d95c80}
+      \strng{bibnamehash}{a0976dd5c26a3096c852635be8d95c80}
+      \strng{authorbibnamehash}{a0976dd5c26a3096c852635be8d95c80}
+      \strng{authornamehash}{a0976dd5c26a3096c852635be8d95c80}
+      \strng{authorfullhash}{a0976dd5c26a3096c852635be8d95c80}
+      \strng{authorfullhashraw}{a0976dd5c26a3096c852635be8d95c80}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-92-63-11391-7}
+      \field{number}{1391}
+      \field{title}{State of the Global Climate 2025}
+      \field{type}{WMO-No.}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.59327/WMO/S/CRI/SOC/1
+      \endverb
+      \verb{urlraw}
+      \verb https://library.wmo.int/idurl/4/69807
+      \endverb
+      \verb{url}
+      \verb https://library.wmo.int/idurl/4/69807
       \endverb
     \endentry
     \entry{yang2020}{article}{}{}
@@ -940,8 +1180,8 @@
       \strng{authornamehash}{4f0ef627241c9004d6a7e972cf3722db}
       \strng{authorfullhash}{1f960f2a8503d1f8245e040a3974de2b}
       \strng{authorfullhashraw}{1f960f2a8503d1f8245e040a3974de2b}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
@@ -957,72 +1197,108 @@
       \verb 10.1016/j.buildenv.2020.107317
       \endverb
     \endentry
-    \entry{ji2022}{article}{}{}
-      \name{author}{6}{}{%
-        {{un=0,uniquepart=base,hash=e837243957ebed8b3b58f083ef434fe0}{%
-           family={Ji},
-           familyi={J\bibinitperiod},
-           given={Wenjie},
-           giveni={W\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=359700994438fb0bae7a4d2751305d5b}{%
-           family={Dear},
-           familyi={D\bibinitperiod},
-           given={Richard},
-           giveni={R\bibinitperiod},
-           givenun=0,
-           prefix={de},
-           prefixi={d\bibinitperiod},
-           prefixun=0}}%
-        {{un=0,uniquepart=base,hash=380d481f5b69f7489442ff08127d8574}{%
-           family={Kim},
-           familyi={K\bibinitperiod},
-           given={Jungsoo},
-           giveni={J\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=c476e03ca972346d1874bc5b37afd929}{%
-           family={Zhu},
+    \entry{zhang2018}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=28f91f3a4b62ce57b7a533e742e8aae1}{%
+           family={Zhang},
            familyi={Z\bibinitperiod},
-           given={Yingxin},
+           given={Yan},
            giveni={Y\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=2e3fd72270bd050d3e558ce291841caf}{%
-           family={Cao},
-           familyi={C\bibinitperiod},
-           given={Bin},
-           giveni={B\bibinitperiod},
+        {{un=0,uniquepart=base,hash=4bb17161182e806cf307a163450b094f}{%
+           family={Bai},
+           familyi={B\bibinitperiod},
+           given={Xuemei},
+           giveni={X\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=f8203e3cd719529c275f5ee6fd3f7347}{%
-           family={Liu},
-           familyi={L\bibinitperiod},
-           given={Shuli},
-           giveni={S\bibinitperiod},
+        {{un=0,uniquepart=base,hash=1552c9b5927002f1fb1c4915e495bfc6}{%
+           family={Mills},
+           familyi={M\bibinitperiod},
+           given={Franklin\bibnamedelima P.},
+           giveni={F\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cd20fd8c749ac106b5f1f1edc28df6bd}{%
+           family={Pezzey},
+           familyi={P\bibinitperiod},
+           given={John\bibnamedelimb C.\bibnamedelimi V.},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim V\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{d2561a857304835bcda92c2204223073}
-      \strng{fullhash}{1d649a0a799ccd9037b0ec7131325ebc}
-      \strng{fullhashraw}{1d649a0a799ccd9037b0ec7131325ebc}
-      \strng{bibnamehash}{d2561a857304835bcda92c2204223073}
-      \strng{authorbibnamehash}{d2561a857304835bcda92c2204223073}
-      \strng{authornamehash}{d2561a857304835bcda92c2204223073}
-      \strng{authorfullhash}{1d649a0a799ccd9037b0ec7131325ebc}
-      \strng{authorfullhashraw}{1d649a0a799ccd9037b0ec7131325ebc}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \strng{namehash}{37b129e5ba18129997157b8fc224c8d9}
+      \strng{fullhash}{a48263459e94f5c8be66a5bf181061d0}
+      \strng{fullhashraw}{a48263459e94f5c8be66a5bf181061d0}
+      \strng{bibnamehash}{37b129e5ba18129997157b8fc224c8d9}
+      \strng{authorbibnamehash}{37b129e5ba18129997157b8fc224c8d9}
+      \strng{authornamehash}{37b129e5ba18129997157b8fc224c8d9}
+      \strng{authorfullhash}{a48263459e94f5c8be66a5bf181061d0}
+      \strng{authorfullhashraw}{a48263459e94f5c8be66a5bf181061d0}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{issn}{0360-1323}
-      \field{journaltitle}{Building and Environment}
-      \field{number}{Part A}
-      \field{title}{Study on the Influence of Climatic Thermal Exposure Environment Changed from Cold to Hot on Human Thermal Preference}
-      \field{volume}{207}
-      \field{year}{2022}
-      \field{pages}{108430}
-      \range{pages}{1}
+      \field{issn}{0378-7788}
+      \field{journaltitle}{Energy and Buildings}
+      \field{title}{Rethinking the Role of Occupant Behavior in Building Energy Performance: A Review}
+      \field{volume}{172}
+      \field{year}{2018}
+      \field{pages}{279\bibrangedash 294}
+      \range{pages}{16}
       \verb{doi}
-      \verb 10.1016/j.buildenv.2021.108430
+      \verb 10.1016/j.enbuild.2018.05.017
+      \endverb
+    \endentry
+    \entry{zucchini2016}{book}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=f8328b9f7e5278aa0101bfc863f7bd17}{%
+           family={Zucchini},
+           familyi={Z\bibinitperiod},
+           given={Walter},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=adfa66e4ce19b6784c6032d8668c823f}{%
+           family={MacDonald},
+           familyi={M\bibinitperiod},
+           given={Iain\bibnamedelima L.},
+           giveni={I\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=34be512d9e230f658c3f8032621ea10f}{%
+           family={Langrock},
+           familyi={L\bibinitperiod},
+           given={Roland},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Boca Raton}%
+      }
+      \list{publisher}{2}{%
+        {Chapman}%
+        {Hall/CRC}%
+      }
+      \strng{namehash}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \strng{fullhash}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \strng{fullhashraw}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \strng{bibnamehash}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \strng{authorbibnamehash}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \strng{authornamehash}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \strng{authorfullhash}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \strng{authorfullhashraw}{0b8d54ddc4e035214ca5114f676e2dd5}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{isbn}{978-1-4822-5383-2}
+      \field{number}{150}
+      \field{series}{Monographs on Statistics and Applied Probability}
+      \field{title}{Hidden {M}arkov Models for Time Series: An Introduction Using {R}}
+      \field{year}{2016}
+      \verb{doi}
+      \verb 10.1201/b20790
       \endverb
     \endentry
   \enddatalist

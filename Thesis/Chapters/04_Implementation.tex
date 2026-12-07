@@ -548,15 +548,15 @@ library only depends on a small set of libraries.
 \end{itemize}
 The scripts around the library additionally use the following libraries:
 \begin{itemize}
-    \item \textbf{pandas} (3.0) for loading, cleaning and aggregating the
+    \item \textbf{pandas} (3.0) \parencite{reback2020pandas, mckinney2010pandas} for loading, cleaning and aggregating the
     $\text{CO}_2$ time series into 30-minute intervals.
-    \item \textbf{Matplotlib} (3.10) and \textbf{seaborn} (0.13) for all
+    \item \textbf{Matplotlib} (3.10) \parencite{hunter2007matplotlib} and \textbf{seaborn} (0.13) \parencite{waskom2021seaborn} for all
     figures.
-    \item \textbf{statsmodels} (0.14) for the autocorrelation functions and
+    \item \textbf{statsmodels} (0.14) \parencite{seabold2010statsmodels} for the autocorrelation functions and
     QQ-plots used to evaluate the pseudo-residuals of the fitted models.
-    \item \textbf{holidays} (0.105) to mark Danish public holidays when
+    \item \textbf{holidays} (0.105) \parencite{holidays} to mark Danish public holidays when
     constructing the time-of-day and weekday covariates.
-    \item \textbf{python-dotenv} (1.2) to read the location of the data from a
+    \item \textbf{python-dotenv} (1.2) \parencite{pythondotenv} to read the location of the data from a
     local configuration file, so that the data itself is kept out of the code
     repository.
 \end{itemize}
