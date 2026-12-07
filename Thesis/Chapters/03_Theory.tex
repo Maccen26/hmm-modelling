@@ -350,7 +350,7 @@ and the emission distribution is autoregressive as in \cref{sec:ar-hmm-theory}.
 This section will present the inference algorithms used in this project to compute 
 the likelihood and to sample paths given a model and an emission sequence. 
 
-\subsection{Likelihood evaluation by the forward algorithm and MLE} \label{sec:forward-algorithm}
+\subsection{Likelihood evaluation by the forward algorithm} \label{sec:forward-algorithm}
 The method used to compute the likelihood of a hidden Markov model is called 
 the forward algorithm. 
 The forward algorithm implemented is called recursive filtering
@@ -387,46 +387,11 @@ $p(X_t \mid Y_{1:t-1})$.
 The log-likelihood is obtained by summing the log of the step likelihoods:
 \begin{equation}
     \ell(\theta) = \sum_{t=1}^{T} \log f_t .
+    \label{eq:log-likelihood}
 \end{equation}
 Each likelihood step $f_t$ is the sum of the predicted state distribution $u_{t|t-1}$ multiplied by the emission densities $g_t$ for all states, 
 which gives the marginal likelihood of observing $y_t$ given the previous observations $y_{1:t-1}$.
-
-In the literature, the Baum-Welch algorithm, an instance of the EM algorithm,
-is commonly used to estimate the parameters of a hidden Markov model
-\parencite[Ch.~4]{zucchini2016}. However, it requires deriving the conditional
-expectations of the missing data and solving the maximisation step for each new
-class of HMM. In this thesis, the maximum likelihood
-estimate is therefore found by numerically maximising the likelihood directly
-\parencite[Ch.~3]{zucchini2016}, which is defined as
-
-\begin{equation}
-    \hat{\theta} = \arg\min_{\theta} \left(-\ell(\theta)\right),
-\end{equation}
-subject to the constraints on $\theta$. Since $\psi = g(\theta)$ is a bijection
-between the natural and the working parameters, the constrained problem is
-equivalent to the unconstrained problem
-\begin{equation}
-    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right)\right),
-    \qquad \hat{\theta} = g^{-1}(\hat{\psi}),
-\end{equation}
-by the invariance of the maximum
-likelihood estimator.
-
-However, as the working parameters lie in $\mathbb{R}$ and are mapped to
-transition probabilities in $(0, 1)$, a transition probability can only reach 0 or 1
-when its logit tends to $\pm \infty$. If a transition never occurs for certain
-values of the covariates, the optimiser can therefore keep pushing the
-corresponding regression coefficients towards $\pm\infty$ without converging.
-To ensure finite estimates, a ridge penalty is added on the regression
-coefficients of the transition logits,
-\begin{equation}
-    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right) + \lambda \|\beta\|^2\right),
-\end{equation}
-where $\beta$ contains the coefficients $\beta_{ij}$ for all $i \neq j$. This is
-equivalent to placing independent Gaussian priors with mean
-$\mu_{\text{prior}} = 0$ and variance $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$
-on the coefficients, such that $\hat{\psi}$ is the maximum a posteriori (MAP)
-estimate rather than the maximum likelihood estimate \parencite[Sec.~11.3]{murphy2022}.
+The parameters are estimated by maximising $\ell(\theta)$ numerically, as described in \cref{sec:mle-ridge}.
 
 \subsection{Posterior Sampling of State Paths} \label{sec:theory-ffbs}
 Because the underlying paths of the emission sequence cannot be observed, a method for sampling paths 

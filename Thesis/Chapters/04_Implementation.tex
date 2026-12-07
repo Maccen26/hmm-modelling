@@ -125,6 +125,55 @@ refitted values. Transitions whose probability is at the boundary never occur in
 refits never move them, and these parameters are reported without a CI.
 
 \section{Model Fitting}\label{sec:model-fitting}
+\subsection{Maximum likelihood, ridge-penalised estimation and optimiser}\label{sec:mle-ridge}
+In the literature, the Baum-Welch algorithm, an instance of the EM algorithm,
+is commonly used to estimate the parameters of a hidden Markov model
+\parencite[Ch.~4]{zucchini2016}. However, it requires deriving the conditional
+expectations of the missing data and solving the maximisation step for each new
+class of HMM. In this thesis, the maximum likelihood
+estimate is therefore found by numerically maximising the likelihood directly
+\parencite[Ch.~3]{zucchini2016}, which is defined as
+
+\begin{equation}
+    \hat{\theta} = \arg\min_{\theta} \left(-\ell(\theta)\right),
+\end{equation}
+subject to the constraints on $\theta$. Since $\psi = g(\theta)$ is a bijection
+between the natural and the working parameters, the constrained problem is
+equivalent to the unconstrained problem
+\begin{equation}
+    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right)\right),
+    \qquad \hat{\theta} = g^{-1}(\hat{\psi}),
+\end{equation}
+by the invariance of the maximum
+likelihood estimator \parencite[Thm.~2.1]{pawitan2001}.
+
+However, as the working parameters lie in $\mathbb{R}$ and are mapped to
+transition probabilities in $(0, 1)$, a transition probability can only reach 0 or 1
+when its logit tends to $\pm \infty$. If a transition never occurs for certain
+values of the covariates, the optimiser can therefore keep pushing the
+corresponding regression coefficients towards $\pm\infty$ without converging.
+To ensure finite estimates, a ridge penalty is added on the regression
+coefficients of the transition logits,
+\begin{equation}
+    \hat{\psi} = \arg\min_{\psi} \left(-\ell\!\left(g^{-1}(\psi)\right) + \lambda \|\beta\|^2\right),
+\end{equation}
+where $\beta$ contains the coefficients $\beta_{ij}$ for all $i \neq j$. This is
+equivalent to placing independent Gaussian priors with mean
+$\mu_{\text{prior}} = 0$ and variance $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$
+on the coefficients, such that $\hat{\psi}$ is the maximum a posteriori (MAP)
+estimate rather than the maximum likelihood estimate \parencite[Sec.~11.3]{murphy2022}.
+In this thesis, the ridge term is held constant at $\lambda = 0.01$, which corresponds
+to a prior variance of $\sigma^{2}_{\text{prior}} = 50$.
+
+The models were fitted with an L-BFGS algorithm \parencite[Sec.~7.2]{nocedal2006} using Optax 
+(\textit{See \cref{sec:libraries} for details on libraries used}). 
+This algorithm was selected due to the problem being an unconstrained one after re. 
+The optimiser was run with 10,000 steps and a stopping rule of 
+$\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\leq\; \varepsilon$, 
+where $ \varepsilon = 10^{-6}$ and $g(\theta)$ 
+is the objective function handed to the optimiser.
+
+
 \subsection{Seeding of models}
 The likelihood of an HMM is typically non-concave with multiple local maxima
 \parencite[Sec.~3.4]{zucchini2016}, so the local maximum found by the optimiser
@@ -200,7 +249,7 @@ RMSE over the horizons,
 and the start with the lowest score is selected. If every start is rejected, the
 search stops with an error.
 
-The models were fitted with an L-BFGS algorithm using optax. This algorithm was selected due to the problem being an unconstrained one. The optimiser was run with 10,000 steps and a stopping rule of $\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\geq\; \varepsilon$, where $ \varepsilon = 10^{-6}$ and $g(\theta)$ is the objective function handed to the optimiser.
+%The models were fitted with an L-BFGS algorithm using optax. This algorithm was selected due to the problem being an unconstrained one. The optimiser was run with 10,000 steps and a stopping rule of $\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\geq\; \varepsilon$, where $ \varepsilon = 10^{-6}$ and $g(\theta)$ is the objective function handed to the optimiser.
 
 \paragraph{Selection rules.}
 Before scoring, starts whose fit has collapsed onto a degenerate solution are
@@ -326,8 +375,9 @@ The simulation design makes five simplifying assumptions:
     \item The votes are independent given the temperature, such that a vote does
     not depend on the previous votes.
 \end{enumerate}
-\section{Code Base}
+\section{Source Code}
 \subsection{Coding Environment}
+\label{sec:libraries}
 The implementation of the HMM models is in Python 3.11, and uv \parencite{uv} is used as the package manager.
 The exact versions of every library are recorded in a lock file, so the environment can be reproduced with
 a single \texttt{uv sync} command in the terminal, where uv also installs the pinned Python
@@ -367,7 +417,8 @@ The scripts around the library additionally use the following libraries:
     repository.
 \end{itemize}
 
-\subsection{Drivers}\label{sec:drivers}
+\subsection{Drivers}
+\label{sec:drivers}
 The directory \texttt{/drivers} is split into five subdirectories, where each subdirectory contains one
 stage of the analysis. Each subdirectory contains a \texttt{main.py} file, which
 runs every script in that subdirectory used in this thesis. Each subdirectory does the following
