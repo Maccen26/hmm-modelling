@@ -25,30 +25,37 @@
     to a cold day in december. A look at seasonal effects in the 
     data would be needed 
 
-    \item \textbf{Do we filter out usefull sparse feedback data?} In section 
-    \cref{sec:thermal-feedback-and-temp}, repeted votes in the same 
-    category has been filtered out. It has been treated as not containing more useful information, but it does say something about how 
-    cold users percieve the temperature. If it is not an error, then it does say something about the thermal comfort curve, and if
-    the feedback is also adjusting the temperature of the room, then it says something about how "desperate" the occupants are 
-    for reaching a temperature that is within theur comfort band. 
+    \item \textbf{Is useful feedback filtered out?} In
+    \cref{sec:thermal-feedback-and-temp}, repeated feedback in the same category within
+    30 minutes was removed, assuming that it contains no additional information. However,
+    repeated feedback may say something about how strongly the occupant perceives the
+    temperature, especially as most of the removed responses were in the coldest category.
+    If the repetitions are not errors, they carry information about the thermal comfort
+    curve, and if the feedback is also used to adjust the temperature of the room, they may
+    indicate how urgently the occupant wants the temperature to return to their comfort
+    range. Since the feedback is already sparse, removing these responses may discard
+    information that a model accounting for repeated feedback could use.
 \end{itemize}
 
-\section{Physical model and its assumptions}
+\section{Physical and Stochastic Model}
 \begin{itemize}
-    \item \textbf{Is the $\text{CO}_2$ in the rooms perfectly mixed?} The mass-balance model in \cref{eq:mass-balance} assumes that the room is
-    perfectly mixed, so a single sensor represents the whole room. In practice, the room is probably not perfectly
-    mixed as $\text{CO}_2$ close to an occupant or close to an open door will differ from the reading at the
-    sensor above the occupied zone. Wether or not this difference the mixture of CO2 in the room is high enough to matter
-    would have to be researched by either providong the rooms with 1 or more CO2 sensors to measure the difference between the readings
-    or reformulate the underlying model to accumpany for this and compare it against the model in this thesis as a base model. 
-    %\item \textbf{What is the ground truth of our state interpretation?} As this  
-    %Using two sensors in the room would make it possible to track how far the room is
-    %from perfectly mixed, and whether the sensor position biases the readings. 
-    \item \textbf{Production Rate as a step function} A assumption in our model is that the production rate is only dependend 
-    on the amount of people in the room, but this is of course a very simple assumption. In generel, the production rate 
-    would be dependend of the individual person and what they are doing in the room. A study by \textcite{yang2020}, 
-    which experimentally determines human CO2 generation rates for use in building design and control applications, found that gender
-    had a significant impact in how much CO2 was produced as the actiaivty level rose. 
+    \item \textbf{Is the CO$_2$ in the room perfectly mixed?} The mass-balance model in
+    \cref{eq:mass-balance} assumes that the room is perfectly mixed, so that a single
+    sensor represents the whole room. In practice, the room is probably not perfectly
+    mixed, as the CO$_2$ level close to an occupant or an open door will differ from the
+    reading at the sensor above the occupied zone. Whether this difference is large
+    enough to matter could be investigated by placing additional CO$_2$ sensors in the
+    room and comparing their readings, or by reformulating the model to account for
+    imperfect mixing and comparing it with the model of this thesis as a baseline.
+    \item \textbf{Production and air change rates as step functions.} The model assumes
+    that the production rate depends only on the number of people in the room, and that
+    the air change rate depends only on the ventilation state, so both are modelled as
+    step functions. This is a simple assumption and in general, the production rate depends
+    on the individual occupant and their activity, and the air change rate can vary
+    continuously, for example with how far a window is opened. \textcite{yang2020}, who
+    experimentally determined human CO$_2$ generation rates for use in building design
+    and control, found that gender had a significant effect on the CO$_2$ generation rate
+    as the activity level increased.
     %\item \sugg{\textbf{States capture ventilation, not only occupancy.} The theory links the states to the number of
     %occupants through $P(t)$, with a single air change rate $\alpha$. But since $\phi = e^{-\alpha \Delta t}$, the
     %state-dependent $\phi_i$ means that each state also has its own air change rate. The results interpret the
@@ -57,24 +64,24 @@
     %\item \sugg{\textbf{No ground truth for occupancy.} The state interpretations (empty, build-up, open door) cannot
     %be validated, as there is no occupancy data. A short period with logged presence or a door sensor would make it
     %possible to check the interpretations.}
-    \item \textbf{Is AR(1) the right process?}\label{sec:discussion_arma} In Figure~\ref{fig:room_015_calibrated_acf_pacf}, the partiel autocorrelation show a significant 
-    negative value at the second lag. The fitted AR(1) HMM models also leave a negative lag in the ACF in the Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf}
-    show a negative first lag. This indicates that the underlying process doesnt capture all of the temporal strcutre, and the naturaæ 
-    extention would be a ARMA process or AR(2) proces. 
-    %, where the natural next step would be 
-    %to model the process as a ARMA(1,1) process as 
-    %\begin{equation}
-    %    Y_k = \phi Y_{k-1} + (1-\phi)\mu + \eta_k + \varepsilon_k - \phi \varepsilon_{k-1}
-    %    \label{eq:arma11}
-    %\end{equation}
-    %where $\varepsilon_k$ is the noise introduced by the wiener process and $\varepsilon_k$ is the noise in the sensors.
+    \item \textbf{Is AR(1) the right process?}\label{sec:discussion_arma}
+    The partial autocorrelation of the data in \cref{fig:room_015_calibrated_acf_pacf}
+    shows a significant negative value at the second lag, and the forecast
+    pseudo-residuals of the AR(1)-HMM($\beta$) models in
+    \cref{fig:room_015_ar1_hmm_beta_residuals_acf} show a negative autocorrelation at the
+    first lag. This indicates that the AR(1) process does not capture all of the temporal
+    structure in the data. A natural extension would therefore be a process with more temporal structure in it, 
+    for example a AR(1) or ARMA(1,1)
 
-    \item \textbf{Does Constant diffusion capture all the process noise?} The noise in \cref{eq:sde} is a linear diffusion with constant $\sigma$ per state. The
-    QQ-plots (\cref{fig:room_015_ar1_hmm_beta_residuals_qq}) show heavier tails than expected for the forecast pseudo residuans, meaning that there is some 
-    CO2 observations that have been attributed more to theur neighboring state, which has a lower or higher mean. The lower tails are more heavy for K=3, 
-    wich suggest it's because of sudden, proberbly larger, drops in Co2. This suggests that maybe our wiener process does not follow a linear coefficent diffusion term
-    and could be modelled as a function of the CO2 in the room. Such a non-linear diffusion term has been left out of the scope of this
-    thesis, as it would require more in-depth knowledge of SDEs and stochastic calculus, but it would be a natural extension of the model.
+    \item \textbf{Does a constant diffusion capture all the process noise?} The noise in
+    \cref{eq:sde} is a linear diffusion with a constant $\sigma$ in each state. The
+    QQ-plots of the forecast pseudo-residuals
+    (\cref{fig:room_015_ar1_hmm_beta_residuals_qq}) show heavier tails than expected,
+    meaning that the model underestimates the probability of large, sudden changes in the
+    CO$_2$ level. For $K = 3$, the lower tail is heaviest, which suggests sudden drops in
+    the CO$_2$ level, for example when a door or window is opened. This indicates that the
+    diffusion coefficient may not be constant but could depend on the CO$_2$ level in the
+    room. 
 \end{itemize}
 
 \section{Statistical model and results}\label{sec:statistical-model-results}
@@ -94,77 +101,125 @@
     %(\cref{tab:test_metrics_room_015_calibrated_anchor}), and the 4-state model has two states with the same mean.
     %The choice of $K$ is therefore not clear-cut. The open question about MAPE versus RMSE on the test set in
     %\cref{sec:results-3-vs-4-states} also belongs here.}
-    \item \textbf{How do we find the global maximum?} The models are fitted by maximising the likelihood with a
-    gradient-based optimiser, and it is known that the likelihood of an HMM typically has multiple local maxima
-    \parencite[Sec.~3.4]{zucchini2016}. Which maximum the optimiser ends up in therefore depends on the starting values.
-    This thesis has not put much emphasis on how to properly search the parameter space. Each model is fitted from only
-    one seeded start and 10 random starts, while the AR(1)-HMM($\beta$) has 27 parameters for $K=3$ and 48 parameters
-    for $K=4$ (\cref{tab:model_comparison_room_015_calibrated_anchor}). It is questionable whether 11 starts are enough
-    to cover a parameter space of this size, especially for the larger $K$, where the number of parameters grows
-    quickly. On top of this, the selection rules reject starts that are judged as degenerate, and the final model is chosen
-    on the validation RMSE and not on the likelihood. A rejected start could therefore have had a higher likelihood than
-    the model we end up with.
+    \item \textbf{How can the global maximum be found?} The models are fitted by
+    minimising the negative log-likelihood with a ridge penalty on the transition
+    coefficients $\beta$, using a gradient-based optimiser, and the likelihood of an HMM
+    typically has multiple local maxima, as addressed in \cref{sec:model-fitting}. Each
+    model is fitted from 11 starts, which for 4 model types and $K = 2, \dots, 6$ states
+    already gives $4 \cdot 5 \cdot 11 = 220$ optimisation problems, so whether more
+    starts would find better maxima has not been investigated further. Furthermore, the
+    selection rules reject starts that are judged as degenerate, and the final model is
+    chosen on the validation RMSE rather than on the penalised likelihood. A rejected
+    start could therefore have had a higher penalised likelihood than the selected model,
+    which also means that the log-likelihoods used in the in-sample comparison are not
+    necessarily the maximum likelihoods.
 
-    The 4-state model also suggests that the optimiser can get stuck in a local maximum. In
-    \cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, states 2 and 3 have the exact same mean,
-    i.e.\ the working parameter of the mean of state 3 sits at the boundary. Due to the reparameterisation in
-    \cref{eq:mu-reparam}, the means must be increasing, and each mean is tied to the standard deviation and the AR
-    coefficient of its state. The model could want to push the mean of one of the two states past the other, but it
-    cannot, as the ordering does not allow it, and the standard deviation and AR coefficient cannot move with the mean to
-    the other state. The optimiser therefore has to find a compromise between the two means, and they end up at the same
-    value. This would be a local maximum created by the ordering of the means and not by the data.
-    The bootstrap supports this, as the mean of state 2 is placed at $\mu_1$ instead of at $\mu_3$ in some of the refits,
-    so the data do not determine where it lies between the two (\cref{sec:results-K4}).
+    The 4-state model also suggests that the optimiser can get stuck in a local maximum.
+    In \cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}, states 2
+    and 3 have the same mean, which corresponds to the log-difference between $\mu_2$
+    and $\mu_3$ tending towards $-\infty$. Due to the reparametrisation in
+    \cref{eq:mu-reparam}, the means must be increasing, and each mean is tied to the
+    standard deviation and AR coefficient of its state. The model may favour moving the
+    mean of one of the two states past the other, but the ordering does not allow it,
+    and the standard deviation and AR coefficient cannot follow the mean to the other
+    state. The optimiser therefore ends up at a compromise where the two means are equal,
+    which could be a local maximum created by the ordering of the means rather than by
+    the data. The bootstrap supports this, as the mean of state 2 is placed at $\mu_1$
+    instead of at $\mu_3$ in some of the refits, so the data do not determine where it
+    lies between the two (\cref{sec:results-K4}).
     %\item \sugg{\textbf{Online versus offline.} The calibration is online, but the state characterisation and the
     %feedback rates use FFBS over the whole series (smoothing), so they are not available in real time.}
-    \item \textbf{RMSE and MAPE as predictive metrics} RMSE and MAPE has been choosen as the predictive metrics to meaure on as they describe differeetn aspects of a predictiveness, but 
-    no threshold has been established for what preformance would be expected. This would be crucial to evaluate if the models even preform as a minimum of what is required to use them
-    to predict CO2 levels. A further analysis of the residuals on the emission forecasting has not been carried out also, at this would require more empathise 
-    on predictive metrics over interpretability of the parameters of the hmm models. 
-    \item \textbf{Choice of covariates} The choice of covariates is purely based on the observed structure in the data from the plots in sec. [MAKE REFERENCE TO THE DATA SECTION], 
-    and a search for the optimixal covairates has not been conducted. It has also been assumed, based on the plots, that type of day doesnt matter and there is no seasonas covaraites to capture, but this 
-    problem has already been partly adreeed in at subsection \ref{dis:data}
-    \item \textbf{Confidence intervals} The 95\% CIs of the parameters are percentile intervals from the parametric bootstrap
-    (\cref{sec:bootstrap-ci}). The bootstrap simulates from the fitted model, so it treats the fitted model as the true model, and
-    transitions with a probability at the boundary never occur in the simulated data, so no CI can be given for them. For $K=4$, only
-    3 of the 500 refits reached the gradient tolerance of $10^{-6}$ of the solver, as for the fitted model itself, so the refits with a gradient norm
-    below $10^{-6}$ relative to the objective function were used, which left $B = 465$ refits. Compared to the Wald CIs from the Hessian of the objective function, which were used at first, the
-    bootstrap CIs mainly changed the conclusions on the $\beta$ coefficients, where the Hessian-based standard errors were in several
-    cases two to three times larger than the bootstrap standard errors.
+    \item \textbf{RMSE and MAPE as forecast metrics.} RMSE and MAPE have been chosen as
+    forecast metrics, as they describe different aspects of the forecast performance. 
+    However, no threshold has been established for the
+    performance a model must achieve. Such a threshold would be needed to evaluate
+    whether the models meet the minimum requirements for forecasting CO$_2$ levels in
+    practice. Furthermore, the errors of the multi-step forecasts have not been analysed
+    further, as the focus of this thesis has been on the interpretability of the model
+    parameters rather than on forecast performance.
+
+    \item \textbf{No ground truth for occupancy.} As no ground truth for
+    occupancy is available, it is not possible to evaluate out of sample how well the
+    models predict occupancy. Within the scope of this thesis, it has also not been
+    investigated how well the models recover the true states from simulated datasets,
+    where the states are known.
+
+    \item \textbf{Choice of covariates.} The covariates are chosen purely from the
+    structure observed in the data in \cref{sec:exploratory-analysis}, and no
+    systematic search for the best covariates has been carried out. Based on the same
+    plots, it has also been assumed that the weekday does not matter beyond the
+    distinction between working days and off days, and that there are no seasonal
+    effects to capture. The latter is partly addressed in \cref{dis:data}.
+    %\item \textbf{Confidence intervals} The 95\% CIs of the parameters are percentile intervals from the parametric bootstrap
+    %(\cref{sec:bootstrap-ci}). The bootstrap simulates from the fitted model, so it treats the fitted model as the true model, and
+    %transitions with a probability at the boundary never occur in the simulated data, so no CI can be given for them. For $K=4$, only
+    %3 of the 500 refits reached the gradient tolerance of $10^{-6}$ of the solver, as for the fitted model itself, so the refits with a gradient norm
+    %below $10^{-6}$ relative to the objective function were used, which left $B = 465$ refits. Compared to the Wald CIs from the Hessian of the objective function, which were used at first, the
+    %bootstrap CIs mainly changed the conclusions on the $\beta$ coefficients, where the Hessian-based standard errors were in several
+    %cases two to three times larger than the bootstrap standard errors.
 \end{itemize}
 
 \section{Thermal comfort curve}
 \begin{itemize}
-    \item \textbf{Feedback rate is constant per state.} The sample size simulation assumes that the decision to
-    give feedback only depends on the state of the room and not on the temperature or any other covariates
-    It would be expected for occupants to have more intentiatve to provide feedback if they are freezing or too hot. 
-    This perspective contradics the observed feedback in each cateogry in [REFERENCE TO THE FEEDBACK CATEGORIES], but can of course 
-    also be due to to the specific occupant of the room being good at providing feedback in comfort temperature times. We would then 
-    also expect to observe different rates in each category based on the occupants behaviour. 
+    \item \textbf{Feedback rate is only depend on state.} The sample size simulation
+    assumes that the decision to give feedback depends only on the state of the room.
+    In practice, the feedback rate could be expected to depend on covariates such as the
+    indoor or outdoor temperature, or on the thermal comfort curve of the occupant
+    itself. Under the assumption of the simulation, an occupant in a very cold room gives
+    feedback at the same rate as an occupant in a comfortable room, as long as the room
+    is in the same state.
 
-    \item \textbf{Exposing the occupants.} To get votes from the whole temperature range, the occupants would probably
-    have to be exposed to temperatures we expect to be cold or hot. Without this, the outer cut-points are only
-    weakly determined, as seen for $c_1$ and $c_4$ in \cref{tab:room_015_cutpoints_quantiles}. In our setup, the temperature is uniform distributied
-    in our setup, meaning we should observed, over time, the same amount of votes per category. As desribed above, the temperature band would proberbly 
-    be centered around the middel category, meaning the more extreme categories would have fewer votes, based on this assumption.
-    \item \textbf{is the temperature comfort curve dependent on more than just indoor temperature?} The ordinal model only uses the indoor temperature
-    when estimating the temperature cutoff points for the categories, but ,
-    but the perceived comfort likely depends on many other things like what is the surrounding outdoor climate of the occupant, the clothing of the occupants and so on. 
-    In study by \textcite{ji2022} found that there were statistically difference between the prefered thermal comfort indoor between immigrants 
-    from a cold climate against a group of immigrants from the same climate, that have resided in a hotter climater for a longer time. This therefore emplyes, that the
-    outdoor climate changes occupants thermal comfort bands. 
+    \item \textbf{Does the thermal comfort curve depend on more than the indoor
+    temperature?} The ordinal model only uses the indoor temperature to estimate the
+    cut-points between the categories, and it assumes that the thermal comfort curve is constant, 
+    but the perceived comfort likely depends on many
+    other factors, such as the outdoor climate the occupant is used to and the clothing
+    of the occupant. \textcite{ji2022} found a statistically significant difference in
+    the preferred indoor temperature between immigrants from a cold climate who had
+    recently moved to a hotter climate and immigrants from the same cold climate who had
+    lived in the hotter climate for a longer time. This suggests that the climate the
+    occupants are used to affects their thermal comfort range.
 
-    \item \textbf{The assumed true curve differs from the estimated one.} The simulation uses equally spaced
-    cut-points $(17, 19, 21, 23)$\,°C and a positive slope, while the estimated cut-points for Room 15 lie between
-    20 and 25\,°C, are unevenly spaced and have a negative slope (\cref{tab:room_015_comfort_cutpoints}). Only the
-    slope magnitude is taken from Room 15, so the required sample size for the actual room could differ and would be expected to be even longer, 
-    as we would increase the variance around the cutoff temperaure points. 
-    \item \textbf{Optimistic time estimate.} Room 15 is the room whose occupant gave the most feedback of all rooms, so 
-    the estimated feedback rates are the higest for this room. As mentiioned before, the sampled indoor temperature is uniform, and we therefore 
-    get even more information about our cutoff points in the outer categories. The vutoff points is more spread out, meaning that we have reduced
-    the variance around the cutoff temperaiutre points. As this is a simple and optimistic setup for sampling temperature, the estimated time for 
-    the 35 weeks for 100 votes and 2.3 years for 300 votes in \cref{fig:room_015_weeks_vs_N_K3} should be viewever for a estimate of a lower 
-    bound of time we would need before we could estimate the comfort cuve. 
+
+    \item \textbf{Is the indoor temperature distribution in the simulation realistic?}
+    In the simulation, the indoor temperature is uniformly distributed, which results in
+    approximately the same number of votes in each category. This cannot be assumed for
+    a real office. As seen in \cref{fig:room_015_feedback_temperature}, most of the
+    feedback in Room 15 lies in the middle categories, and fewer votes are given in the
+    outer categories. This can be explained by the occupant spending most of the time at
+    temperatures within the comfortable range, so that most opportunities to give
+    feedback occur there. To obtain votes from the whole temperature range, the occupants
+    would probably have to be exposed to temperatures expected to be cold or hot.
+    %In a real office, the
+    %temperature is regulated around a comfortable level, so the temperatures, and
+    %therefore the votes, would be concentrated around the middle category, and the
+    %extreme categories would receive fewer feedbacks than in the simulation.
+%
+   % \item \textbf{The assumed true curve differs from the estimated one.} The simulation
+   % uses equally spaced cut-points at 17, 19, 21 and 23\,°C with a positive slope. For
+   % Room 15, the estimated cut-points lie between 20 and 25\,°C, are unevenly spaced,
+   % and have a negative slope (\cref{tab:room_015_comfort_cutpoints}). Only the magnitude
+   % of the slope is taken from Room 15. In the simulation, the cut-points are therefore
+   % spaced further apart than estimated for Room 15, where the distance between
+   % neighbouring cut-points is as small as about 1.3\,°C. With the same slope, closer
+   % cut-points are harder to separate, so the sample size needed for the actual room
+   % would be expected to be larger than found in the simulation.
+
+    \item \textbf{Optimistic time estimate.} Several choices make the simulation
+    optimistic when estimating the time for $N_{\text{votes}}$. First, Room 15 is the room whose occupant gave the most feedback of all
+    rooms in the data, so its estimated feedback rates are the highest. Second, the indoor
+    temperature in the simulation is uniformly distributed, which gives more votes in
+    the outer categories than expected in a real office, as discussed above. Third, the
+    simulation uses equally spaced cut-points at 17, 19, 21 and 23\,°C, while the
+    estimated cut-points for Room 15 lie between 20 and 25\,°C and are unevenly spaced
+    (\cref{tab:room_015_comfort_cutpoints}). Only the magnitude of the slope is taken
+    from Room 15, so the simulated cut-points are spaced further apart than estimated
+    for the room, where neighbouring cut-points are as close as about 1.3\,°C. With the
+    same slope, closer cut-points are harder to separate. The estimated 35 weeks for
+    100 votes and 2.3 years for 300 votes in \cref{fig:room_015_weeks_vs_N_K3} should
+    therefore be viewed as a lower bound on the time needed before the comfort curve can
+    be estimated.
+
 \end{itemize}
 
 \section{Scope: one room in a connected building}

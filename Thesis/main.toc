@@ -71,7 +71,7 @@
 \contentsline {section}{\numberline {6.2}Sample Size Determination of Comfort Curve}{40}{section.0.6.2}%
 \contentsline {chapter}{\numberline {7}Discussion}{44}{chapter.0.7}%
 \contentsline {section}{\numberline {7.1}Data and calibration}{44}{section.0.7.1}%
-\contentsline {section}{\numberline {7.2}Physical model and its assumptions}{44}{section.0.7.2}%
+\contentsline {section}{\numberline {7.2}Physical and Stochastic Model}{44}{section.0.7.2}%
 \contentsline {section}{\numberline {7.3}Statistical model and results}{45}{section.0.7.3}%
 \contentsline {section}{\numberline {7.4}Thermal comfort curve}{46}{section.0.7.4}%
 \contentsline {section}{\numberline {7.5}Scope: one room in a connected building}{47}{section.0.7.5}%
