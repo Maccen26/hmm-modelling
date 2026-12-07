@@ -158,7 +158,6 @@ The seeded starts for the models are
     HMM($\beta, 1$).
 \end{itemize}
 
-
 \paragraph{Random starts.}
 The random starts draw every parameter independently:
 \begin{itemize}
@@ -201,7 +200,6 @@ RMSE over the horizons,
 and the start with the lowest score is selected. If every start is rejected, the
 search stops with an error.
 
-
 The models were fitted with an L-BFGS algorithm using optax. This algorithm was selected due to the problem being an unconstrained one. The optimiser was run with 10,000 steps and a stopping rule of $\left\| \nabla_{\theta}\, g(\theta) \right\|_2 \;\geq\; \varepsilon$, where $ \varepsilon = 10^{-6}$ and $g(\theta)$ is the objective function handed to the optimiser.
 
 \paragraph{Selection rules.}
@@ -241,27 +239,6 @@ drift within a state, the drifts from all paths are pooled, such that
 $y_t - y_{t-1}$ is counted once for every path in state $i$ at time $t$, and the
 25\% and 75\% quantiles of the pooled drifts are reported. 
 
-%For each state $i$ and path $p$, let the indicator function $\mathds{1}^{(p)}_t(i)$ 
-%denote whether path $p$ visited state $i$ at time $t$. 
-%Then the mean observed $\text{CO}_2$ level, 
-%the mean drift $y_t - y_{t-1}$ in the state, 
-%which shows whether the $\text{CO}_2$ level rises or 
-%falls while the room is in the state, and the share of time spent in each state $s$ for each path 
-%$p$ are computed.
-%\begin{align}
-%    \bar{y}^{(p)}_i &= \frac{\sum_{t=1}^{T} y_t\, \mathds{1}^{(p)}_t(i)}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)},
-%    &
-%    d^{(p)}_i &= \frac{\sum_{t=2}^{T} (y_t - y_{t-1})\, \mathds{1}^{(p)}_t(i)}{\sum_{t=2}^{T} \mathds{1}^{(p)}_t(i)},
-%    &
-%    \pi^{(p)}_i &= \frac{1}{T} \sum_{t=1}^{T} \mathds{1}^{(p)}_t(i).
-%\end{align}
-%Each statistic is reported as its mean over the paths together with
-%the 2.5\% and 97.5\% quantiles across the paths. To also show the spread of
-%the drift within a state, the drifts of all paths are pooled into one series,
-%in which $y_t - y_{t-1}$ occurs once for every path that is in state $i$ at
-%time $t$, and the 25\% and 75\% quantiles of this pooled series are reported.
-%\bigskip
-%
 To show how the states follow the covariates, a daily state profile is computed
 separately for working days and off days (weekends and Danish public holidays).
 For each path and each time of day, the share of days on which the path is in
@@ -282,99 +259,6 @@ where $\mathds{1}^{(p)}_t(i)$ indicates whether path $p$ is in state $i$ at time
 $t$. The mean of $q^{(p)}_i$ over the paths is used as the true feedback
 rate of each state in the sample size simulation in
 \cref{sec:sample-size-setup}.
-
-%To show how the states follow the covariates, a daily state profile is computed
-%from the paths, separately for the working days and for the off days, where the
-%off-day covariate is active (weekends and Danish public holidays). Let
-%$\mathcal{T}_h$ be the time steps of the day type at time of day $h$ and
-%$D_h = |\mathcal{T}_h|$ the number of such days. The profile is first computed
-%within each path, by averaging over the days, and then summarised across the
-%paths,
-%\begin{align}
-%    p^{(p)}_h(i) &= \frac{1}{D_h} \sum_{t \in \mathcal{T}_h} \mathds{1}^{(p)}_t(i),
-%    &
-%    \bar{p}_h(i) &= \frac{1}{P} \sum_{p=1}^{P} p^{(p)}_h(i),
-%\end{align}
-%where $p^{(p)}_h(i)$ is the share of the days on which path $p$ is in state $i$
-%at time of day $h$, and $\bar{p}_h(i)$ is its mean over the $P$ paths. The
-%profile is reported as $\bar{p}_h(i)$ together with the 2.5\% and 97.5\%
-%quantiles of $\{p^{(p)}_h(i)\}_{p=1}^{P}$ across the paths, such that the band
-%shows how much the daily profile varies between the sampled paths.
-%
-%Finally, the paths are used to estimate how often feedback is given in each
-%state. The occupant feedback is binned onto the 30-minute time steps of the
-%series, such that $f_t = 1$ if at least one feedback was given in step $t$ and
-%$f_t = 0$ otherwise. For each path, the number of feedbacks given in state $i$
-%and the probability of feedback given the state are
-%\begin{equation}
-%    n^{(p)}_i = \sum_{t=1}^{T} f_t\, \mathds{1}^{(p)}_t(i),
-%    \qquad
-%    p^{(p)}_i = \frac{n^{(p)}_i}{\sum_{t=1}^{T} \mathds{1}^{(p)}_t(i)}.
-%\end{equation}
-%The mean of $p^{(p)}_i$ over the paths is used as the true feedback
-%probability of each state in the sample size simulation in
-%\cref{sec:sample-size-setup}.
-
-%\paragraph{Feedback rates from the smoothed probabilities.}
-%The feedback rates can also be estimated without sampling paths, by weighting
-%each step's feedback with the smoothed state probability
-%$\gamma_t(i) = P(S_t = i \mid y_{1:T}, \theta)$ from \cref{eq:smoothed},
-%computed over the whole observed series. The expected number of feedbacks given
-%in state $i$, the expected number of steps spent in state $i$ and the
-%probability of feedback given the state are then
-%\begin{equation}
-%    F_i = \sum_{t=1}^{T} f_t\, \gamma_t(i),
-%    \qquad
-%    W_i = \sum_{t=1}^{T} \gamma_t(i),
-%    \qquad
-%    \hat{p}_i = \frac{F_i}{W_i}.
-%\end{equation}
-%Since $\mathds{1}^{(p)}_t(i)$ averaged over the paths converges to
-%$\gamma_t(i)$, $\hat{p}_i$ is the point estimate that the path-based estimate
-%approximates. As a step with an uncertain state counts as less than one
-%observation, the standard error uses the effective sample size
-%$n_{\text{eff},i} = W_i^2 / \sum_{t=1}^{T} \gamma_t(i)^2$, which equals the
-%number of steps in state $i$ if every state is known with certainty,
-%\begin{equation}
-%    \operatorname{se}(\hat{p}_i) = \sqrt{\frac{\hat{p}_i (1 - \hat{p}_i)}{n_{\text{eff},i}}},
-%\end{equation}
-%and the 95\% confidence interval is
-%$\hat{p}_i \pm 1.96 \operatorname{se}(\hat{p}_i)$, with the lower bound clipped
-%at zero. The standard error treats the steps as independent and the model
-%parameters as known, so it does not account for autocorrelation in the
-%feedback or the uncertainty of the fit.
-%
-%The paths are sampled by \texttt{drivers/simulation/sample\_paths.py}, the
-%state statistics are computed by \texttt{drivers/simulation/state\_analysis.py},
-%the daily profiles by \texttt{drivers/simulation/daily\_state\_bands.py}, and the
-%feedback probabilities by \texttt{drivers/simulation/feedback\_states.py}.
-%
-
-%\section{Generating Paths \& Emission Sequences}\label{sec:emission-generation}
-%This section describes how synthetic data can be generated from a fitted HMM. First, a path
-%$\mathcal{S} = (S_1, \dots, S_T)$ is sampled from the Markov chain, by drawing the first state
-%from the initial distribution and each following state from the row of the transition matrix
-%belonging to the previous state,
-%\begin{equation}
-%    S_1 \sim \pi, \qquad S_t \mid S_{t-1} = i \sim \Gamma_t(i, \cdot), \quad t = 2, \dots, T.
-%\end{equation}
-%Then, for each state in the path, an emission is sampled from the emission density of that state,
-%\begin{equation}
-%    Y_t \mid S_t = i \sim p_i, \quad t = 1, \dots, T.
-%\end{equation}
-%In this project, $p_i$ is the Gaussian density $\mathcal{N}(\mu_i, \sigma_i^2)$ with the fitted
-%mean $\mu_i$ and standard deviation $\sigma_i$ of state $i$.
-%Repeating this gives any number of independent paths with corresponding emission sequences.
-%
-%For the autoregressive models, the emission density depends on the previous emission. At
-%$t = 1$ there is no previous emission, so the state mean is used in its place,
-%$y_0 = \mu_{S_1}$, and the following emissions are sampled forward using the previously
-%sampled emission,
-%\begin{equation}
-%    Y_t \mid S_t = i,\, Y_{t-1} = y_{t-1} \sim
-%    \mathcal{N}\!\left( \mu_i + \phi_i \left( y_{t-1} - \mu_i \right),\, \sigma_i^2 \right),
-%    \quad t = 1, \dots, T.
-%\end{equation}
 
 \section{Sample Size Determination for the Thermal Comfort Curve}\label{sec:sample-size-setup}
 The aim of the simulation study is to determine how many feedback samples are
@@ -399,18 +283,6 @@ following has been done:
         \qquad \varepsilon_t \sim \mathcal{N}(0, 1),
     \end{equation}
     starting from $y_0 = \mu_{S_1}$. 
-    %\item \textbf{State and $\text{CO}_2$.} The state follows the fitted Markov
-    %chain. The first state is drawn from $u_0 \Gamma^{(0)}$ with the uniform
-    %initial distribution $u_0$, and the following states from
-    %$S_t \mid S_{t-1} = i \sim \Gamma^{(t)}(i, \cdot)$. The covariates of the
-    %transition matrices are those of an ordinary Monday-to-Sunday week without
-    %holidays, repeated for as many weeks as needed. The $\text{CO}_2$ level is
-    %drawn from the AR(1) emission of the state, as described in
-    %\cref{sec:emission-generation},
-    %\begin{equation}
-    %    y_t = \mu_{S_t} + \phi_{S_t} (y_{t-1} - \mu_{S_t}) + \sigma_{S_t} \varepsilon_t,
-    %    \qquad \varepsilon_t \sim \mathcal{N}(0, 1).
-    %\end{equation}
     \item \textbf{Feedback.} Whether feedback is given depends only on the
     state, $f_t \mid S_t = i \sim \operatorname{Bernoulli}(p_i)$, where $p_i$ is
     the probability of feedback given state $i$ estimated from the room's
@@ -454,72 +326,6 @@ The simulation design makes five simplifying assumptions:
     \item The votes are independent given the temperature, such that a vote does
     not depend on the previous votes.
 \end{enumerate}
-%\paragraph{Estimation.}
-%Each dataset is cut at its $N$'th vote, at time step $t_N$, for
-%$N = 5, 10, \dots, 300$, and the following quantities are estimated from the
-%data up to $t_N$, as an experiment stopped at that point would have to:
-%\begin{itemize}
-%    \item \textbf{Feedback probabilities.} The states are not observed, so each
-%    step's feedback is weighted by the smoothed state probability
-%    $\gamma_t(i) = P(S_t = i \mid y_{1:t_N}, \theta)$, computed under the true
-%    model from the $\text{CO}_2$ observed up to $t_N$,
-%    \begin{equation}
-%        \hat{p}_i = \frac{\sum_{t \leq t_N} f_t\, \gamma_t(i)}{\sum_{t \leq t_N} \gamma_t(i)}.
-%    \end{equation}
-%    The same estimator with $\gamma_t(i)$ replaced by the indicator of the true
-%    state, $\mathds{1}[S_t = i]$, is computed as a best case in which the states
-%    are known.
-%    \item \textbf{Comfort curve.} An ordinal logistic regression is fitted to the
-%    (temperature, vote) pairs of the first $N$ votes by maximum likelihood with
-%    \texttt{OrderedModel} from \texttt{statsmodels}, with the temperatures
-%    centred at 20\,°C. The fitted slope $\hat{\beta}$ and cut-offs
-%    $\hat{\tau}_k$ are converted back to temperatures, giving the cut-points
-%    $\hat{c}_k = 20 + \hat{\tau}_k / \hat{\beta}$ and the scale
-%    $\hat{\kappa} = 1/\hat{\beta}$. The comfort band is the category opt2, with
-%    centre $(\hat{c}_2 + \hat{c}_3)/2$ and width $\hat{c}_3 - \hat{c}_2$. The fit
-%    is only used once every category has received at least one vote, and a fit
-%    that does not converge or has a singular Hessian counts as failed.
-%\end{itemize}
-%
-%\paragraph{Test and power.}
-%The comfort curve can be used when its categories can be told apart, i.e.\
-%when each of the inner bands opt1, opt2 and opt3 has a width that is
-%significantly larger than zero. The width of band $k$ is
-%$w_k = c_{k+1} - c_k$, $k = 1, 2, 3$. \texttt{statsmodels} parameterises the
-%cut-offs by $\tau_1$ and the log-differences $\log(\tau_{k+1} - \tau_k)$, so
-%$\log \hat{w}_k = \log(\hat{\tau}_{k+1} - \hat{\tau}_k) - \log \hat{\beta}$, and
-%its standard error $\operatorname{se}(\log \hat{w}_k)$ follows from the
-%covariance matrix of the parameter estimates by the delta method. Since
-%$\operatorname{se}(\hat{w}_k) \approx \hat{w}_k \operatorname{se}(\log \hat{w}_k)$,
-%the Wald statistic is
-%\begin{equation}
-%    z_k = \frac{\hat{w}_k}{\operatorname{se}(\hat{w}_k)} = \frac{1}{\operatorname{se}(\log \hat{w}_k)},
-%\end{equation}
-%and the one-sided test of $w_k > 0$ rejects at the 5\% level when
-%$z_k > 1.645$. As $\hat{w}_k$ is positive by construction, the test is in
-%practice a requirement on the precision of the band widths: a band is
-%distinguished when its width has a relative standard error below
-%$1/1.645 \approx 0.61$. The bands are all distinguishable when the tests of
-%all three bands reject. A failed fit counts as not rejecting.
-%
-%The power at $N$ is the share of the $R$ datasets in which the test rejects.
-%The number of votes needed is the smallest $N$ from which the power stays at
-%or above 80\% for all larger $N$ on the grid. It is converted to a monitoring
-%time by the mean over the datasets of the time to the $N$'th vote,
-%$(t_N + 1)/336$ weeks, as one week holds 336 time steps of 30 minutes. The
-%power at the number of feedbacks actually observed in the room is also
-%reported.
-%
-%The vote temperatures do not depend on the state, so the comfort curve
-%estimates and the power depend only on the number of votes $N$. The HMM enters
-%through the time it takes to collect $N$ votes, which is set by how much time
-%the room spends in each state and by the feedback probabilities $p_i$, and
-%through the estimation of $\hat{p}_i$, which depends on how well the states can
-%be recovered from the $\text{CO}_2$ level.
-%
-%The simulation is implemented in \texttt{drivers/simulation/sample\_size.py},
-%and the plots are made by \texttt{drivers/simulation/plot\_sample\_size.py}.
-%
 \section{Code Base}
 \subsection{Coding Environment}
 The implementation of the HMM models is in Python 3.11, and uv \parencite{uv} is used as the package manager.
@@ -602,32 +408,3 @@ relative path
 \path{raw/dtu/feedback/Room 015.csv} (columns \texttt{datetime},
 \texttt{userId}, \texttt{value}). The data itself is not part of the
 repository.
-
-%\section{Class Design}
-%The class design of the model library is shown in \cref{fig:class_design}.
-%An HMM is described by an \texttt{HMMParams} object, which is composed of a
-%transition model and an emission model. Both are given as abstract base classes,
-%\texttt{BaseTransition} and \texttt{BaseEmission}, with the concrete models
-%from the theory chapter implemented as subclasses. Because the HMM is
-%assembled from these two parts, a new model is obtained by combining an existing
-%transition with an existing emission, e.g.\ a covariate-driven transition with
-%an autoregressive emission, without writing any new code for the combination.
-%
-%The remaining classes act on such a parameter object. The inference package
-%contains the forward algorithm, which is used both by the negative
-%log-likelihood that the solvers minimise, and by the diagnostics and the
-%predictions on a fitted model. The solvers, the inference algorithm and the
-%prediction are each given by an abstract base class, so an alternative
-%optimiser or inference algorithm can be substituted without changing the model
-%classes.
-%
-%\begin{figure}[H]
-%    \centering
-%    \input{Pictures/class_design.tex}
-%    \caption{Class diagram of the model library, grouped into packages.
-%    Arrows with an open triangle denote inheritance (dashed: implementation of
-%    an interface), filled diamonds composition, open diamonds aggregation, and
-%    dashed arrows a call. Abstract classes are written in italics.}
-%    \label{fig:class_design}
-%\end{figure}
-

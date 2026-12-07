@@ -60,59 +60,6 @@ $N = 300$, so the reference of $\pm 0.5$\,°C is not reached within 300 votes.
 
 \input{Plots/simulation/room_015_cutpoints_vs_N_K3_s1.tex}
 \input{Tables/room_015_cutpoints_quantiles.tex}
-%This chapter will present the feedback estimated per state for the model AR(1)-HMM($\beta$) 
-%and use this as the initial parameters for the sample size determination. 
-%Given an optimistic underlying model, it will be determined how much 
-%data is needed before being able to make an estimate of the thermal comfort curve.
-%As a reference for how many votes are needed, a cut-point is regarded as sufficiently well determined when the
-%95\,\% quantile range of its estimate lies within $\pm 0.5$\,°C of the true value. This threshold was discussed
-%with the supervisors of the project and is only used as a reference point for the number of votes needed, not as
-%a strict requirement.
-%
-%\Cref{fig:room_015_cutpoints_vs_N_K3_s05,fig:room_015_cutpoints_vs_N_K3_s1} 
-%show the estimated cut-points
-%$c_j = \tau_j / \beta$ from \cref{eq:ordinal-cutpoint} against the number of votes $N$ 
-%for the simulation
-%described in \cref{sec:sample-size-setup}. The slope $\beta$
-%of the ordinal logistic model controls how much the votes scatter around the 
-%cut-points, so the simulation is run
-%with two values of $\beta$. These are taken as the bounds of the 95\,\% confidence 
-%interval of $|\beta|$ estimated
-%for Room 15 in \cref{tab:room_015_comfort_coefficients}, $\beta = 0.32$ 
-%and $\beta = 2.32$, so the two runs
-%cover a pessimistic and an optimistic slope for the room.
-%
-%For
-%$\beta = 2.32$ (\cref{fig:room_015_cutpoints_vs_N_K3_s05}) the mean is 
-%close to the true cut-points from the first
-%votes, and the 95\,\% quantile range of each cut-point narrows from 
-%about $\pm 1$ to $\pm 1.5$\,°C at $N = 10$ to about
-%$\pm 0.4$\,°C at $N = 100$ and $\pm 0.25$\,°C at $N = 300$. Beyond 100 votes,
-% more votes only shrink the range
-%slowly. For $\beta = 0.32$ (\cref{fig:room_015_cutpoints_vs_N_K3_s1}) 
-%the estimates are far more uncertain. Below
-%about 50 votes many fits are unstable, the outer cut-points $c_1$ and $c_4$ 
-%are biased outwards until about 100 votes, and even after
-%$N = 300$ votes the 95\,\% quantile range is still about $\pm 1$\,°C, 
-%about as wide as the range for $\beta = 2.32$ at
-%$N = 10$. Room 15 has 38 valid votes, which for $\beta = 2.32$ gives 
-%cut-points within about $\pm 0.65$\,°C, but
-%for $\beta = 0.32$ only within $\pm 3$ to $\pm 6$\,°C.
-%\input{Plots/simulation/room_015_cutpoints_vs_N_K3_s05.tex}
-%
-%\input{Plots/simulation/room_015_cutpoints_vs_N_K3_s1.tex}
-%
-%\Cref{tab:room_015_cutpoints_quantiles} gives the mean and the 2.5\,\% and 97.5\,\% quantiles over the simulated
-%datasets behind \cref{fig:room_015_cutpoints_vs_N_K3_s05,fig:room_015_cutpoints_vs_N_K3_s1} at
-%$N = 10, 40, 100, 200$ and $300$ votes. At $N = 10$ the ordinal logistic model could only be fitted to 61
-%($\beta = 0.32$) and 105 ($\beta = 2.32$) of the 200 datasets, so this column rests on fewer datasets than the rest.
-%\input{Tables/room_015_cutpoints_quantiles.tex}
-
-%Measured against the $\pm 0.5$\,°C threshold, the two slopes lead to very different sample sizes. For
-%$\beta = 0.32$ the uncertainty is very large even at $N = 100$ votes, where the 95\,\% quantile range of $c_1$ goes
-%from 14.15 to 18.57\,°C and that of $c_4$ from 21.37 to 26.25\,°C. At $N = 300$ the ranges are still about
-%$\pm 1$\,°C, so more than 300 votes would be needed to reach the threshold. For $\beta = 2.32$ all four cut-points
-%are within about $\pm 0.5$\,°C of the true values at $N = 100$, so around 100 votes are sufficient.
 
 \cref{fig:room_015_weeks_vs_N_K3} shows the number of weeks of monitoring needed
 to collect $N$ votes. As the simulation only generates ordinary weeks without
@@ -127,4 +74,3 @@ all the rooms, and are therefore an optimistic estimate of how long a room must
 be monitored. 
 
 \input{Plots/simulation/room_015_weeks_vs_N_K3.tex}
-
