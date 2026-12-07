@@ -12,13 +12,13 @@ global energy demand, of which 30\% is attributed to public and commercial
 buildings.
 
 When looking at the energy demand of commercial buildings, several factors
-come into play. The demand depends on the outdoor climate, the physical
+come into play. The demand depends on the outdoor climate and the physical
 properties of the building, such as its size, thermal insulation and
 airtightness, and how the building is used. Other factors are the technical
 systems needed to keep the building comfortable and functional, such as
 heating, ventilation, cooling, lighting and office equipment. In a survey of
-energy consumption in commercial buildings in the US in 2018, \textcite{eia2022cbecs} found that space heating was the
-single largest end use, accounting for 32\% of the energy consumed.
+energy consumption in commercial buildings in the US in 2018, \textcite{eia2022cbecs} found that space heating was the single largest use of
+energy, accounting for 32\% of the energy consumed.
 
 Space heating does not serve the building itself, but its occupants. Its
 purpose is to keep the indoor environment within a range that is thermally
@@ -32,12 +32,14 @@ so that space heating can be matched to the
 actual needs of the occupants rather than to fixed schedules or design
 assumptions.
 
-In this thesis, occupancy is inferred from indoor CO$_2$ concentrations by
-formulating a stochastic physical mass-balance model as a hidden Markov model (HMM), whose
-hidden states represent the occupancy and ventilation of a room. Since thermal comfort feedback
-can only be given when occupants are present, the feedback rate is assumed to
-depend on the state of the model, and a simulation study is used to determine how
-many samples are needed to estimate the thermal comfort curve. \\
+This thesis investigates whether the occupancy of an office can be inferred from
+indoor CO$_2$ readings, and how much thermal comfort feedback is needed to estimate
+the comfort curve of its occupants. To infer occupancy, a stochastic physical
+mass-balance model is formulated as a hidden Markov model (HMM), whose hidden states
+represent the occupancy and ventilation of the room. Since thermal comfort feedback
+can only be given when occupants are present, the feedback rate is assumed to depend
+on the state of the model, and a simulation study is used to determine how much thermal feedback
+are needed to estimate the comfort curve.
 
 \noindent The thesis is structured as follows:
 \begin{itemize}
@@ -46,8 +48,7 @@ many samples are needed to estimate the thermal comfort curve. \\
     and the exploratory analysis that motivates the AR(1) structure and the
     working-hour and off-day covariates.
     \item \textbf{Chapter 3 (Theory)} derives the CO$_2$ mass-balance model as an
-    SDE, discretises it to an AR(1) process with an occupancy-dependent production
-    rate, and presents the HMMs, inference algorithms and the ordinal logistic
+    SDE, discretises it to an AR(1) process, and presents the HMMs, inference algorithms and the ordinal logistic
     regression used for the thermal comfort curve.
     \item \textbf{Chapter 4 (Methodology)} describes the train-validation-test
     split, the in-sample and out-of-sample evaluation, how the models are fitted

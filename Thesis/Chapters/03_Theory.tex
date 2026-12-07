@@ -2,11 +2,12 @@
 \chapter{Theory}
 
 In this chapter, an ODE of the physical model of the $\text{CO}_2$ dynamics will be presented, along with
-how the process is described as a stochastic differential equation (SDE), where noise has been added to the system. \\
+how the process is described as a stochastic differential equation (SDE), where noise has been added to the system. 
 Given the presented SDE, it will be shown that the process can be described as
-a discrete-time AR(1) process, where the production rate of the occupants in the room is modelled as a function of the occupancy state of the room. \\
-Hereafter, the general theory of hidden Markov models (HMMs) will be presented along
-with the inference algorithms used in this project.
+a discrete-time AR(1) process given the production rate and air change rate is held constant. \\
+This motivates a Hidden Markov Model (HMM) with discrete states, wich can model the production and air change rate for 
+each state. The general theory of hidden Markov models will be presented along
+with the inference algorithms and the fitted HMM models.
 
 \section{Modelling \texorpdfstring{$\text{CO}_2$}{CO2} dynamics}
 This section presents the underlying assumed physical model of the $\text{CO}_2$ dynamics of a room and
@@ -68,8 +69,8 @@ Multiplying by the constant $V_m / M_{\text{CO}_2}$ gives the model in ppm,
 \end{equation}
 where $\tilde{C}(t)$ is now the excess $\text{CO}_2$ concentration in ppm, $P(t)$ is the
 production rate (ppm$\cdot$h$^{-1}$) and $\alpha(t)$ is the air change rate (h$^{-1}$).
-The air change rate is allowed to depend on time, since the ventilation of a room changes in practice,
-for example when a window is opened or the ventilation system changes its setting.
+%The air change rate is allowed to depend on time, since the ventilation of a room changes in practice,
+%for example when a window is opened or the ventilation system changes its setting.
 \bigskip
 
 The assumptions in \cref{eq:mass-balance}, and therefore in \cref{eq:ODE}, are that
@@ -161,7 +162,7 @@ Since $\tilde{C}_k$ is an AR(1) process with Gaussian errors, which follows from
 discretisation of the SDE in \cref{eq:sde}, its distributions are Gaussian as well.
 Denote the noise variance by
 $\sigma_\varepsilon^2 = \frac{\sigma^2}{2\alpha}\left(1 - \phi^2\right)$.
-As $\alpha > 0$ and $\Delta t > 0$ give $0 < \phi < 1$, the process is stationary, and the
+Given $\alpha > 0$ and $\Delta t > 0$ give $0 < \phi < 1$, the process is stationary, and the
 marginal distribution of $\tilde{C}_k$ is
 \begin{equation}
     \tilde{C}_k \sim \mathcal{N}\!\left(\mu,\ \frac{\sigma_\varepsilon^2}{1 - \phi^2}\right)
@@ -186,12 +187,13 @@ This section will present the underlying statistical models, inference algorithm
 Hidden Markov models are models in which the states of an underlying discrete Markov chain are hidden,
 and only a random variable that depends on the underlying state is observed.
 Since the underlying states cannot be observed, each state is assumed to have an associated probability
-distribution from which the observations are generated, and no two states have the same probability distribution.
+distribution from which the observations are generated.%, and no two states have the same probability distribution.
 
-Formally, this can be described as follows. Given a path (a sequence of states) and an emission sequence
-\begin{equation*}
-    \mathcal{S} = (S_1, S_2, \dots, S_T), \qquad \mathcal{Y} = (Y_1, Y_2, \dots, Y_T),
-\end{equation*}
+Formally, this can be described as follows. Given a path (a sequence of states) $\mathcal{S}_T = (S_1, S_2, \dots, S_T)$
+and an emission sequence $\mathcal{Y}_T = (Y_1, Y_2, \dots, Y_T)$ 
+%\begin{equation*}
+%    \mathcal{S} = (S_1, S_2, \dots, S_T), \qquad \mathcal{Y} = (Y_1, Y_2, \dots, Y_T),
+%\end{equation*}
 where $S_t \in \{1, 2, \dots, k\}$, $k \in \mathbb{N}$, the probability of an emission is
 $P(Y_t = y_t \mid S_t = j)$, and the probability of the next state is $P(S_{t+1} = j \mid S_t = i)$.\\
 \\
@@ -217,7 +219,7 @@ where $\Gamma_t$ is the transition matrix
     \qquad
     \Gamma_t(i, j) = P(S_t = j \mid S_{t-1} = i),
 \end{equation*}
-wich $\Gamma_t(i, j)$ denotes the probability of transitioning to state $j$ at time $t$, given that the chain is in state $i$ at time $t-1$.
+and $\Gamma_t(i, j)$ denotes the probability of transitioning to state $j$ at time $t$, given that the chain is in state $i$ at time $t-1$.
 
 For the emission sequence $\mathcal{Y}$, each state $i$ has a uniquely defined probability distribution
 $p_i(y_t) = P(Y_t = y_t \mid S_t = i)$. These are collected in the diagonal matrix
@@ -302,9 +304,8 @@ reparameterisation
 where $\zeta \in \mathbb{R}^{n}$. 
 \subsection{Covariate-dependent transitions: \texorpdfstring{HMM($\beta$)}{HMM(beta)}} \label{sec:hmm(b)-theory}
 In this model, the transition probabilities depend on covariates, such as the
-time of day, the weekday or the type of day. The motivation for this is the
-assumption that the state of the room depends on time, or on external
-covariates in general.
+time of day, the weekday and etc. The motivation for this is the assumption that the transitions between the states of
+the room depend on time, or more generally, on any external covariates.
 
 Let $x_t \in \mathbb{R}^{p}$ be a vector of $p$ covariates at time $t$.
 The transition logits are then defined as
@@ -355,8 +356,8 @@ The method used to compute the likelihood of a hidden Markov model is called
 the forward algorithm. 
 The forward algorithm implemented is called recursive filtering
 \parencite[Sec.~11.1]{moller2024}, as it constructs the current state distribution
-$p(X_t \mid Y_{1:t})$ recursively from the previous state distribution
-$p(X_t \mid Y_{1:t-1})$.
+$p(S_t \mid \mathcal{Y}_{t})$ recursively from the previous state distribution
+$p(S_t \mid \mathcal{Y}_{t-1})$.
 
 \begin{algorithm}[H]
 \caption{Recursive Filtering Forward Algorithm}
@@ -394,33 +395,34 @@ which gives the marginal likelihood of observing $y_t$ given the previous observ
 The parameters are estimated by maximising $\ell(\theta)$ numerically, as described in \cref{sec:mle-ridge}.
 
 \subsection{Posterior Sampling of State Paths} \label{sec:theory-ffbs}
+\subsection{Posterior Sampling of State Paths} \label{sec:theory-ffbs}
 Because the underlying paths of the emission sequence cannot be observed, a method for sampling paths 
 from the posterior distribution will be introduced to enable analysis of the underlying path. 
 The method will be referred to as Forward Filtering Backward Sampling (FFBS) and the method is defined in
 \textcite[Sec.~7.1.2]{zucchini2016}. 
 
-Let $\Gamma^{(t)}_{ji} = P(S_t = i \mid S_{t-1} = j, \theta)$ denote the transition
+Let $\Gamma^{(t)}_{ji} = P(S_t = i \mid S_{t-1} = j)$ denote the transition
 from time $t-1$ to time $t$. The last state $S_T$ is sampled from the filtered
 distribution $u_{T|T}$, and then recursively, for $t = T, T-1, \dots, 2$.
 $S_{t-1}$ is sampled given the already sampled $S_t = i$ from the conditional distribution
-$P(S_{t-1} = j \mid S_t = i, O_{1:T}, \theta)$. By the Markov property, the future
-observations $O_{t:T}$ carry no further information about $S_{t-1}$ once $S_t$ is
+$P(S_{t-1} = j \mid S_t = i, \mathcal{Y}_{1:T})$. By the Markov property, the future
+observations $\mathcal{Y}_{t:T}$ carry no further information about $S_{t-1}$ once $S_t$ is
 known, so
 \begin{subequations}
 \begin{align}
-    P(S_{t-1}=j \mid S_t = i, O_{1:T}, \theta)
-    &= P(S_{t-1}=j \mid S_t = i, O_{1:t-1}, \theta) \\
-    &= \frac{P(S_{t-1}=j, S_t=i \mid O_{1:t-1}, \theta)}{P(S_t=i \mid O_{1:t-1}, \theta)} \\
-    &= \frac{P(S_t = i \mid S_{t-1} = j, \theta)\, P(S_{t-1} = j \mid O_{1:t-1}, \theta)}
-            {\sum_{k} P(S_t = i \mid S_{t-1} = k, \theta)\, P(S_{t-1} = k \mid O_{1:t-1}, \theta)} \\
+    P(S_{t-1}=j \mid S_t = i, \mathcal{Y}_{1:T})
+    &= P(S_{t-1}=j \mid S_t = i, \mathcal{Y}_{1:t-1}) \\
+    &= \frac{P(S_{t-1}=j, S_t=i \mid \mathcal{Y}_{1:t-1})}{P(S_t=i \mid \mathcal{Y}_{1:t-1})} \\
+    &= \frac{P(S_t = i \mid S_{t-1} = j)\, P(S_{t-1} = j \mid \mathcal{Y}_{1:t-1})}
+            {\sum_{k} P(S_t = i \mid S_{t-1} = k)\, P(S_{t-1} = k \mid \mathcal{Y}_{1:t-1})} \\
     &= \frac{\Gamma^{(t)}_{ji}\, u_{t-1|t-1}(j)}{\sum_{k} \Gamma^{(t)}_{ki}\, u_{t-1|t-1}(k)}
      = \frac{\Gamma^{(t)}_{ji}\, u_{t-1|t-1}(j)}{u_{t|t-1}(i)},
 \end{align}
 \end{subequations}
-where $u_{t|t-1}(i) = P(S_t = i \mid O_{1:t-1}, \theta)$. 
+where $u_{t|t-1}(i) = P(S_t = i \mid \mathcal{Y}_{1:t-1})$. 
 The third equality uses
-$P(S_t = i \mid S_{t-1} = j, O_{1:t-1}, \theta) = P(S_t = i \mid S_{t-1} = j, \theta)$ as
-$S_t$ is conditionally independent of $O_{1:t-1}$ given $S_{t-1}$, since the
+$P(S_t = i \mid S_{t-1} = j, \mathcal{Y}_{1:t-1}) = P(S_t = i \mid S_{t-1} = j)$ as
+$S_t$ is conditionally independent of $\mathcal{Y}_{1:t-1}$ given $S_{t-1}$, since the
 transition depends only on the previous state and not on the emissions. The method
 therefore only requires the filtered distributions from the forward pass and the
 transition matrices.
@@ -428,7 +430,7 @@ transition matrices.
 \section{Ordinal logistic regression for Thermal Comfort Estimation}
 As presented in \cref{sec:thermal-feedback-and-temp}, the occupants could give
 thermal feedback in 5 categories, which can be ordered from cold to hot. This
-motivates a cumulative link model, which models how the probability of each
+motivates a cumulative link model, that models how the probability of each
 category depends on the indoor temperature and thereby estimates the
 temperatures that separate the categories. In this thesis, a cumulative link
 model with a logit link, also known as an ordinal logistic regression model,
@@ -462,8 +464,8 @@ event $V \leq j$ can be rewritten in terms of $x$ as
     \qquad c_j = \frac{\tau_j}{\beta},
     \label{eq:ordinal-cutpoint}
 \end{equation}
-so $c_j$ is the cut-off point on the covariate scale, i.e.\ the temperature at which
-an occupant switches from category $j$ to $j+1$. The switch point is scattered around
+so $c_j$ is the cut-off point on the covariate scale and is the temperature at which
+an occupant switches from category $j$ to $j+1$. Given $c_j$ is a constant, the switch point is scattered around
 $c_j$ with a variance that depends on $\beta$:
 \begin{equation*}
     \operatorname{Var}\!\left(c_j - \frac{\varepsilon}{\beta}\right)
