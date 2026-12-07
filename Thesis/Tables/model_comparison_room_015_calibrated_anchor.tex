@@ -31,6 +31,10 @@ AR(1)-HMM($\beta$) & 2 & 12 & $-16112.8$ & 32249.7 & 32322.3 & 165.9 / 11404.4 &
 \hline
 \end{tabular}
 \end{adjustbox}
-\caption{In-sample model comparison for $K = 2, \dots, 6$ states. $\ell$ is the log-likelihood on the training set ($n = 3137$; for the covariate models without the ridge penalty), AIC $= 2p - 2\ell$ and BIC $= p\ln n - 2\ell$. LRT gives $2(\ell_{\mathrm{full}} - \ell_{\mathrm{reduced}})$ with its $\chi^2$ $p$-value: HMM($\beta$) and AR(1)-HMM against the Ordinary HMM ($2K(K-1)$ and $K$ degrees of freedom), and the AR(1)-HMM($\beta$) against the AR(1)-HMM / HMM($\beta$) ($2K(K-1)$ / $K$ degrees of freedom).}
+\caption{In-sample comparison of the models for $K = 2, \dots, 6$ states, showing
+the number of parameters, the log-likelihood on the training set, AIC, BIC, and the
+likelihood ratio test against the nested simpler models. For the
+AR(1)-HMM($\beta$), the two values are the tests against the AR(1)-HMM and the
+HMM($\beta$).}
 \label{tab:model_comparison_room_015_calibrated_anchor}
 \end{table}

@@ -1,12 +1,11 @@
 % !TEX root = ../main.tex
 \chapter{Methodology}
 This chapter describes the experimental setup used to train, validate and test
-the models. It explains how the models were analysed, and how they were used in
-a simulation study to estimate the amount of feedback needed to estimate a
+the models. It explains how the models were analysed and how the thermal comfort cuve simulation
+has been preformed to estimate the amount of feedback needed to estimate a
 thermal comfort curve. It also describes the coding environment, the libraries
 used and the reasons for choosing them.
-Each section refers to the files containing the corresponding code, so that the
-reader can run them.
+
 \section{Evaluation of Fit}
 \subsection{Train-Validation-Test split} 
 The models are structured such that they can learn online, and because it is important for the models to be able to predict future occupancy, it has been chosen to split the data into a training (65\%), validation (15\%) and test set. 
@@ -19,15 +18,15 @@ In the thesis, each series split will be denoted $\mathcal{Y}_{\text{train}}$, $
 To assess the goodness-of-fit, the pseudo-residuals
 \parencite[Sec.~6.2]{zucchini2016} are used. The pseudo-residuals are defined as
 \begin{equation}
-    r_t = \Phi^{-1}\left(F_{t|t-1}(y_t \mid y_{1:t-1})\right),
+    r_t = \Phi^{-1}\left(F_{t|t-1}(y_t \mid \mathcal{Y}_{t-1})\right),
 \end{equation}
 where $\Phi^{-1}$ is the inverse of the standard normal cumulative distribution function (CDF)
-and $F_{t|t-1}(y_t \mid y_{1:t-1})$ is the one-step-ahead predictive CDF of the observation $y_t$ given
-the previous observations $y_{1:t-1}$. By summing over the possible states, 
+and $F_{t|t-1}(y_t \mid \mathcal{Y}_{t-1})$ is the one-step-ahead predictive CDF of the observation $y_t$ given
+the previous observations $\mathcal{Y}_{t-1}$. By summing over the possible states, 
 it is a mixture of the state-dependent CDFs $F_i$, 
 weighted by the one-step-ahead predictive state distribution,
 \begin{equation}
-    F_{t|t-1}(y_t \mid y_{1:t-1}) = \sum_{i=1}^{k} u_{t|t-1}(i)\, F_i(y_t),
+    F_{t|t-1}(y_t \mid \mathcal{Y}_{t-1}) = \sum_{i=1}^{k} u_{t|t-1}(i)\, F_i(y_t),
     \qquad \mathbf{u}_{t|t-1} = \mathbf{u}_{t-1|t-1}\, \Gamma_t,
 \end{equation}
 where $F_i$ is the cumulative distribution function of the emission density $p_i$ associated
@@ -35,7 +34,7 @@ with state $i$. The pseudo-residuals are expected to be
 independently and identically distributed (i.i.d.) standard normal if the model is correctly specified. 
 Therefore, the pseudo-residuals can be used to assess 
 the goodness-of-fit of the model by checking 
-whether they are normally distributed and uncorrelated. 
+whether they are normally distributed and uncorrelated.
 
 \subsubsection{Information criteria} \label{sec:aic}
 To compare the goodness-of-fit of different models,
@@ -84,7 +83,7 @@ predicted state probabilities,
 \end{equation}
 For the autoregressive models, the state-dependent means depend on the previous emission,
 so instead of predicting $h$ steps ahead directly, the forecast is computed one step at a time.
-The first step is forecast from the last observed emission $y_T$; this forecast is then used to
+The first step is forecast from the last observed emission $y_T$. The forecast is then used to
 predict the second step, and so on up to step $h$. Each forecast is thus computed recursively
 from the previous forecast or observed emission,
 \begin{equation}
@@ -160,8 +159,7 @@ coefficients of the transition logits,
 where $\beta$ contains the coefficients $\beta_{ij}$ for all $i \neq j$. This is
 equivalent to placing independent Gaussian priors with mean
 $\mu_{\text{prior}} = 0$ and variance $\sigma^{2}_{\text{prior}} = \frac{1}{2\lambda}$
-on the coefficients, such that $\hat{\psi}$ is the maximum a posteriori (MAP)
-estimate rather than the maximum likelihood estimate \parencite[Sec.~11.3]{murphy2022}.
+on the coefficients \parencite[Sec.~11.3]{murphy2022}.
 In this thesis, the ridge term is held constant at $\lambda = 0.01$, which corresponds
 to a prior variance of $\sigma^{2}_{\text{prior}} = 50$.
 
@@ -447,6 +445,7 @@ repository, in this order:
 uv sync
 uv run python -m drivers.data.main
 uv run python -m drivers.models.main
+uv run python -m drivers.bootstrap.main
 uv run python -m drivers.analysis.main
 uv run python -m drivers.simulation.main
 \end{lstlisting}

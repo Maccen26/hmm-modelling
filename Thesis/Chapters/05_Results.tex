@@ -1,16 +1,18 @@
 % !TEX root = ../main.tex
 \chapter{Model Results}
-This chapter will present what type of model best predicts the data and describes the training data, 
-and what number of states best describes the data. Then the working and natural parameters of the chosen model(s) will be presented along with an analysis of the dynamics in the states from the FFBS described in Section~\ref{sec:theory-ffbs}. 
-
+This chapter first compares the models in sample and out of sample to determine
+which model type and number of states best describe and forecast the data. The
+parameters of the selected models are then presented and interpreted, together with
+an analysis of the state dynamics based on state paths sampled with FFBS, as described
+in \cref{sec:theory-ffbs}.
 \section{Model Selection \& Comparison}
 As described in the experimental setup, 4 models are fitted with an increasing order of complexity.
 Each increase adds a new layer to the structure of the models and captures a new dynamic of the room. \\
 
 \subsection{In-sample comparison}
 \label{sec:results-in-sample}
-The following table presents the in-sample fits of the fitted models for $2$ to $6$ states. 
-\input{Tables/model_comparison_room_015_calibrated_anchor.tex}
+\Cref{tab:model_comparison_room_015_calibrated_anchor} presents the in-sample fits of the fitted models for $2$ to $6$ states. 
+%\input{Tables/model_comparison_room_015_calibrated_anchor.tex}
 \Cref{tab:model_comparison_room_015_calibrated_anchor} shows that the likelihood
 ratio tests favour the more complex model for every number of states, except for the 6 states
 For the 6 states, there is no significant evidence that HMM($\beta$) is
@@ -30,7 +32,7 @@ of the 6-state model is almost the same as that of the 5-state model, so the
 extra state does not improve the fit enough to justify its parameters, and BIC
 is clearly worse for 6 states. The 4-state AR(1)-HMM($\beta$) is therefore
 selected, with the 3- and 5-state models as its closest alternatives.
-
+\input{Tables/model_comparison_room_015_calibrated_anchor.tex}
 \subsection{Out-of-sample comparison}
 \label{sec:results-out-of-sample}
 In-sample fits show how well a model explains the data it was fitted to, but an
@@ -79,8 +81,8 @@ better at $h = 6$, and the 4-state model slightly better at $h = 8$.
 
 As the 4-state model has the lowest BIC and is among the best performing models
 out of sample, it is chosen as a candidate for explaining the dynamics of the
-room. The 3-state model is chosen as the second candidate, as its BIC is close
-to that of the 5-state model and it forecasts as well as the 4-state model. 
+room. The 3-state model is chosen as the second candidate, as it forecasts as well as the
+4-state model, and its in-sample fit is among the closest to that of the 4-state model.
 
 To check the two candidates on data not used for fitting or model selection,
 they are evaluated on the test set. \cref{tab:test_metrics_room_015_calibrated_anchor} shows that the 3-state model
@@ -133,9 +135,8 @@ in the appendix. The interpretation below is based on the natural parameters and
 the covariate coefficients of the transition probabilities.
 \subsection{Emission parameters}
 \cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3} presents
-the natural emission parameters and the 
-the stationary standard deviation $\sigma/\sqrt{1-\phi^2}$ of each state with 95\% confidence intervals. Since
-None of the parameters lie
+the natural emission parameters and the stationary standard deviation $\sigma/\sqrt{1-\phi^2}$ of each state with 95\% confidence intervals. Since
+none of the parameters lie
 close to their constraints.
 
 State 1 is a low, stable state. Its mean of 515 ppm lies about 95 ppm above the
