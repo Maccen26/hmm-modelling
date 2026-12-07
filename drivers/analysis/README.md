@@ -35,6 +35,6 @@ Outputs of used files that the thesis does not include: `replot`'s `{slug}.png` 
 
 The merge plan is in `../README.md`.
 
-- `comfort_curve` matches each vote to the last temperature reading ≤ 30 min before it (`merge_asof`) and re-cleans the votes itself, importing its loaders from the `data/create_summary_tables` CLI. `clean_room_data_anchor` already writes `feedback.csv` with a temperature per vote, matched differently (the mean of the readings before and after). This puts cleaning logic in an analysis script, and the two can disagree.
+- `comfort_curve` matches each vote to the last temperature reading ≤ 30 min before it (`merge_asof`) and re-cleans the votes itself, importing its loaders from the `data/create_summary_tables` CLI. `clean_room_data_anchor` already writes `feedback.csv` with a temperature per vote, matched by the same rule (`match_temperature`). This puts cleaning logic in an analysis script, and the two could drift apart.
 
 Simulation-based tools live in `drivers/simulation/` (see its `README.md`).

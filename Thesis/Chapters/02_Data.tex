@@ -115,8 +115,10 @@ within a short time is assumed to express the same thermal feedback. This leaves
 Most of the removed responses are in Opt 4, where 12 responses are reduced to 3. 
 
 \Cref{fig:room_015_feedback_temperature} shows the observed indoor temperature for each valid thermal feedback response in each category.
-If a thermal feedback response fell between two observations of the indoor temperature, the mean of the two observations
-was used as the observed indoor temperature for that response. There appears to be a negative trend in \cref{fig:room_015_feedback_temperature},
+Each thermal feedback response is linked to the last observation of the indoor temperature at or before the response,
+at most 30 minutes earlier, after removing invalid sensor readings outside 10--40\,°C. Only past observations are used,
+in line with the online constraint, and the same temperatures are used to estimate the thermal comfort curve.
+There appears to be a negative trend in \cref{fig:room_015_feedback_temperature},
 which leads us to define the order of the categories as follows: 
     \begin{equation*}
         \underbrace{\text{Cold}}_{\text{opt4}} \;

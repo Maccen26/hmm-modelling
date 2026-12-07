@@ -735,6 +735,43 @@
       \field{title}{Probabilistic Machine Learning: An Introduction}
       \field{year}{2022}
     \endentry
+    \entry{papanicolaou2019introductionstochasticdifferentialequations}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5ecccbdedbcb0ddcc0e4c1124aef9d31}{%
+           family={Papanicolaou},
+           familyi={P\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \strng{fullhash}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \strng{fullhashraw}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \strng{bibnamehash}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \strng{authorbibnamehash}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \strng{authornamehash}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \strng{authorfullhash}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \strng{authorfullhashraw}{5ecccbdedbcb0ddcc0e4c1124aef9d31}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{q-fin.MF}
+      \field{eprinttype}{arXiv}
+      \field{title}{Introduction to Stochastic Differential Equations (SDEs) for Finance}
+      \field{year}{2019}
+      \verb{eprint}
+      \verb 1504.05309
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1504.05309
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1504.05309
+      \endverb
+    \endentry
     \entry{pawitan2001}{book}{}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=2f754b8386eaccd215c5ae87adce5fa1}{%
