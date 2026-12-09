@@ -529,6 +529,16 @@ INPUT ../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1
 INPUT ../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png
 INPUT ../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png
 INPUT ../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png
+INPUT ./pages/11_discussion.tex
+INPUT ./pages/11_discussion.tex
+INPUT ./pages/11_discussion.tex
+INPUT ./pages/11_discussion.tex
+INPUT pages/11_discussion.tex
+INPUT ./pages/12_final_conclusion.tex
+INPUT ./pages/12_final_conclusion.tex
+INPUT ./pages/12_final_conclusion.tex
+INPUT ./pages/12_final_conclusion.tex
+INPUT pages/12_final_conclusion.tex
 OUTPUT slides.nav
 OUTPUT slides.toc
 OUTPUT slides.snm

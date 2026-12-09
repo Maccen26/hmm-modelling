@@ -1,0 +1,41 @@
+% Discussion: the four most important points, two per slide
+
+% Page 1: the model
+\begin{frame}{Discussion: Model}
+  \begin{itemize}
+    \setlength{\itemsep}{1.2em}
+    \item \textbf{Is the global maximum found?}
+          \begin{itemize}
+            \setlength{\itemsep}{0.3em}
+            \item The HMM likelihood has many local maxima, and each model is fitted from only 11 starts.
+            \item The final model is chosen on validation RMSE, so the reported log-likelihoods are not necessarily maxima.
+            \item 4 states: $\mu_2 = \mu_3$, as the ordered means can trap the optimiser in a local maximum.
+          \end{itemize}
+    \item \textbf{No ground truth for occupancy.}
+          \begin{itemize}
+            \setlength{\itemsep}{0.3em}
+            \item The interpretation of the states (empty, build-up, volatile) cannot be validated.
+            \item It was not tested how well the models recover known states from simulated data.
+          \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% Page 2: the thermal comfort simulation
+\begin{frame}{Discussion: Thermal Comfort}
+  \begin{itemize}
+    \setlength{\itemsep}{1.2em}
+    \item \textbf{The feedback rate depends only on the state.}
+          \begin{itemize}
+            \setlength{\itemsep}{0.3em}
+            \item In practice it likely also depends on the temperature and the occupant's comfort curve.
+            \item In the simulation, a cold occupant gives feedback at the same rate as a comfortable one.
+          \end{itemize}
+    \item \textbf{The time estimate is optimistic (a lower bound).}
+          \begin{itemize}
+            \setlength{\itemsep}{0.3em}
+            \item Room 15 has the highest feedback rate of all rooms.
+            \item Uniform temperatures give more votes in the outer categories than a real office.
+            \item The simulated cut-points are 2\,°C apart, while Room 15's are as close as 1.3\,°C.
+          \end{itemize}
+  \end{itemize}
+\end{frame}
