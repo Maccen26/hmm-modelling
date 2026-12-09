@@ -172,7 +172,7 @@
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>sortingtemplatename</bcf:key>
-      <bcf:value>none</bcf:value>
+      <bcf:value>nyt</bcf:value>
     </bcf:option>
     <bcf:option type="singlevalued">
       <bcf:key>sortsets</bcf:key>
@@ -2387,43 +2387,74 @@
     <bcf:citekey order="11" intorder="1">zucchini2016</bcf:citekey>
     <bcf:citekey order="12" intorder="1">moller2024</bcf:citekey>
     <bcf:citekey order="13" intorder="1">zucchini2016</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">zucchini2016</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">murphy2022</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">christensen_clm</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">seabold2010statsmodels</bcf:citekey>
     <bcf:citekey order="16" intorder="1">zucchini2016</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">christensen_clm</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">statsmodels_ordered</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">zucchini2016</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">zucchini2016</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">zucchini2016</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">pawitan2001</bcf:citekey>
     <bcf:citekey order="20" intorder="1">zucchini2016</bcf:citekey>
     <bcf:citekey order="21" intorder="1">zucchini2016</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">pawitan2001</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">zucchini2016</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">uv</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">jax2018</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">kidger2021equinox</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">deepmind2020jax</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">harris2020numpy</bcf:citekey>
-    <bcf:citekey order="29" intorder="1">uv</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">yang2020</bcf:citekey>
-    <bcf:citekey order="31" intorder="1">zucchini2016</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">ji2022</bcf:citekey>
-    <bcf:citekey order="33" intorder="1">iacus2008</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">iacus2008</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">iacus2008</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">zucchini2016</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">pawitan2001</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">murphy2022</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">nocedal2006</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">zucchini2016</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">uv</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">jax2018</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">kidger2021equinox</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">deepmind2020jax</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">harris2020numpy</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">reback2020pandas</bcf:citekey>
+    <bcf:citekey order="32" intorder="2">mckinney2010pandas</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">hunter2007matplotlib</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">waskom2021seaborn</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">seabold2010statsmodels</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">holidays</bcf:citekey>
+    <bcf:citekey order="37" intorder="1">pythondotenv</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">senseair_abc</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">yang2020</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">ji2022</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">iacus2008</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">pawitan2001</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">iacus2008</bcf:citekey>
+    <bcf:citekey order="44" intorder="1">papanicolaou2019introductionstochasticdifferentialequations</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">iacus2008</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
-  <bcf:sortingtemplate name="none">
+  <bcf:sortingtemplate name="nyt">
     <bcf:sort order="1">
-      <bcf:sortitem order="1">citeorder</bcf:sortitem>
+      <bcf:sortitem order="1">presort</bcf:sortitem>
     </bcf:sort>
-    <bcf:sort order="2">
-      <bcf:sortitem order="1">intciteorder</bcf:sortitem>
+    <bcf:sort order="2" final="1">
+      <bcf:sortitem order="1">sortkey</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="3">
+      <bcf:sortitem order="1">sortname</bcf:sortitem>
+      <bcf:sortitem order="2">author</bcf:sortitem>
+      <bcf:sortitem order="3">editor</bcf:sortitem>
+      <bcf:sortitem order="4">translator</bcf:sortitem>
+      <bcf:sortitem order="5">sorttitle</bcf:sortitem>
+      <bcf:sortitem order="6">title</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="4">
+      <bcf:sortitem order="1">sortyear</bcf:sortitem>
+      <bcf:sortitem order="2">year</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="5">
+      <bcf:sortitem order="1">sorttitle</bcf:sortitem>
+      <bcf:sortitem order="2">title</bcf:sortitem>
+    </bcf:sort>
+    <bcf:sort order="6">
+      <bcf:sortitem order="1">volume</bcf:sortitem>
+      <bcf:sortitem literal="1" order="2">0</bcf:sortitem>
     </bcf:sort>
   </bcf:sortingtemplate>
   <!-- DATALISTS -->
   <bcf:datalist section="0"
-                name="none/global//global/global/global"
+                name="nyt/global//global/global/global"
                 type="entry"
-                sortingtemplatename="none"
+                sortingtemplatename="nyt"
                 sortingnamekeytemplatename="global"
                 labelprefix=""
                 uniquenametemplatename="global"

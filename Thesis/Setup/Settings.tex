@@ -105,6 +105,8 @@ purple,         fill=purple         \\%
 \makeatother  
 
 % Spacing of titles and captions
+\raggedbottom % twoside defaults to \flushbottom, which stretches paragraph gaps to fill short pages
+
 \titlespacing\chapter{0pt}{0pt plus 4pt minus 2pt}{4pt plus 2pt minus 2pt}
 \titlespacing\section{0pt}{12pt plus 3pt minus 3pt}{2pt plus 1pt minus 1pt}
 \titlespacing\subsection{0pt}{8pt plus 2pt minus 2pt}{0pt plus 1pt minus 1pt}
@@ -193,7 +195,7 @@ tick label style={/pgf/number format/assume math mode}, % To apply main font to 
     showtabs=false,                   % show tabs within strings adding particular underscores
     stepnumber=1,                     % the step between two line-numbers. If it's 1, each line will be numbered
     tabsize=2,                        % sets default tabsize to 2 spaces
-    title=\lstname,                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+    % title=\lstname, % removed: with captionpos=b it leaves an empty caption gap below inline listings
 }
 
 % Signature field

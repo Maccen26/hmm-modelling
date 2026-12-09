@@ -1,9 +1,12 @@
 \chapter{Proof of the AR(1) representation}
 \label{app:ar1-proof}
 
-Given the model of the $\text{CO}_2$ dynamics with noise in \cref{eq:sde}, it will now be shown that the process can be described as a discrete-time AR(1) process. \\
-Firstly, the diffusion process is recognised as an Ornstein-Uhlenbeck process, and the solution
-of this process is given by \textcite[Sec.~1.13.1]{iacus2008} as 
+Given the model of the CO$_2$ dynamics with noise in \cref{eq:sde}, where $P(t) = P$
+and $\alpha(t) = \alpha$ are assumed to be constant, it is shown that the process can
+be described as a discrete-time AR(1) process.
+
+First, \cref{eq:sde} is recognised as an Ornstein-Uhlenbeck process, whose solution is
+given by \textcite[Sec.~1.13.1]{iacus2008} as
 \begin{subequations}\label{eq:ou-solution}
 \begin{align}
 \tilde{C}(t) &= \frac{P}{\alpha}
@@ -17,121 +20,276 @@ of this process is given by \textcite[Sec.~1.13.1]{iacus2008} as
       \label{eq:ou-param2}
 \end{align}
 \end{subequations}
-where $\tilde{C}_0$ is the initial value of the process at time $t = 0$. $\mu$ should be interpreted
-as the equilibrium state of the process, which is the state that the process tends to oscillate around.
+where $\tilde{C}_0$ is the initial value of the process at time $t = 0$, and $\mu$ is
+the equilibrium level that the process reverts towards.
 
-
-\bigskip
-
-If the process is then discretised with a time step $\Delta t$, it can be written as
+Evaluating the solution at time $t + \Delta t$ for a time step $\Delta t > 0$ gives
 \begin{subequations}\label{eq:ar1-proof}
-\begin{align}
-\tilde{C}_{t+\Delta t} &= \mu + (\tilde{C}_0 - \mu) e^{-\alpha (t + \Delta t)}
+\begin{equation}
+\tilde{C}_{t+\Delta t} = \mu + (\tilde{C}_0 - \mu) e^{-\alpha (t + \Delta t)}
       + \sigma \int_0^{t + \Delta t} e^{-\alpha (t + \Delta t - u)} \, \mathrm{d}W_u ,
-      \label{eq:ar1-full} \\
-\intertext{where the integral can be split into two parts as}
+      \label{eq:ar1-full}
+\end{equation}
+where the integral can be split into two parts,
+\begin{equation}
+\begin{split}
 \sigma \int_0^{t + \Delta t} e^{-\alpha (t + \Delta t - u)} \, \mathrm{d}W_u
-  &= \sigma \biggl( e^{-\alpha \Delta t} \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \notag \\
+  &= \sigma \biggl( e^{-\alpha \Delta t} \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \\
   &\qquad + \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u \biggr) .
-      \label{eq:ar1-split} \\
-\intertext{The process can then be written out as}
+\end{split}
+\label{eq:ar1-split}
+\end{equation}
+Writing $\mu = \mu(1 - e^{-\alpha \Delta t}) + \mu e^{-\alpha \Delta t}$, the process
+becomes
+\begin{equation}
+\begin{split}
 \tilde{C}_{t+\Delta t} &= \mu(1 - e^{-\alpha \Delta t}) + \mu e^{-\alpha \Delta t}
-      + (\tilde{C}_0 - \mu) e^{-\alpha t} e^{-\alpha \Delta t} \notag \\
+      + (\tilde{C}_0 - \mu) e^{-\alpha t} e^{-\alpha \Delta t} \\
   &\quad + \sigma e^{-\alpha \Delta t} \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u
-      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u ,
-      \label{eq:ar1-expanded}
-\intertext{It is then seen that}
+      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u .
+\end{split}
+\label{eq:ar1-expanded}
+\end{equation}
+Collecting the terms multiplied by $e^{-\alpha \Delta t}$ gives
+\begin{equation}
+\begin{split}
 \tilde{C}_{t+\Delta t} &= \biggl( \mu + (\tilde{C}_0 - \mu) e^{-\alpha t}
-      + \sigma \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \biggr) e^{-\alpha \Delta t} \notag \\
+      + \sigma \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \biggr) e^{-\alpha \Delta t} \\
   &\quad + \mu (1 - e^{-\alpha \Delta t})
-      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u \notag \\
-    &= \tilde{C}_t e^{-\alpha \Delta t} + \mu (1 - e^{-\alpha \Delta t})
-      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u
-      \label{eq:ar1-recursion}
-\end{align}
+      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u \\
+  &= \tilde{C}_t e^{-\alpha \Delta t} + \mu (1 - e^{-\alpha \Delta t})
+      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u .
+\end{split}
+\label{eq:ar1-recursion}
+\end{equation}
 \end{subequations}
-It has now been shown that the diffusion process is dependent on the previous emission $\tilde{C}_t$.\\ 
-But for it to be an AR(1) process, it needs to be shown that the drift term has mean 0 and constant variance and is uncorrelated over time. [\textcolor{red}{MISSING REFERENCE}].\\
-Let $\Delta t = c \in \mathbb{N}$ be a constant time step, and given that $\alpha, t \in \mathbb{R}_{\geq 0}$, it can be seen from \cref{eq:ar1-recursion} that the drift term is given by
+This shows that $\tilde{C}_{t+\Delta t}$ depends on the past only through
+$\tilde{C}_t$. For this to be an AR(1) process with Gaussian errors, it must be shown
+that the noise terms are i.i.d.\ Gaussian with mean zero and constant variance
+\parencite[Example~11.1]{pawitan2001}.
+
+Let $t_k = k\Delta t$ and define the noise term
 \begin{equation}
-    \sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u = 
+    \varepsilon_k = \sigma \int_{t_{k-1}}^{t_k} e^{-\alpha (t_k - u)} \, \mathrm{d}W_u ,
 \end{equation}
-The function $e^{-\alpha (t+\Delta t-u)} $ is recognised as the stochastic term, which is deterministic, meaning that it is Itô integrable as $\int_{0}^{T}e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u < + \infty$. \\
-Therefore, from \textcite[Thm.~1.9.1]{iacus2008}, it is now known that the mean of the drift term is
+such that \cref{eq:ar1-recursion} reads
 \begin{equation}
-    \mathbb{E}\left[\sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u\right] = 0,
+    \tilde{C}_{t_k} = e^{-\alpha\Delta t}\,\tilde{C}_{t_{k-1}}
+    + \mu\left(1 - e^{-\alpha\Delta t}\right) + \varepsilon_k .
 \end{equation}
-and that the variance is
+The integrand $e^{-\alpha (t_k - u)}$ is deterministic and square integrable on
+$[t_{k-1}, t_k]$, so from \textcite[Thm.~1.9.1]{iacus2008}, the noise term has mean
 \begin{equation}
-    \text{Var}\left[\sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u\right] = 
-    \sigma^2 \int_{t}^{t+\Delta t} e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u .
+    \mathbb{E}\left[\varepsilon_k\right] = 0
 \end{equation}
-%Show that t to t + \delta T is 0 
-%Show that the variance is independtent of t given Delta t
+and variance
 \begin{subequations}
 \begin{align}
-    \text{Var}\left[\sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u\right]
-    &= \sigma^2 \int_{t}^{t+\Delta t} e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u \\
-    &= \sigma^2 e^{-2\alpha (t+\Delta t)} \int_{t}^{t+\Delta t} e^{2\alpha u} \, \mathrm{d}u \\
-    &= \sigma^2 e^{-2\alpha (t+\Delta t)} \left[\frac{1}{2\alpha} e^{2\alpha u}\right]_{t}^{t+\Delta t} \\
-    &= \frac{\sigma^2}{2\alpha} e^{-2\alpha (t+\Delta t)} \left(e^{2\alpha (t+\Delta t)} - e^{2\alpha t}\right) \\
-    &= \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)
+    \text{Var}\left[\varepsilon_k\right]
+    &= \sigma^2 \int_{t_{k-1}}^{t_k} e^{-2\alpha (t_k-u)} \, \mathrm{d}u \\
+    &= \sigma^2 e^{-2\alpha t_k} \left[\frac{1}{2\alpha} e^{2\alpha u}\right]_{t_{k-1}}^{t_k} \\
+    &= \frac{\sigma^2}{2\alpha} e^{-2\alpha t_k} \left(e^{2\alpha t_k} - e^{2\alpha t_{k-1}}\right) \\
+    &= \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right),
 \end{align}
 \end{subequations}
-It is seen that the variance is independent of $t$ and that it is constant over time. \\
-It now only remains to show that the covariance of the drift is 0. \\
-The time steps are defined as $t_1, t_2 \in \mathbb{R}_{\geq 0}$ such that $t_1 < t_2$ and that the time steps are disjoint, meaning that $[t_1, t_1 + \Delta t] \cap [t_2, t_2 + \Delta t] = \emptyset$ 
-and that $t_1 + \Delta t = t_2$.
-Then $e_k$ is defined as the drift term at time $t_k$ such that
+which is independent of $k$ and therefore constant over time. As the integrand is
+deterministic, $\varepsilon_k$ is Gaussian
+\parencite[Sec.~2.2]{papanicolaou2019introductionstochasticdifferentialequations}.
+Furthermore, $\varepsilon_k$ only depends on the increments of the Wiener process on
+$[t_{k-1}, t_k]$. Since increments of the Wiener process over non-overlapping intervals
+are independent \parencite[Sec.~1.6]{iacus2008}, $\varepsilon_j$ and $\varepsilon_k$
+are independent for $j \neq k$. The noise terms are therefore i.i.d.\ with
 \begin{equation}
-\begin{aligned}
-    \mathbb{E}\left[e_k\right] &= 0 \\ 
-    \text{Var}(e_k) &= \sigma \int_{t_{k-1}}^{t_k} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u = \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)
-\end{aligned}
+    \varepsilon_k \sim \mathcal{N}\!\left(0,\ \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)\right),
 \end{equation}
+and \cref{eq:ar1-recursion} is an AR(1) process with Gaussian errors and
+autoregressive coefficient $\phi = e^{-\alpha \Delta t}$.
 
-It is now seen that the covariance of the drift term is given by, for $j \neq k$,
-\begin{equation}
-\begin{aligned}
-      \text{Var}(e_k + e_j) &= \text{Var}(e_k) +  \text{Var}(e_j) + 2\text{Cov}(e_k, e_j) \\
-      \Leftrightarrow 
-\end{aligned}
-\end{equation}
+%\chapter{Proof of the AR(1) representation}
+%\label{app:ar1-proof}
+%
+%Given the model of the $\text{CO}_2$ dynamics with noise in \cref{eq:sde}, where 
+%$P(t)=P$ and $\alpha (t)=\alpha$ is assumed to be constant, 
+%it will now be shown that the process can be described as a discrete-time AR(1) process.
+%
+%Firstly, the diffusion process is recognised as an Ornstein-Uhlenbeck process, and the solution
+%of this process is given by \textcite[Sec.~1.13.1]{iacus2008} as 
+%\begin{subequations}\label{eq:ou-solution}
+%\begin{align}
+%\tilde{C}(t) &= \frac{P}{\alpha}
+%      + \left( \tilde{C}_0 - \frac{P}{\alpha} \right) e^{-\alpha t}
+%      + \sigma \int_0^t e^{-\alpha (t-u)} \, \mathrm{d}W_u
+%      \label{eq:ou-param1} \\
+%\intertext{or, in the second parametrisation,}
+%\tilde{C}(t) &= \mu + (\tilde{C}_0 - \mu) e^{-\alpha t}
+%      + \sigma \int_0^t e^{-\alpha (t-u)} \, \mathrm{d}W_u ,
+%      \qquad \mu = \frac{P}{\alpha},
+%      \label{eq:ou-param2}
+%\end{align}
+%\end{subequations}
+%where $\tilde{C}_0$ is the initial value of the process at time $t = 0$. $\mu$ should be interpreted
+%as the equilibrium state of the process, which is the state that the process tends to oscillate around.
+%
+%
+%\bigskip
+%
+%If the process is then discretised with a time step $\Delta t$, it can be written as
+%\begin{subequations}\label{eq:ar1-proof}
+%\begin{equation}
+%\tilde{C}_{t+\Delta t} = \mu + (\tilde{C}_0 - \mu) e^{-\alpha (t + \Delta t)}
+%      + \sigma \int_0^{t + \Delta t} e^{-\alpha (t + \Delta t - u)} \, \mathrm{d}W_u ,
+%      \label{eq:ar1-full}
+%\end{equation}
+%where the integral can be split into two parts as
+%\begin{equation}
+%\begin{split}
+%\sigma \int_0^{t + \Delta t} e^{-\alpha (t + \Delta t - u)} \, \mathrm{d}W_u
+%  &= \sigma \biggl( e^{-\alpha \Delta t} \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \\
+%  &\qquad + \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u \biggr) .
+%\end{split}
+%\label{eq:ar1-split}
+%\end{equation}
+%The process can then be written out as
+%\begin{equation}
+%\begin{split}
+%\tilde{C}_{t+\Delta t} &= \mu(1 - e^{-\alpha \Delta t}) + \mu e^{-\alpha \Delta t}
+%      + (\tilde{C}_0 - \mu) e^{-\alpha t} e^{-\alpha \Delta t} \\
+%  &\quad + \sigma e^{-\alpha \Delta t} \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u
+%      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u .
+%\end{split}
+%\label{eq:ar1-expanded}
+%\end{equation}
+%It is then seen that
+%\begin{equation}
+%\begin{split}
+%\tilde{C}_{t+\Delta t} &= \biggl( \mu + (\tilde{C}_0 - \mu) e^{-\alpha t}
+%      + \sigma \int_0^{t} e^{-\alpha (t-u)} \, \mathrm{d}W_u \biggr) e^{-\alpha \Delta t} \\
+%  &\quad + \mu (1 - e^{-\alpha \Delta t})
+%      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u \\
+%  &= \tilde{C}_t e^{-\alpha \Delta t} + \mu (1 - e^{-\alpha \Delta t})
+%      + \sigma \int_t^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u .
+%\end{split}
+%\label{eq:ar1-recursion}
+%\end{equation}
+%\end{subequations}
+%It is seen that the variance is independent of $t$ and therefore constant over time.
+%
+%Let $t_k = k\Delta t$ and define the noise term
+%\begin{equation}
+%    \varepsilon_k = \sigma \int_{t_{k-1}}^{t_k} e^{-\alpha (t_k - u)} \, \mathrm{d}W_u .
+%\end{equation}
+%As the integrand is deterministic, $\varepsilon_k$ is Gaussian, and from the above it
+%has mean zero and the constant variance
+%$\frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)$. Furthermore,
+%$\varepsilon_k$ only depends on the increments of the Wiener process on
+%$[t_{k-1}, t_k]$. Since increments of the Wiener process over non-overlapping intervals
+%are independent, $\varepsilon_j$ and $\varepsilon_k$ are independent for $j \neq k$.
+%The noise terms are therefore i.i.d.\ with
+%\begin{equation}
+%    \varepsilon_k \sim \mathcal{N}\!\left(0,\ \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)\right),
+%\end{equation}
+%and \cref{eq:ar1-recursion} is an AR(1) process with Gaussian errors and
+%autoregressive coefficient $\phi = e^{-\alpha \Delta t}$.
+%
+%%It has now been shown that the diffusion process is dependent on the previous emission $\tilde{C}_t$.
+%%
+%%For \cref{eq:ar1} to be an AR(1) process with Gaussian errors, it must be shown that
+%%the noise terms $\varepsilon_{k+1}$ are i.i.d.\ Gaussian with mean zero and constant
+%%variance \parencite[Example~11.1]{pawitan2001}.
+%%
+%Let $\Delta t = c \in \mathbb{N}$ be a constant time step, and given that $\alpha, t \in \mathbb{R}_{\geq 0}$, it can be seen from \cref{eq:ar1-recursion} that the drift term is given by
+%\begin{equation}
+%    \sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u = 
+%\end{equation}
+%The function $e^{-\alpha (t+\Delta t-u)} $ is recognised as the stochastic term, which is deterministic, meaning that it is Itô integrable as $\int_{0}^{T}e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u < + \infty$. \\
+%Therefore, from \textcite[Thm.~1.9.1]{iacus2008}, it is now known that the mean of the drift term is
+%\begin{equation}
+%    \mathbb{E}\left[\sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u\right] = 0,
+%\end{equation}
+%and that the variance is
+%\begin{equation}
+%    \text{Var}\left[\sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u\right] = 
+%    \sigma^2 \int_{t}^{t+\Delta t} e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u .
+%\end{equation}
+%%Show that t to t + \delta T is 0 
+%%Show that the variance is independtent of t given Delta t
+%\begin{subequations}
+%\begin{align}
+%    \text{Var}\left[\sigma \int_{t}^{t+\Delta t} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u\right]
+%    &= \sigma^2 \int_{t}^{t+\Delta t} e^{-2\alpha (t+\Delta t-u)} \, \mathrm{d}u \\
+%    &= \sigma^2 e^{-2\alpha (t+\Delta t)} \int_{t}^{t+\Delta t} e^{2\alpha u} \, \mathrm{d}u \\
+%    &= \sigma^2 e^{-2\alpha (t+\Delta t)} \left[\frac{1}{2\alpha} e^{2\alpha u}\right]_{t}^{t+\Delta t} \\
+%    &= \frac{\sigma^2}{2\alpha} e^{-2\alpha (t+\Delta t)} \left(e^{2\alpha (t+\Delta t)} - e^{2\alpha t}\right) \\
+%    &= \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)
+%\end{align}
+%\end{subequations}
+%It is seen that the variance is independent of $t$ and that it is constant over time. \\
+%It now only remains to show that the covariance of the drift is 0. \\
+%The time steps are defined as $t_1, t_2 \in \mathbb{R}_{\geq 0}$ such that $t_1 < t_2$ and that the time steps are disjoint, meaning that $[t_1, t_1 + \Delta t] \cap [t_2, t_2 + \Delta t] = \emptyset$ 
+%and that $t_1 + \Delta t = t_2$.
+%Then $e_k$ is defined as the drift term at time $t_k$ such that
+%\begin{equation}
+%\begin{aligned}
+%    \mathbb{E}\left[e_k\right] &= 0 \\ 
+%    \text{Var}(e_k) &= \sigma \int_{t_{k-1}}^{t_k} e^{-\alpha (t+\Delta t-u)} \, \mathrm{d}W_u = \frac{\sigma^2}{2\alpha}\left(1 - e^{-2\alpha \Delta t}\right)
+%\end{aligned}
+%\end{equation}
+%
+%It is now seen that the covariance of the drift term is given by, for $j \neq k$,
+%\begin{equation}
+%\begin{aligned}
+%      \text{Var}(e_k + e_j) &= \text{Var}(e_k) +  \text{Var}(e_j) + 2\text{Cov}(e_k, e_j) \\
+%      \Leftrightarrow 
+%\end{aligned}
+%\end{equation}
+%
+%
+%
+%To compute $\text{Var}(e_k + e_j)$, both drift terms are written as integrals over the same interval $[0, T]$, where $T \geq \max(t_k, t_j) + \Delta t$, by
+%introducing the deterministic functions
+%\begin{equation}
+%    f_k(u) = \mathbb{1}_{[t_k,\, t_k + \Delta t)}(u)\, e^{-\alpha (t_k + \Delta t - u)},
+%\end{equation}
+%such that
+%\begin{equation}
+%    e_k = \sigma \int_0^T f_k(u) \, \mathrm{d}W_u .
+%\end{equation}
+%Since $j \neq k$, the intervals $[t_k, t_k + \Delta t)$ and $[t_j, t_j + \Delta t)$
+%are disjoint, and therefore
+%\begin{equation}
+%    f_k(u) f_j(u) = 0 \quad \forall u \in [0, T].
+%\end{equation}
+%The sum $e_k + e_j = \sigma \int_0^T \left(f_k(u) + f_j(u)\right) \mathrm{d}W_u$
+%is again an Itô integral with a deterministic integrand, so by
+%\textcite[Thm.~1.9.1]{iacus2008}
+%\begin{equation}
+%\begin{aligned}
+%    \text{Var}(e_k + e_j)
+%    &= \sigma^2 \int_0^T \left(f_k(u) + f_j(u)\right)^2 \mathrm{d}u \\
+%    &= \sigma^2 \int_0^T f_k(u)^2 \, \mathrm{d}u
+%     + \sigma^2 \int_0^T f_j(u)^2 \, \mathrm{d}u
+%     + 2\sigma^2 \int_0^T f_k(u) f_j(u) \, \mathrm{d}u \\
+%    &= \text{Var}(e_k) + \text{Var}(e_j) + 0 .
+%\end{aligned}
+%\end{equation}
+%Comparing with
+%$\text{Var}(e_k + e_j) = \text{Var}(e_k) + \text{Var}(e_j) + 2\,\text{Cov}(e_k, e_j)$
+%gives
+%\begin{equation}
+%    \text{Cov}(e_k, e_j) = 0, \qquad j \neq k .
+%\end{equation}
+%Hence the drift terms have mean zero, constant variance and are uncorrelated,
+%and the discretised process is an AR(1) process.
+%
+\chapter{Working parameters of the AR(1)-HMM($\beta$)}
+\label{app:working-params}
 
+This appendix presents the estimated working parameters of the AR(1)-HMM($\beta$) with $K=3$ and $K=4$ states.
 
+\section{3 states}
+\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
+\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K3.tex}
 
-To compute $\text{Var}(e_k + e_j)$, both drift terms are written as integrals over the same interval $[0, T]$, where $T \geq \max(t_k, t_j) + \Delta t$, by
-introducing the deterministic functions
-\begin{equation}
-    f_k(u) = \mathbb{1}_{[t_k,\, t_k + \Delta t)}(u)\, e^{-\alpha (t_k + \Delta t - u)},
-\end{equation}
-such that
-\begin{equation}
-    e_k = \sigma \int_0^T f_k(u) \, \mathrm{d}W_u .
-\end{equation}
-Since $j \neq k$, the intervals $[t_k, t_k + \Delta t)$ and $[t_j, t_j + \Delta t)$
-are disjoint, and therefore
-\begin{equation}
-    f_k(u) f_j(u) = 0 \quad \forall u \in [0, T].
-\end{equation}
-The sum $e_k + e_j = \sigma \int_0^T \left(f_k(u) + f_j(u)\right) \mathrm{d}W_u$
-is again an Itô integral with a deterministic integrand, so by
-\textcite[Thm.~1.9.1]{iacus2008}
-\begin{equation}
-\begin{aligned}
-    \text{Var}(e_k + e_j)
-    &= \sigma^2 \int_0^T \left(f_k(u) + f_j(u)\right)^2 \mathrm{d}u \\
-    &= \sigma^2 \int_0^T f_k(u)^2 \, \mathrm{d}u
-     + \sigma^2 \int_0^T f_j(u)^2 \, \mathrm{d}u
-     + 2\sigma^2 \int_0^T f_k(u) f_j(u) \, \mathrm{d}u \\
-    &= \text{Var}(e_k) + \text{Var}(e_j) + 0 .
-\end{aligned}
-\end{equation}
-Comparing with
-$\text{Var}(e_k + e_j) = \text{Var}(e_k) + \text{Var}(e_j) + 2\,\text{Cov}(e_k, e_j)$
-gives
-\begin{equation}
-    \text{Cov}(e_k, e_j) = 0, \qquad j \neq k .
-\end{equation}
-Hence the drift terms have mean zero, constant variance and are uncorrelated,
-and the discretised process is an AR(1) process.
+\section{4 states}
+\input{Tables/params_working_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}
+\input{Tables/params_working_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4.tex}

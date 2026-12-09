@@ -223,7 +223,7 @@ def plot_off_days(co2_bin, off_day, room_name):
 
 
 def plot_feedback_temperature(feedback, room_name):
-    """Raw room temperature at each cleaned vote against its answer option, jittered sideways."""
+    """Last raw room temperature at most 30 min before each cleaned vote against its answer option, jittered sideways."""
     options = sorted(feedback["value"].unique())
     jitter = np.random.default_rng(0)
     fig, ax = plt.subplots(figsize=(8, 5))

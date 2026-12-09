@@ -1,1 +1,45 @@
+% !TEX root = ../main.tex
 \chapter{Conclusion}
+This thesis set out to infer the occupancy of an office from indoor CO$_2$ readings and to determine how much
+thermal comfort feedback is needed to estimate the comfort curve of its occupants. The work was based on CO$_2$,
+indoor temperature and thermal feedback from Room 15 in building 303B at DTU, collected from November 2023 to
+February 2024. %As the CO$_2$ sensors drift, an online calibration with a causal anchor baseline was developed.
+
+A stochastic CO$_2$ mass-balance model was formulated as an SDE and discretised into an AR(1) process, where the
+production rate and the air change rate depend on a hidden state, so each state's AR coefficient and mean have a
+physical interpretation. Four nested models, with and without the AR(1) term and with and without working-hour
+and off-day covariates in the transitions, were fitted for 2--6 states by gradient-based maximum likelihood, using
+a JAX library written for the thesis.
+
+The AR(1)-HMM($\beta$) was preferred both in sample and out of sample. The autoregressive term gave the largest
+improvement, lowering the one-step RMSE by 52--363\,ppm, which shows a strong short-term persistence in the
+CO$_2$ level. The covariates mainly improved the forecasts at horizons of 2--4 hours, where the forecast depends on
+when the room is likely to change state. BIC favoured 4 states, while the 3-state model forecast equally well on
+the validation set and slightly better on the test set, so the choice between the two is not clear-cut.
+
+Both models gave states with a meaningful physical interpretation. The 3-state model describes an empty room
+with a low air change rate, a build-up state where the CO$_2$ level rises steadily with a production rate of
+about 500\,ppm per hour, and a volatile state with a higher air change rate, interpreted as occupants with an open
+door or window. On working days, the room follows the cycle empty $\rightarrow$ build-up $\rightarrow$ volatile
+$\rightarrow$ empty between about 08:00 and 17:00, and on off days it mostly stays empty. The 4-state model
+splits the empty state into a steady state and a slow decay after the occupants leave. The states therefore
+describe both occupancy and ventilation, and since no ground truth for occupancy was available, the
+interpretations could not be validated directly. The 3-state model is preferred over the 4-state model, as two of the states in the
+4-state model describe an empty room after the occupants have left, a behaviour that
+is described by a single state in the 3-state model.
+%Both models also leave a negative lag-1 autocorrelation and
+%part of the daily cycle in the residuals.
+
+The thermal comfort curve of Room 15 was estimated with an ordinal logistic regression on the 38 valid votes. The
+cut-points lie between 20.1 and 25.2\,°C, but with standard errors of 0.4--1.3\,°C, several neighbouring
+categories cannot be separated. A simulation study with a state-dependent feedback rate showed that the required
+number of feedbacks depends strongly on the slope of the curve. For the steepest slope in the confidence interval,
+about 100 votes are needed to estimate all cut-points within $\pm 0.5$\,°C, which takes about 35 weeks of
+monitoring, while the flattest slope requires more than 300 votes, corresponding to more than 2.3 years. Since Room 15 has
+the highest feedback rate of all rooms and the simulation assumes uniformly distributed temperatures, these
+durations should be read as lower bounds.
+
+In conclusion, a physically motivated AR(1)-HMM with covariate-dependent transitions can describe and forecast
+the CO$_2$ dynamics of a single office and recover an interpretable daily pattern of presence and ventilation.
+However, estimating a reliable thermal comfort curve from passively collected feedback requires many months to
+years of data, even under optimistic assumptions.

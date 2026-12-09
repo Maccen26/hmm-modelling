@@ -5,12 +5,17 @@
 Parameter & Coef. & Std. error & $z$ & $p$-value & 2.5 \% & 97.5 \% & Significant \\
 \hline
 $\beta$ ($T$) & -1.32 & 0.51 & -2.59 & 0.0097 & -2.32 & -0.32 & Yes \\
-0/1 & -6.84 & 1.71 & -4.01 & 0.0001 & -10.18 & -3.49 & Yes \\
+0/1 & -33.23 & 11.61 & -2.86 & 0.0042 & -55.98 & -10.49 & Yes \\
 1/2 & 1.05 & 0.36 & 2.90 & 0.0037 & 0.34 & 1.76 & Yes \\
 2/3 & 0.79 & 0.22 & 3.68 & 0.0002 & 0.37 & 1.21 & Yes \\
 3/4 & 0.52 & 0.34 & 1.55 & 0.1221 & -0.14 & 1.19 & No \\
 \hline
 \end{tabular}
-\caption{Room 015: coefficients of the ordinal logistic regression on the 38 valid votes as reported by statsmodels, with $T$ the temperature centred at 20\,°C. The thresholds $k/(k+1)$ are statsmodels' parametrisation: the first is $\theta_1$, the others the log-increments $\log(\theta_k - \theta_{k-1})$. Significance is at the 5\,\% level.}
+\caption{Room 015: coefficients of the ordinal logistic regression on the 38 valid feedbacks, 
+with $T$ the temperature. 
+The thresholds $k/(k+1)$ are statsmodels' parametrisation: 
+the first is $\theta_1$, 
+the others the log-increments $\log(\theta_k - \theta_{k-1})$. 
+Significance is at the 5\,\% level.}
 \label{tab:room_015_comfort_coefficients}
 \end{table}

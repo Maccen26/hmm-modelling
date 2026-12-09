@@ -43,7 +43,6 @@ from src.api.v5 import Params
 
 CHUNK = 4 * WEEK          # steps simulated between checks of the vote count
 TEMP_RANGE = (15.0, 25.0)
-T_CENTRE = 20.0           # temperatures are centred here for the logit fit
 TRUE = dict(zip(CUT_NAMES, CUTPOINTS))
 
 
@@ -167,8 +166,8 @@ class DatasetDrawer:
 class ComfortCurve:
     """Ordered-logit fit of the cut-points c_1..c_4 [°C].
 
-    statsmodels fits P(vote <= k | T) = F(τ_k - β (T - 20)) with params (β, τ_1, log(τ_2 - τ_1), ...), so
-    c_k = 20 + τ_k / β. NaN until every category has a vote, and when the optimiser does not converge (typically votes
+    statsmodels fits P(vote <= k | T) = F(τ_k - β T) with params (β, τ_1, log(τ_2 - τ_1), ...), so
+    c_k = τ_k / β. NaN until every category has a vote, and when the optimiser does not converge (typically votes
     perfectly separated by temperature). A slope β <= 0 is kept: it is what the data give, and the cut-points then
     come out in reverse order.
     """
@@ -187,12 +186,12 @@ class ComfortCurve:
     def _mle(temps: np.ndarray, votes: np.ndarray):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            return OrderedModel(votes, (temps - T_CENTRE)[:, None], distr="logit").fit(method="bfgs", disp=False)
+            return OrderedModel(votes, temps[:, None], distr="logit").fit(method="bfgs", disp=False)
 
     @staticmethod
     def _cutpoints(theta: np.ndarray) -> dict:
         with np.errstate(divide="ignore", invalid="ignore"):
-            c = T_CENTRE + (theta[1] + np.concatenate([[0.0], np.cumsum(np.exp(theta[2:]))])) / theta[0]
+            c = (theta[1] + np.concatenate([[0.0], np.cumsum(np.exp(theta[2:]))])) / theta[0]
         return dict(zip(CUT_NAMES, c))
 
 

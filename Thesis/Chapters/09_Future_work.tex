@@ -1,22 +1,33 @@
+% !TEX root = ../main.tex
 \chapter{Future Work}
-This sectio sugges 3 extenstions or future work of the thesis. 1 focuses on numical aspects as of optimization, 1 focuses
-on explaning the in sample and out of sample data better and 1 focues on predictive performance of the models. 
+This chapter suggests three extensions of the thesis. The first concerns the
+numerical optimisation, the second the ability of the models to explain the data
+in sample and out of sample, and the third the predictive performance of the
+models.
 \begin{itemize}
-    \item \textbf{Better search of the parameter space.} As discussed in \cref{sec:statistical-model-results}, the
-    ordering of the means can trap the optimiser in a local maximum, as seen for states 2 and 3 of the 4-state model
-    (\cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}). A natural extension is to add a step to
-    the optimisation where the parameters of two states are switched around, e.g.\ the standard deviations, AR
-    coefficients and transition parameters of states 2 and 3, while the means are kept in increasing order. The model is
-    then refitted from the switched parameters, and the switch is kept if it increases the likelihood. Together with more
-    random starts, this would give a better chance of finding the global maximum.
+    \item \textbf{Better search of the parameter space.} As discussed in
+    \cref{sec:statistical-model-results}, the ordering of the means can trap the
+    optimiser in a local maximum, as seen for states 2 and 3 of the 4-state model
+    (\cref{tab:params_emission_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}). 
+    A natural extension is to add a step to the optimisation in which the parameters
+    of two states are swapped, for example the standard deviations, AR coefficients
+    and transition parameters of states 2 and 3, while the means are kept in
+    increasing order. The model is then refitted from the swapped parameters, and
+    the swap is kept if it increases the likelihood. Together with more random
+    starts, this would give a better chance of finding the global maximum.
 
-    \item \textbf{Caching the temporal structure in the forecast pseudo residuals} A smaller extension of the 
-    project would be to expand the HMM models to a process of AR(2) or ARMA(1,1) to see if the temporal structure of the forecast
-    pseudo residuals can be captured. As shown in Figure~\ref{fig:room_015_ar1_hmm_beta_residuals_acf}, there is still seems to be 
-    temporal structure in the residuals. 
+    \item \textbf{Capturing the temporal structure in the forecast
+    pseudo-residuals.} As shown in
+    \cref{fig:room_015_ar1_hmm_beta_residuals_acf}, there still seems to be
+    temporal structure in the residuals. A smaller extension would be to extend the
+    emission process of the HMMs to an AR(2) or ARMA(1,1) process, to see whether
+    this structure can be captured.
 
-    \item \textbf{Predictive performance of occupany} As the feedback rate is only dependend on the state and if there is 
-    occupancy, it could be important to research how well the models predict occupancy of a room. This could be an imporantent extension 
-    of the thesis, because if our model is good at predicting occupancy, then if there is no occupants in the room, is does not matter what the indoor temperature 
-    are (based on the rooms are not connected). If the model then could predict occupancy, then we would now when we should be within the thermal comfort band of the occupant. 
+    \item \textbf{Predicting occupancy.} As the feedback rate depends only on the
+    state, and thereby on whether the room is occupied, it would be valuable to
+    investigate how well the models predict the occupancy of a room. If the models
+    can predict occupancy, the indoor temperature only needs to be within the
+    thermal comfort range of the occupants when they are present, as the
+    temperature of an empty room does not matter, assuming that the rooms do not
+    affect each other.
 \end{itemize}

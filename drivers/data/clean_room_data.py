@@ -13,6 +13,8 @@ from drivers.utils import load_base_data_path
 
 OUTSIDE_CO2 = 420.0
 BIN = "30min"
+TEMP_VALID = (10.0, 40.0)                # °C; drops sensor glitches such as 421.8 °C
+TEMP_TOLERANCE = pd.Timedelta("30min")   # a vote gets the last temperature reading at most this long before it
 
 
 def room_slug(room_name: str) -> str:
@@ -51,14 +53,14 @@ def load_temperature(room_name: str) -> pd.Series:
 
 
 def match_temperature(times: pd.Series, temperature: pd.Series) -> np.ndarray:
-    """Temperature at each of `times`: the reading at that time if there is one, otherwise the mean of
-    the readings just before and just after (or the one that exists, beyond either end of the series)."""
-    values, n = temperature.to_numpy(), len(temperature)
-    before = temperature.index.searchsorted(times, side="right") - 1  # last reading at or before t
-    after = temperature.index.searchsorted(times, side="left")        # first reading at or after t
-    lo, hi = values[np.clip(before, 0, n - 1)], values[np.clip(after, 0, n - 1)]
-    lo, hi = np.where(before >= 0, lo, hi), np.where(after < n, hi, lo)
-    return (lo + hi) / 2
+    """Temperature at each of `times`: the last valid reading at or before that time, at most `TEMP_TOLERANCE`
+    earlier (NaN if there is none). Readings outside `TEMP_VALID` are sensor glitches and are dropped first.
+    Only past readings are used, as for the comfort curve (`drivers.analysis.comfort_curve`)."""
+    valid = temperature[temperature.between(*TEMP_VALID)].rename("temperature")
+    votes = pd.DataFrame({"datetime": pd.to_datetime(times).to_numpy()}).reset_index()
+    matched = pd.merge_asof(votes.sort_values("datetime"), valid.rename_axis("datetime").reset_index(),
+                            on="datetime", direction="backward", tolerance=TEMP_TOLERANCE)
+    return matched.sort_values("index")["temperature"].to_numpy()
 
 
 # --- Occupant feedback --------------------------------------------------

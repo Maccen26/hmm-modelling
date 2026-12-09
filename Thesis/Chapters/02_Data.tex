@@ -1,17 +1,17 @@
+% !TEX root = ../main.tex
 \chapter{Data}
-The foundation of this thesis is its data. The physical models theorised and the statistical models chosen
-are largely determined by the data that has been available in this project. Because CO$_2$ is constantly exhaled
-by occupants and the office rooms are fairly small, we hypothesise that the CO$_2$ readings contain enough
+The foundation of this thesis is its data. The physical models theorised and the
+statistical models chosen are largely determined by the data that has been available
+in this project. Because CO$_2$ is constantly exhaled by occupants and the office
+rooms are fairly small, it is hypothesised that the CO$_2$ readings contain enough
 information to estimate occupancy and ventilation.
 
-
-This chapter will desribe what data was collected. Summary statistics will be presented of the feedback and CO2 data
-and descriptive analytics of the CO2 data will be presented to show properties
-of the data and to motivate the physical and statistical models.
+This chapter describes the data that was collected and how it was processed.
+Summary statistics of the feedback and CO$_2$ data are presented, followed by a
+descriptive analysis of the CO$_2$ data, which shows the properties of the data that
+motivate the physical and statistical models.
 
 \section{Data Description} \label{sec:data-overview}
-%Goal in this chapter is to communicate what data is used, how it has been collected,
-%how it has been processed,
 The data used in this project are $\text{CO}_2$, thermal feedback from occupants and indoor temperature.
 The $\text{CO}_2$ levels is measured in ppm, 
 the thermal feedback is provided by users and is divided into 5 ordered groups, where the occupants could rate the temperature of an office, 
@@ -19,15 +19,14 @@ and indoor temperature is measured in celsius.
 
 All data types were collected from
 Room 15 in building 303B at DTU (Technical University of Denmark). The offices in building 303B belong to employees at DTU, and students do not use these rooms. The rooms are
-either offices (for one or more persons) or meeting rooms.  %(\textit{Matematiktorvet 303B, 2800 Lundtofte}).
+either offices (for one or more persons) or meeting rooms.
 Several other office rooms are
-also available in the dataset, but Room 15 was chosen because it has the most temperature feedback from a single user, exhibits clear signals
+also available in the dataset, but Room 15 was chosen because it has the most thermal feedback from a single user, exhibits clear signals
 of occupancy in the $\text{CO}_2$ readings and is a office.\\
 The data was provided by Climify \parencite{climify}, and the data was collected in the period 01-11-2023 to 09-02-2024. 
-%There is one sensor in each office, and the sensors are mounted above the occupied zone.\\
-%If a student or other party would like to acquire the data used in this specific project, they should contact one of the supervisors of the thesis.
 \section{Preprocessing of Data}
-\subsection{Data Calibration} \label{sec:calibration}
+\subsection{Data Calibration} 
+\label{sec:calibration}
 When collecting $\text{CO}_2$ data, the sensors tend to drift over time \parencite{pulse2025co2calibration},
 and therefore, the data collected from the sensors
 is not always accurate. Two identical empty rooms with the same concentration of $\text{CO}_2$ may show different
@@ -35,32 +34,14 @@ readings depending on how much the sensors have drifted.
 This is a problem, as the $\text{CO}_2$ data is used to infer the presence of occupants in the building, and a
 higher baseline in the $\text{CO}_2$ data may lead to a false detection of occupants.\\
 \\
-%% --- Old calibration technique (ABC algorithm), kept for reference ---
-% To correct for this, we have used a method called the
-% \textit{Automatic Baseline Correction} (ABC) Algorithm [\textcolor{red}{MISSING REFERENCE}].
-% In the use of this algorithm, we have assumed that the lowest $\text{CO}_2$ ppm values over a period
-% are equal to the outside $\text{CO}_2$ ppm values. We set the outside $\text{CO}_2$ to 420 ppm \parencite{icos2023ghg}.
-%% --- End of old calibration technique ---
-As part of this thesis is about predicting occupancy, the calibration algorithm is constrained to be an online algorithm.
-%A known algorithm for calibrating $\text{CO}_2$ data is the ABC (\textit{Automatic Baseline Correction}), which is commenly used
-
-%A well-known algorithm for calibrating $\text{CO}_2$ data is the ABC (\textit{Automatic Baseline Correction}) algorithm [INSERT MISSING REFERENCE]. This algorithm works by
-%finding the lowest observed $\text{CO}_2$ readings over a trailing window, typically 8 to 14 days, subtracting this floor and adding the assumed background $\text{CO}_2$ level.
-%However, this algorithm rests on the assumption that the room reaches the background $\text{CO}_2$ level at some point during the trailing window \parencite{senseair_abc}. \\
-%Looking at the $1.5\%$ quantiles of the raw values over trailing windows of 8 and 14 days in Figure~\ref{fig:room_015_raw_floor}, it is clear
-%that the floor jumps up and down and does not show a clear drift. This is a result of the room not reaching
-%the outside $\text{CO}_2$ level of 420 ppm \parencite{icos2023ghg}. Therefore, the ABC algorithm cannot be used directly and has to be modified.
-%\input{Plots/data/room_015_raw_floor.tex}
-%Instead of relying on the assumption that the room will reach the outside $\text{CO}_2$ level during a trailing window, it will be assumed
-%that if the change in the $\text{CO}_2$ readings is close to zero, the room has reached an empty-room equilibrium, where
-%the room has been empty for a longer period.
-%\bigskip
-%
+As the models are used to forecast the CO$_2$ level, the calibration algorithm is
+constrained to be an online algorithm, such that the calibrated value at time $t$ only
+depends on readings up to time $t$. This prevents information from future readings
+from entering the forecasts, and makes the calibration applicable in real time.
 
 Let $C_{t}$ be the $\text{CO}_2$ ppm value at time $t$, $\tilde{C}_{t}$ be the corrected $\text{CO}_2$ ppm value at time $t$ and
 $\bar{C}_t$ be the trailing 2-hour mean of $C_t$. $\bar{C}_t$ is used to smooth the ppm values, such that a single observation cannot give a false
-equilibrium reading.
-
+equilibrium reading.\\
 A causal anchor baseline $b_t$ will be used, which only uses readings up to time $t$,
 such that a calibrated value is never revised.
 The calibrated series is
@@ -79,42 +60,30 @@ The baseline starts at $b_0 = 420$ ppm and is updated by two rules:
 The resulting baseline for Room 15 is shown in \cref{fig:room_015_anchor_floor}.
 \input{Plots/data/room_015_anchor_floor.tex}
 Since Rule A acts on the smoothed $\bar{C}_t$, the smoothed calibrated series never drops below 420 ppm, but the raw
-series can still be below. This is however fine, as the background CO$_2$ is not constanly 420, but differs around this. 
-
-%The calibrated
-%30-minute bins are not strictly bounded, since single readings can lie below their 2-hour mean. In Room 15, 81 of the 4827 bins ($1.7\%$)
-%fall below 420 ppm, spread over 10 days. Most of them lie within 10 ppm of 420 ppm, and the lowest is 388 ppm.
-%These bins are kept rather than capped at 420 ppm. The ABC algorithm uses the $1.5\%$ quantile rather than the minimum, since a single
-%erratic reading would otherwise pull the baseline too low, and thereby accepts that about $1.5\%$ of the readings lie below its floor.
-%The 2-hour mean in Rule A plays the same role, and the $1.7\%$ of bins below 420 ppm are treated as sensor noise that the
-%emission distribution absorbs, rather than as evidence about the baseline.
+series can still be below.% This is however fine, as the background CO$_2$ is not constanly 420, but differs around this. 
 
 \subsection{Binned Calibrated \texorpdfstring{$\text{CO}_2$}{CO2} Data} \label{sec:binned_calibrated_data}
 The calibrated readings are mean aggregated into 30-minute bins. In Room 15 this leaves only 3 empty bins, which form a single
-gap during the night of 13 November, as seen in \cref{tab:room_015_gaps}. Interpolating across the gap would use the reading after it
-and thereby break the online constraint, so the empty bins are instead forward-filled with the value of the last non-empty bin.
-As the calibrated $\text{CO}_2$ level only changes from 407.7 ppm to 413.5 ppm over the gap, the error introduced is small. \\
+gap during the night of 13 November, as seen in \cref{tab:room_015_gaps}. %Interpolating across the gap would use the reading after it
+%and thereby break the online constraint, so 
+The empty bins are forward-filled with the value of the last non-empty bin as
+the calibrated $\text{CO}_2$ level only changes from 407.7 ppm to 413.5 ppm over the gap.%, the error introduced is small. \\
 When binning the CO$_2$ data, 81 of the 4827 bins ($1.7\%$)
 fall below 420 ppm, spread over 10 days. Most of them lie within 10 ppm of 420 ppm, and the lowest is 388 ppm.
 \input{Tables/data/room_015_gaps}
-%These bins are kept rather than capped at 420 ppm, as this is a online algorithm and the trade off using the smoothed mean in 
-%in sec.~\ref{sec:calibration}. 
 
-
-%The ABC algorithm uses the $1.5\%$ quantile rather than the minimum, since a single
-%erratic reading would otherwise pull the baseline too low, and thereby accepts that about $1.5\%$ of the readings lie below its floor.
-%The 2-hour mean in Rule A plays the same role, and the $1.7\%$ of bins below 420 ppm are treated as sensor noise that the
-%emission distribution absorbs, rather than as evidence about the baseline.
 \subsection{Thermal Feedback \& Indoor Temperature} \label{sec:thermal-feedback-and-temp}
 The thermal feedback in Room 15 consists of 52 responses from a single user, each choosing one of five answer options.
-The feedback is cleaned in two steps. First, 3 exact duplicates are removed. Second, a response is only kept if the same user
-has not given a kept response in the same category within the preceding 30 minutes, as repeated clicks on the same option
+The feedback is cleaned in two steps. Exact duplicates are removed and responses within 
+the same category within the preceding 30 minutes is removed, as repeated clicks on the same option
 within a short time is assumed to express the same thermal feedback. This leaves 38 responses, as seen in \cref{tab:room_015_feedback_counts}.
 Most of the removed responses are in Opt 4, where 12 responses are reduced to 3. 
 
 \Cref{fig:room_015_feedback_temperature} shows the observed indoor temperature for each valid thermal feedback response in each category.
-If a thermal feedback response fell between two observations of the indoor temperature, the mean of the two observations
-was used as the observed indoor temperature for that response. There appears to be a negative trend in \cref{fig:room_015_feedback_temperature},
+Each thermal feedback response is linked to the last observation of the indoor temperature at or before the response,
+at most 30 minutes earlier, after removing invalid sensor readings outside 10--40\,°C. Only past observations are used,
+in line with the online constraint, and the same temperatures are used to estimate the thermal comfort curve.
+There appears to be a negative trend in \cref{fig:room_015_feedback_temperature},
 which leads us to define the order of the categories as follows: 
     \begin{equation*}
         \underbrace{\text{Cold}}_{\text{opt4}} \;
@@ -127,62 +96,8 @@ which leads us to define the order of the categories as follows:
 
 \input{Plots/data/room_015_feedback_temperature.tex}
 
-
-
-
-
-% \section{Summary Statistics }
-%
-% As written in the introduction, our goal is to find and model a systematic behaviour of
-% the occupants and simulate a thermal comfort curve. To do this, we will only focus on office rooms, as
-% we hypothesise that they will be much more occupied and show a more regular
-% and systematic change in $\text{CO}_2$ ppm levels. For the second part,
-%  we will also need complaints from the users as to how the temperature is in the room.
-% \input{Tables/data/raw_co2_quantiles}
-% \Cref{tab:raw_co2_quantiles} gives a summary of the office rooms
-% which also had feedback on the temperature in the period of the data. \\
-% We see that there is almost the same amount of observations for each room besides Room 54, which
-% has about 1000 more samples. Room 15 has the highest amount of feedback
-% with 38 valid samples, followed by Room 19, which has 35 valid feedback samples.
-% We see that the minimum $\text{CO}_2$ ppm values vary a lot and all are below the outdoor minimum value of
-% around 420 ppm in 2023 \parencite{icos2023ghg}. This is a clear indicator that the sensors need to be calibrated.
-% We also see that all the rooms have a max value of 5651 ppm, which either indicates that all $\text{CO}_2$ ppm levels have been over this threshold
-% at some point or that there has been a calibration or error in the sensors that made them go up to the maximum threshold. \\
-% We also see that the mean of all the rooms sits higher than the median,
-% which tells us that the data is right-skewed. If we hypothesise that the room is
-% empty more than 50\% of the time (a working day is 8 hours), then this confirms the theory. \\
-% \\
-% We now want to know how much time there is between the observations of the sensors in our office rooms, such
-% that we can choose a reasonable time step to aggregate the data so that the data is discretised.\\
-%
-% \input{Tables/data/raw_waiting_times}
-%
-% In \cref{tab:raw_waiting_times}, we now see a summary table of the
-% waiting time between each $\text{CO}_2$ reading for the sensors. We notice that Room 54 has about half
-% the waiting time of the other rooms, and this causes the higher amount of samples.\\
-% We see that the Q1 to Q3 sit close together, so at least 50\% of the time between each observation
-% for all rooms is around 10 minutes. We notice that the mean sits close to the median in general,
-% which indicates that the data is only a little right-skewed, probably caused by a few extreme
-% waiting times in the rooms. We see that the maximum waiting time for a room is around
-% 1.5 to 2 hours. We should therefore inspect the amount of extreme waiting times and when they happen. \\
-% \\
-% Our goal is to discretise the data, but not make it granular enough that we will have to predict too many steps into the future.
-% We remember that the goal of the models is to be able to provide information about the state of a room 3 to 4 hours into the future. \\
-% We therefore resample the data into 30 minute bins. This makes it such that all bins contain at least 1 observation,
-% but most bins will contain around 2 to 3 observations. This gives the nice advantage that an irregular observation will be smoothed out. \\
-% \\
-% We also need to look at the feedback counts.
-% As we saw in \cref{tab:raw_waiting_times}, there was at least 1 waiting time too high for the 30 minute interval. \\
-% \bigskip
-%
-% When the data was resampled and mean aggregated into bins of 30 minutes, we noticed that
-% there were only 3 bins with NaN values. \\
-% \input{Tables/data/room_015_gaps}
-% Because it is during the night with a low $\text{CO}_2$ that almost does not change, we just linearly
-% interpolate these 3 bins to have a coherent data interval.
-%
-
 \section{Exploratory Data Analysis}
+\label{sec:exploratory-analysis}
 With the data calibrated as in \cref{eq:calibration_anchor} and binned as
 described in \cref{sec:binned_calibrated_data}, some properties of the cleaned
 data in Room 15 are now examined.
@@ -191,17 +106,16 @@ data in Room 15 are now examined.
 First, we look at the temporal structure in our data. 
 \Cref{fig:room_015_calibrated_acf_pacf} shows the autocorrelation and partiel autocorrelation in the cleaned 
 CO$_2$ data. \Cref{fig:room_015_calibrated_acf_pacf} clearly shows a 24-hour cycle, where the lag after 1 day is the most
-correlated of the daily peaks. After 7 days (336 bins), the correlation rises again, to a level above the lag of day 1.
+correlated of the daily peaks. 
+%After 7 days (336 bins), the correlation rises again, to a level above the lag of day 1.
 After 7 days (336 bins), the autocorrelation rises again, to a level above the
 lag of 1 day, showing a high correlation between observations 7 days apart.
-Since the CO$_2$ concentration depends on whether occupants are present and on
-their behaviour regarding ventilation, this indicates a weekly pattern in
-occupant behaviour. 
-The partial autocorrelation shows no significant correlation with previous
-observations after 3 bins, which tells us that the current CO$_2$ observation
-is directly described by the previous 3 observations. The partial
-autocorrelation at the second bin is is negative, and this may seem
-counterintuitive, as this
+Since the CO$_2$ concentration depends on whether occupants are present and on their
+behaviour regarding ventilation, this indicates a weekly pattern in occupant
+behaviour. The partial autocorrelation shows no significant correlation with previous
+observations after 3 bins, which indicates that the current CO$_2$ observation is
+directly described by the previous 3 observations. The partial autocorrelation is
+close to 1 at the first lag and slightly negative at the second lag.
 
 \input{Plots/data/room_015_calibrated_acf_pacf.tex}
 
@@ -240,8 +154,6 @@ It was
 collected by Climify in the period 01-11-2023 to 09-02-2024
 
 Because the sensors drift, an online calibration with a causal anchor baseline was presented in \cref{eq:calibration_anchor}. 
-%The baseline moves down at once
-%when the smoothed readings fall below it, and moves up slowly towards daily anchors where the $\text{CO}_2$ has levelled off.
 The calibrated readings were mean aggregated into 30-minute bins, where a single gap of 3 bins was forward-filled to keep the online constraint,
 and the temperature feedback was cleaned from 52 to 38 responses.
 Based on the observed indoor temperature at
@@ -257,4 +169,3 @@ differs between off days and working days, and that people are present from
 approximately 08:00 to 17:00 in Room 15. The room is occupied on all working
 days, which motivates covariates for the working hours and off days in the
 models.
-

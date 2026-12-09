@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc|cccc}
+\hline
+ & \multicolumn{4}{c}{$\beta$: Off day} & \multicolumn{4}{c}{$\beta$: Working hours} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+From $\backslash$ To & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 \\
+\hline
+1 & -- & -0.00 & -3.89 & +3.44 & -- & -0.00 & -0.30 & -1.84 \\
+ &  & {\footnotesize [-2.07, 0.28]} & {\footnotesize [-4.97, -0.46]} & {\footnotesize [-1.36, 4.02]} &  & {\footnotesize [-1.69, 0.00]} & {\footnotesize [-3.36, 0.74]} & {\footnotesize [-2.37, 2.12]} \\
+2 & -3.08 & -- & +1.24 & -2.55 & -4.89 & -- & +0.13 & +0.83 \\
+ & {\footnotesize [-3.95, 2.31]} &  & {\footnotesize [-1.66, 5.23]} & {\footnotesize [-3.74, 3.76]} & {\footnotesize [-6.01, -0.50]} &  & {\footnotesize [-1.48, 2.94]} & {\footnotesize [-1.63, 4.29]} \\
+3 & +3.57 & -0.44 & -- & +3.22 & -0.89 & -0.25 & -- & +5.83 \\
+ & {\footnotesize [1.64, 6.53]} & {\footnotesize [-1.65, 3.80]} &  & {\footnotesize [-2.32, 5.53]} & {\footnotesize [-2.45, 3.68]} & {\footnotesize [-1.17, 3.82]} &  & {\footnotesize [4.67, 8.24]} \\
+4 & -2.57 & +1.65 & -2.00 & -- & -2.59 & -0.05 & -4.13 & -- \\
+ & {\footnotesize [-3.64, 1.69]} & {\footnotesize [-0.27, 4.96]} & {\footnotesize [-3.28, 2.01]} &  & {\footnotesize [-5.92, -0.16]} & {\footnotesize [-1.01, 1.16]} & {\footnotesize [-5.36, -0.52]} &  \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Room 015: estimated covariate effects $\beta$ on the transition logits $\log(\gamma_{ij}/\gamma_{ii})$ of the AR(1)-HMM($\beta$,1) with $K=4$ states. Rows are the current state $i$, columns the next state $j$; the diagonal is the reference category. Brackets give 95\% percentile confidence intervals from the parametric bootstrap.}
+\label{tab:params_beta_transition_room_015_calibrated_anchor_ar1_hmm_beta_1_K4}
+\end{table}

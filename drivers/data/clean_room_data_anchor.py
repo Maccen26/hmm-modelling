@@ -16,8 +16,8 @@ forward-filled rather than interpolated.
 
 The thermal feedback is cleaned too (Sec. 2.2.3): exact duplicates are dropped, and a vote is only kept
 if the same user has no kept vote in the same category within the preceding DEDUP_WINDOW. Each kept
-vote gets the raw temperature at its time (`match_temperature`), and the votes are written to
-`feedback.csv` next to the CO2 split.
+vote gets the last valid raw temperature reading at most 30 min before it (`match_temperature`, the same
+rule as the comfort curve), and the votes are written to `feedback.csv` next to the CO2 split.
 
     uv run python -m drivers.data.clean_room_data_anchor "Room 015" ["Room 009" ...]
 """
@@ -116,9 +116,14 @@ def filter_repeat_complaints(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def clean_feedback(room_name: str) -> pd.DataFrame:
-    """Cleaned votes, each with the raw room temperature at the time of the vote."""
+    """Cleaned votes, each with the last valid raw room temperature at most 30 min before the vote
+    (NaN, with a warning, if there is none; no vote is dropped)."""
     feedback = filter_repeat_complaints(load_feedback(room_name))
     feedback["temperature"] = match_temperature(feedback["datetime"], load_temperature(room_name))
+    missing = int(feedback["temperature"].isna().sum())
+    print(f"  feedback: {len(feedback) - missing} of {len(feedback)} votes have a temperature reading")
+    if missing:
+        print(f"  WARNING: {missing} votes have no temperature reading within 30 min before them")
     return feedback.reset_index(drop=True)
 
 
