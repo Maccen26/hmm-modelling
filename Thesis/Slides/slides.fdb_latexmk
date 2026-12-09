@@ -1,10 +1,13 @@
 # Fdb version 4
-["xdvipdfmx"] 1796850620.52185 "slides.xdv" "slides.pdf" "slides" 1796850621.63544 0
-  "slides.xdv" 1796850620.46028 284132 6e91b732b69b835222d6384eaeb8d3c8 "xelatex"
+["xdvipdfmx"] 1796851525.34868 "slides.xdv" "slides.pdf" "slides" 1796851527.24357 0
+  "slides.xdv" 1796851525.2846 302040 e1aace076bd768aea41b7e3afc7d166e "xelatex"
   (generated)
   "slides.pdf"
   (rewritten before read)
-["xelatex"] 1796850619.17433 "slides.tex" "slides.xdv" "slides" 1796850621.6335 0
+["xelatex"] 1796851523.88753 "slides.tex" "slides.xdv" "slides" 1796851527.24157 0
+  "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png" 1796632517.73819 259786 0faeec89e0dc7061bc749878177b583f ""
+  "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png" 1796473686.24732 158973 70b5befe32cdbee8c33e0465d4d2f06f ""
+  "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale3.125_R200_seed0/cutpoints_vs_N.png" 1796632516.3195 929297 5e74044cdc8feb970af976e3842cfd6b ""
   "../../plots/room_015/calibrated_anchor/states_3/simulation/ar1_hmm_beta_1_daily_states_bands_off_days.png" 1796465845.12487 55281 5b42a0c2b7202321cb89c3bcd1169773 ""
   "../../plots/room_015/calibrated_anchor/states_3/simulation/ar1_hmm_beta_1_daily_states_bands_working_days.png" 1796465844.39646 118917 b841c045ba04f8b557b0c17e6fd8d8a6 ""
   "../../plots/room_015/calibrated_anchor/states_4/simulation/ar1_hmm_beta_1_daily_states_bands_off_days.png" 1796465855.052 82759 598d18a5b6cf79328fa10de05c4099e5 ""
@@ -265,10 +268,11 @@
   "pages/07_results.tex" 1796849811.56889 13274 b445c69fd8d41f4d304e6ca1154f8b43 ""
   "pages/08_results_k4.tex" 1796850509.71936 9731 5f84f06816d6f76b0f76872fcf0dcf06 ""
   "pages/09_conclusion.tex" 1796850617.50037 932 cfed32c4b18f80e2412ae4123f9b3e0d ""
-  "slides.aux" 1796850620.45955 4766 441409cbdfd30575609ab47870a2c6c2 "xelatex"
-  "slides.nav" 1796850620.46023 2597 8d929ff01d0e977ef9f19206c5472659 "xelatex"
-  "slides.out" 1796850619.75452 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
-  "slides.tex" 1796850128.11899 713 5fa8ce017582de72d542995dc3b68168 ""
+  "pages/10_thermal_results.tex" 1796851521.56059 3033 00043a1ded946210f3f960a37d58fb33 ""
+  "slides.aux" 1796851525.28386 5450 51488dcb95177ef7ba72717334219f0c "xelatex"
+  "slides.nav" 1796851525.28456 2969 5734b160ef74b140b37e35c19980d54f "xelatex"
+  "slides.out" 1796851524.53806 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "slides.tex" 1796850976.85338 746 122424d958f3562f0b220d3cc19e9c60 ""
   (generated)
   "slides.aux"
   "slides.log"

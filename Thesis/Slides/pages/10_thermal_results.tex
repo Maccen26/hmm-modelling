@@ -1,0 +1,91 @@
+% Thermal comfort curve analysis: simulation results for Room 15 (K = 3)
+\newcommand{\ssdir}{../../plots/room_015/calibrated_anchor/states_3/sample_size}
+
+% Page 1: inputs of the simulation estimated on Room 15
+\begin{frame}{Thermal Comfort: Room 15 Inputs}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \small
+      Feedback rates, $K = 3$ (100{,}000 sampled paths)
+
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{lc}
+        \toprule
+        State & $P(\text{feedback} \mid \text{state})$ \\
+        \midrule
+        {\color{st1}\textbf{1}} empty     & 0.16\,\% \\
+        {\color{st2}\textbf{2}} volatile  & 4.51\,\% \\
+        {\color{st3}\textbf{3}} build-up  & 1.19\,\% \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.4em}
+      {\scriptsize per 30-minute step}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \small
+      Ordinal logistic regression, 38 votes
+
+      \vspace{0.5em}
+      \renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{lc}
+        \toprule
+        & Estimate $\pm$ SE \\
+        \midrule
+        $c_1$ [°C] & $25.18 \pm 1.25$ \\
+        $c_2$ [°C] & $23.01 \pm 0.41$ \\
+        $c_3$ [°C] & $21.34 \pm 0.38$ \\
+        $c_4$ [°C] & $20.06 \pm 0.83$ \\
+        \midrule
+        Slope $\beta$ & $-1.32 \pm 0.51$ \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.4em}
+      {\scriptsize 95\,\% CI of $\beta$: $[-2.32,\ -0.32]$}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Page 2: optimistic slope
+\begin{frame}{Cut-Points vs.\ Votes: Optimistic Slope ($\beta = 2.32$)}
+  \begin{columns}[c]
+    \begin{column}{0.66\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{\ssdir/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{itemize}
+        \setlength{\itemsep}{0.8em}
+        \item The 95\,\% interval of all four cut-points is within $\pm 0.5$\,°C after $\approx \mathbf{100}$ \textbf{votes}.
+        \item That is about \textbf{35 working weeks}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Page 3: pessimistic slope
+\begin{frame}{Cut-Points vs.\ Votes: Pessimistic Slope ($\beta = 0.32$)}
+  \begin{columns}[c]
+    \begin{column}{0.66\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{\ssdir/ar1_hmm_beta_1_pest_scale3.125_R200_seed0/cutpoints_vs_N.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{itemize}
+        \setlength{\itemsep}{0.8em}
+        \item After 300 votes the 95\,\% interval is still $\pm 0.8$--$1.1$\,°C.
+        \item 300 votes take about \textbf{106 working weeks}, $\approx$ \textbf{2.3 years} (46 working weeks per year).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Page 4: time to collect the votes
+\begin{frame}{Time to Collect the Votes}
+  \centering
+  \includegraphics[width=\textwidth]{\ssdir/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png}
+\end{frame}
