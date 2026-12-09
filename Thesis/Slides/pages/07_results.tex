@@ -57,43 +57,48 @@
 
 % Page 2: out-of-sample comparison
 \begin{frame}{Results: Out-of-Sample Comparison}
-  \begin{columns}[c]
-    \begin{column}{0.58\textwidth}
-      \centering
-      \begin{tikzpicture}
-        \begin{axis}[
-            width=\linewidth, height=5.4cm,
-            xlabel={Forecast horizon [h]}, ylabel={Validation RMSE [ppm]},
-            xtick={0.5,1,2,3,4},
-            ymin=100, ymax=550,
-            grid=major, grid style={gray!25},
-            legend style={font=\scriptsize, at={(0.5,-0.28)}, anchor=north,
-                          legend columns=2},
-            title={$K = 3$ states}, title style={font=\small},
-            every axis plot/.append style={very thick, mark size=2pt}
-          ]
-          \addplot[gray, mark=*] coordinates
-            {(0.5,333.6) (1,363.9) (2,420.6) (3,466.2) (4,507.4)};
-          \addplot[orange, mark=square*] coordinates
-            {(0.5,325.6) (1,340.9) (2,368.9) (3,386.6) (4,405.2)};
-          \addplot[cyan!70!black, mark=triangle*] coordinates
-            {(0.5,151.9) (1,220.7) (2,303.4) (3,360.9) (4,414.2)};
-          \addplot[blue!80!black, mark=diamond*] coordinates
-            {(0.5,150.6) (1,215.8) (2,281.6) (3,315.5) (4,349.7)};
-          \legend{HMM, HMM($\beta$), AR(1)-HMM, AR(1)-HMM($\beta$)}
-        \end{axis}
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.4\textwidth}
-      \begin{itemize}
-        \setlength{\itemsep}{0.8em}
-        \item \textbf{AR(1)} wins on short horizons:\\
-              RMSE $-52$ to $-363$ ppm at 30 min
-        \item \textbf{$\beta$} wins on long horizons (2--4 h): when the state changes
-        \item \textbf{AR(1)-HMM($\beta$)} is best on all horizons
-      \end{itemize}
-    \end{column}
-  \end{columns}
+  \centering
+  {\small AR(1)-HMM($\beta$) on the validation set\par}
+  \vspace{0.3em}
+  \pgfplotsset{
+    oos/.style={
+      width=0.52\textwidth, height=5.8cm,
+      xlabel={Forecast horizon [h]}, xtick={0.5,1,2,3,4},
+      grid=major, grid style={gray!25},
+      label style={font=\footnotesize}, tick label style={font=\scriptsize},
+      legend style={font=\scriptsize}, legend pos=north west,
+      every axis plot/.append style={very thick, mark size=2pt}
+    }
+  }
+  \begin{tikzpicture}
+    \begin{axis}[oos, ylabel={RMSE [ppm]}]
+      \addplot[st1, mark=*] coordinates
+        {(0.5,150.6) (1,215.8) (2,281.6) (3,315.5) (4,349.7)};
+      \addplot[st2, mark=square*] coordinates
+        {(0.5,151.2) (1,220.3) (2,287.8) (3,317.7) (4,346.9)};
+      \addplot[st3, mark=triangle*] coordinates
+        {(0.5,151.9) (1,215.3) (2,278.8) (3,312.6) (4,351.8)};
+      \legend{$K=3$, $K=4$, $K=5$}
+    \end{axis}
+  \end{tikzpicture}
+  \hfill
+  \begin{tikzpicture}
+    \begin{axis}[oos, ylabel={MAPE [\%]}]
+      \addplot[st1, mark=*] coordinates
+        {(0.5,5.65) (1,8.05) (2,12.28) (3,16.15) (4,19.95)};
+      \addplot[st2, mark=square*] coordinates
+        {(0.5,5.94) (1,9.00) (2,13.41) (3,16.60) (4,19.78)};
+      \addplot[st3, mark=triangle*] coordinates
+        {(0.5,5.90) (1,8.96) (2,14.44) (3,19.01) (4,23.60)};
+      \legend{$K=3$, $K=4$, $K=5$}
+    \end{axis}
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  \raggedright
+  \begin{itemize}
+    \item The same conclusion is reached out of sample: the AR(1)-HMM($\beta$) is favoured.
+  \end{itemize}
 \end{frame}
 
 % Page 3: 3 or 4 states
@@ -103,81 +108,211 @@
 
   \vspace{0.6em}
   \renewcommand{\arraystretch}{1.4}
-  \begin{tabular}{lccc}
+  \begin{tabular}{lc|cc|cc}
     \toprule
-    & \textbf{BIC} (train) & \textbf{Score} (validation) & \textbf{Score} (test) \\
+    & \textbf{BIC} & \multicolumn{2}{c|}{\textbf{Test}, $h = 6$ (3 h)} & \multicolumn{2}{c}{\textbf{Test}, $h = 8$ (4 h)} \\
+    & (train) & RMSE & MAPE & RMSE & MAPE \\
     \midrule
-    3 states & 32\,289 & 262.6 & \textbf{255.1} \\
-    4 states & \textbf{32\,185} & 264.8 & 262.1 \\
+    3 states & 32\,289 & \textbf{308.0} & \textbf{18.5\%} & \textbf{320.3} & 21.8\% \\
+    4 states & \textbf{32\,185} & 317.5 & 19.0\% & 331.7 & \textbf{21.7\%} \\
     \bottomrule
   \end{tabular}
 
-  {\footnotesize Score $= \frac{1}{|H|}\sum_{h \in H} \mathrm{RMSE}_h$ in ppm\par}
+  {\footnotesize RMSE in ppm\par}
 
   \vspace{1.2em}
   \raggedright
   \begin{itemize}
     \setlength{\itemsep}{0.5em}
-    \item \textbf{4 states} explain the training data best (lowest BIC), and are
-          among the best out of sample.
-    \item \textbf{3 states} score the same out of sample.
-    \item[$\Rightarrow$] We look at \textbf{both} the 3- and the 4-state model.
+    \item \textbf{4 states} explain the training data best (lowest BIC).
+    \item \textbf{3 states} forecast as well on the test set.
+    \item[$\Rightarrow$] \textbf{Both} the 3- and the 4-state model are carried forward.
   \end{itemize}
 \end{frame}
 
-% Page 4: interpretation of the 3 states
-\begin{frame}{Results: What the 3 States Mean}
-  \centering
-  \begin{tikzpicture}[
-      state/.style={draw, line width=1.5pt, rounded corners, align=center,
-                    text width=3.7cm, minimum height=3.8cm, inner sep=6pt,
-                    font=\small, anchor=north},
-      arr/.style={-{Stealth[length=3mm]}, very thick}
-    ]
-    \node[state, draw=st1] (s1) at (0, 0) {
-      {\color{st1}\large\textbf{State 1: Empty}}\\[0.5em]
-      $\mu = 515$ ppm\\ $\phi = 0.94$\\[0.3em]
-      $\alpha \approx 0.12$ h$^{-1}$\\
-      $P \approx 11$ ppm/h\\[0.3em]
-      drift $\approx -18$ ppm/30\,min\\[0.4em]
-      {\footnotesize low air change rate}};
-    \node[state, draw=st3] (s3) at (4.6, 0) {
-      {\color{st3}\large\textbf{State 3: Build-up}}\\[0.5em]
-      $\mu$ not reached\\ $\phi = 0.96$\\[0.3em]
-      $\alpha \approx 0.09$ h$^{-1}$\\
-      $P \approx 496$ ppm/h\\[0.3em]
-      drift $\approx +186$ ppm/30\,min\\[0.4em]
-      {\footnotesize occupied, closed door/window}};
-    \node[state, draw=st2] (s2) at (9.2, 0) {
-      {\color{st2}\large\textbf{State 2: Volatile}}\\[0.5em]
-      $\mu = 1870$ ppm\\ $\phi = 0.86$\\[0.3em]
-      $\alpha \approx 0.30$ h$^{-1}$\\
-      $P \approx 429$ ppm/h\\[0.3em]
-      drift $-121$ to $+185$\\ppm/30\,min\\[0.4em]
-      {\footnotesize occupied, open door/window}};
+% Page 4: emission parameters together with what is observed in each state
+\begin{frame}{Results: Emission Parameters (3 States)}
+  \begin{columns}[T]
+    \begin{column}{0.63\textwidth}
+      \centering
+      \footnotesize
+      \renewcommand{\arraystretch}{1.12}
+      \setlength{\tabcolsep}{3.5pt}
+      \begin{tabular}{lccc}
+        \toprule
+        & {\color{st1}\textbf{State 1}} & {\color{st3}\textbf{State 3}} & {\color{st2}\textbf{State 2}} \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Estimated}} \\
+        $\mu$ [ppm]                     & 515 & 5820 & 1870 \\[-0.25em]
+                                        & {\tiny[494, 535]} & {\tiny[4245, 8987]} & {\tiny[1666, 2085]} \\
+        $\phi$                          & 0.94 & 0.96 & 0.86 \\
+        $\sigma$ [ppm]                  & 23 & 122 & 266 \\
+        $\sigma/\sqrt{1-\phi^2}$ [ppm]  & 69 & 413 & 525 \\
+        $\alpha$ [h$^{-1}$]             & 0.12 & 0.09 & 0.30 \\
+        $P$ [ppm/h]                     & 11 & 496 & 429 \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Observed} (sampled state paths; drift in ppm/30\,min)} \\
+        Mean CO$_2$ [ppm]               & 787 & 1744 & 1748 \\
+        CO$_2$ IQR [ppm]                & 496--928 & 1143--2209 & 1303--2086 \\
+        Mean drift                      & $-18$ & $\mathbf{+186}$ & $+1$ \\
+        Drift IQR                       & $-34$ to $+5$ & $+93$ to $+275$ & $-121$ to $+185$ \\
+        \bottomrule
+      \end{tabular}
 
-    \draw[arr] (s1.east |- 0,-1.8) -- (s3.west |- 0,-1.8);
-    \draw[arr] (s3.east |- 0,-1.8) -- (s2.west |- 0,-1.8);
-  \end{tikzpicture}
-
-  \vspace{0.8em}
-  \footnotesize
-  $\alpha = -\ln(\phi)/\Delta t$, \quad $P = \alpha(\mu - 420)$, \quad
-  drift $= y_t - y_{t-1}$ from the sampled state paths
+      \vspace{0.3em}
+      {\tiny $\alpha = -\ln(\phi)/\Delta t$, \quad $P = \alpha(\mu - 420)$, \quad
+      drift $= y_t - y_{t-1}$}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{0.7em}
+        \item {\color{st1}\textbf{State 1}}: low and stable.\\
+              Observed mean (787) $>$ $\mu_1$ (515):
+              CO$_2$ decays slowly after people leave.
+        \item {\color{st3}\textbf{State 3}}: $\mu_3 = 5820$ is never reached.\\
+              $\phi_3 = 0.96$ $\Rightarrow$ still climbing when the state ends.
+        \item {\color{st3}\textbf{3}} and {\color{st2}\textbf{2}} have the
+              \textbf{same CO$_2$ level}.
+        \item[$\Rightarrow$] Only the \textbf{drift} separates them.
+      \end{itemize}
+    \end{column}
+  \end{columns}
 \end{frame}
 
-% Page 5: daily state profile
-\begin{frame}{Results: Daily State Profile (3 States)}
+% Page 5: transition probabilities in the three covariate settings
+\begin{frame}{Results: Transition Probabilities (3 States)}
+  \tikzset{
+    tnode/.style={circle, draw, line width=1.5pt, minimum size=0.62cm,
+                  inner sep=0pt, font=\small\bfseries},
+    tarr/.style={-{Stealth[length=2mm]}},
+    zarr/.style={-{Stealth[length=2mm]}, dashed, gray},
+    plab/.style={font=\scriptsize, inner sep=1.5pt},
+    loopy/.style={-{Stealth[length=1.6mm]}, thin, looseness=6}
+  }
   \centering
-  \vspace*{-0.6em}
-  \makebox[\textwidth]{\includegraphics[width=1.05\textwidth]{ar1_hmm_beta_1_daily_states_bands_working_days.png}}
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}
+    % ---------- Base ----------
+    \begin{scope}[xshift=0cm]
+      \node[font=\small\bfseries, align=center] at (1.2,2.55) {Base\\[-0.2em]{\tiny\normalfont working day, outside hours}};
+      \node[tnode, draw=st1, text=st1] (a1) at (0,0) {1};
+      \node[tnode, draw=st3, text=st3] (a3) at (1.2,1.5) {3};
+      \node[tnode, draw=st2, text=st2] (a2) at (2.4,0) {2};
+      \draw[loopy] (a1) to[loop left]  node[plab, left]  {.997} (a1);
+      \draw[loopy] (a3) to[loop left]  node[plab, left]  {.79}  (a3);
+      \draw[loopy] (a2) to[loop right] node[plab, right] {.70}  (a2);
+      \draw[tarr, line width=0.4pt] (a1) -- node[plab, above left] {.002} (a3);
+      \draw[tarr, line width=2.1pt] (a3) -- node[plab, above right] {.21} (a2);
+      \draw[tarr, line width=2.8pt] (a2) to[bend left=25] node[plab, below] {.30} (a1);
+      \draw[tarr, line width=0.4pt] (a1) to[bend left=15] node[plab, above] {.002} (a2);
+    \end{scope}
+    % ---------- Off day ----------
+    \begin{scope}[xshift=5.4cm]
+      \node[font=\small\bfseries, align=center] at (1.2,2.55) {Off day\\[-0.2em]{\tiny\normalfont ~}};
+      \node[tnode, draw=st1, text=st1] (b1) at (0,0) {1};
+      \node[tnode, draw=st3, text=st3] (b3) at (1.2,1.5) {3};
+      \node[tnode, draw=st2, text=st2] (b2) at (2.4,0) {2};
+      \draw[loopy] (b1) to[loop left]  node[plab, left]  {.994} (b1);
+      \draw[loopy] (b3) to[loop left]  node[plab, left]  {.70}  (b3);
+      \draw[loopy] (b2) to[loop right] node[plab, right] {.84}  (b2);
+      \draw[zarr] (b1) -- node[plab, above left] {$\approx 0$} (b3);
+      \draw[tarr, line width=2.8pt] (b3) -- node[plab, above right] {.30} (b2);
+      \draw[tarr, line width=1.6pt] (b2) to[bend left=25] node[plab, below] {.16} (b1);
+      \draw[tarr, line width=0.6pt] (b1) to[bend left=15] node[plab, above] {.006} (b2);
+    \end{scope}
+    % ---------- Working hours ----------
+    \begin{scope}[xshift=10.8cm]
+      \node[font=\small\bfseries, align=center] at (1.2,2.55) {Working hours\\[-0.2em]{\tiny\normalfont working day, 08--17}};
+      \node[tnode, draw=st1, text=st1] (c1) at (0,0) {1};
+      \node[tnode, draw=st3, text=st3] (c3) at (1.2,1.5) {3};
+      \node[tnode, draw=st2, text=st2] (c2) at (2.4,0) {2};
+      \draw[loopy] (c1) to[loop left]  node[plab, left]  {.87} (c1);
+      \draw[loopy] (c3) to[loop left]  node[plab, left]  {.85} (c3);
+      \draw[loopy] (c2) to[loop right] node[plab, right] {.97} (c2);
+      \draw[tarr, line width=1.4pt] (c1) -- node[plab, above left] {\textbf{.127}} (c3);
+      \draw[tarr, line width=1.5pt] (c3) -- node[plab, above right] {.15} (c2);
+      \draw[tarr, line width=0.6pt] (c2) to[bend left=25] node[plab, below] {\textbf{.032}} (c1);
+      \draw[zarr] (c1) to[bend left=15] node[plab, above] {$\approx 0$} (c2);
+    \end{scope}
+  \end{tikzpicture}}
 
+  \vspace{0.2em}
+  {\tiny arrow width $\propto$ probability; $2 \rightarrow 3$ and $3 \rightarrow 1$ are always 0 and are left out\par}
+
+  \vspace{0.5em}
   \raggedright
+  \small
   \begin{itemize}
-    \small
-    \item Working days: the room follows
-          {\color{st1}\textbf{1}} $\rightarrow$ {\color{st3}\textbf{3}} $\rightarrow$
-          {\color{st2}\textbf{2}} $\rightarrow$ {\color{st1}\textbf{1}} between 08:00 and 17:00.
-    \item Off days: the room mostly stays in the empty {\color{st1}\textbf{state 1}}.
+    \setlength{\itemsep}{0.25em}
+    \item $2 \rightarrow 3$ and $3 \rightarrow 1$ never happen $\Rightarrow$ the chain only cycles one way.
+    \item Working hours: $1 \rightarrow 3$ goes from $0.002$ to $\mathbf{0.127}$
+          \quad ($\beta = +4.36$ {\scriptsize[3.13, 7.07]}).
+    \item Working hours: staying in 2 goes from $0.70$ to $\mathbf{0.97}$
+          \quad ($\beta_{2 \rightarrow 1} = -2.56$ {\scriptsize[$-3.90$, $-1.76$]}).
+    \item Off day: $1 \rightarrow 3$ disappears \quad ($\beta = -4.41$ {\scriptsize[$-4.82$, $-1.60$]}).
   \end{itemize}
+\end{frame}
+
+% Page 6: most likely path on working days and off days
+\begin{frame}{Results: Most Likely Path (3 States)}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{ar1_hmm_beta_1_daily_states_bands_working_days.png}\\[0.1em]
+      \includegraphics[width=\linewidth]{ar1_hmm_beta_1_daily_states_bands_off_days.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \textbf{Working days}
+
+      \vspace{0.4em}
+      \centering
+      \begin{tikzpicture}[
+          pn/.style={circle, draw, line width=1.3pt, minimum size=0.55cm,
+                     inner sep=0pt, font=\small\bfseries},
+          pa/.style={-{Stealth[length=2mm]}, thick}
+        ]
+        \node[pn, draw=st1, text=st1] (w1) at (0,0) {1};
+        \node[pn, draw=st3, text=st3] (w3) at (1.3,0) {3};
+        \node[pn, draw=st2, text=st2] (w2) at (2.6,0) {2};
+        \node[pn, draw=st1, text=st1] (w4) at (3.9,0) {1};
+        \draw[pa] (w1) -- node[above, font=\tiny] {08:00} (w3);
+        \draw[pa] (w3) -- (w2);
+        \draw[pa] (w2) -- node[above, font=\tiny] {17:00} (w4);
+      \end{tikzpicture}
+
+      \raggedright
+      \small
+      \begin{itemize}
+        \item Morning: build-up {\color{st3}\textbf{3}} takes over from {\color{st1}\textbf{1}}.
+        \item Later: volatile {\color{st2}\textbf{2}}.
+        \item Around 17:00: back to empty {\color{st1}\textbf{1}}.
+      \end{itemize}
+
+      \vspace{0.3em}
+      \textbf{Off days}
+
+      \vspace{0.4em}
+      \centering
+      \begin{tikzpicture}[
+          pn/.style={circle, draw, line width=1.3pt, minimum size=0.55cm,
+                     inner sep=0pt, font=\small\bfseries},
+          pa/.style={-{Stealth[length=2mm]}, thick}
+        ]
+        \node[pn, draw=st1, text=st1] (o1) at (0,0) {1};
+        \node[pn, draw=st2, text=st2] (o2) at (1.3,0) {2};
+        \node[pn, draw=st1, text=st1] (o3) at (2.6,0) {1};
+        \draw[pa] (o1) -- (o2);
+        \draw[pa] (o2) -- (o3);
+      \end{tikzpicture}
+
+      \raggedright
+      \small
+      \begin{itemize}
+        \item Mostly stays empty {\color{st1}\textbf{1}}.
+        \item Short visits: $\approx 10\,\%$ in {\color{st2}\textbf{2}} midday.
+        \item Never in build-up {\color{st3}\textbf{3}}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
 \end{frame}

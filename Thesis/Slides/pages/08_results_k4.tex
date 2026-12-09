@@ -1,0 +1,200 @@
+% Colour of state 4, matching the 4-state daily-state plot (matplotlib tab:red)
+\definecolor{st4}{HTML}{D62728}
+
+% Four state nodes for the transition diagrams: 1 bottom-left, 3 top-left, 4 top-right, 2 bottom-right
+\newcommand{\fournodes}[1]{%
+  \node[tnode, draw=st1, text=st1] (#11) at (0,0)     {1};
+  \node[tnode, draw=st3, text=st3] (#13) at (0,2.1)   {3};
+  \node[tnode, draw=st4, text=st4] (#14) at (3.0,2.1) {4};
+  \node[tnode, draw=st2, text=st2] (#12) at (3.0,0)   {2};}
+
+% Page 1: emission parameters together with what is observed in each state
+\begin{frame}{Results: Emission Parameters (4 States)}
+  \begin{columns}[T]
+    \begin{column}{0.69\textwidth}
+      \centering
+      \footnotesize
+      \renewcommand{\arraystretch}{1.12}
+      \setlength{\tabcolsep}{2.5pt}
+      \begin{tabular}{lcccc}
+        \toprule
+        & {\color{st1}\textbf{State 1}} & {\color{st4}\textbf{State 4}} & {\color{st2}\textbf{State 2}} & {\color{st3}\textbf{State 3}} \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Estimated}} \\
+        $\mu$ [ppm]                     & 480 & 4619 & 599 & 599 \\[-0.25em]
+                                        & {\tiny[450, 504]} & {\tiny[3699, 6102]} & {\tiny[466, 642]} & {\tiny[561, 642]} \\
+        $\phi$                          & 0.96 & 0.94 & 0.82 & 0.93 \\
+        $\sigma$ [ppm]                  & 20 & 150 & 274 & 28 \\
+        $\sigma/\sqrt{1-\phi^2}$        & 70 & 451 & 484 & 77 \\
+        $\alpha$ [h$^{-1}$]             & 0.09 & 0.12 & 0.39 & 0.14 \\
+        $P$ [ppm/h]                     & 5 & 495 & 69 & 26 \\
+        \midrule
+        \multicolumn{5}{l}{\textit{Observed} (sampled state paths; drift in ppm/30\,min)} \\
+        Mean CO$_2$ [ppm]               & 643 & 1822 & 1566 & 1071 \\
+        CO$_2$ IQR [ppm]                & 479--677 & 1305--2217 & 1139--1881 & 730--1278 \\
+        Mean drift                      & $-7$ & $\mathbf{+170}$ & $\mathbf{-194}$ & $\mathbf{-38}$ \\
+        Drift IQR                       & $-21$ to $+9$ & $+63$ to $+268$ & $-339$ to $+38$ & $-63$ to $-6$ \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.3em}
+      {\tiny $\alpha = -\ln(\phi)/\Delta t$, \quad $P = \alpha(\mu - 420)$, \quad
+      drift $= y_t - y_{t-1}$}
+    \end{column}
+    \begin{column}{0.29\textwidth}
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{0.5em}
+        \item {\color{st1}\textbf{1}}: empty, as before.
+        \item {\color{st4}\textbf{4}}: build-up, as state 3 of the 3-state model
+              ($P \approx 495$, drift $+170$).
+        \item {\color{st2}\textbf{2}}: volatile, now mostly \textbf{falling}
+              (drift $-194$).\\
+              $\mu_2 = \mu_3 = 599$.
+        \item {\color{st3}\textbf{3}}: \textbf{new}. Observed 1071 $\gg$ $\mu_3$,
+              drift always negative $\Rightarrow$ slow \textbf{decay} after people leave.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Page 2: transition probabilities in the three covariate settings (disabled for now)
+\iffalse
+\begin{frame}{Results: Transition Probabilities (4 States)}
+  \tikzset{
+    tnode/.style={circle, draw, line width=1.5pt, minimum size=0.62cm,
+                  inner sep=0pt, font=\small\bfseries},
+    tarr/.style={-{Stealth[length=2mm]}},
+    plab/.style={font=\scriptsize, inner sep=1.5pt},
+    loopy/.style={-{Stealth[length=1.6mm]}, thin, looseness=6}
+  }
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}
+    % ---------- Base ----------
+    \begin{scope}[xshift=0cm]
+      \node[font=\small\bfseries, align=center] at (1.5,3.15) {Base\\[-0.2em]{\tiny\normalfont working day, outside hours}};
+      \fournodes{a}
+      \draw[loopy] (a1) to[loop left]  node[plab, left]  {.97} (a1);
+      \draw[loopy] (a3) to[loop left]  node[plab, left]  {.99} (a3);
+      \draw[loopy] (a4) to[loop right] node[plab, right] {.71} (a4);
+      \draw[loopy] (a2) to[loop right] node[plab, right] {.54} (a2);
+      \draw[tarr, line width=0.6pt] (a1) to[bend left=15] node[plab, auto] {.033} (a3);
+      \draw[tarr, line width=0.4pt] (a3) to[bend left=15] node[plab, auto] {.006} (a1);
+      \draw[tarr, line width=1.0pt] (a4) to[bend left=15] node[plab, auto] {.10} (a3);
+      \draw[tarr, line width=1.0pt] (a4) to[bend left=15] node[plab, auto] {.11} (a2);
+      \draw[tarr, line width=0.9pt] (a2) to[bend left=15] node[plab, auto] {.09} (a4);
+      \draw[tarr, line width=1.7pt] (a2) to[bend left=15] node[plab, auto] {.22} (a1);
+      \draw[tarr, line width=1.3pt] (a2) -- node[plab, pos=0.2, auto] {.15} (a3);
+      \draw[tarr, line width=0.9pt] (a4) -- node[plab, pos=0.3, auto] {.09} (a1);
+    \end{scope}
+    % ---------- Off day ----------
+    \begin{scope}[xshift=6.0cm]
+      \node[font=\small\bfseries, align=center] at (1.5,3.15) {Off day\\[-0.2em]{\tiny\normalfont ~}};
+      \fournodes{b}
+      \draw[loopy] (b1) to[loop left]  node[plab, left]  {.995} (b1);
+      \draw[loopy] (b3) to[loop left]  node[plab, left]  {.79} (b3);
+      \draw[loopy] (b4) to[loop right] node[plab, right] {.55} (b4);
+      \draw[loopy] (b2) to[loop right] node[plab, right] {.50} (b2);
+      \draw[tarr, line width=0.4pt] (b1) -- node[plab, pos=0.2, auto, swap] {.004} (b4);
+      \draw[tarr, line width=3.0pt] (b4) to[bend left=15] node[plab, auto] {.43} (b2);
+      \draw[tarr, line width=3.3pt] (b2) -- node[plab, pos=0.2, auto] {.48} (b3);
+      \draw[tarr, line width=1.4pt] (b3) to[bend left=15] node[plab, auto] {.16} (b1);
+      \draw[tarr, line width=0.7pt] (b3) to[bend left=15] node[plab, auto] {.06} (b4);
+    \end{scope}
+    % ---------- Working hours ----------
+    \begin{scope}[xshift=12.0cm]
+      \node[font=\small\bfseries, align=center] at (1.5,3.15) {Working hours\\[-0.2em]{\tiny\normalfont working day, 08--17}};
+      \fournodes{c}
+      \draw[loopy] (c1) to[loop left]  node[plab, left]  {.975} (c1);
+      \draw[loopy] (c3) to[loop left]  node[plab, left]  {.51} (c3);
+      \draw[loopy] (c4) to[loop right] node[plab, right] {.86} (c4);
+      \draw[loopy] (c2) to[loop right] node[plab, right] {.60} (c2);
+      \draw[tarr, line width=0.55pt] (c1) to[bend left=15] node[plab, auto] {.025} (c3);
+      \draw[tarr, line width=3.3pt] (c3) to[bend left=15] node[plab, auto] {\textbf{.49}} (c4);
+      \draw[tarr, line width=1.2pt] (c4) to[bend left=15] node[plab, auto] {.13} (c2);
+      \draw[tarr, line width=1.7pt] (c2) to[bend left=15] node[plab, auto] {.22} (c4);
+      \draw[tarr, line width=1.5pt] (c2) -- node[plab, pos=0.5, auto] {.19} (c3);
+    \end{scope}
+  \end{tikzpicture}}
+
+  \vspace{0.2em}
+  {\tiny arrow width $\propto$ probability; for each state, the exits with $\gamma_{ij} \geq 0.05$ and its most likely exit are shown\par}
+
+  \vspace{0.4em}
+  \raggedright
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.2em}
+    \item Working hours: $3 \rightarrow 4$ goes from $0.003$ to $\mathbf{0.49}$
+          \quad ($\beta = +5.83$ {\scriptsize[4.67, 8.24]}): build-up starts from the decay state.
+    \item Working hours: $2 \rightarrow 1$ goes from $0.22$ to $\mathbf{0.002}$
+          \quad ($\beta = -4.89$ {\scriptsize[$-6.01$, $-0.50$]}).
+    \item Off day: $3 \rightarrow 1$ goes from $0.006$ to $\mathbf{0.16}$
+          \quad ($\beta = +3.57$ {\scriptsize[1.64, 6.53]}).
+    \item Base: the exits from 2 and 4 are poorly determined (wide CIs).
+  \end{itemize}
+\end{frame}
+\fi
+
+% Page 3: most likely path on working days and off days
+\begin{frame}{Results: Most Likely Path (4 States)}
+  \tikzset{
+    pn/.style={circle, draw, line width=1.3pt, minimum size=0.55cm,
+               inner sep=0pt, font=\small\bfseries},
+    pa/.style={-{Stealth[length=2mm]}, thick}
+  }
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{../../plots/room_015/calibrated_anchor/states_4/simulation/ar1_hmm_beta_1_daily_states_bands_working_days.png}\\[0.1em]
+      \includegraphics[width=\linewidth]{../../plots/room_015/calibrated_anchor/states_4/simulation/ar1_hmm_beta_1_daily_states_bands_off_days.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \textbf{Working days}
+
+      \vspace{0.4em}
+      \centering
+      \begin{tikzpicture}
+        \node[pn, draw=st3, text=st3] (w1) at (0,0)   {3};
+        \node[pn, draw=st4, text=st4] (w2) at (1.2,0) {4};
+        \node[pn, draw=st2, text=st2] (w3) at (2.4,0) {2};
+        \node[pn, draw=st3, text=st3] (w4) at (3.6,0) {3};
+        \node[pn, draw=st1, text=st1] (w5) at (4.8,0) {1};
+        \draw[pa] (w1) -- node[above=4pt, font=\tiny] {08:00} (w2);
+        \draw[pa] (w2) -- (w3);
+        \draw[pa] (w3) -- node[above=4pt, font=\tiny] {17:00} (w4);
+        \draw[pa] (w4) -- (w5);
+      \end{tikzpicture}
+
+      \raggedright
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \item Night: decay {\color{st3}\textbf{3}} and empty {\color{st1}\textbf{1}}.
+        \item 08:00: build-up {\color{st4}\textbf{4}} takes over.
+        \item Afternoon: volatile {\color{st2}\textbf{2}} grows.
+        \item After 17:00: decay {\color{st3}\textbf{3}}, then empty {\color{st1}\textbf{1}}.
+      \end{itemize}
+
+      \vspace{0.1em}
+      \textbf{Off days}
+
+      \vspace{0.4em}
+      \centering
+      \begin{tikzpicture}
+        \node[pn, draw=st3, text=st3] (o1) at (0,0)   {3};
+        \node[pn, draw=st1, text=st1] (o2) at (1.6,0) {1};
+        \draw[pa] (o1) -- node[above=4pt, font=\tiny] {morning} (o2);
+      \end{tikzpicture}
+
+      \raggedright
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \item Decay {\color{st3}\textbf{3}} from the day before dies out.
+        \item Then stays empty {\color{st1}\textbf{1}}; short visits $< 10\,\%$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
