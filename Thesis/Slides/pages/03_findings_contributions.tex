@@ -1,0 +1,41 @@
+% Page 1: what was researched (left) and what was found (right)
+\begin{frame}{Findings \& Contributions}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}r p{0.42\textwidth} p{0.47\textwidth}@{}}
+    \toprule
+      & \textbf{What was researched} & \textbf{What was found} \\
+    \midrule
+    1. & Can occupancy be inferred from a statistical model (HMM)?
+       & Yes. A physical CO$_2$ model was formulated, and an HMM switches between
+         states that describe different constants of the model. This lets the HMM
+         infer whether occupants are present. \\
+    \midrule
+    2. & Which type of HMM best describes occupancy from the emissions?
+       & The AR(1)-HMM($\beta$). The AR(1) term describes the process in the short
+         term, and the $\beta$ covariates describe it over longer horizons. \\
+    \midrule
+    3. & Based on the room's occupancy curve, how many feedback votes are needed
+         before the thermal comfort curve can be estimated?
+       & Around 100 to over 300 votes. \\
+    \midrule
+    4. & How long would it take to collect these votes?
+       & About 35 working weeks in the optimistic case and 106 working weeks in
+         the pessimistic case, in an optimal simulation setup. \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% Page 2: contributions
+\begin{frame}{Contributions}
+  \begin{itemize}
+    \setlength{\itemsep}{0.8em}
+    \item Application of HMMs to this data, and interpretation of the fitted
+          parameters for Room 15.
+    \item Showing that the physically motivated AR(1)-HMM($\beta$) was also the
+          best of the statistical HMMs that were compared.
+    \item A JAX library for HMMs, fitted by gradient-based methods.
+    \item The simulation study of how many feedback votes are needed to estimate
+          the thermal comfort curve, and how long it takes to collect them.
+  \end{itemize}
+\end{frame}

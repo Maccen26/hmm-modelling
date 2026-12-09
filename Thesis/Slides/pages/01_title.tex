@@ -1,0 +1,41 @@
+\begin{frame}
+  \centering
+  {\LARGE\bfseries Occupancy-Aware Climate Control\par}
+  \vspace{0.3em}
+  {\large Estimating Thermal Comfort Curves with Hidden Markov Models\par}
+  \vspace{1.5em}
+
+  \begin{tikzpicture}[
+      state/.style={draw, circle, thick, minimum size=1cm},
+      obs/.style={draw, circle, thick, minimum size=1cm, fill=gray!25},
+      arr/.style={-{Stealth[length=2.5mm]}, thick},
+      node distance=0.9cm and 1.4cm
+    ]
+    % hidden states
+    \node (sdots0)                    {$\cdots$};
+    \node[state, right=of sdots0] (s1) {$s_{t-1}$};
+    \node[state, right=of s1]     (s2) {$s_t$};
+    \node[state, right=of s2]     (s3) {$s_{t+1}$};
+    \node[right=of s3]        (sdots1) {$\cdots$};
+
+    % observed emissions
+    \node[obs, below=of s1] (y1) {$y_{t-1}$};
+    \node[obs, below=of s2] (y2) {$y_t$};
+    \node[obs, below=of s3] (y3) {$y_{t+1}$};
+
+    % transitions and emissions
+    \draw[arr] (sdots0) -- (s1);
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (sdots1);
+    \draw[arr] (s1) -- (y1);
+    \draw[arr] (s2) -- (y2);
+    \draw[arr] (s3) -- (y3);
+
+  \end{tikzpicture}
+
+  \vspace{1.5em}
+  {\normalsize Mads Holme Håkonsson (s234936)\par}
+  \vspace{0.2em}
+  {\small Oral Defense \quad 11/12/2026\par}
+\end{frame}
