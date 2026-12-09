@@ -1,0 +1,161 @@
+% Colours of the three states, matching the daily-state plot (matplotlib tab colours)
+\definecolor{st1}{HTML}{1F77B4}
+\definecolor{st2}{HTML}{FF7F0E}
+\definecolor{st3}{HTML}{2CA02C}
+
+% Page 1: in-sample comparison
+\begin{frame}{Results: In-Sample Comparison}
+  \centering
+  BIC on the training data (lower is better)
+
+  \vspace{0.6em}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    \textbf{Model} & $K=2$ & $K=3$ & $K=4$ & $K=5$ & $K=6$ \\
+    \midrule
+    HMM               & 43\,728 & 41\,202 & 39\,993 & 39\,168 & 38\,260 \\
+    HMM($\beta$)      & 43\,711 & 41\,109 & 39\,947 & 39\,193 & 38\,695 \\
+    AR(1)-HMM         & 32\,456 & 32\,311 & 32\,219 & 32\,106 & 32\,226 \\
+    AR(1)-HMM($\beta$) & 32\,322 & 32\,289 & \textbf{32\,185} & 32\,273 & 32\,475 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1.2em}
+  \normalsize
+  \raggedright
+  \begin{itemize}
+    \setlength{\itemsep}{0.4em}
+    \item Adding AR(1) lowers the BIC by about 6\,000--11\,000.
+    \item The likelihood ratio tests prefer the AR(1)-HMM($\beta$) for every $K$.
+    \item Within the AR(1)-HMM($\beta$), BIC is lowest for \textbf{4 states}.
+  \end{itemize}
+\end{frame}
+
+% Page 2: out-of-sample comparison
+\begin{frame}{Results: Out-of-Sample Comparison}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+            width=\linewidth, height=5.4cm,
+            xlabel={Forecast horizon [h]}, ylabel={Validation RMSE [ppm]},
+            xtick={0.5,1,2,3,4},
+            ymin=100, ymax=550,
+            grid=major, grid style={gray!25},
+            legend style={font=\scriptsize, at={(0.5,-0.28)}, anchor=north,
+                          legend columns=2},
+            title={$K = 3$ states}, title style={font=\small},
+            every axis plot/.append style={very thick, mark size=2pt}
+          ]
+          \addplot[gray, mark=*] coordinates
+            {(0.5,333.6) (1,363.9) (2,420.6) (3,466.2) (4,507.4)};
+          \addplot[orange, mark=square*] coordinates
+            {(0.5,325.6) (1,340.9) (2,368.9) (3,386.6) (4,405.2)};
+          \addplot[cyan!70!black, mark=triangle*] coordinates
+            {(0.5,151.9) (1,220.7) (2,303.4) (3,360.9) (4,414.2)};
+          \addplot[blue!80!black, mark=diamond*] coordinates
+            {(0.5,150.6) (1,215.8) (2,281.6) (3,315.5) (4,349.7)};
+          \legend{HMM, HMM($\beta$), AR(1)-HMM, AR(1)-HMM($\beta$)}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \setlength{\itemsep}{0.8em}
+        \item \textbf{AR(1)} wins on short horizons:\\
+              RMSE $-52$ to $-363$ ppm at 30 min
+        \item \textbf{$\beta$} wins on long horizons (2--4 h): when the state changes
+        \item \textbf{AR(1)-HMM($\beta$)} is best on all horizons
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Page 3: 3 or 4 states
+\begin{frame}{Results: 3 or 4 States?}
+  \centering
+  AR(1)-HMM($\beta$)
+
+  \vspace{0.6em}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{lccc}
+    \toprule
+    & \textbf{BIC} (train) & \textbf{Score} (validation) & \textbf{Score} (test) \\
+    \midrule
+    3 states & 32\,289 & 262.6 & \textbf{255.1} \\
+    4 states & \textbf{32\,185} & 264.8 & 262.1 \\
+    \bottomrule
+  \end{tabular}
+
+  {\footnotesize Score $= \frac{1}{|H|}\sum_{h \in H} \mathrm{RMSE}_h$ in ppm\par}
+
+  \vspace{1.2em}
+  \raggedright
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item \textbf{4 states} explain the training data best (lowest BIC), and are
+          among the best out of sample.
+    \item \textbf{3 states} score the same out of sample.
+    \item[$\Rightarrow$] We look at \textbf{both} the 3- and the 4-state model.
+  \end{itemize}
+\end{frame}
+
+% Page 4: interpretation of the 3 states
+\begin{frame}{Results: What the 3 States Mean}
+  \centering
+  \begin{tikzpicture}[
+      state/.style={draw, line width=1.5pt, rounded corners, align=center,
+                    text width=3.7cm, minimum height=3.8cm, inner sep=6pt,
+                    font=\small, anchor=north},
+      arr/.style={-{Stealth[length=3mm]}, very thick}
+    ]
+    \node[state, draw=st1] (s1) at (0, 0) {
+      {\color{st1}\large\textbf{State 1: Empty}}\\[0.5em]
+      $\mu = 515$ ppm\\ $\phi = 0.94$\\[0.3em]
+      $\alpha \approx 0.12$ h$^{-1}$\\
+      $P \approx 11$ ppm/h\\[0.3em]
+      drift $\approx -18$ ppm/30\,min\\[0.4em]
+      {\footnotesize low air change rate}};
+    \node[state, draw=st3] (s3) at (4.6, 0) {
+      {\color{st3}\large\textbf{State 3: Build-up}}\\[0.5em]
+      $\mu$ not reached\\ $\phi = 0.96$\\[0.3em]
+      $\alpha \approx 0.09$ h$^{-1}$\\
+      $P \approx 496$ ppm/h\\[0.3em]
+      drift $\approx +186$ ppm/30\,min\\[0.4em]
+      {\footnotesize occupied, closed door/window}};
+    \node[state, draw=st2] (s2) at (9.2, 0) {
+      {\color{st2}\large\textbf{State 2: Volatile}}\\[0.5em]
+      $\mu = 1870$ ppm\\ $\phi = 0.86$\\[0.3em]
+      $\alpha \approx 0.30$ h$^{-1}$\\
+      $P \approx 429$ ppm/h\\[0.3em]
+      drift $-121$ to $+185$\\ppm/30\,min\\[0.4em]
+      {\footnotesize occupied, open door/window}};
+
+    \draw[arr] (s1.east |- 0,-1.8) -- (s3.west |- 0,-1.8);
+    \draw[arr] (s3.east |- 0,-1.8) -- (s2.west |- 0,-1.8);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \footnotesize
+  $\alpha = -\ln(\phi)/\Delta t$, \quad $P = \alpha(\mu - 420)$, \quad
+  drift $= y_t - y_{t-1}$ from the sampled state paths
+\end{frame}
+
+% Page 5: daily state profile
+\begin{frame}{Results: Daily State Profile (3 States)}
+  \centering
+  \vspace*{-0.6em}
+  \makebox[\textwidth]{\includegraphics[width=1.05\textwidth]{ar1_hmm_beta_1_daily_states_bands_working_days.png}}
+
+  \raggedright
+  \begin{itemize}
+    \small
+    \item Working days: the room follows
+          {\color{st1}\textbf{1}} $\rightarrow$ {\color{st3}\textbf{3}} $\rightarrow$
+          {\color{st2}\textbf{2}} $\rightarrow$ {\color{st1}\textbf{1}} between 08:00 and 17:00.
+    \item Off days: the room mostly stays in the empty {\color{st1}\textbf{state 1}}.
+  \end{itemize}
+\end{frame}

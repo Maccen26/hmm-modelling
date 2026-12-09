@@ -2,9 +2,11 @@
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, decorations.pathreplacing}
 \usepackage{booktabs}
-\graphicspath{{../../plots/room_015/summary/}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\graphicspath{{../../plots/room_015/summary/}{../../plots/room_015/calibrated_anchor/states_3/simulation/}}
 
 \begin{document}
 
@@ -14,5 +16,7 @@
 \input{pages/03_findings_contributions}
 \input{pages/04_data}
 \input{pages/05_theory}
+\input{pages/06_methodology}
+\input{pages/07_results}
 
 \end{document}
