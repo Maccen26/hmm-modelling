@@ -9,7 +9,7 @@
     1. & Can occupancy be inferred from a statistical model (HMM)?
        & Yes. A physical CO$_2$ model was formulated, and an HMM switches between
          states that describe different constants of the model. This lets the HMM
-         infer whether occupants are present. \\
+         infer whether occupants are likely present, though without ground truth this could not be validated. \\
     \midrule
     2. & Which type of HMM best describes occupancy from the emissions?
        & The AR(1)-HMM($\beta$). The AR(1) term describes the process in the short
@@ -20,7 +20,7 @@
        & Around 100 to over 300 votes. \\
     \midrule
     4. & How long would it take to collect these votes?
-       & About 35 working weeks in the optimistic case and 106 working weeks in
+       & About 35 working weeks in the optimistic case and more than 106 working weeks in
          the pessimistic case, in an optimal simulation setup. \\
     \bottomrule
   \end{tabular}
