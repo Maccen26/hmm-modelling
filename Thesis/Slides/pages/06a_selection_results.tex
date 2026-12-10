@@ -1,0 +1,126 @@
+% Page 1: in-sample comparison
+\begin{frame}{Results: In-Sample Comparison}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{columns}[T]
+    \begin{column}{0.7\textwidth}
+      \centering
+      \small LRT $p$-values: simple $\rightarrow$ complex model
+
+      \vspace{0.4em}
+      \scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Test} & $K=2$ & $K=3$ & $K=4$ & $K=5$ & $K=6$ \\
+        \midrule
+        HMM $\rightarrow$ HMM($\beta$)                & $<$.001 & $<$.001 & $<$.001 & $<$.001 & \textbf{0.874} \\
+        HMM $\rightarrow$ AR(1)-HMM                   & $<$.001 & $<$.001 & $<$.001 & $<$.001 & $<$.001 \\
+        AR(1)-HMM $\rightarrow$ AR(1)-HMM($\beta$)    & $<$.001 & $<$.001 & $<$.001 & $<$.001 & $<$.001 \\
+        HMM($\beta$) $\rightarrow$ AR(1)-HMM($\beta$) & $<$.001 & $<$.001 & $<$.001 & $<$.001 & $<$.001 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.26\textwidth}
+      \centering
+      \small BIC of AR(1)-HMM($\beta$)
+
+      \vspace{0.4em}
+      \footnotesize
+      \begin{tabular}{cr}
+        \toprule
+        $K$ & \textbf{BIC} \\
+        \midrule
+        2 & 32\,322 \\
+        3 & 32\,289 \\
+        \textbf{4} & \textbf{32\,185} \\
+        5 & 32\,273 \\
+        6 & 32\,475 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+  \vspace{1.2em}
+  \begin{itemize}
+    \setlength{\itemsep}{0.4em}
+    \item The LRT prefers the more complex model for every $K$, except HMM($\beta$)
+          vs.\ HMM at $K = 6$.
+    \item $\Rightarrow$ the AR(1)-HMM($\beta$) is chosen, as it is preferred for every $K$.
+    \item Within the AR(1)-HMM($\beta$), BIC is lowest for \textbf{4 states}.
+  \end{itemize}
+\end{frame}
+
+% Page 2: out-of-sample comparison
+\begin{frame}{Results: Out-of-Sample Comparison}
+  \centering
+  {\small AR(1)-HMM($\beta$) on the validation set\par}
+  \vspace{0.3em}
+  \pgfplotsset{
+    oos/.style={
+      width=0.52\textwidth, height=5.8cm,
+      xlabel={Forecast horizon [h]}, xtick={0.5,1,2,3,4},
+      grid=major, grid style={gray!25},
+      label style={font=\footnotesize}, tick label style={font=\scriptsize},
+      legend style={font=\scriptsize}, legend pos=north west,
+      every axis plot/.append style={very thick, mark size=2pt}
+    }
+  }
+  \begin{tikzpicture}
+    \begin{axis}[oos, ylabel={RMSE [ppm]}]
+      \addplot[st1, mark=*] coordinates
+        {(0.5,150.6) (1,215.8) (2,281.6) (3,315.5) (4,349.7)};
+      \addplot[st2, mark=square*] coordinates
+        {(0.5,151.2) (1,220.3) (2,287.8) (3,317.7) (4,346.9)};
+      \addplot[st3, mark=triangle*] coordinates
+        {(0.5,151.9) (1,215.3) (2,278.8) (3,312.6) (4,351.8)};
+      \legend{$K=3$, $K=4$, $K=5$}
+    \end{axis}
+  \end{tikzpicture}
+  \hfill
+  \begin{tikzpicture}
+    \begin{axis}[oos, ylabel={MAPE [\%]}]
+      \addplot[st1, mark=*] coordinates
+        {(0.5,5.65) (1,8.05) (2,12.28) (3,16.15) (4,19.95)};
+      \addplot[st2, mark=square*] coordinates
+        {(0.5,5.94) (1,9.00) (2,13.41) (3,16.60) (4,19.78)};
+      \addplot[st3, mark=triangle*] coordinates
+        {(0.5,5.90) (1,8.96) (2,14.44) (3,19.01) (4,23.60)};
+      \legend{$K=3$, $K=4$, $K=5$}
+    \end{axis}
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  \raggedright
+  \begin{itemize}
+    \item The same conclusion is reached out of sample: the AR(1)-HMM($\beta$) is favoured.
+  \end{itemize}
+\end{frame}
+
+% Page 3: 3 or 4 states
+\begin{frame}{Results: 3 or 4 States?}
+  \centering
+  AR(1)-HMM($\beta$)
+
+  \vspace{0.6em}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{lc|cc|cc}
+    \toprule
+    & \textbf{BIC} & \multicolumn{2}{c|}{\textbf{Test}, $h = 6$ (3 h)} & \multicolumn{2}{c}{\textbf{Test}, $h = 8$ (4 h)} \\
+    & (train) & RMSE & MAPE & RMSE & MAPE \\
+    \midrule
+    3 states & 32\,289 & \textbf{308.0} & \textbf{18.5\%} & \textbf{320.3} & 21.8\% \\
+    4 states & \textbf{32\,185} & 317.5 & 19.0\% & 331.7 & \textbf{21.7\%} \\
+    \bottomrule
+  \end{tabular}
+
+  {\footnotesize RMSE in ppm\par}
+
+  \vspace{1.2em}
+  \raggedright
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item \textbf{4 states} explain the training data best (lowest BIC).
+    \item \textbf{3 states} forecast as well on the test set.
+    \item[$\Rightarrow$] \textbf{Both} the 3- and the 4-state model are carried forward.
+  \end{itemize}
+\end{frame}

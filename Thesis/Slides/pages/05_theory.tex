@@ -37,10 +37,27 @@
   $P$: production rate \qquad $\alpha$: air change rate
 \end{frame}
 
+% Page 2: assumptions and limitations of the physical model and the SDE
+\begin{frame}{Theory: Assumptions and Limitations}
+  \begin{itemize}
+    \setlength{\itemsep}{1em}
+    \item \textbf{Model from the literature:} assumes the room is perfectly mixed, i.e.\ the
+          CO$_2$ concentration is the same everywhere in the room. We would not expect the
+          CO$_2$ in a real room to be perfectly mixed.
+    \item \textbf{Our SDE:} we add linear diffusion, $\sigma\,\mathrm{d}W(t)$, which is the
+          simplest noise we can add to the system.
+      \begin{itemize}
+        \item We could easily imagine another noise term, for example one where the
+              diffusion coefficient is a function of the CO$_2$ level,
+              $\sigma\big(\tilde{C}(t)\big)\,\mathrm{d}W(t)$.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
 % Page 4: chain of HMMs and what each estimates
 \begin{frame}{Theory: The Hidden Markov Models}
   \centering
-  \begin{tikzpicture}[
+  \begin{tikzpicture}[scale=0.9, transform shape,
       model/.style={draw, rounded corners, thick, align=center,
                     minimum width=4.2cm, inner sep=5pt},
       arr/.style={-{Stealth[length=3mm]}, very thick},
@@ -48,13 +65,13 @@
     ]
     % each box: model name, then the parameters it estimates (new ones in blue)
     \node[model] (hmm)  at (0, 0)
-      {\textbf{HMM}\\[0.3em] $\mu,\ \sigma,\ \Gamma$};
+      {\textbf{HMM}\\[0.3em] $\mu,\ \sigma,\ \Gamma$\\[0.2em] \footnotesize\textit{base model}};
     \node[model] (ar)   at (-4.6, -2.5)
-      {\textbf{AR(1)-HMM}\\[0.3em] $\mu,\ \sigma,\ \Gamma,\ \textcolor{blue}{\phi}$};
+      {\textbf{AR(1)-HMM}\\[0.3em] $\mu,\ \sigma,\ \Gamma,\ \textcolor{blue}{\phi}$\\[0.2em] \footnotesize\textit{motivated by the literature}};
     \node[model] (beta) at (4.6, -2.5)
-      {\textbf{HMM($\beta$)}\\[0.3em] $\mu,\ \sigma,\ \Gamma,\ \textcolor{blue}{\beta}$};
+      {\textbf{HMM($\beta$)}\\[0.3em] $\mu,\ \sigma,\ \Gamma,\ \textcolor{blue}{\beta}$\\[0.2em] \footnotesize\textit{motivated by the data}};
     \node[model] (arb)  at (0, -5.0)
-      {\textbf{AR(1)-HMM($\beta$)}\\[0.3em] $\mu,\ \sigma,\ \Gamma,\ \textcolor{blue}{\phi,\ \beta}$};
+      {\textbf{AR(1)-HMM($\beta$)}\\[0.3em] $\mu,\ \sigma,\ \Gamma,\ \textcolor{blue}{\phi,\ \beta}$\\[0.2em] \footnotesize\textit{joins the two}};
 
     \draw[arr] (hmm)  -- node[lbl] {$+\,\phi$}  (ar);
     \draw[arr] (hmm)  -- node[lbl] {$+\,\beta$} (beta);
@@ -93,8 +110,4 @@
     $\beta_{ij}$ & none & $\xi_{ij}(t) = \beta_{ij}^{T} x_t + \tilde{\xi}_{ij}$ \\
     \bottomrule
   \end{tabular}
-
-  \vspace{1em}
-  \normalsize
-  Invariance of the MLE $\Rightarrow$ $\hat{\theta} = g^{-1}(\hat{\psi})$
 \end{frame}

@@ -8,6 +8,11 @@
 \pgfplotsset{compat=1.18}
 \graphicspath{{../../plots/room_015/summary/}{../../plots/room_015/slides/}{../../plots/room_015/calibrated_anchor/states_3/simulation/}}
 
+% Colours of the three states, matching the daily-state plot (matplotlib tab colours)
+\definecolor{st1}{HTML}{1F77B4}
+\definecolor{st2}{HTML}{FF7F0E}
+\definecolor{st3}{HTML}{2CA02C}
+
 \begin{document}
 
 % Slides in order -- one file per slide in pages/
@@ -17,11 +22,13 @@
 \input{pages/04_data}
 \input{pages/05_theory}
 \input{pages/06_methodology}
+\input{pages/06a_selection_results}
+\input{pages/06b_state_methodology}
 \input{pages/07_results}
 \input{pages/08_results_k4}
 \input{pages/09_conclusion}
+\input{pages/09a_thermal_setup}
 \input{pages/10_thermal_results}
-\input{pages/11_discussion}
 \input{pages/12_final_conclusion}
 
 \end{document}

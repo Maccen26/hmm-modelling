@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1796894816.55435 "slides.xdv" "slides.pdf" "slides" 1796894818.44904 0
-  "slides.xdv" 1796894816.49208 318712 27818284273a2762c1e32697711395ab "xelatex"
+["xdvipdfmx"] 1796896533.24513 "slides.xdv" "slides.pdf" "slides" 1796896535.13555 0
+  "slides.xdv" 1796896533.18166 311932 9d41d74b3c3129913c17e16fe5abe567 "xelatex"
   (generated)
   "slides.pdf"
   (rewritten before read)
-["xelatex"] 1796894815.19755 "slides.tex" "slides.xdv" "slides" 1796894818.44712 0
+["xelatex"] 1796896531.9076 "slides.tex" "slides.xdv" "slides" 1796896535.13356 0
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png" 1796632517.73819 259786 0faeec89e0dc7061bc749878177b583f ""
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png" 1796473686.24732 158973 70b5befe32cdbee8c33e0465d4d2f06f ""
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale3.125_R200_seed0/cutpoints_vs_N.png" 1796632516.3195 929297 5e74044cdc8feb970af976e3842cfd6b ""
@@ -260,21 +260,23 @@
   "/usr/local/texlive/2025/texmf-var/web2c/xetex/xelatex.fmt" 1747660068 5639810 eabaf9cb0a743eead1b7cfde91ae2eb6 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "pages/01_title.tex" 1796845443.13778 1284 c0687b98d75294a335610227466a57da ""
-  "pages/02_contents.tex" 1796843024.45567 327 055715009722cf659bf8fcdffbaf4c0e ""
+  "pages/02_contents.tex" 1796896527.68116 306 4bfb2b9d2341b72f435c669cd2da02d5 ""
   "pages/03_findings_contributions.tex" 1796845301.17548 1901 0cdcad1ac6cc8a3e5f57590d1ea506f0 ""
-  "pages/04_data.tex" 1796894803.69905 2447 328df549233102aa91ec9b35c0402909 ""
-  "pages/05_theory.tex" 1796894813.61165 4138 ccab7921e3af14a729d1310b690aacf1 ""
-  "pages/06_methodology.tex" 1796847867.78552 7131 43cc07892b05e0b087fa280745e0fe88 ""
-  "pages/07_results.tex" 1796849811.56889 13274 b445c69fd8d41f4d304e6ca1154f8b43 ""
+  "pages/04_data.tex" 1796895152.42968 2488 228ff2eb8d318fcfb97aa5c128f7ba65 ""
+  "pages/05_theory.tex" 1796896344.76377 5101 f347bf7597cfde6ff4b59b9efb247a3f ""
+  "pages/06_methodology.tex" 1796896430.40003 2445 c7029751f11e74cfb910cd31bf9f507f ""
+  "pages/06a_selection_results.tex" 1796896430.39908 4342 251b990f8a7c8e52b54f9e8f0dd24613 ""
+  "pages/06b_state_methodology.tex" 1796896527.68032 2340 5848e53ceedee1e12eca94a3d0851139 ""
+  "pages/07_results.tex" 1796896430.39933 8748 82f49518a8f2cf8ed2a9f07cda13fa1f ""
   "pages/08_results_k4.tex" 1796850509.71936 9731 5f84f06816d6f76b0f76872fcf0dcf06 ""
   "pages/09_conclusion.tex" 1796850617.50037 932 cfed32c4b18f80e2412ae4123f9b3e0d ""
+  "pages/09a_thermal_setup.tex" 1796896527.68055 2344 fa09a184fa2dda4771e746225f6c59de ""
   "pages/10_thermal_results.tex" 1796851521.56059 3033 00043a1ded946210f3f960a37d58fb33 ""
-  "pages/11_discussion.tex" 1796851655.25679 1967 4422b328c09790c06ca09272000d00fe ""
   "pages/12_final_conclusion.tex" 1796851655.27802 1178 b7bc36df35f34ec7b81a4a049c998614 ""
-  "slides.aux" 1796894816.49124 5621 b9cd861382583a30f798c04aff291a32 "xelatex"
-  "slides.nav" 1796894816.49202 3062 d5d23346c34923d7d980a69ef7227025 "xelatex"
-  "slides.out" 1796894815.74217 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
-  "slides.tex" 1796894803.67838 838 5c2b8aafe1489dd5ba6c02a1ee8bc672 ""
+  "slides.aux" 1796896533.18092 5450 51488dcb95177ef7ba72717334219f0c "xelatex"
+  "slides.nav" 1796896533.18162 2969 5734b160ef74b140b37e35c19980d54f "xelatex"
+  "slides.out" 1796896532.45671 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "slides.tex" 1796896527.68079 1097 da500eefcdb04ebed314eb54ddc9b0e4 ""
   (generated)
   "slides.aux"
   "slides.log"

@@ -1,0 +1,46 @@
+% Page 4: thermal simulation setup
+\begin{frame}{Thermal Simulation Setup}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners, thick, align=center, text width=2.3cm,
+                  minimum height=1.6cm, font=\small},
+      dec/.style={draw, diamond, thick, aspect=1.5, align=center, inner sep=1pt,
+                  font=\small},
+      arr/.style={-{Stealth[length=3mm]}, very thick}
+    ]
+    % row 1: state step -> emission -> feedback?
+    \node[box, text width=2.8cm] (state) at (0, 0)
+      {\textbf{New state}\\[0.2em] $S_t \sim \Gamma^{(t)}(S_{t-1}, \cdot\,)$\\{\footnotesize step from the given state}};
+    \node[box, text width=2.8cm] (emis) at (3.8, 0)
+      {\textbf{CO$_2$ emission}\\[0.2em] $y_t \mid S_t,\, y_{t-1}$\\{\footnotesize AR(1) of state $S_t$}};
+    \node[dec] (fb) at (7.6, 0) {\textbf{Feedback?}\\[0.1em] $f_t \sim \mathrm{Bern}(p_{S_t})$};
+
+    % row 2: temperature -> ordinal logistic regression -> category
+    \node[box] (temp) at (7.6, -3.2) {\textbf{Temperature}\\[0.2em] $T_t \sim \mathcal{U}(15, 25)$};
+    \node[box] (olr) at (10.6, -3.2) {\textbf{Ordinal logistic regression}\\[0.2em] $P(\text{cat} \mid T_t)$};
+    \node[box] (cat) at (13.6, -3.2) {\textbf{Category}\\[0.2em] Cold \dots\ Hot};
+
+    \draw[arr] (state) -- (emis);
+    \draw[arr] (emis) -- (fb);
+    \draw[arr] (fb) -- node[right, font=\small] {yes} (temp);
+    \draw[arr] (temp) -- (olr);
+    \draw[arr] (olr) -- (cat);
+    % both "no" and the category join the line back to a new state
+    \path (fb.north) ++(0, 0.6) coordinate (loopR);
+    \draw[very thick] (fb.north) -- node[right, font=\small] {no} (loopR);
+    \draw[very thick] (cat.north) |- (loopR);
+    \draw[arr] (loopR) -| node[pos=0.25, above, font=\small]
+      {next step $t+1$} (state.north);
+  \end{tikzpicture}}
+
+  \vspace{0.3em}
+  \footnotesize
+  \begin{itemize}
+    \setlength{\itemsep}{0.1em}
+    \item Start: $S_1 \sim u_0\,\Gamma^{(0)}$ with $u_0$ uniform, and the previous emission is the state mean, $y_0 = \mu_{S_1}$.
+    \item Covariates: ordinary working weeks (Mon--Fri) with weekends, no holidays.
+    \item Repeated every 30-minute step until 300 votes are collected.
+    \item True cut-points $c = (17, 19, 21, 23)$\,°C, slopes $\beta \in \{0.32,\ 2.32\}$, 200 datasets.
+  \end{itemize}
+\end{frame}
