@@ -13,22 +13,36 @@
 \definecolor{st2}{HTML}{FF7F0E}
 \definecolor{st3}{HTML}{2CA02C}
 
+% Plain section title slide shown before each section
+\newcommand{\sectionslide}[1]{%
+  \begin{frame}[plain]
+    \vfill\centering{\LARGE\bfseries #1\par}\vfill
+  \end{frame}}
+
 \begin{document}
 
 % Slides in order -- one file per slide in pages/
 \input{pages/01_title}
 \input{pages/02_contents}
+\sectionslide{Findings \& Contributions}
 \input{pages/03_findings_contributions}
+\sectionslide{CO$_2$ and Feedback Data in Room 15}
 \input{pages/04_data}
+\sectionslide{From Mass Balance Model to Hidden Markov Models}
 \input{pages/05_theory}
+\sectionslide{Training \& Model Selection}
 \input{pages/06_methodology}
+\sectionslide{Model Comparison}
 \input{pages/06a_selection_results}
+\sectionslide{Hidden States Interpretation}
 \input{pages/06b_state_methodology}
 \input{pages/07_results}
 \input{pages/08_results_k4}
 \input{pages/09_conclusion}
+\sectionslide{Estimating Sample Size for Thermal Comfort Curve}
 \input{pages/09a_thermal_setup}
 \input{pages/10_thermal_results}
+\sectionslide{Conclusion}
 \input{pages/12_final_conclusion}
 
 \end{document}

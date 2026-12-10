@@ -86,28 +86,3 @@
   $\phi$: AR coefficient \qquad
   $\beta$: covariate coefficients
 \end{frame}
-
-% Page 5: constrained -> unconstrained parameters
-\begin{frame}{From Constrained to Unconstrained Parameters}
-  \centering
-  The MLE is a constrained problem $\Rightarrow$ reparametrise
-  $\theta = g^{-1}(\psi)$ with $\psi \in \mathbb{R}$, and optimise freely.
-
-  \vspace{1em}
-  \footnotesize
-  \renewcommand{\arraystretch}{1.6}
-  \begin{tabular}{lll}
-    \toprule
-    \textbf{Parameter} & \textbf{Constraint} & \textbf{Reparametrisation} \\
-    \midrule
-    $\sigma_i$ & $\sigma_i > 0$ & $\sigma_i = \exp(\eta_i)$ \\
-    $\Gamma_{ij}$ & $\Gamma_{ij} \in (0,1)$, rows sum to 1
-      & $\Gamma_{ij} = \dfrac{\exp(\xi_{ij})}{1 + \sum_{l \neq i} \exp(\xi_{il})}$,
-        diagonal as reference \\
-    $\mu_i$ & $\mu_1 < \dots < \mu_n$ (no label switching)
-      & $\mu_1 = \zeta_1, \quad \mu_i = \zeta_1 + \sum_{k=2}^{i} \exp(\zeta_k)$ \\
-    $\phi_i$ & $|\phi_i| < 1$ (stationary) & $\phi_i = 2\,s(\kappa_i) - 1$, \quad $s$ = sigmoid \\
-    $\beta_{ij}$ & none & $\xi_{ij}(t) = \beta_{ij}^{T} x_t + \tilde{\xi}_{ij}$ \\
-    \bottomrule
-  \end{tabular}
-\end{frame}

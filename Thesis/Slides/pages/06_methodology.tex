@@ -1,38 +1,12 @@
 % Page 1: training methodology
 \begin{frame}{Training Methodology}
-  \centering
-  \begin{tikzpicture}[
-      stage/.style={draw, rounded corners, thick, align=flush left, text width=3.7cm,
-                   minimum height=4cm, inner sep=6pt, font=\small, anchor=north},
-      head/.style={font=\bfseries\normalsize},
-      arr/.style={-{Stealth[length=3mm]}, very thick}
-    ]
-    \node[stage] (obj) at (0, 0) {
-      {\usebeamercolor[fg]{structure}\textbf{1. Objective}}\\[0.4em]
-      Maximise the log-likelihood $\ell(\theta)$\\[0.4em]
-      Weak prior on the covariates:\\
-      $\beta \sim \mathcal{N}(0, 50)$\\[0.2em]
-      {\footnotesize keeps $\beta$ finite when a transition is at the boundary}
-    };
-    \node[stage] (opt) at (4.8, 0) {
-      {\usebeamercolor[fg]{structure}\textbf{2. Optimiser}}\\[0.4em]
-      JAX: automatic differentiation\\[0.4em]
-      L-BFGS: minimises the NLL on the unconstrained problem
-    };
-    \node[stage] (start) at (9.6, 0) {
-      {\usebeamercolor[fg]{structure}\textbf{3. Starts}}\\[0.4em]
-      1 seeded start\\
-      10 random starts\\[0.4em]
-      for 4 models and\\
-      2, \dots, 6 states
-    };
-    \draw[arr] (obj.east |- 0,-2) -- (opt.west |- 0,-2);
-    \draw[arr] (opt.east |- 0,-2) -- (start.west |- 0,-2);
-  \end{tikzpicture}
-
-  \vspace{1.2em}
-  {\usebeamercolor[fg]{structure}\large
-    4 models $\times$ 11 starts $\times$ 5 state numbers $=$ \textbf{220 fitted models}\par}
+  \begin{enumerate}
+    \setlength{\itemsep}{1em}
+    \item Reparametrisation from constrained to unconstrained parameters.
+    \item Weak prior on the covariates: $\beta \sim \mathcal{N}(0, 50)$.
+    \item Starts: 4 models for 2 to 6 states, each with 10 random starts and 1 seeded start.
+    \item Models fitted: 4 models $\times$ 11 starts $\times$ 5 state numbers $=$ \textbf{220 fitted models}.
+  \end{enumerate}
 \end{frame}
 
 % Page 2: model selection

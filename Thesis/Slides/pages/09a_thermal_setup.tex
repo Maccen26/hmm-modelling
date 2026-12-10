@@ -1,7 +1,7 @@
 % Page 4: thermal simulation setup
 \begin{frame}{Thermal Simulation Setup}
   \centering
-  \resizebox{\textwidth}{!}{%
+  \resizebox{0.9\textwidth}{!}{%
   \begin{tikzpicture}[
       box/.style={draw, rounded corners, thick, align=center, text width=2.3cm,
                   minimum height=1.6cm, font=\small},
@@ -39,6 +39,7 @@
   \begin{itemize}
     \setlength{\itemsep}{0.1em}
     \item Start: $S_1 \sim u_0\,\Gamma^{(0)}$ with $u_0$ uniform, and the previous emission is the state mean, $y_0 = \mu_{S_1}$.
+    \item Feedback rates $p_{S_t}$ per 30-min step ($K=3$): {\color{st1}\textbf{1}} empty 0.16\,\%, {\color{st2}\textbf{2}} volatile 4.51\,\%, {\color{st3}\textbf{3}} build-up 1.19\,\%.
     \item Covariates: ordinary working weeks (Mon--Fri) with weekends, no holidays.
     \item Repeated every 30-minute step until 300 votes are collected.
     \item True cut-points $c = (17, 19, 21, 23)$\,°C, slopes $\beta \in \{0.32,\ 2.32\}$, 200 datasets.

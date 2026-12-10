@@ -8,18 +8,19 @@
     \midrule
     1. & Can occupancy be inferred from a statistical model (HMM)?
        & Yes. A physical CO$_2$ model was formulated, and an HMM switches between
-         states that describe different constants of the model. This lets the HMM
+         states to change the parameters of the model. This lets the HMM
          infer whether occupants are likely present, though without ground truth this could not be validated. \\
     \midrule
     2. & Which type of HMM best describes occupancy from the emissions?
-       & The AR(1)-HMM($\beta$). The AR(1) term describes the process in the short
-         term, and the $\beta$ covariates describe it over longer horizons. \\
+       & The AR(1)-HMM($\beta$) with 3 states. The AR(1) term describes the process in the short
+         term, and the $\beta$ covariates describe it over longer horizons. The 3-state mode had distinct 
+         states, where the 3rd state desribed occupancy of the room. \\
     \midrule
-    3. & Based on the room's occupancy curve, how many feedback votes are needed
-         before the thermal comfort curve can be estimated?
-       & Around 100 to over 300 votes. \\
+    3. & How many feedbacks are needed
+     before the thermal comfort curve can be estimated?
+       & Based on the room's thermal comfort curve, around 100 to over 300 feedbacks, given a standard error within $\pm 0.5$ Celcius. \\
     \midrule
-    4. & How long would it take to collect these votes?
+    4. & How long would it take to collect these feedbacks?
        & About 35 working weeks in the optimistic case and more than 106 working weeks in
          the pessimistic case, in an optimal simulation setup. \\
     \bottomrule

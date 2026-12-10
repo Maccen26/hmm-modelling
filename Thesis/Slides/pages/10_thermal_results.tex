@@ -1,65 +1,6 @@
 % Thermal comfort curve analysis: simulation results for Room 15 (K = 3)
 \newcommand{\ssdir}{../../plots/room_015/calibrated_anchor/states_3/sample_size}
 
-% Page 1: inputs of the simulation estimated on Room 15
-\begin{frame}{Thermal Comfort: Room 15}
-  \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
-      \centering
-      \footnotesize
-      Feedback rates, $K = 3$ (100{,}000 sampled paths)
-
-      \vspace{0.3em}
-      \renewcommand{\arraystretch}{1.05}
-      \begin{tabular}{lc}
-        \toprule
-        State & $P(\text{feedback} \mid \text{state})$ \\
-        \midrule
-        {\color{st1}\textbf{1}} empty     & 0.16\,\% \\
-        {\color{st2}\textbf{2}} volatile  & 4.51\,\% \\
-        {\color{st3}\textbf{3}} build-up  & 1.19\,\% \\
-        \bottomrule
-      \end{tabular}
-
-      \vspace{0.4em}
-      {\scriptsize per 30-minute step}
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \centering
-      \footnotesize
-      Ordinal logistic regression, 38 votes
-
-      \vspace{0.3em}
-      \renewcommand{\arraystretch}{1.05}
-      \begin{tabular}{lc}
-        \toprule
-        & Estimate $\pm$ SE \\
-        \midrule
-        $c_1$ [°C] & $25.18 \pm 1.25$ \\
-        $c_2$ [°C] & $23.01 \pm 0.41$ \\
-        $c_3$ [°C] & $21.34 \pm 0.38$ \\
-        $c_4$ [°C] & $20.06 \pm 0.83$ \\
-        \midrule
-        Slope $\beta$ & $-1.32 \pm 0.51$ \\
-        \bottomrule
-      \end{tabular}
-
-      \vspace{0.4em}
-      {\scriptsize 95\,\% CI of $\beta$: $[-2.32,\ -0.32]$}
-    \end{column}
-  \end{columns}
-
-  \vspace{0.6em}
-  \footnotesize
-  \begin{itemize}
-    \setlength{\itemsep}{0.2em}
-    \item Comparing the 95\,\% Wald CIs of the cut-points is a conservative test.
-    \item statsmodels only shows a non-significant test for the 3/4 threshold ($p = 0.12$).
-    \item The feedback rate is assumed to depend only on the state, not on the thermal comfort
-          curve: right now the feedback is independent of the thermal comfort curve.
-  \end{itemize}
-\end{frame}
-
 % Page 2: optimistic slope
 \begin{frame}{Cut-Points vs.\ Votes: Optimistic Slope ($\beta = 2.32$)}
   \begin{columns}[c]
