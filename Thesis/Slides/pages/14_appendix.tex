@@ -1,0 +1,36 @@
+% Backup slides shown after the thank-you slide
+
+% Page 2: calibration -- our floor against the ABC floor
+\begin{frame}{Data: Calibration}
+  \centering
+  \includegraphics[width=\textwidth]{room_015_abc_floor.png}
+
+  \raggedright
+  \begin{itemize}
+    \small
+    \item ABC assumes the room reaches the outdoor CO$_2$ level at least once during every
+          8-day cycle, and takes the lowest reading as the outdoor level.
+    \item Our algorithm assumes that an equilibrium, where almost no CO$_2$ is leaving the
+          room, is reached because the room is at the outdoor CO$_2$ level.
+  \end{itemize}
+\end{frame}
+
+% Page 1: training methodology
+\begin{frame}{Training Methodology}
+  \begin{enumerate}
+    \setlength{\itemsep}{1em}
+    \item Reparametrisation from constrained to unconstrained parameters.
+    \item Weak prior on the covariates: $\beta \sim \mathcal{N}(0, 50)$.
+    \item Starts: 4 models for 2 to 6 states, each with 10 random starts and 1 seeded start.
+    \item Models fitted: 4 models $\times$ 11 starts $\times$ 5 state numbers $=$ \textbf{220 fitted models}.
+  \end{enumerate}
+\end{frame}
+
+\input{pages/06b_state_methodology}
+\input{pages/09a_thermal_setup}
+
+% Page 4: time to collect the votes
+\begin{frame}{Time to Collect the Votes}
+  \centering
+  \includegraphics[width=\textwidth]{\ssdir/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png}
+\end{frame}
