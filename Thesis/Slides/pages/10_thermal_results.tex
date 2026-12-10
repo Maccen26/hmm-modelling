@@ -2,15 +2,15 @@
 \newcommand{\ssdir}{../../plots/room_015/calibrated_anchor/states_3/sample_size}
 
 % Page 1: inputs of the simulation estimated on Room 15
-\begin{frame}{Thermal Comfort: Room 15 Inputs}
-  \begin{columns}[c]
+\begin{frame}{Thermal Comfort: Room 15}
+  \begin{columns}[T]
     \begin{column}{0.52\textwidth}
       \centering
-      \small
+      \footnotesize
       Feedback rates, $K = 3$ (100{,}000 sampled paths)
 
-      \vspace{0.5em}
-      \renewcommand{\arraystretch}{1.2}
+      \vspace{0.3em}
+      \renewcommand{\arraystretch}{1.05}
       \begin{tabular}{lc}
         \toprule
         State & $P(\text{feedback} \mid \text{state})$ \\
@@ -26,11 +26,11 @@
     \end{column}
     \begin{column}{0.46\textwidth}
       \centering
-      \small
+      \footnotesize
       Ordinal logistic regression, 38 votes
 
-      \vspace{0.5em}
-      \renewcommand{\arraystretch}{1.2}
+      \vspace{0.3em}
+      \renewcommand{\arraystretch}{1.05}
       \begin{tabular}{lc}
         \toprule
         & Estimate $\pm$ SE \\
@@ -48,6 +48,16 @@
       {\scriptsize 95\,\% CI of $\beta$: $[-2.32,\ -0.32]$}
     \end{column}
   \end{columns}
+
+  \vspace{0.6em}
+  \footnotesize
+  \begin{itemize}
+    \setlength{\itemsep}{0.2em}
+    \item Comparing the 95\,\% Wald CIs of the cut-points is a conservative test.
+    \item statsmodels only shows a non-significant test for the 3/4 threshold ($p = 0.12$).
+    \item The feedback rate is assumed to depend only on the state, not on the thermal comfort
+          curve: right now the feedback is independent of the thermal comfort curve.
+  \end{itemize}
 \end{frame}
 
 % Page 2: optimistic slope
