@@ -1,94 +1,40 @@
-% Page 1: physical model from the literature -> model in ppm
-\begin{frame}{Theory: Physical Model}
+% Page 1: literature -> model in ppm -> SDE -> AR(1), each step with its motivation
+\begin{frame}{Theory: From Physics to an AR(1) Model}
   \centering
   \small
-  \begin{tikzpicture}[arr/.style={-{Stealth[length=3mm]}, thick}]
-    \node[align=center] (lit) {
-      \textbf{Mass-balance model (literature)}\\[0.6em]
-      $\displaystyle V \frac{\mathrm{d} C_{\text{in}}(t)}{\mathrm{d}t}
+  \begin{tikzpicture}[
+      eq/.style={align=center},
+      arr/.style={-{Stealth[length=2.5mm]}, thick},
+      why/.style={right, font=\footnotesize\itshape, align=left}
+    ]
+    \node[eq] (lit) {
+      \textbf{Literature (mass balance)}\quad
+      $V \dfrac{\mathrm{d} C_{\text{in}}}{\mathrm{d}t}
         = G(t) - Q(t)\big(C_{\text{in}}(t) - C_{\text{out}}(t)\big)$
     };
-    \node[align=center, below=1.2cm of lit] (ppm) {
-      \textbf{Our model}\\[0.6em]
-      $\displaystyle \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t}
-        = P(t) - \alpha(t)\,\tilde{C}(t)$
+    \node[eq, below=0.75cm of lit] (ppm) {
+      \textbf{Model in ppm}\quad
+      $\dfrac{\mathrm{d} \tilde{C}}{\mathrm{d}t} = P(t) - \alpha(t)\,\tilde{C}(t)$
     };
-    \draw[arr] (lit.south) -- node[right, font=\small]
-      {we want the model in ppm} (ppm.north);
-  \end{tikzpicture}
-
-  \vspace{1em}
-  \raggedright
-  where
-  \begin{itemize}
-    \item $\tilde{C}(t) = C_{\text{in}}(t) - C_{\text{out}}$ is the excess CO$_2$ (ppm),
-    \item $P(t)$ is the production rate (ppm$\cdot$h$^{-1}$),
-    \item $\alpha(t)$ is the air change rate (h$^{-1}$).
-  \end{itemize}
-\end{frame}
-
-% Page 2: adding process noise
-\begin{frame}{Theory: Adding Process Noise}
-  \begin{itemize}
-    \item In real life we have finite and discrete observations.
-    \item We would expect shocks in the system, e.g.
-      \begin{itemize}
-        \item an open window with a gust of wind,
-        \item occupants leaving the room for a short time,
-        \item a large number of occupants for a short amount of time.
-      \end{itemize}
-  \end{itemize}
-
-  \vspace{1em}
-  \centering
-  \begin{tikzpicture}[arr/.style={-{Stealth[length=3mm]}, thick}]
-    \node[align=center] (ode) {
-      \textbf{Physical model}\\[0.6em]
-      $\displaystyle \frac{\mathrm{d} \tilde{C}(t)}{\mathrm{d}t}
-        = P(t) - \alpha(t)\,\tilde{C}(t)$
-    };
-    \node[align=center, right=2cm of ode] (sde) {
-      \textbf{SDE}\\[0.6em]
+    \node[eq, below=0.75cm of ppm] (sde) {
+      \textbf{SDE}\quad
       $\mathrm{d} \tilde{C}(t)
-        = \big(P(t) - \alpha(t)\,\tilde{C}(t)\big)\,\mathrm{d}t
-          + \sigma\,\mathrm{d}W(t)$
+        = \big(P(t) - \alpha(t)\,\tilde{C}(t)\big)\,\mathrm{d}t + \sigma\,\mathrm{d}W(t)$
     };
-    \draw[arr] (ode.east) -- node[above, font=\small] {add noise} (sde.west);
+    \node[eq, below=0.75cm of sde] (ar) {
+      \textbf{AR(1)}\quad
+      $\tilde{C}_k = \phi\,\tilde{C}_{k-1} + \mu(1 - \phi) + \varepsilon_k,
+        \qquad \phi = e^{-\alpha \Delta t},\quad \mu = P/\alpha$
+    };
+    \draw[arr] (lit) -- node[why] {the data is measured in ppm} (ppm);
+    \draw[arr] (ppm) -- node[why] {sudden changes in the CO$_2$, e.g.\ a gust of wind} (sde);
+    \draw[arr] (sde) -- node[why] {$P$, $\alpha$ constant within a state; discretise ($t_k = k\Delta t$)} (ar);
   \end{tikzpicture}
 
-  \vspace{1em}
-  \raggedright
-  \begin{itemize}
-    \item $\sigma\,\mathrm{d}W(t)$ is a linear diffusion with constant variance
-          over time, where $W(t)$ is a Wiener process.
-  \end{itemize}
-\end{frame}
-
-% Page 3: OU process -> AR(1)
-\begin{frame}{Our SDE is an Ornstein--Uhlenbeck Process}
-  \small
-  \begin{itemize}
-    \setlength{\itemsep}{0.6em}
-    \item Within a state, $P(t) = P$ and $\alpha(t) = \alpha$ are constant, so the
-          SDE is an Ornstein--Uhlenbeck process.
-    \item Its solution is known from textbooks.
-    \item When discretising it ($t_k = k\Delta t$), we can show that it is an
-          AR(1) process:
-  \end{itemize}
-  \[
-    \tilde{C}_k = \phi\,\tilde{C}_{k-1} + \mu(1 - \phi) + \varepsilon_k,
-    \qquad
-    \varepsilon_k \sim \mathcal{N}\!\left(0,\; \frac{\sigma^2}{2\alpha}\big(1 - e^{-2\alpha \Delta t}\big)\right),
-  \]
-  \[
-    \phi = e^{-\alpha \Delta t}, \qquad \mu = \frac{P}{\alpha}.
-  \]
-  \begin{itemize}
-    \item $\mu = P/\alpha$ is the mean that the process reverts to.
-    \item This only holds when $P$ and $\alpha$ are constant.
-    \item This motivates a hidden Markov model: it switches between states, and
-          each state follows the distribution defined above.
-  \end{itemize}
+  \vspace{0.6em}
+  \footnotesize
+  $\tilde{C} = C_{\text{in}} - C_{\text{out}}$: excess CO$_2$ (ppm) \qquad
+  $P$: production rate \qquad $\alpha$: air change rate
 \end{frame}
 
 % Page 4: chain of HMMs and what each estimates

@@ -34,10 +34,19 @@
   \]
 \end{frame}
 
-% Page 2: feedback categories against temperature
-\begin{frame}{Data: Thermal Feedback vs.\ Temperature}
+% Page 2: calibration -- our floor against the ABC floor
+\begin{frame}{Data: Calibration}
   \centering
-  \includegraphics[height=0.8\textheight]{room_015_feedback_temperature.png}
+  \includegraphics[width=\textwidth]{room_015_abc_floor.png}
+
+  \raggedright
+  \begin{itemize}
+    \small
+    \item ABC assumes the room reaches the outdoor CO$_2$ level at least once during every
+          8-day cycle, and takes the lowest reading as the outdoor level.
+    \item Our algorithm assumes that an equilibrium, where almost no CO$_2$ is leaving the
+          room, is reached because the room is at the outdoor CO$_2$ level.
+  \end{itemize}
 \end{frame}
 
 % Page 3: off days vs working days
@@ -46,7 +55,10 @@
   First guess: the CO$_2$ level differs between off days and working days.
 
   \vspace{0.5em}
-  \includegraphics[width=\textwidth]{room_015_diurnal_off_days.png}
+  \includegraphics[height=0.62\textheight]{room_015_diurnal_off_days.png}
+
+  \vspace{0.5em}
+  This motivates a model that models the working hours and off days of the room.
 \end{frame}
 
 % Page 4: a working week
@@ -59,5 +71,7 @@
     \small
     \item The CO$_2$ level rises during working hours (08--17) on every working day.
     \item After working hours the CO$_2$ level decays slowly, which suggests a low air change rate when the room is empty.
+    \item There is no clear difference in behaviour between the weekdays, so the model
+          gets no covariate for the weekday.
   \end{itemize}
 \end{frame}

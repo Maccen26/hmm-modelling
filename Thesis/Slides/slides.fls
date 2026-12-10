@@ -453,12 +453,8 @@ INPUT ./pages/04_data.tex
 INPUT ./pages/04_data.tex
 INPUT ./pages/04_data.tex
 INPUT pages/04_data.tex
-INPUT ../../plots/room_015/summary/room_015_feedback_temperature.png
-INPUT ../../plots/room_015/summary/room_015_feedback_temperature.png
-INPUT ../../plots/room_015/summary/room_015_diurnal_off_days.png
-INPUT ../../plots/room_015/summary/room_015_diurnal_off_days.png
-INPUT ../../plots/room_015/summary/room_015_weekly_working_hours.png
-INPUT ../../plots/room_015/summary/room_015_weekly_working_hours.png
+INPUT ../../plots/room_015/slides/room_015_abc_floor.png
+INPUT ../../plots/room_015/slides/room_015_abc_floor.png
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmss10.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmss8.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
@@ -466,6 +462,10 @@ INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam1
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
+INPUT ../../plots/room_015/summary/room_015_diurnal_off_days.png
+INPUT ../../plots/room_015/summary/room_015_diurnal_off_days.png
+INPUT ../../plots/room_015/summary/room_015_weekly_working_hours.png
+INPUT ../../plots/room_015/summary/room_015_weekly_working_hours.png
 INPUT ./pages/05_theory.tex
 INPUT ./pages/05_theory.tex
 INPUT ./pages/05_theory.tex

@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1796851661.27801 "slides.xdv" "slides.pdf" "slides" 1796851663.21972 0
-  "slides.xdv" 1796851661.21363 326436 655b85203778006a305bc6592659e68a "xelatex"
+["xdvipdfmx"] 1796894816.55435 "slides.xdv" "slides.pdf" "slides" 1796894818.44904 0
+  "slides.xdv" 1796894816.49208 318712 27818284273a2762c1e32697711395ab "xelatex"
   (generated)
   "slides.pdf"
   (rewritten before read)
-["xelatex"] 1796851659.89321 "slides.tex" "slides.xdv" "slides" 1796851663.21764 0
+["xelatex"] 1796894815.19755 "slides.tex" "slides.xdv" "slides" 1796894818.44712 0
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png" 1796632517.73819 259786 0faeec89e0dc7061bc749878177b583f ""
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png" 1796473686.24732 158973 70b5befe32cdbee8c33e0465d4d2f06f ""
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale3.125_R200_seed0/cutpoints_vs_N.png" 1796632516.3195 929297 5e74044cdc8feb970af976e3842cfd6b ""
@@ -12,8 +12,8 @@
   "../../plots/room_015/calibrated_anchor/states_3/simulation/ar1_hmm_beta_1_daily_states_bands_working_days.png" 1796465844.39646 118917 b841c045ba04f8b557b0c17e6fd8d8a6 ""
   "../../plots/room_015/calibrated_anchor/states_4/simulation/ar1_hmm_beta_1_daily_states_bands_off_days.png" 1796465855.052 82759 598d18a5b6cf79328fa10de05c4099e5 ""
   "../../plots/room_015/calibrated_anchor/states_4/simulation/ar1_hmm_beta_1_daily_states_bands_working_days.png" 1796465854.04657 137937 dddd14d31066bb9009c8c581db38a712 ""
+  "../../plots/room_015/slides/room_015_abc_floor.png" 1796894795.13461 58070 c38d39e4dd43ac5b6840a255cbb18bf3 ""
   "../../plots/room_015/summary/room_015_diurnal_off_days.png" 1796651576.98095 141824 9e80dbd79b78648516fb6671ca3a2549 ""
-  "../../plots/room_015/summary/room_015_feedback_temperature.png" 1796651577.26715 41310 cfc5d6a8067ff1433ab06ca718f1b9af ""
   "../../plots/room_015/summary/room_015_split.png" 1796651577.23221 172326 de8f3f03ae64781266c7a2f2b73fb906 ""
   "../../plots/room_015/summary/room_015_weekly_working_hours.png" 1796651577.0983 198037 80500fd08bd7e8d928b229a4fff764d3 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -262,8 +262,8 @@
   "pages/01_title.tex" 1796845443.13778 1284 c0687b98d75294a335610227466a57da ""
   "pages/02_contents.tex" 1796843024.45567 327 055715009722cf659bf8fcdffbaf4c0e ""
   "pages/03_findings_contributions.tex" 1796845301.17548 1901 0cdcad1ac6cc8a3e5f57590d1ea506f0 ""
-  "pages/04_data.tex" 1796846001.55832 1848 5aba289935115868e886da0c37d5cb90 ""
-  "pages/05_theory.tex" 1796847279.16122 5887 22d24982a3876c164e3f3324b5811a58 ""
+  "pages/04_data.tex" 1796894803.69905 2447 328df549233102aa91ec9b35c0402909 ""
+  "pages/05_theory.tex" 1796894813.61165 4138 ccab7921e3af14a729d1310b690aacf1 ""
   "pages/06_methodology.tex" 1796847867.78552 7131 43cc07892b05e0b087fa280745e0fe88 ""
   "pages/07_results.tex" 1796849811.56889 13274 b445c69fd8d41f4d304e6ca1154f8b43 ""
   "pages/08_results_k4.tex" 1796850509.71936 9731 5f84f06816d6f76b0f76872fcf0dcf06 ""
@@ -271,10 +271,10 @@
   "pages/10_thermal_results.tex" 1796851521.56059 3033 00043a1ded946210f3f960a37d58fb33 ""
   "pages/11_discussion.tex" 1796851655.25679 1967 4422b328c09790c06ca09272000d00fe ""
   "pages/12_final_conclusion.tex" 1796851655.27802 1178 b7bc36df35f34ec7b81a4a049c998614 ""
-  "slides.aux" 1796851661.21287 5963 318cf3f9b16cedf7f7bbf6953c964162 "xelatex"
-  "slides.nav" 1796851661.21359 3248 04f88683e470406fc21eb9e1acb56761 "xelatex"
-  "slides.out" 1796851660.44857 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
-  "slides.tex" 1796851655.29491 808 cdb75faab871b68d2566e99fddc7db8d ""
+  "slides.aux" 1796894816.49124 5621 b9cd861382583a30f798c04aff291a32 "xelatex"
+  "slides.nav" 1796894816.49202 3062 d5d23346c34923d7d980a69ef7227025 "xelatex"
+  "slides.out" 1796894815.74217 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "slides.tex" 1796894803.67838 838 5c2b8aafe1489dd5ba6c02a1ee8bc672 ""
   (generated)
   "slides.aux"
   "slides.log"
