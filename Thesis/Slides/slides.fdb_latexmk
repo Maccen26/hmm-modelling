@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1796939256.56586 "slides.xdv" "slides.pdf" "slides" 1796939258.5609 0
-  "slides.xdv" 1796939256.49782 309376 0fffbe6a428c94df80329bfa0dd37f21 "xelatex"
+["xdvipdfmx"] 1796939384.54816 "slides.xdv" "slides.pdf" "slides" 1796939386.54356 0
+  "slides.xdv" 1796939384.48127 309592 30feb926906a1adbe85a535f08594abe "xelatex"
   (generated)
   "slides.pdf"
   (rewritten before read)
-["xelatex"] 1796939254.6556 "slides.tex" "slides.xdv" "slides" 1796939258.55848 0
+["xelatex"] 1796939382.61582 "slides.tex" "slides.xdv" "slides" 1796939386.54116 0
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.431034_R200_seed0/cutpoints_vs_N.png" 1796632517.73819 259786 0faeec89e0dc7061bc749878177b583f ""
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale0.5_R200_seed0/weeks_vs_N.png" 1796473686.24732 158973 70b5befe32cdbee8c33e0465d4d2f06f ""
   "../../plots/room_015/calibrated_anchor/states_3/sample_size/ar1_hmm_beta_1_pest_scale3.125_R200_seed0/cutpoints_vs_N.png" 1796632516.3195 929297 5e74044cdc8feb970af976e3842cfd6b ""
@@ -272,7 +272,7 @@
   "pages/03_findings_contributions.tex" 1796927675.99567 2123 106bf7d21977318ac27f31ee30d8ba9f ""
   "pages/04_data.tex" 1796939249.72531 1918 143954444fbe619333bb6a82fda187a5 ""
   "pages/05_theory.tex" 1796926286.11222 4038 030c69942ebba73c220052aa180cefc4 ""
-  "pages/06_methodology.tex" 1796939249.72593 996 9ef011f487cac0ded85572a7754af85b ""
+  "pages/06_methodology.tex" 1796939382.48793 1039 22c5fc085192240a91c81ffc2fe70eff ""
   "pages/06a_selection_results.tex" 1796933781.19962 4342 e3019cc9124be28bbfbe060ed0a2ee9c ""
   "pages/06b_state_methodology.tex" 1796896527.68032 2340 5848e53ceedee1e12eca94a3d0851139 ""
   "pages/07_results.tex" 1796901074.73424 8784 03e14e9d88bb0e96cd96f23406b06b97 ""
@@ -283,9 +283,9 @@
   "pages/12_final_conclusion.tex" 1796934806.65583 1184 240f0a938795bacc2e09234a0a9a0fc7 ""
   "pages/13_thank_you.tex" 1796939249.73169 193 75ca5b6e0506cefe76e940cb583541e9 ""
   "pages/14_appendix.tex" 1796939249.72643 1388 5167872d1708c569829c3561bdd1b5c8 ""
-  "slides.aux" 1796939256.49703 6647 02077356c2b6f4a283b865b2efba0a18 "xelatex"
-  "slides.nav" 1796939256.49775 3620 0d24747d224889f3dce48efcb712964f "xelatex"
-  "slides.out" 1796939255.70857 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "slides.aux" 1796939384.48049 6647 02077356c2b6f4a283b865b2efba0a18 "xelatex"
+  "slides.nav" 1796939384.48121 3620 0d24747d224889f3dce48efcb712964f "xelatex"
+  "slides.out" 1796939383.71455 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
   "slides.tex" 1796939249.74212 1648 ca504da0cd2c0b3012ba0e3904bb9bfe ""
   (generated)
   "slides.aux"
